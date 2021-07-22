@@ -1,0 +1,299 @@
+{
+    "Flex": 2,
+    "name": "epic",
+    "node": "04aaee2a-a0db-4754-9d0f-3e5af48daf63",
+    "objects": [
+        {
+            "uuid": "baba7ce4-8c9b-407c-b2d0-dd7b07259ab1",
+            "format": "Sonic 1.js",
+            "name": "test",
+            "palettes": [
+                {
+                    "path": "pallet\\EndingKnuckles.bin",
+                    "length": 1
+                },
+                {
+                    "length": 1,
+                    "blank": true
+                }
+            ],
+            "art": {
+                "path": "artnem\\endtails.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj89knux.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
+        {
+            "uuid": "04aaee2a-a0db-4754-9d0f-3e5af48daf63",
+            "format": "Sonic 1.js",
+            "name": "tllcard",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\ttlcards.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\titlecard.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
+        {
+            "uuid": "044048e2-8c51-42ce-96db-188977dfc7d0",
+            "format": "Sonic 1.js",
+            "name": "beta se ",
+            "palettes": [
+                {
+                    "path": "pallet\\lz.bin",
+                    "length": 3
+                },
+                {
+                    "length": 1,
+                    "blank": true
+                }
+            ],
+            "art": {
+                "path": "artnem\\lzbubble.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj64.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
+        {
+            "name": "players",
+            "children": [
+                {
+                    "name": "tails is gay",
+                    "palettes": [
+                        {
+                            "path": "pallet\\tails.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "artunc\\Tails.bin",
+                        "compression": "Uncompressed",
+                        "offset": 0
+                    },
+                    "mappings": {
+                        "path": "_maps\\Tails.asm",
+                        "format": "Sonic 1",
+                        "customDefinition": "",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "_inc\\Tails.asm",
+                        "format": "Sonic 1",
+                        "customDefinition": "",
+                        "label": ""
+                    },
+                    "uuid": "c287c0d4-87d8-4b4b-9544-7a6c5c00b23f",
+                    "format": "Sonic 1.js"
+                }
+            ],
+            "isDirectory": true,
+            "expanded": true,
+            "uuid": "12823f1c-c6b0-4b35-8b4a-349f9e98c8b3"
+        },
+        {
+            "name": "eggman final",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\sbz2boss.bin",
+                "compression": "Nemesis",
+                "accessor": "",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj82.asm",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": "",
+                "accessor": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "uuid": "1408c287-c0d4-47d8-8b4b-95447a6c5c00",
+            "format": "Sonic 1.js"
+        },
+        {
+            "name": "eggman normal",
+            "palettes": [
+                {
+                    "path": "pallet\\syz.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artnem\\bossxtra.bin",
+                "compression": "Nemesis",
+                "accessor": "",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\Boss items.asm",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "uuid": "08c287c0-d487-48cb-8b95-447a6c5c00b2"
+        },
+        {
+            "name": "stupid tail",
+            "palettes": [],
+            "art": {
+                "path": "artunc\\TailsTail.bin",
+                "compression": "Uncompressed",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": "",
+                "accessor": ""
+            },
+            "dplcs": {
+                "enabled": true,
+                "path": "_inc\\TailsTail.asm",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "uuid": "87c0d487-d8cb-4b95-847a-6c5c00b23fba"
+        },
+        {
+            "name": "title",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\titlefor.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "uuid": "c0d487d8-cb4b-4544-ba6c-5c00b23fba73",
+            "format": "Sonic 1.js"
+        },
+        {
+            "uuid": "823f1cc6-b04b-450b-8a34-9f9e98c8b3da",
+            "format": "Sonic 1.js",
+            "name": "segahhhhhhhhhhhhhh",
+            "palettes": [
+                {
+                    "path": "random bullshit\\palette.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artnem\\segaart.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "random bullshit\\Nieuw tekstdocument.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
+        {
+            "uuid": "3665642f-4825-41e3-8ace-67261518343b",
+            "format": "Sonic 1.js",
+            "name": "sosio",
+            "palettes": [
+                {
+                    "path": "pallet\\sonic.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artunc\\sonic.bin",
+                "compression": "Uncompressed",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\Sonic.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": true,
+                "path": "_inc\\Sonic dynamic pattern load cues.asm",
+                "label": ""
+            }
+        },
+        {
+            "name": "trolololo",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\buzzbomb.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj22.asm",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "format": "Sonic 1",
+                "customDefinition": "",
+                "label": ""
+            },
+            "uuid": "d487d8cb-4b95-447a-ac5c-00b23fba736d",
+            "format": "Sonic 1.js"
+        }
+    ]
+}

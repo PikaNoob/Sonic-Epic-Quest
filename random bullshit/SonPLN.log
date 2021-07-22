@@ -1,0 +1,43 @@
+Operating system: Microsoft Windows NT 6.2.9200.0
+Opening INI file "C:\Users\chris\Downloads\seqdisasmisnowepic\sonic_epic_quest_Disassembly_do_not_share_or_you_have_a_big_prob_m8_lol\seq but epic (still dont share)\SonPLN.ini"...
+Game type is S1.
+Loading Credits...
+Loading plane mappings from file "credeni/cred0.bin", using compression Enigma...
+Loading palette file "pallet/sonic.bin"...
+Source: 32 Destination: 0 Length: 64
+Loading 8x8 tiles from file "artnem/credits.bin", using compression Nemesis...
+System.AggregateException: Er zijn één of meer fouten opgetreden. ---> System.IndexOutOfRangeException: De index ligt buiten de matrixgrenzen.
+   bij SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette() in E:\Programs\SonLVL\SonPLN\MainForm.cs:regel 421
+   bij System.Threading.Tasks.Task.InnerInvoke()
+   bij System.Threading.Tasks.Task.Execute()
+   --- Einde van intern uitzonderingsstackpad ---
+   bij System.Threading.Tasks.Task.FastWaitAll(Task[] tasks)
+   bij System.Threading.Tasks.Parallel.Invoke(ParallelOptions parallelOptions, Action[] actions)
+   bij System.Threading.Tasks.Parallel.Invoke(Action[] actions)
+   bij SonicRetro.SonLVL.SonPLN.MainForm.backgroundLevelLoader_DoWork(Object sender, DoWorkEventArgs e) in E:\Programs\SonLVL\SonPLN\MainForm.cs:regel 321
+---> (Interne uitzondering #0) System.IndexOutOfRangeException: De index ligt buiten de matrixgrenzen.
+   bij SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette() in E:\Programs\SonLVL\SonPLN\MainForm.cs:regel 421
+   bij System.Threading.Tasks.Task.InnerInvoke()
+   bij System.Threading.Tasks.Task.Execute()<---
+
+Opening INI file "C:\Users\chris\Downloads\seqdisasmisnowepic\sonic_epic_quest_Disassembly_do_not_share_or_you_have_a_big_prob_m8_lol\seq but epic (still dont share)\SonPLN.ini"...
+Game type is S1.
+Loading Credits...
+Loading 8x8 tiles from file "artnem/credits.bin", using compression Nemesis...
+Loading plane mappings from file "credeni/cred0.bin", using compression Enigma...
+Loading palette file "pallet/sonic.bin"...
+Source: 32 Destination: 0 Length: 64
+System.AggregateException: Er zijn één of meer fouten opgetreden. ---> System.IndexOutOfRangeException: De index ligt buiten de matrixgrenzen.
+   bij SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette() in E:\Programs\SonLVL\SonPLN\MainForm.cs:regel 421
+   bij System.Threading.Tasks.Task.InnerInvoke()
+   bij System.Threading.Tasks.Task.Execute()
+   --- Einde van intern uitzonderingsstackpad ---
+   bij System.Threading.Tasks.Task.FastWaitAll(Task[] tasks)
+   bij System.Threading.Tasks.Parallel.Invoke(ParallelOptions parallelOptions, Action[] actions)
+   bij System.Threading.Tasks.Parallel.Invoke(Action[] actions)
+   bij SonicRetro.SonLVL.SonPLN.MainForm.backgroundLevelLoader_DoWork(Object sender, DoWorkEventArgs e) in E:\Programs\SonLVL\SonPLN\MainForm.cs:regel 321
+---> (Interne uitzondering #0) System.IndexOutOfRangeException: De index ligt buiten de matrixgrenzen.
+   bij SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette() in E:\Programs\SonLVL\SonPLN\MainForm.cs:regel 421
+   bij System.Threading.Tasks.Task.InnerInvoke()
+   bij System.Threading.Tasks.Task.Execute()<---
+

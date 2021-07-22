@@ -1,0 +1,32 @@
+{
+    "Flex": 2,
+    "name": "",
+    "node": "61fc1ffa-d0b8-47f5-b67d-73553d09c214",
+    "objects": [
+        {
+            "uuid": "61fc1ffa-d0b8-47f5-b67d-73553d09c214",
+            "format": "Sonic 1.js",
+            "name": "object",
+            "palettes": [
+                {
+                    "path": "",
+                    "length": 4
+                }
+            ],
+            "art": {
+                "path": "artnem\\lzbubble.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj64.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        }
+    ]
+}

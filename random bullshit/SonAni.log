@@ -1,0 +1,6 @@
+System.ArgumentException: De bronmatrix is niet lang genoeg. Controleer srcIndex en de lengte ervan, en de ondergrenzen van de matrix.
+   bij System.Array.Copy(Array sourceArray, Int32 sourceIndex, Array destinationArray, Int32 destinationIndex, Int32 length, Boolean reliable)
+   bij SonicRetro.SonLVL.API.ByteConverter.ToInt16(Byte[] value, Int32 startIndex) in E:\AutoBuild\SonLVL\SonLVLAPI\ByteConverter.cs:regel 61
+   bij SonicRetro.SonLVL.API.LevelData.GetOffsetList(Byte[] file) in E:\AutoBuild\SonLVL\SonLVLAPI\LevelData.cs:regel 1470
+   bij SonicRetro.SonLVL.API.Animation.Load(Byte[] file, Dictionary`2 labels) in E:\AutoBuild\SonLVL\SonLVLAPI\DataTypes.cs:regel 1829
+   bij SonAni.MainForm.backgroundLevelLoader_DoWork(Object sender, DoWorkEventArgs e) in E:\AutoBuild\SonLVL\SonAni\MainForm.cs:regel 246

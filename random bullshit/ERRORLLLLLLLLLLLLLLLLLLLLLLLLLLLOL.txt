@@ -1,0 +1,127 @@
+usError	raise	2,loc_43A
+AddressError	raise	4,loc_43A
+whoops	        raise	6,loc_462,1
+ZeroDivide	raise	8,loc_462
+ChkInstr	raise	$A,loc_462
+TrapvInstr	raise	$C,loc_462
+PrivilegeViol	raise	$E,loc_462
+Trace		raise	$10,loc_462
+Line1010Emu	raise	$12,loc_462,1
+Line1111Emu	raise	$14,loc_462,1
+ErrorExcept	raise	0,loc_462
+
+; ===========================================================================
+
+loc_43A:
+		move	#$2700,sr	; disable interrupts
+		addq.w	#2,sp
+		move.l	(sp)+,($FFFFFC40).w
+		addq.w	#2,sp
+		movem.l	d0-a7,($FFFFFC00).w ; save all registers to RAM
+		bsr.w	ShowErrorMsg
+		move.l	2(sp),d0	; load offset where the error happened to d0
+		bsr.w	ShowErrorOffset	; display the offset
+		move.l	($FFFFFC40).w,d0
+		bsr.w	ShowErrorOffset
+		bra.s	QuitError
+; ===========================================================================
+
+loc_462:
+		move	#$2700,sr	; disable interrupts
+		movem.l	d0-a7,($FFFFFC00).w ; save all registers to RAM
+		bsr.w	ShowErrorMsg
+		move.l	2(sp),d0	; load offset where the error happened to d0
+		bsr.w	ShowErrorOffset	; display the offset
+
+QuitError:
+		bsr.w	ErrorWaitForC
+		movem.l	($FFFFFC00).w,d0-a7 ; load saved registers from RAM
+		move	#$2300,sr
+		rte	
+
+; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
+
+
+ShowErrorMsg:				; XREF: loc_43A; loc_462
+		lea	($C00000).l,a6
+		vram	$F800
+		lea	(Art_Text).l,a0
+		move.w	#$27F,d1
+
+Error_LoadGfx:
+		move.w	(a0)+,(a6)
+		dbf	d1,Error_LoadGfx
+
+		moveq	#0,d0			; clear	d0
+		move.b	($FFFFFC44).w,d0	; load error code
+		move.w	ErrorText(pc,d0.w),d0
+		lea	ErrorText(pc,d0.w),a0
+		vram	$C604			; set on-screen position
+		moveq	#$12,d1			; number of characters
+
+Error_LoopChars:
+		moveq	#0,d0
+		move.b	(a0)+,d0
+		addi.w	#$790,d0
+		move.w	d0,(a6)			; display char
+		dbf	d1,Error_LoopChars	; repeat for number of characters
+		rts	
+; End of function ShowErrorMsg
+
+; ===========================================================================
+ErrorText:	dc.w asc_4E8-ErrorText,	asc_4FB-ErrorText ; XREF: ShowErrorMsg
+		dc.w asc_50E-ErrorText,	asc_521-ErrorText
+		dc.w asc_534-ErrorText,	asc_547-ErrorText
+		dc.w asc_55A-ErrorText,	asc_56D-ErrorText
+		dc.w asc_580-ErrorText,	asc_593-ErrorText
+		dc.w asc_5A6-ErrorText
+asc_4E8:	dc.b 'ERROR EXCEPTION    '
+asc_4FB:	dc.b 'BUS ERROR          '
+asc_50E:	dc.b 'ADDRESS ERROR      '
+asc_521:	dc.b 'ILLEGAL INSTRUCTION'
+asc_534:	dc.b '@ERO DIVIDE        '
+asc_547:	dc.b 'CHK INSTRUCTION    '
+asc_55A:	dc.b 'TRAPV INSTRUCTION  '
+asc_56D:	dc.b 'PRIVILEGE VIOLATION'
+asc_580:	dc.b 'TRACE              '
+asc_593:	dc.b 'LINE 1010 EMULATOR '
+asc_5A6:	dc.b 'LINE 1111 EMULATOR '
+		even
+
+; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
+
+
+;sub_5BA:				; XREF: loc_43A; loc_462
+ShowErrorOffset:
+		move.w	#$7CA,(a6)	; display '$' char
+		moveq	#7,d2
+
+@loop:		rol.l	#4,d0
+		bsr.s	ErrOffsetDigit
+		dbf	d2,@loop	; repeat 7 more times
+		rts
+
+; ---------------------------------------------------------------------------
+
+ErrOffsetDigit:
+		move.w	d0,d1
+		andi.w	#$F,d1
+		cmpi.w	#$A,d1		; is digit more or equals to $A?
+		bcs.s	@display	; if not, branch
+		addq.w	#7,d1
+
+@display:	addi.w	#$7C0,d1
+		move.w	d1,(a6)		; display digit
+		rts
+; End of function ShowErrorOffset
+
+
+; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
+
+
+ErrorWaitForC:				; XREF: loc_478
+		bsr.w	ReadJoypads
+		cmpi.b	#C,(Joypad|Press)	; is button C pressed?
+		bne.w	ErrorWaitForC		; if not, branch
+		rts	
+; End of function ErrorWaitForC
