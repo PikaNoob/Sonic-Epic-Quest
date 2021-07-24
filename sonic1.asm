@@ -5,6 +5,7 @@
 ;
 ; Disassembly created by Hivebrain
 ; thanks to drx and Stealth
+;Sonic's Epic Quest github disasm
 
 ; Processor:	    68000
 ; Target Assembler: 680x0 Assembler in MRI compatible mode
