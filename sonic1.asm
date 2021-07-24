@@ -36780,10 +36780,12 @@ KillSonic:
 		move.w	$C(a0),$38(a0)
 		move.b	#$18,$1C(a0)
 		bset	#7,2(a0)
+		move.w	#-500,$10(a0)	; WEEEEEEEEEEEEEEEE
 		move.w	#$A3,d0		; play normal death sound
 		cmpi.b	#$36,(a2)	; check	if you were killed by spikes
 		bne.s	Kill_Sound
 		move.w	#$A6,d0		; play spikes death sound
+		move.w	#-500,$10(a0)	; WEEEEEEEEEEEEEEEE
 
 Kill_Sound:
 		jsr	(PlaySound_Special).l
