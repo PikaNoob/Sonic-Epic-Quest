@@ -22,6 +22,6 @@ var_BHits_MZ = 8
 var_BHits_SYZ = 8
 var_BHits_LZ = 8
 var_BHits_SLZ = 8
-var_BHits_FZ = 1
+var_BHits_FZ = 8
 
 s2lvlselect: = 1
