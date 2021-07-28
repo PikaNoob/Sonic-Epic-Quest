@@ -42965,6 +42965,7 @@ MusicIndex00:
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F, music10
+                dc.l    music11
 Music01:	incbin	sound\music01.bin
 		even
 Music02:	incbin	sound\music02.bin
@@ -42996,6 +42997,8 @@ Music0E:	incbin	sound\guns1.bin
 Music0F:	incbin	sound\AUD_NOY1743.bin
 		even
 music10:	incbin	sound\BeethovenVirus.bin
+		even
+music11:	incbin	sound\inspector.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
