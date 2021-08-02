@@ -26020,8 +26020,8 @@ AirRoll_Checks:
         rts 
 AirRoll_Set:
         move.b    #2,$1C(a0) ; Set Sonic's animation to the rolling animation.
-        move.w    #$D8,d0
-        jsr    (PlaySound_Special).l ;    play Sonic rolling sound
+        ;move.w    #$D8,d0
+        ;jsr    (PlaySound_Special).l ;    play Sonic rolling sound
 
 AirRoll_Return:
         rts
