@@ -40554,17 +40554,180 @@ Go_PSGIndex:	dc.l PSG_Index		; XREF: sub_72926
 ; PSG instruments used in music
 ; ---------------------------------------------------------------------------
 PSG_Index:	dc.l PSG1, PSG2, PSG3
-		dc.l PSG4, PSG5, PSG6
-		dc.l PSG7, PSG8, PSG9
+	dc.l PSG4, PSG5, PSG6
+	dc.l PSG7, PSG8, PSG9
+	dc.l PSG0A, PSG0B, PSG0C
+	dc.l PSG0D
+    dc.l S3PSG1, S3PSG2, S3PSG3
+    dc.l S3PSG4, S3PSG5, S3PSG6
+    dc.l S3PSG7, S3PSG8, S3PSG9
+    dc.l S3PSGA, S3PSGB, S3PSGC
+    dc.l S3PSGD, S3PSGE, S3PSGF
+    dc.l S3PSG10
+    dc.l S3PSG11, S3PSG12, S3PSG13
+    dc.l S3PSG14, S3PSG15, S3PSG16
+    dc.l S3PSG17, S3PSG18, S3PSG19
+    dc.l S3PSG1A, S3PSG1B, S3PSG1C
+    dc.l S3PSG1D, S3PSG1E, S3PSG1F
+    dc.l S3PSG20
+    dc.l S3PSG21, S3PSG22, S3PSG23
+    dc.l S3PSG24, S3PSG25, S3PSG26
+    dc.l S3PSG27, S3PSG28, S3PSG29
+    dc.l S3PSG2A, S3PSG2B, S3PSG2C
+    dc.l S3PSG2D, S3PSG2E, S3PSG2F
+    dc.l S3PSG30
 PSG1:		incbin	sound\psg1.bin
 PSG2:		incbin	sound\psg2.bin
 PSG3:		incbin	sound\psg3.bin
 PSG4:		incbin	sound\psg4.bin
 PSG6:		incbin	sound\psg6.bin
 PSG5:		incbin	sound\psg5.bin
-PSG7:		incbin	sound\psg7.bin
+PSG7:dc.b   0                ;		dATA XREF: A6o
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   0
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   1
+                		dc.b   2
+                		dc.b   2
+                		dc.b   2
+                		dc.b   2
+                		dc.b   2
+                		dc.b   2
+                		dc.b   2
+                		dc.b   2
+                		dc.b   3
+                		dc.b   3
+                		dc.b   3
+                		dc.b   3
+                		dc.b   3
+                		dc.b   3
+                		dc.b   3
+                		dc.b   3
+                		dc.b   4
+                		dc.b $80 ; ?
+						even
 PSG8:		incbin	sound\psg8.bin
 PSG9:		incbin	sound\psg9.bin
+PSG0A:		incbin	"sound/S3PSG/PSGA.bin"
+PSG0B:		incbin	"sound/PSG/PSG B (S2).bin"
+PSG0C:		incbin	"sound/PSG/PSG C (S2).bin"
+PSG0D:		incbin	"sound/PSG/PSG D (S2).bin"
+S3PSG1: incbin sound\S3psg\psg1.bin
+	even
+S3PSG2: incbin sound\S3psg\psg2.bin
+	even
+S3PSG3: incbin sound\S3psg\psg3.bin
+	even
+S3PSG4: incbin sound\S3psg\psg4.bin
+	even
+S3PSG5: incbin sound\S3psg\psg5.bin
+	even
+S3PSG6: incbin sound\S3psg\psg6.bin
+	even
+S3PSG7: incbin sound\S3psg\psg7.bin
+	even
+S3PSG8: incbin sound\S3psg\psg8.bin
+	even
+S3PSG9: incbin sound\S3psg\psg9.bin
+	even
+S3PSGA: incbin sound\S3psg\psga.bin
+	even
+S3PSGB: incbin sound\S3psg\psgb.bin
+	even
+S3PSGC: incbin sound\S3psg\psgc.bin
+	even
+S3PSGD: incbin sound\S3psg\psgd.bin
+	even
+S3PSGE: incbin sound\S3psg\psge.bin
+	even
+S3PSGF: incbin sound\S3psg\psgf.bin
+	even
+S3PSG10: incbin sound\S3psg\psg10.bin
+	even
+S3PSG11: incbin sound\S3psg\psg11.bin
+	even
+S3PSG12: incbin sound\S3psg\psg12.bin
+	even
+S3PSG13: incbin sound\S3psg\psg13.bin
+	even
+S3PSG14: incbin sound\S3psg\psg14.bin
+	even
+S3PSG15: incbin sound\S3psg\psg15.bin
+	even
+S3PSG16: incbin sound\S3psg\psg16.bin
+	even
+S3PSG17: incbin sound\S3psg\psg17.bin
+	even
+S3PSG18: incbin sound\S3psg\psg18.bin
+	even
+S3PSG19: incbin sound\S3psg\psg19.bin
+	even
+S3PSG1A: incbin sound\S3psg\psg1a.bin
+	even
+S3PSG1B: incbin sound\S3psg\psg1b.bin
+	even
+S3PSG1C: incbin sound\S3psg\psg1c.bin
+	even
+S3PSG1D: incbin sound\S3psg\psg1d.bin
+	even
+S3PSG1E: incbin sound\S3psg\psg1e.bin
+	even
+S3PSG1F: incbin sound\S3psg\psg1f.bin
+	even
+S3PSG20: incbin sound\S3psg\psg20.bin
+	even
+S3PSG21: incbin sound\S3psg\psg21.bin
+	even
+S3PSG22: incbin sound\S3psg\psg22.bin
+	even
+S3PSG23: incbin sound\S3psg\psg23.bin
+	even
+S3PSG24: incbin sound\S3psg\psg24.bin
+	even
+S3PSG25: incbin sound\S3psg\psg25.bin
+	even
+S3PSG26: incbin sound\S3psg\psg26.bin
+	even
+S3PSG27: incbin sound\S3psg\psg27.bin
+	even
+S3PSG28: incbin sound\S3psg\psg28.bin
+	even
+S3PSG29: incbin sound\S3psg\psg29.bin
+	even
+S3PSG2A: incbin sound\S3psg\psg2a.bin
+	even
+S3PSG2B: incbin sound\S3psg\psg2b.bin
+	even
+S3PSG2C: incbin sound\S3psg\psg2c.bin
+	even
+S3PSG2D: incbin sound\S3psg\psg2d.bin
+	even
+S3PSG2E: incbin sound\S3psg\psg2e.bin
+	even
+S3PSG2F: incbin sound\S3psg\psg2f.bin
+	even
+S3PSG30: incbin sound\S3psg\psg30.bin
+	even
+
 
 byte_71A94:	dc.b 7,	$72, $73, $26, $15, 8, $FF, 5
 ; ---------------------------------------------------------------------------
@@ -42917,7 +43080,7 @@ Music8C:	incbin	sound\music8C.bin
 		even
 Music8D:	incbin	sound\music8D.bin
 		even
-Music8E:	incbin	sound\music8E.bin
+Music8E:	include	sound\MidnightGreenhouse.asm
 		even
 Music8F:	incbin	sound\music8F.bin
 		even
