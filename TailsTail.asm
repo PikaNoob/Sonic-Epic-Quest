@@ -65,8 +65,8 @@ Obj8DAniSelection:
 	dc.b	3	; TailsAni_Roll2	-> Directional
 	dc.b	9	; TailsAni_Push		-> Pushing
 	dc.b	1	; TailsAni_Wait		-> Swish
-	dc.b	0	; TailsAni_Balance	-> Blank
-	dc.b	2	; TailsAni_LookUp	-> Flick
+	dc.b	$A	; TailsAni_Balance	-> Blank
+	dc.b	1	; TailsAni_LookUp	-> Flick
 	dc.b	1	; TailsAni_Duck		-> Swish
 	dc.b	0	; TailsAni_Spindash	-> Spindash
 	dc.b	0,0,0	; TailsAni_Dummy1,2,3	->
