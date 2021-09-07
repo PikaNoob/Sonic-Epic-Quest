@@ -3097,12 +3097,12 @@ TitleScreen:				; XREF: GameModeArray
 
 		; load GHZ 16x16 mappings
 		lea	($FFFFB000).w,a1
-		lea	(Blk16_GHZ).l,a0
+		lea	(Blk16_TS).l,a0
 		move.w	#0,d0
 		bsr.w	EniDec
 
 	 	; load GHZ 256x256 mappings
-		lea	(Blk256_GHZ).l,a0
+		lea	(Blk256_TS).l,a0
 		lea	($FF0000).l,a1
 		bsr.w	KosDec
 		bsr.w	LevelLayoutLoad
@@ -3130,7 +3130,7 @@ TitleScreen:				; XREF: GameModeArray
 
 		; load GHZ patterns
 		vram	$0000
-		lea	(Nem_ghz_1st).l,a0
+		lea	(Nem_TS_1st).l,a0
 		bsr.w	NemDec
 
 		moveq	#1,d0		; load title screen pallet
@@ -40180,6 +40180,12 @@ Nem_GHZ_1st:	incbin	artnem\8x8ghz1.bin	; GHZ primary patterns
 Nem_GHZ_2nd:	incbin	artnem\8x8ghz2.bin	; GHZ secondary patterns
 		even
 Blk256_GHZ:	incbin	map256\ghz.bin
+		even
+Blk16_TS:	incbin	map16\ts.bin
+		even
+Nem_TS_1st:	incbin	artnem\8x8ts1.bin; GHZ primary patterns
+		even
+Blk256_TS:	incbin	map256\ts.bin
 		even
 Blk16_LZ:	incbin	map16\lz.bin
 		even
