@@ -8049,10 +8049,10 @@ Draw_FG:
 loc_6CBE:
 		bclr	#1,(a2)
 		beq.s	loc_6CD8
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 		moveq	#-$10,d5
 		bsr.w	Calc_VRAM_Pos
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 		moveq	#-$10,d5
 		bsr.w	DrawTiles_LR
 
@@ -8100,10 +8100,10 @@ sub_6D0A:
 loc_6D26:
 		bclr	#1,(a2)
 		beq.s	loc_6D40
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 		moveq	#-$10,d5
 		bsr.w	Calc_VRAM_Pos
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 		moveq	#-$10,d5
 		bsr.w	DrawTiles_LR
 
@@ -8141,10 +8141,10 @@ loc_6D70:
 loc_6D88:
 		bclr	#5,(a2)
 		beq.s	locret_6DA4
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 		moveq	#0,d5
 		bsr.w	loc_7176
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 		moveq	#0,d5
 		moveq	#$1F,d6
 		bsr.w	DrawTiles_LR3
@@ -8228,7 +8228,7 @@ loc_6E16:
 		bne.s	loc_6E28
 		bclr	#1,(a2)
 		beq.s	loc_6E72
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 
 loc_6E28:
 		lea	(unk_6DF5).l,a0
@@ -8420,7 +8420,7 @@ loc_6F54:
 		bne.s	loc_6F66
 		bclr	#1,(a2)
 		beq.s	loc_6FAE
-		move.w	#$E0,d4	; 'а'
+		move.w	#$E0,d4	; 'БE
 
 loc_6F66:
 		lea	(unk_6EF3).l,a0
@@ -8699,7 +8699,7 @@ Calc_VRAM_Pos:
 
 loc_7176:
 		add.w	4(a3),d4
-		andi.w	#$F0,d4	; 'р'
+		andi.w	#$F0,d4	; 'БE
 		andi.w	#$1F0,d5
 		lsl.w	#4,d4
 		lsr.w	#2,d5
@@ -8713,7 +8713,7 @@ loc_7176:
 ; ===========================================================================
 		add.w	4(a3),d4
 		add.w	(a3),d5
-		andi.w	#$F0,d4	; 'р'
+		andi.w	#$F0,d4	; 'БE
 		andi.w	#$1F0,d5
 		lsl.w	#4,d4
 		lsr.w	#2,d5
@@ -8780,7 +8780,7 @@ loc_7224:
 		lea	(unk_724A).l,a0
 		move.w	($FFFFF70C).w,d0
 		add.w	d4,d0
-		andi.w	#$F0,d0	; 'р'
+		andi.w	#$F0,d0	; 'БE
 		bsr.w	sub_72BA
 		movem.l	(sp)+,d4-d6
 		addi.w	#$10,d4
@@ -8839,13 +8839,13 @@ loc_728C:
 		dbf	d6,loc_728C
 		rts	
 ; ===========================================================================
-unk_72B2:	dc.b $F7 ; ч
+unk_72B2:	dc.b $F7 ; БE
 		dc.b   8 ;  
-		dc.b $F7 ; ч
+		dc.b $F7 ; БE
 		dc.b   8 ;  
-		dc.b $F7 ; ч
+		dc.b $F7 ; БE
 		dc.b $10 ;  
-		dc.b $F7 ; ч
+		dc.b $F7 ; БE
 		dc.b $18 ;  
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
@@ -13777,7 +13777,7 @@ Obj2E_ChkEggman:			; XREF: Obj2E_Move
 		cmpi.b	#1,d0		; does monitor contain Eggman?
 		bne.s	Obj2E_ChkSonic	; if not, branch
 		if _EGGMANMONITOR_
-		move.l  a0,a1;«апишим a0 в a1, потому что Touch_ChkHurt ждем повреждение объекта
+		move.l  a0,a1;«апишим a0 БEa1, БEтоБE чтБETouch_ChkHurt ждем БEвреждеыGБEь@ъеБEБE
 		move.l  a0,-(sp); push a0 on the stack, and decrement stack pointer
 		lea    	($FFFFD000).w,a0; put Sonic's ram address in a0, because Touch_ChkHurt wants the damaged object to be in a0
 		jsr    	Touch_ChkHurt; run the Touch_ChkHurt routine
@@ -24719,7 +24719,7 @@ loc_1DF0A:				; CODE XREF: h+6FBE?j
 		move	(a2)+,d1
 		move	d1,d3
 		lsr.w	#8,d3
-		and	#$F0,d3	; 'р'
+		and	#$F0,d3	; 'БE
 		add	#$10,d3
 		and	#$FFF,d1
 		lsl.l	#5,d1
@@ -42969,10 +42969,9 @@ MusicIndex00:
                 dc.l	Music06
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
-                dc.l    music0B, music0C, music0D
-                dc.l    music0E, music0F, music10
+                dc.l    music0B, music0C
                 ;dc.l    music11
-Music01:	incbin	sound\music01.bin
+Music01:	incbin	sound\AUD_NOY1743.bin
 		even
 Music02:	incbin	sound\music02.bin
 		even
@@ -42986,26 +42985,16 @@ Music06:	incbin	sound\music06.bin
 		even
 Music07:	incbin	sound\music07.bin
 		even
-Music08:	incbin	sound\music08.bin
+Music08:	incbin	sound\chant.bin
 		even
-Music09:	incbin	sound\music09.bin
-		even
-Music0A:        incbin	sound\music0A.bin
+Music09:        incbin	sound\music09.bin
                 even
-Music0B:	incbin	sound\rocky_1.bin
+Music0A:	incbin	sound\lzboss.bin
 		even
-Music0C:	incbin	sound\chant.bin
+Music0B:	incbin	sound\lzboss.bin
 		even
-Music0D:	incbin	sound\lzboss.bin
+music0C:	incbin	sound\BeethovenVirus.bin
 		even
-Music0E:	incbin	sound\guns1.bin
-		even
-Music0F:	incbin	sound\AUD_NOY1743.bin
-		even
-music10:	incbin	sound\BeethovenVirus.bin
-		even
-;music11:	incbin	sound\inspector.bin
-		;even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
 
