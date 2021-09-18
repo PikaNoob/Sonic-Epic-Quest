@@ -23,7 +23,7 @@ theycallme_Loop01:
 theycallme_Loop00:
 	dc.b	$14, $07, $06, $07
 	smpsLoop            $00, $03, theycallme_Loop00
-	dc.b	dVLowTimpani, $0A, $0A, $0A, $0A
+	dc.b	dMidTimpani,$0A,dLowTimpani,$0A,dMidTimpani,$0A,dLowTimpani,$0A
 	smpsLoop            $01, $04, theycallme_Loop01
 	smpsPan             panCenter, $00
 	smpsJump            theycallme_DAC
