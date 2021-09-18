@@ -42973,7 +42973,7 @@ MusicIndex00:
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
-Music02:	incbin	sound\music02.bin
+Music02:	include	sound\music02.asm
 		even
 Music03:	incbin	sound\music03.bin
 		even
