@@ -9200,7 +9200,7 @@ loc_6F28:
 		move.b	#$77,0(a1)	; load LZ boss object
 
 loc_6F4A:
-		move.w	#$0D,d0
+		move.w	#$0B,d0
 		jsr	PlaySound	; play boss music
 		move.b	#1,($FFFFF7AA).w ; lock	screen
 		addq.b	#2,($FFFFF742).w
@@ -42985,7 +42985,7 @@ Music06:	incbin	sound\music06.bin
 		even
 Music07:	incbin	sound\music07.bin
 		even
-Music08:	incbin	sound\chant.bin
+Music08:	incbin	sound\beethovenVirus.bin
 		even
 Music09:        incbin	sound\music09.bin
                 even
@@ -42993,7 +42993,7 @@ Music0A:	incbin	sound\lzboss.bin
 		even
 Music0B:	incbin	sound\lzboss.bin
 		even
-music0C:	incbin	sound\BeethovenVirus.bin
+music0C:	incbin	sound\chant.bin 
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
