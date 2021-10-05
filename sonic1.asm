@@ -7047,9 +7047,9 @@ Deform_GHZ_2:				; XREF: Deform_GHZ
 		addi.l	#$10000,(a2)+
 		addi.l	#$C000,(a2)+
 		addi.l	#$8000,(a2)+
-		move.w	($FFFFA800).w,d0
-		add.w	($FFFFF718).w,d0
-		neg.w	d0
+		;move.w	($FFFFA800).w,d0
+		;add.w	($FFFFF718).w,d0
+		;neg.w	d0
 		move.w	#$1F,d1
 		sub.w	d4,d1
 		bcs.s	Deform_GHZ_4
@@ -7059,17 +7059,17 @@ Deform_GHZ_3:				; XREF: Deform_GHZ
 		dbf	d1,Deform_GHZ_3
 
 Deform_GHZ_4:				; XREF: Deform_GHZ
-		move.w	($FFFFA804).w,d0
-		add.w	($FFFFF718).w,d0
-		neg.w	d0
+		;move.w	($FFFFA804).w,d0
+		;add.w	($FFFFF718).w,d0
+		;neg.w	d0
 		move.w	#$F,d1
 
 Deform_GHZ_5:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_GHZ_5
-		move.w	($FFFFA808).w,d0
-		add.w	($FFFFF718).w,d0
-		neg.w	d0
+		;move.w	($FFFFA808).w,d0
+		;add.w	($FFFFF718).w,d0
+		;neg.w	d0
 		move.w	#$F,d1
 
 Deform_GHZ_6:				; XREF: Deform_GHZ
