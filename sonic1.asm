@@ -6886,7 +6886,15 @@ BgScroll_Index:	dc.w BgScroll_GHZ-BgScroll_Index, BgScroll_LZ-BgScroll_Index
 		dc.w BgScroll_End-BgScroll_Index
 ; ===========================================================================
 BgScroll_GHZ:				; XREF: BgScroll_Index
-		bra.w  Deform_GHZ
+		clr.l	($FFFFF708).w
+		clr.l	($FFFFF70C).w
+		clr.l	($FFFFF714).w
+		clr.l	($FFFFF71C).w
+		lea	($FFFFA800).w,a2
+		clr.l	(a2)+
+		clr.l	(a2)+
+		clr.l	(a2)+
+		rts 
 ; ===========================================================================
 
 BgScroll_LZ:				; XREF: BgScroll_Index
@@ -7000,6 +7008,7 @@ Deform_Index:	dc.w Deform_GHZ-Deform_Index, Deform_LZ-Deform_Index
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
+
 Deform_GHZ:
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
@@ -7103,6 +7112,7 @@ Deform_GHZ_9:				; XREF: Deform_GHZ
 		dbf	d1,Deform_GHZ_9
 		rts	
 ; End of function Deform_GHZ
+
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
@@ -40601,8 +40611,7 @@ SoundTypes:	dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90, $90
-                dc.b $70, $70, $70, $70, $70, $70, $70,	$70, $70, $70, $70, $70, $70, $70, $70, $70                		
-
+                dc.b $70, $70, $70, $70, $70, $70, $70,	$70, $70, $70, $70, $70, $70, $70, $70, $70
 ; ===========================================================================
 ; Subroutine to update music
 ; ===========================================================================
