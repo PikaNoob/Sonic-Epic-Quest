@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "04aaee2a-a0db-4754-9d0f-3e5af48daf63",
+    "node": "3665642f-4825-41e3-8ace-67261518343b",
     "objects": [
         {
             "uuid": "baba7ce4-8c9b-407c-b2d0-dd7b07259ab1",
@@ -78,6 +78,31 @@
             "dplcs": {
                 "enabled": false,
                 "path": "",
+                "label": ""
+            }
+        },
+        {
+            "uuid": "3665642f-4825-41e3-8ace-67261518343b",
+            "format": "Sonic 1.js",
+            "name": "sosio",
+            "palettes": [
+                {
+                    "path": "pallet\\sonic.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artunc\\sonic.bin",
+                "compression": "Uncompressed",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\Sonic.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": true,
+                "path": "_inc\\Sonic dynamic pattern load cues.asm",
                 "label": ""
             }
         },
@@ -243,31 +268,6 @@
             "dplcs": {
                 "enabled": false,
                 "path": "",
-                "label": ""
-            }
-        },
-        {
-            "uuid": "3665642f-4825-41e3-8ace-67261518343b",
-            "format": "Sonic 1.js",
-            "name": "sosio",
-            "palettes": [
-                {
-                    "path": "pallet\\sonic.bin",
-                    "length": 1
-                }
-            ],
-            "art": {
-                "path": "artunc\\sonic.bin",
-                "compression": "Uncompressed",
-                "offset": 0
-            },
-            "mappings": {
-                "path": "_maps\\Sonic.asm",
-                "label": ""
-            },
-            "dplcs": {
-                "enabled": true,
-                "path": "_inc\\Sonic dynamic pattern load cues.asm",
                 "label": ""
             }
         },
