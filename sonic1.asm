@@ -7924,14 +7924,14 @@ ScrollBlock5:				; XREF: Deform_GHZ, Deform_MZ, ...
 		move.l	d2,d0
 		add.l	d4,d0
 		move.l	d0,($FFFFF710).w
-		move.l	d0,d1
+		move.l	d0,d1 ;code
 		swap	d1
-		andi.w	#$10,d1
+		andi.w	#$10,d1 ;code
 		move.b	($FFFFF74E).w,d3
 		eor.b	d3,d1
 		bne.s	ScrollBlock5_End
 		eori.b	#$10,($FFFFF74E).w
-		sub.l	d2,d0
+		;sub.l	d2,d0
 		bpl.s	ScrollBlock5_1
 		bset	d6,($FFFFF758).w
 		bra.s	ScrollBlock5_End
