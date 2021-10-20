@@ -7008,8 +7008,13 @@ Deform_Index:	dc.w Deform_GHZ-Deform_Index, Deform_LZ-Deform_Index
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
-
+              
 Deform_GHZ:
+                cmpi.b   #4,($FFFFF600).w
+                beq.w    Deform_Title
+
+Deform_GHZ_Stage:
+
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
 		asl.l	#5,d4
@@ -7114,6 +7119,109 @@ Deform_GHZ_9:				; XREF: Deform_GHZ
 		rts	
 ; End of function Deform_GHZ
 
+Deform_Title:
+		move.w	($FFFFF73A).w,d4
+		ext.l	d4
+		asl.l	#5,d4
+		move.l	d4,d1
+		asl.l	#1,d4
+		add.l	d1,d4
+		moveq	#0,d6
+		bsr.w	ScrollBlock6
+		move.w	($FFFFF73A).w,d4
+		ext.l	d4
+		asl.l	#7,d4
+		moveq	#0,d6
+		bsr.w	ScrollBlock5
+		lea	($FFFFCC00).w,a1
+		move.w	($FFFFF704).w,d0
+		andi.w	#$7FF,d0
+		lsr.w	#5,d0
+		neg.w	d0
+		addi.w	#$20,d0	; ' '
+		bpl.s	Deform_Title_1
+		moveq	#0,d0
+
+Deform_Title_1:				; XREF: Deform_GHZ
+		move.w	d0,d4
+		move.w	d0,($FFFFF618).w
+		move.w	($FFFFF700).w,d0
+		cmpi.b	#4,($FFFFF600).w
+		bne.s	Deform_Title_2
+		moveq	#0,d0
+
+Deform_Title_2:				; XREF: Deform_GHZ
+		neg.w	d0
+		swap	d0
+		lea	($FFFFA800).w,a2
+		addi.l	#$10000,(a2)+
+		addi.l	#$C000,(a2)+
+		addi.l	#$8000,(a2)+
+		move.w	($FFFFA800).w,d0
+		add.w	($FFFFF718).w,d0
+		neg.w	d0
+		move.w	#$1F,d1
+		sub.w	d4,d1
+		bcs.s	Deform_Title_4
+
+Deform_Title_3:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_Title_3
+
+Deform_Title_4:				; XREF: Deform_GHZ
+		move.w	($FFFFA804).w,d0
+		add.w	($FFFFF718).w,d0
+		neg.w	d0
+		move.w	#$F,d1
+
+Deform_Title_5:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_Title_5
+		move.w	($FFFFA808).w,d0
+		add.w	($FFFFF718).w,d0
+		neg.w	d0
+		move.w	#$F,d1
+
+Deform_Title_6:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_Title_6
+		move.w	#$2F,d1	; '/'
+		move.w	($FFFFF718).w,d0
+		neg.w	d0
+
+Deform_Title_7:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_Title_7
+		move.w	#$27,d1	; '''
+		move.w	($FFFFF710).w,d0
+		neg.w	d0
+
+Deform_Title_8:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_Title_8
+		move.w	($FFFFF710).w,d0
+		move.w	($FFFFF700).w,d2
+		sub.w	d0,d2
+		ext.l	d2
+		asl.l	#8,d2
+		divs.w	#$68,d2	; 'h'
+		ext.l	d2
+		asl.l	#8,d2
+		moveq	#0,d3
+		move.w	d0,d3
+		move.w	#$47,d1	; 'G'
+		add.w	d4,d1
+
+Deform_Title_9:				; XREF: Deform_GHZ
+		move.w	d3,d0
+		neg.w	d0
+		move.l	d0,(a1)+
+		swap	d3
+		add.l	d2,d3
+		swap	d3
+		dbf	d1,Deform_Title_9
+		rts	
+; End of function Deform_GHZ
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
