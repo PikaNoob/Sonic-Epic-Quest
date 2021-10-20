@@ -60,8 +60,8 @@ MegaPCM:
 	DAC_Entry	$1B, Timpani, dpcm		; $83	- Timpani
 	DAC_Entry	$09, Clap, dpcm		        ; $84	- Clap  from s2
 	DAC_Entry	$09, Crash_Cymbal, dpcm		; $85	- Crash Cymbal from s3k
-	dc.l	0,0					; $86	- <Free>
-	dc.l	0,0					; $87	- <Free>
+	DAC_Entry	$19, DAC_B2, dpcm		; $86   - Echoed Clap Hit (Sonic 3 not S3K)
+	DAC_Entry	$24, DAC_B2, dpcm		; $87   - Lower Echoed Clap Hit (Sonic 3 not S3K)
 	DAC_Entry	$12, Timpani, dpcm		; $88	- Hi-Timpani
 	DAC_Entry	$15, Timpani, dpcm		; $89	- Mid-Timpani
 	DAC_Entry	$1B, Timpani, dpcm		; $8A	- Mid-Low-Timpani
@@ -102,10 +102,10 @@ MegaPCM:
     DAC_Entry   $0B+2, D989A,   dpcm ; 98 - Hi-Timpani
     DAC_Entry   $13+2, D989A,   dpcm ; 99 - Low-Timpani
     DAC_Entry   $16+2, D989A,   dpcm ; 9A - Mid-Timpani ($AB)
-    DAC_Entry   $0C+2, D9B,     dpcm ; 9B - Quick Loose Snare
-    DAC_Entry   $0A+2, D9C,     dpcm ; 9C - Click
-    DAC_Entry   $18+2, D9D,     dpcm ; 9D - Power Kick
-    DAC_Entry   $18+2, D9E,     dpcm ; 9E - Quick Glass Crash
+    DAC_Entry   $0C+2, D9B,     dpcm ; 9B - Quick Loose Snare ($AC)
+    DAC_Entry   $0A+2, D9C,     dpcm ; 9C - Click ($AD)
+    DAC_Entry   $18+2, D9D,     dpcm ; 9D - Power Kick ($AE)
+    DAC_Entry   $18+2, D9E,     dpcm ; 9E - Quick Glass Crash ($AF)
     DAC_Entry   $0C+2, D9F,     dpcm ; 9F - Glass Crash with Snare
     DAC_Entry   $0C+2, DA0,     dpcm ; A0 - Glass Crash
     DAC_Entry   $0A+2, DA1,     dpcm ; A1 - Glass Crash with Kick
@@ -125,8 +125,6 @@ MegaPCM:
     DAC_Entry   $09+2, DAFB0,   dpcm ; AF - Hi-Hit Drum
     DAC_Entry   $12+2, DAFB0,   dpcm ; B0 - Low-Hit Drum
     DAC_Entry   $18+2, DB1,     dpcm ; B1 - Metal Crash Hit
-    DAC_Entry   $16+2, DB2B3,   dpcm ; B2 - Echoed Clap Hit
-    DAC_Entry   $20+2, DB2B3,   dpcm ; B3 - Lower Echoed Clap Hit
     DAC_Entry   $0C+2, DB4C1C4, dpcm ; B4 - Hip-Hop style hit with a kick
     DAC_Entry   $0C+2, DB5,     dpcm ; B5 - Hip-Hop style hit with a Power Kick
     DAC_Entry   $0C+2, DB6,     dpcm ; B6 - Some Bass with a voice going "Hey!"
@@ -155,6 +153,7 @@ MegaPCM_End:
 	IncludeDAC	Timpani, bin
         IncludeDAC	Clap, bin
         IncludeDAC	Crash_Cymbal, bin
+        IncludeDAC	DAC_B2, bin
 	IncludeDAC  D81, bin
     IncludeDAC  D8285, bin
     IncludeDAC  D86, bin
@@ -189,7 +188,6 @@ MegaPCM_End:
     IncludeDAC  DADAE, bin
     IncludeDAC  DAFB0, bin
     IncludeDAC  DB1, bin
-    IncludeDAC  DB2B3, bin  
     IncludeDAC  DB4C1C4, bin    
     IncludeDAC  DB5, bin    
     IncludeDAC  DB6, bin    

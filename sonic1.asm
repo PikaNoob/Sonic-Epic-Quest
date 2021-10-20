@@ -16571,7 +16571,7 @@ Obj3A_SBZ2:				; XREF: Obj3A_ChkPos2
 		addq.b	#2,$24(a0)
 		clr.b	($FFFFF7CC).w	; unlock controls
                 clr.b   ($FFFFF75D).w       ; clear victory anim
-		move.w	#$93,d0
+		move.w	#$0B,d0
 		jmp	(PlaySound).l	; play FZ music
 ; ===========================================================================
 
@@ -42992,7 +42992,7 @@ Music09:        incbin	sound\music09.bin
                 even
 Music0A:	incbin	sound\lzboss.bin
 		even
-Music0B:	incbin	sound\lzboss.bin
+Music0B:	incbin	sound\music0B.bin
 		even
 music0C:	incbin	sound\chant.bin 
 		even
