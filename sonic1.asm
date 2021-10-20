@@ -7961,7 +7961,7 @@ ScrollBlock6:				; XREF: Deform_GHZ, Deform_MZ, ...
 		eor.b	d3,d1
 		bne.s	ScrollBlock6_End
 		eori.b	#$10,($FFFFF750).w
-		sub.l	d2,d0
+		;sub.l	d2,d0
 		bpl.s	ScrollBlock6_1
 		bset	d6,($FFFFF75A).w
 		bra.s	ScrollBlock6_End
