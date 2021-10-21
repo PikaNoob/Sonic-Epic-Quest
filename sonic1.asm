@@ -38526,7 +38526,7 @@ loc_1C1AE:
 		subq.b	#1,($FFFFF7B5).w
 		bpl.w	locret_1C1EA
 		move.b	#7,($FFFFF7B5).w
-		lea	(Art_MzTorch).l,a1 ; load torch	patterns
+		;lea	(Art_MzTorch).l,a1 ; load torch	patterns
 		moveq	#0,d0
 		move.b	($FFFFF7B6).w,d0
 		addq.b	#1,($FFFFF7B6).w
