@@ -7309,93 +7309,34 @@ Deform_MZ:
 		move.l	d4,d1
 		asl.l	#1,d4
 		add.l	d1,d4
-		moveq	#2,d6
-		bsr.w	ScrollBlock4
-		move.w	($FFFFF73A).w,d4
-		ext.l	d4
-		;bsr.w	ScrollBlock6
-		move.w	($FFFFF73A).w,d4
-		ext.l	d4
-		asl.l	#7,d4
-		moveq	#4,d6
-		bsr.w	ScrollBlock5
+		moveq	#0,d5
+		bsr.w	ScrollBlock1
 		move.w	#$200,d0
 		move.w	($FFFFF704).w,d1
 		subi.w	#$1C8,d1
-		bcs.s	Deform_MZ_1
+		bcs.s	loc_6402
 		move.w	d1,d2
 		add.w	d1,d1
 		add.w	d2,d1
 		asr.w	#2,d1
 		add.w	d1,d0
 
-Deform_MZ_1:				; XREF: Deform_MZ
+loc_6402:
 		move.w	d0,($FFFFF714).w
-		move.w	d0,($FFFFF71C).w
 		bsr.w	ScrollBlock3
 		move.w	($FFFFF70C).w,($FFFFF618).w
-		move.b	($FFFFF756).w,d0
-		or.b	($FFFFF758).w,d0
-		or.b	d0,($FFFFF75A).w
-		clr.b	($FFFFF756).w
-		clr.b	($FFFFF758).w
-		lea	($FFFFA800).w,a1
-		move.w	($FFFFF700).w,d2
-		neg.w	d2
-		move.w	d2,d0
-		asr.w	#2,d0
-		sub.w	d2,d0
-		ext.l	d0
-		asl.l	#3,d0
-		divs.w	#5,d0
-		ext.l	d0
-		asl.l	#4,d0
-		asl.l	#8,d0
-		moveq	#0,d3
-		move.w	d2,d3
-		asr.w	#1,d3
-		move.w	#4,d1
-
-Deform_MZ_2:				; XREF: Deform_MZ
-		move.w	d3,(a1)+
-		swap	d3
-		add.l	d0,d3
-		swap	d3
-		dbf	d1,Deform_MZ_2
-		move.w	($FFFFF718).w,d0
+		lea	($FFFFCC00).w,a1
+		move.w	#$DF,d1
+		move.w	($FFFFF700).w,d0
 		neg.w	d0
-		move.w	#1,d1
-
-Deform_MZ_3:				; XREF: Deform_MZ
-		move.w	d0,(a1)+
-		dbf	d1,Deform_MZ_3
-		move.w	($FFFFF710).w,d0
-		neg.w	d0
-		move.w	#8,d1
-
-Deform_MZ_4:				; XREF: Deform_MZ
-		move.w	d0,(a1)+
-		dbf	d1,Deform_MZ_4
+		swap	d0
 		move.w	($FFFFF708).w,d0
 		neg.w	d0
-		move.w	#$F,d1
 
-Deform_MZ_5:				; XREF: Deform_MZ
-		move.w	d0,(a1)+
-		dbf	d1,Deform_MZ_5
-		lea	($FFFFA800).w,a2
-		move.w	($FFFFF70C).w,d0
-		subi.w	#$200,d0
-		move.w	d0,d2
-		cmpi.w	#$100,d0
-		bcs.s	Deform_MZ_6
-		move.w	#$100,d0
-
-Deform_MZ_6:				; XREF: Deform_MZ
-		andi.w	#$1F0,d0
-		lsr.w	#3,d0
-		lea	(a2,d0.w),a2
-		bra.w	Deform_All
+loc_6426:
+		move.l	d0,(a1)+
+		dbf	d1,loc_6426
+		rts	
 ; ===========================================================================
 
 
