@@ -58678,14 +58678,14 @@
 000F5624 0603                       	smpsHeaderChan      $06, $03
 000F5626 0143                       	smpsHeaderTempo     $01, $43
 000F5628                            
-000F562C 0000 140B                  	smpsHeaderFM        Snd_Title_FM1,	$14, $0B
+000F562C 0000 940B                  	smpsHeaderFM        Snd_Title_FM1,	$94, $0B
 000F5630 0000 0003                  	smpsHeaderFM        Snd_Title_FM2,	$00, $03
 000F5634 0000 0005                  	smpsHeaderFM        Snd_Title_FM3,	$00, $05
 000F5638 0000 FC18                  	smpsHeaderFM        Snd_Title_FM4,	$FC, $18
 000F563C 0000 FC09                  	smpsHeaderFM        Snd_Title_FM5,	$FC, $09
-000F5640 0000 FC06 0000             	smpsHeaderPSG       Snd_Title_PSG1,	$FC, $06, $00, $00
-000F5646 0000 FC04 0000             	smpsHeaderPSG       Snd_Title_PSG2,	$FC, $04, $00, $00
-000F564C 0000 2301 0000             	smpsHeaderPSG       Snd_Title_PSG3,	$23, $01, $00, $00
+000F5640 0000 F002 0000             	smpsHeaderPSG       Snd_Title_PSG1,	$F0, $02, $00, $00
+000F5646 0000 F004 0000             	smpsHeaderPSG       Snd_Title_PSG2,	$F0, $04, $00, $00
+000F564C 0000 2304 0000             	smpsHeaderPSG       Snd_Title_PSG3,	$23, $04, $00, $00
 000F5652                            
 000F5652                            ; FM1 Data
 000F5652                            Snd_Title_FM1:
@@ -58724,13 +58724,16 @@
 000F56D2                            ; FM2 Data
 000F56D2                            Snd_Title_FM2:
 000F56D2 E080                       	smpsPan             panLeft, $00
+000F56D6 E61C                       	smpsAlterVol      $1C
 000F56D8 8060 CF03                  	dc.b	nRst, $60, nFs6, $03
 000F56DC                            
 000F56DC                            Snd_Title_Loop02:
 000F56DC E7CF                       	dc.b	smpsNoAttack, nFs6
+000F56DE E6FF                       	smpsAlterVol      $FF
 000F56E0 F700 1FFF F8               	smpsLoop            $00, $1F, Snd_Title_Loop02
 000F56E5 E0C0                       	smpsPan             panCenter, $00
 000F56E9 E9FC                       	smpsAlterPitch      $FC
+000F56EB E617                       	smpsAlterVol      $17
 000F56ED F00C 01F8 FF               	smpsModSet          $0C, $01, $F8, $FF
 000F56F2 8018 BD                    	dc.b	nRst, $18, nC5
 000F56F5 F007 0103 05               	smpsModSet          $07, $01, $03, $05
@@ -58747,6 +58750,7 @@
 000F572F BF18                       	dc.b	nD5, $18
 000F5731 F00C 01F0 FF               	smpsModSet          $0C, $01, $F0, $FF
 000F5736 E7BF                       	dc.b	smpsNoAttack, nD5
+000F5738 E6FE                       	smpsAlterVol      $FE
 000F573A F00C 0105 07               	smpsModSet          $0C, $01, $05, $07
 000F573F BD24                       	dc.b	nC5, $24
 000F5741 F012 0109 07               	smpsModSet          $12, $01, $09, $07
@@ -58762,14 +58766,17 @@
 000F575D E040                       	smpsPan             panRight, $00
 000F5761 8060                       	dc.b	nRst, $60
 000F5763 E101                       	smpsAlterNote       $01
+000F5765 E61A                       	smpsAlterVol      $1A
 000F5767 CF03                       	dc.b	nFs6, $03
 000F5769                            
 000F5769                            Snd_Title_Loop01:
 000F5769 E7CF                       	dc.b	smpsNoAttack, nFs6
+000F576B E6FF                       	smpsAlterVol      $FF
 000F576D F700 1FFF F8               	smpsLoop            $00, $1F, Snd_Title_Loop01
 000F5772 E0C0                       	smpsPan             panCenter, $00
 000F5776 E102                       	smpsAlterNote       $02
 000F5778 E9FC                       	smpsAlterPitch      $FC
+000F577A E60F                       	smpsAlterVol      $0F
 000F577C F007 0103 05               	smpsModSet          $07, $01, $03, $05
 000F5781 F00C 01F8 FF               	smpsModSet          $0C, $01, $F8, $FF
 000F5786 8018 B8                    	dc.b	nRst, $18, nG4
@@ -58820,6 +58827,7 @@
 000F5846 E7BF 11                    	dc.b	smpsNoAttack, nD5, $11
 000F584B E040                       	smpsPan             panRight, $00
 000F584D F024 0104 07               	smpsModSet          $24, $01, $04, $07
+000F5852 E6F1                       	smpsAlterVol      $F1
 000F5854 A160 A0                    	dc.b	nAb2, $60, nG2
 000F5857 F007 0109 07               	smpsModSet          $07, $01, $09, $07
 000F585C A5E7 A5                    	dc.b	nC3, smpsNoAttack, nC3
@@ -58909,18 +58917,18 @@
 000F5932                            ; DAC Data
 000F5932                            Snd_Title_DAC:
 000F5932 E0C0                       	smpsPan             panCenter, $00
-000F5934 8106 8081 8082 8081 8280+  	dc.b	dKick, $06, nRst, dKick, nRst, dSnare, nRst, dKick, dSnare, nRst, dSnare, dKick
-000F5940 8082 8182 8081 8081 8082+  	dc.b	nRst, dSnare, dKick, dSnare, nRst, dKick, nRst, dKick, nRst, dSnare, nRst, dKick
-000F594C 8280 8281 8082 8282 8281+  	dc.b	dSnare, nRst, dSnare, dKick, nRst, dSnare, dSnare, dSnare, dSnare, dKick, $06, nRst
-000F5958 8080 8280 8182 8082 8180+  	dc.b	nRst, nRst, dSnare, nRst, dKick, dSnare, nRst, dSnare, dKick, nRst, dSnare, dKick
-000F5964 8280                       	dc.b	dSnare, nRst
+000F5934 9706 8097 8098 8097 9880+  	dc.b	$97, $06, nRst, $97, nRst, $87+$11, nRst, $97, $87+$11, nRst, $87+$11, $97
+000F5940 8098 9798 8097 8097 8098+  	dc.b	nRst, $87+$11, $97, $87+$11, nRst, $97, nRst, $97, nRst, $87+$11, nRst, $97
+000F594C 9880 9897 8098 9898 9888+  	dc.b	$87+$11, nRst, $87+$11, $97, nRst, $87+$11, $87+$11, $87+$11, $87+$11, dHiTimpani, $06, nRst
+000F5958 8080 9880 9798 8098 9780+  	dc.b	nRst, nRst, $87+$11, nRst, $97, $87+$11, nRst, $87+$11, $97, nRst, $87+$11, $97
+000F5964 9880                       	dc.b	$87+$11, nRst
 000F5966                            
 000F5966                            Snd_Title_Loop00:
-000F5966 8106 8081 8082 8081 8280+  	dc.b	dKick, $06, nRst, dKick, nRst, dSnare, nRst, dKick, dSnare, nRst, dSnare, dKick
-000F5972 8082 8182 80               	dc.b	nRst, dSnare, dKick, dSnare, nRst
+000F5966 9706 8097 8098 8097 9880+  	dc.b	$97, $06, nRst, $97, nRst, $87+$11, nRst, $97, $87+$11, nRst, $87+$11, $97
+000F5972 8098 9798 80               	dc.b	nRst, $87+$11, $97, $87+$11, nRst
 000F5977 F700 06FF EB               	smpsLoop            $00, $06, Snd_Title_Loop00
-000F597C 8282 8281 8082 8182 8280+  	dc.b	dSnare, dSnare, dSnare, dKick, nRst, dSnare, dKick, dSnare, dSnare, nRst, dSnare, nRst
-000F5988 8182 8281                  	dc.b	dKick, dSnare, dSnare, dKick
+000F597C 9898 9897 8098 9798 9880+  	dc.b	$87+$11, $87+$11, $87+$11, $97, nRst, $87+$11, $97, $87+$11, $87+$11, nRst, $87+$11, nRst
+000F5988 9798 9888                  	dc.b	$97, $87+$11, $87+$11, dHiTimpani
 000F598C F2                         	smpsStop
 000F598D                            
 000F598D                            Snd_Title_Voices:

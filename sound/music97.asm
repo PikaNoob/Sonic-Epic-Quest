@@ -5,14 +5,14 @@ smpsHeaderStartSong = 3
 	smpsHeaderTempo     $01, $43
 
 	smpsHeaderDAC       Snd_Title_DAC
-	smpsHeaderFM        Snd_Title_FM1,	$14, $0B
+	smpsHeaderFM        Snd_Title_FM1,	$94, $0B
 	smpsHeaderFM        Snd_Title_FM2,	$00, $03
 	smpsHeaderFM        Snd_Title_FM3,	$00, $05
 	smpsHeaderFM        Snd_Title_FM4,	$FC, $18
 	smpsHeaderFM        Snd_Title_FM5,	$FC, $09
-	smpsHeaderPSG       Snd_Title_PSG1,	$FC, $06, $00, $00
-	smpsHeaderPSG       Snd_Title_PSG2,	$FC, $04, $00, $00
-	smpsHeaderPSG       Snd_Title_PSG3,	$23, $01, $00, $00
+	smpsHeaderPSG       Snd_Title_PSG1,	$F0, $02, $00, $00
+	smpsHeaderPSG       Snd_Title_PSG2,	$F0, $04, $00, $00
+	smpsHeaderPSG       Snd_Title_PSG3,	$23, $04, $00, $00
 
 ; FM1 Data
 Snd_Title_FM1:
@@ -53,17 +53,17 @@ Snd_Title_Call03:
 Snd_Title_FM2:
 	smpsPan             panLeft, $00
 	smpsSetvoice        $04
-	smpsFMAlterVol      $1C
+	smpsAlterVol      $1C
 	dc.b	nRst, $60, nFs6, $03
 
 Snd_Title_Loop02:
 	dc.b	smpsNoAttack, nFs6
-	smpsFMAlterVol      $FF
+	smpsAlterVol      $FF
 	smpsLoop            $00, $1F, Snd_Title_Loop02
 	smpsPan             panCenter, $00
 	smpsSetvoice        $01
 	smpsAlterPitch      $FC
-	smpsFMAlterVol      $17
+	smpsAlterVol      $17
 	smpsModSet          $0C, $01, $F8, $FF
 	dc.b	nRst, $18, nC5
 	smpsModSet          $07, $01, $03, $05
@@ -80,7 +80,7 @@ Snd_Title_Loop02:
 	dc.b	nD5, $18
 	smpsModSet          $0C, $01, $F0, $FF
 	dc.b	smpsNoAttack, nD5
-	smpsFMAlterVol      $FE
+	smpsAlterVol      $FE
 	smpsModSet          $0C, $01, $05, $07
 	dc.b	nC5, $24
 	smpsModSet          $12, $01, $09, $07
@@ -97,18 +97,18 @@ Snd_Title_FM3:
 	smpsSetvoice        $04
 	dc.b	nRst, $60
 	smpsAlterNote       $01
-	smpsFMAlterVol      $1A
+	smpsAlterVol      $1A
 	dc.b	nFs6, $03
 
 Snd_Title_Loop01:
 	dc.b	smpsNoAttack, nFs6
-	smpsFMAlterVol      $FF
+	smpsAlterVol      $FF
 	smpsLoop            $00, $1F, Snd_Title_Loop01
 	smpsPan             panCenter, $00
 	smpsSetvoice        $05
 	smpsAlterNote       $02
 	smpsAlterPitch      $FC
-	smpsFMAlterVol      $0F
+	smpsAlterVol      $0F
 	smpsModSet          $07, $01, $03, $05
 	smpsModSet          $0C, $01, $F8, $FF
 	dc.b	nRst, $18, nG4
@@ -161,7 +161,7 @@ Snd_Title_FM4:
 	smpsSetvoice        $03
 	smpsPan             panRight, $00
 	smpsModSet          $24, $01, $04, $07
-	smpsFMAlterVol      $F1
+	smpsAlterVol      $F1
 	dc.b	nAb2, $60, nG2
 	smpsModSet          $07, $01, $09, $07
 	dc.b	nC3, smpsNoAttack, nC3
@@ -252,18 +252,18 @@ Snd_Title_Call04:
 ; DAC Data
 Snd_Title_DAC:
 	smpsPan             panCenter, $00
-	dc.b	dKick, $06, nRst, dKick, nRst, dSnare, nRst, dKick, dSnare, nRst, dSnare, dKick
-	dc.b	nRst, dSnare, dKick, dSnare, nRst, dKick, nRst, dKick, nRst, dSnare, nRst, dKick
-	dc.b	dSnare, nRst, dSnare, dKick, nRst, dSnare, dSnare, dSnare, dSnare, dKick, $06, nRst
-	dc.b	nRst, nRst, dSnare, nRst, dKick, dSnare, nRst, dSnare, dKick, nRst, dSnare, dKick
-	dc.b	dSnare, nRst
+	dc.b	$97, $06, nRst, $97, nRst, $87+$11, nRst, $97, $87+$11, nRst, $87+$11, $97
+	dc.b	nRst, $87+$11, $97, $87+$11, nRst, $97, nRst, $97, nRst, $87+$11, nRst, $97
+	dc.b	$87+$11, nRst, $87+$11, $97, nRst, $87+$11, $87+$11, $87+$11, $87+$11, dHiTimpani, $06, nRst
+	dc.b	nRst, nRst, $87+$11, nRst, $97, $87+$11, nRst, $87+$11, $97, nRst, $87+$11, $97
+	dc.b	$87+$11, nRst
 
 Snd_Title_Loop00:
-	dc.b	dKick, $06, nRst, dKick, nRst, dSnare, nRst, dKick, dSnare, nRst, dSnare, dKick
-	dc.b	nRst, dSnare, dKick, dSnare, nRst
+	dc.b	$97, $06, nRst, $97, nRst, $87+$11, nRst, $97, $87+$11, nRst, $87+$11, $97
+	dc.b	nRst, $87+$11, $97, $87+$11, nRst
 	smpsLoop            $00, $06, Snd_Title_Loop00
-	dc.b	dSnare, dSnare, dSnare, dKick, nRst, dSnare, dKick, dSnare, dSnare, nRst, dSnare, nRst
-	dc.b	dKick, dSnare, dSnare, dKick
+	dc.b	$87+$11, $87+$11, $87+$11, $97, nRst, $87+$11, $97, $87+$11, $87+$11, nRst, $87+$11, nRst
+	dc.b	$97, $87+$11, $87+$11, dHiTimpani
 	smpsStop
 
 Snd_Title_Voices:
