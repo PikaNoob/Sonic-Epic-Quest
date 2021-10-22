@@ -40047,8 +40047,7 @@ Nem_GhzGrass:	incbin	artnem\xxxgrass.bin	; unused grass (GHZ or MZ?)
 		even
 Nem_MzFire:	incbin	artnem\mzfire.bin	; MZ fireballs
 		even
-Nem_Lava:	incbin	artnem\mzlava.bin	; MZ lava
-		even
+
 Nem_MzBlock:	incbin	artnem\mzblock.bin	; MZ green pushable block
 		even
 Nem_MzUnkBlock:	incbin	artnem\xxxmzblo.bin	; MZ unused background block

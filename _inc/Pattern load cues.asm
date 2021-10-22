@@ -178,18 +178,18 @@ PLC_LZ2:	dc.w $C
 PLC_MZ:		dc.w 9
 		dc.l Nem_MZ		; MZ main patterns
 		dc.w 0
-		dc.l Nem_MzMetal	; metal	blocks
-		dc.w $6000
-		dc.l Nem_MzFire		; fireballs
-		dc.w $68A0
+		dc.l Nem_Spikes		; spikes
+		dc.w $A360
+		dc.l Nem_Spikes		; spikes
+		dc.w $A360
                 dc.l Nem_BallHog	; ball hog enemy
 		dc.w $6040
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
 		dc.l Nem_MzGlass	; green	glassy block
 		dc.w $71C0
-		dc.l Nem_Ball		; giant	ball
-	    dc.w $7540
+		dc.l Nem_Spikes		; spikes
+		dc.w $A360
 		dc.l Nem_Buzz		; buzz bomber enemy
 		dc.w $8880
                 dc.l Nem_Motobug	; motobug enemy
@@ -205,8 +205,8 @@ PLC_MZ2:	dc.w 4
 		dc.w $A460
 		dc.l Nem_VSpring	; vertical spring
 		dc.w $A660
-		dc.l Nem_MzBlock	; green	stone block
-		dc.w $5700
+		dc.l Nem_Spikes		; spikes
+		dc.w $A360
 		dc.l Nem_SlideFloor	; floor	that slides away
 		dc.w $8C00
 ; ---------------------------------------------------------------------------
