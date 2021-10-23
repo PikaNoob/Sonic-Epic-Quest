@@ -2961,7 +2961,7 @@ loc_24BC:
                 bsr.w   ShowVDPGraphics
                 moveq   #0,d0
                 bsr.w   PalLoad2
-                move.b  #$0C,d0
+                move.b  #$0B,d0
                 bsr.w	PlaySound_Special ;  fuckels chaotix 
                 move.w  #$28,($FFFFF632).w
                 move.w  #0,($FFFFF662).w
@@ -5771,7 +5771,7 @@ End_LoadData_Continue:
 	    moveq	#$15,d0	; load Knuckles' palette index
 End_LoadData_Continue2:
 		bsr.w	PalLoad1		; load Sonic's pallet
-		move.w	#$09,d0
+		move.w	#$97,d0
 		bsr.w	PlaySound_special	; play ending sequence music
 		btst	#iUp,(Joypad|Held)	; is button A pressed?
 		beq.s	End_LoadSonic		; if not, branch
@@ -9250,7 +9250,7 @@ loc_6F28:
 		move.b	#$77,0(a1)	; load LZ boss object
 
 loc_6F4A:
-		move.w	#$0B,d0
+		move.w	#$0A,d0
 		jsr	PlaySound	; play boss music
 		move.b	#1,($FFFFF7AA).w ; lock	screen
 		addq.b	#2,($FFFFF742).w
@@ -43018,7 +43018,7 @@ MusicIndex00:
                 dc.l	Music06
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
-                dc.l    music0B, music0C
+                dc.l    music0B
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43036,13 +43036,11 @@ Music07:	incbin	sound\music07.bin
 		even
 Music08:	incbin	sound\beethovenVirus.bin
 		even
-Music09:        incbin	sound\music09.bin
-                even
-Music0A:	incbin	sound\lzboss.bin
+music09:	incbin	sound\lzboss.bin
 		even
-Music0B:	incbin	sound\music0B.bin
+Music0A:	incbin	sound\music0B.bin
 		even
-music0C:	incbin	sound\chant.bin 
+music0B:	incbin	sound\chant.bin 
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
