@@ -1369,12 +1369,12 @@ loc_1574:
 		bra.s	loc_153A
 ; End of function NemDec4
 GetAngleMaps:
-
+              ; get d0 from our loadzone tiles routine
            add.w   d0,d0 ;2
            add.w   d0,d0 ;4
-           move.w  d0,d1
+           move.w  d0,d1 ; overwrite d1
            add.w   d0,d0 ;8
-           add.w   d1,d0  ; $C
+           add.w   d1,d0  ; $C  ;add it to d0 that means mulu by $C
            lea     AngleMapsAndCollsionsIndex(pc,d0),a2
            move.l  (a2)+,(AngleMapPointer).w
            move.l  (a2)+,(Colarry1_Pointer).w
