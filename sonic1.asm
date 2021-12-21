@@ -1369,9 +1369,7 @@ loc_1574:
 		bra.s	loc_153A
 ; End of function NemDec4
 GetAngleMaps:
-           ;moveq  #0,d0
-          ; move.b (Current_Zone).w,d0
-          ; refrence our zone count from loadtiles
+
            add.w   d0,d0 ;2
            add.w   d0,d0 ;4
            move.w  d0,d1
@@ -3731,7 +3729,7 @@ loc_37B6:
 		lea	(Nem_TitleCard).l,a0
 		bsr.w	NemDec
 		move	#$2300,sr	; enable interrupts
-
+LoadLevelTiles:
 		; load level patterns
 		moveq	#0,d0 ;
 		;cmpi.w	#1,($FFFFFF8B).w
