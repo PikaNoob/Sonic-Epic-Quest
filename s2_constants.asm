@@ -117,7 +117,10 @@ _X = $35
 _Y = $36
 _Z = $37
 _st = $1A
-
+; custom varables 
+AngleMapPointer: equ $FFFFF5C0+$4 ; 4 bytes
+Colarry1_Pointer: equ AngleMapPointer+$4 ;$FFFFF668 ; 4 bytes
+Colarry2_Pointer: equ Colarry1_Pointer+$4 ;$FFFFF66C ; 4 bytes
 ; ===========================================================================
 ; variables and flags
 VDP_control_port				equ	$C00004
@@ -138,6 +141,7 @@ Vint_routine					equ	$FFFFF62A
 Plc_Buffer						equ	$FFFFF680
 Level_started_flag				equ	$FFFFF711
 Vint_runcount					equ	$FFFFFE0C
+Current_Zone:
 Current_ZoneAndAct				equ	$FFFFFE10
 Current_Zone_2P					equ	$FFFFFE10
 Current_Act						equ	$FFFFFE11

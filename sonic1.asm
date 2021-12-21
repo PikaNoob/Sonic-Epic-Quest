@@ -1368,11 +1368,54 @@ loc_1574:
 		dbf	d5,loc_1574
 		bra.s	loc_153A
 ; End of function NemDec4
+GetAngleMaps:
+           moveq  #0,d0
+           move.b (Current_Zone).w,d0
+           add.w   d0,d0 ;2
+           add.w   d0,d0 ;4
+           move.w  d0,d1
+           add.w   d0,d0 ;8
+           add.w   d1,d0  ; $C
+           lea     AngleMapsAndCollsionsIndex(pc,d0),a2
+           move.l  (a2)+,(AngleMapPointer).w
+           move.l  (a2)+,(Colarry1_Pointer).w
+           move.l  (a2)+,(Colarry2_Pointer).w
+           rts
+AngleMapsAndCollsionsIndex:
+             ; ghz
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+             ;  $01
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+             ;  $02
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+             ;  $03
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+             ;  $04
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+             ;  $05
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+             ;  $06
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
+
 
 LoadPLC_Lifes:
 		moveq	#0,d0
-		move.b	($FFFFFF8B).w,d0	
-		move.b	LoadPLC_CharactersLifes(pc,d0.w),d0	
+		move.b	($FFFFFF8B).w,d0
+		move.b	LoadPLC_CharactersLifes(pc,d0.w),d0
 		rts
 
 LoadPLC_CharactersLifes:
@@ -1384,8 +1427,8 @@ LoadPLC_CharactersLifes:
 
 LoadPLC_SignpostCharacter:
         moveq	#0,d0
-		move.b	($FFFFFF8B).w,d0	
-		move.b	LoadPLC_Characters_Signpost(pc,d0.w),d0	
+		move.b	($FFFFFF8B).w,d0
+		move.b	LoadPLC_Characters_Signpost(pc,d0.w),d0
 		rts
 
 LoadPLC_Characters_Signpost:
@@ -3675,6 +3718,7 @@ Level:					; XREF: GameModeArray
 loc_37B6:
 		bsr.w	ClearPLC
 	    bsr.w	LoadPLC_Lifes
+	        jsr     GetAngleMaps
 		bsr.w	LoadPLC
 		bsr.w	Pal_FadeFrom
 		tst.w	($FFFFFFF0).w
@@ -3684,7 +3728,7 @@ loc_37B6:
 		move	#$2700,sr	; disable interrupts
 		vram	$B000
 		lea	(Nem_TitleCard).l,a0
-		bsr.w	NemDec                       
+		bsr.w	NemDec
 		move	#$2300,sr	; enable interrupts
 
 		; load level patterns
@@ -27924,7 +27968,7 @@ loc_14894:
 
 loc_1489A:
 		sub.w	d1,$C(a0)
-		rts	
+		rts
 ; ===========================================================================
 
 loc_148A0:
@@ -27933,7 +27977,7 @@ loc_148A0:
 		bset	#1,$22(a0)
 		bclr	#5,$22(a0)
 		move.b	#1,$1D(a0)
-		rts	
+		rts
 ; End of function Sonic_WalkCeiling
 
 ; ---------------------------------------------------------------------------
@@ -27985,7 +28029,7 @@ Sonic_WalkVertL:			; XREF: Sonic_AnglePos
 		sub.w	d1,8(a0)
 
 locret_14934:
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14936:
@@ -27994,7 +28038,7 @@ loc_14936:
 
 loc_1493C:
 		sub.w	d1,8(a0)
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14942:
@@ -28003,7 +28047,7 @@ loc_14942:
 		bset	#1,$22(a0)
 		bclr	#5,$22(a0)
 		move.b	#1,$1D(a0)
-		rts	
+		rts
 ; End of function Sonic_WalkVertL
 
 ; ---------------------------------------------------------------------------
@@ -28040,7 +28084,7 @@ Floor_ChkTile:				; XREF: FindFloor; et al
 
 loc_14996:
 		movea.l	d1,a1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_1499A:
@@ -28064,7 +28108,7 @@ loc_149B2:
 		andi.w	#$1E,d0
 		add.w	d0,d1
 		movea.l	d1,a1
-		rts	
+		rts
 ; End of function Floor_ChkTile
 
 
@@ -28085,7 +28129,7 @@ loc_149DE:
 		bsr.w	FindFloor2
 		sub.w	a3,d2
 		addi.w	#$10,d1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_149EC:
@@ -28093,7 +28137,8 @@ loc_149EC:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_149DE
-		lea	(AngleMap).l,a2
+		;lea	(AngleMap).l,a2
+		movea.l  (AngleMapPointer).w,a2
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d3,d1
@@ -28112,7 +28157,8 @@ loc_14A12:
 loc_14A22:
 		andi.w	#$F,d1
 		add.w	d0,d1
-                lea     (CollArray1).l,a2
+               ; lea     (CollArray1).l,a2
+                movea.l  (Colarry1_Pointer).w,a2
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -28131,7 +28177,7 @@ loc_14A3E:
 		add.w	d1,d0
 		move.w	#$F,d1
 		sub.w	d0,d1
-		rts	
+		rts
 
 ; ===========================================================================
 
@@ -28146,7 +28192,7 @@ loc_14A66:
 		bsr.w	FindFloor2
 		add.w	a3,d2
 		subi.w	#$10,d1
-		rts	
+		rts
 ; End of function FindFloor
 
 
@@ -28167,7 +28213,7 @@ loc_14A86:
 		move.w	d2,d0
 		andi.w	#$F,d0
 		sub.w	d0,d1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14A94:
@@ -28175,7 +28221,8 @@ loc_14A94:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_14A86
-		lea	(AngleMap).l,a2
+		;lea	(AngleMap).l,a2
+		movea.l  (AngleMapPointer).w,a2
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d3,d1
@@ -28194,7 +28241,8 @@ loc_14ABA:
 loc_14ACA:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(CollArray1).l,a2
+		;lea	(CollArray1).l,a2
+		movea.l  (Colarry1_Pointer).w,a2
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -28211,7 +28259,7 @@ loc_14AE6:
 		add.w	d1,d0
 		move.w	#$F,d1
 		sub.w	d0,d1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14AFC:
@@ -28220,7 +28268,7 @@ loc_14AFC:
 		add.w	d1,d0
 		bpl.w	loc_14A86
 		not.w	d1
-		rts	
+		rts
 ; End of function FindFloor2
 
 
@@ -28241,7 +28289,7 @@ loc_14B1E:
 		bsr.w	FindWall2
 		sub.w	a3,d3
 		addi.w	#$10,d1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14B2C:
@@ -28249,7 +28297,8 @@ loc_14B2C:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_14B1E
-		lea	(AngleMap).l,a2
+		;lea	(AngleMap).l,a2
+		movea.l (AngleMapPointer).w,a2
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d2,d1
@@ -28268,7 +28317,8 @@ loc_14B5A:
 loc_14B62:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(CollArray2).l,a2
+		;lea	(CollArray2).l,a2
+		movea.l  (Colarry2_Pointer).w,a2
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -28287,7 +28337,7 @@ loc_14B7E:
 		add.w	d1,d0
 		move.w	#$F,d1
 		sub.w	d0,d1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14B9A:
@@ -28301,7 +28351,7 @@ loc_14BA6:
 		bsr.w	FindWall2
 		add.w	a3,d3
 		subi.w	#$10,d1
-		rts	
+		rts
 ; End of function FindWall
 
 
@@ -28322,7 +28372,7 @@ loc_14BC6:
 		move.w	d3,d0
 		andi.w	#$F,d0
 		sub.w	d0,d1
-		rts	
+		rts
 ; ===========================================================================
 
 loc_14BD4:
@@ -28330,7 +28380,8 @@ loc_14BD4:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_14BC6
-		lea	(AngleMap).l,a2
+		;lea	(AngleMap).l,a2
+		movea.l (AngleMapPointer).w,a2
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d2,d1
@@ -28349,7 +28400,8 @@ loc_14C02:
 loc_14C0A:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(CollArray2).l,a2
+		;lea	(CollArray2).l,a2
+		movea.l  (Colarry2_Pointer).w,a2
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -28388,8 +28440,10 @@ loc_14C3C:
 FloorLog_Unk:				; XREF: Level
 		rts	
 
-		lea	(CollArray1).l,a1
-		lea	(CollArray1).l,a2
+		;lea	(CollArray1).l,a1
+		movea.l  (Colarry1_Pointer).w,a1
+		;lea	(CollArray1).l,a2
+		movea.l  (Colarry1_Pointer).w,a2
 		move.w	#$FF,d3
 
 loc_14C5E:
@@ -28414,11 +28468,15 @@ loc_14C6A:
 		adda.w	#$20,a1
 		dbf	d3,loc_14C5E
 
-		lea	(CollArray1).l,a1
-		lea	(CollArray2).l,a2
+	;	lea	(CollArray1).l,a1
+	        movea.l  (Colarry1_Pointer).w,a1
+		;lea	(CollArray2).l,a2
+		movea.l  (Colarry2_Pointer).w,a2
 		bsr.s	FloorLog_Unk2
-		lea	(CollArray1).l,a1
-		lea	(CollArray1).l,a2
+		;lea	(CollArray1).l,a1
+		;lea	(CollArray1).l,a2
+		movea.l  (Colarry1_Pointer).w,a1
+		movea.l  (Colarry1_Pointer).w,a2
 
 ; End of function FloorLog_Unk
 
