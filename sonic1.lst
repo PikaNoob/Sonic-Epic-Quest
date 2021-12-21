@@ -2602,7 +2602,7 @@
 00001368 60BA                       		bra.s	loc_153A
 0000136A                            ; End of function NemDec4
 0000136A                            GetAngleMaps:
-0000136A 7002                                  moveq  #02,d0
+0000136A 7000                                  moveq  #0,d0
 0000136C 1038 0000                             move.b (Current_Zone).w,d0
 00001370 D040                                  add.w   d0,d0 ;2
 00001372 D040                                  add.w   d0,d0 ;4

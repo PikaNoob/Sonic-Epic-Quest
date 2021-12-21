@@ -1369,7 +1369,7 @@ loc_1574:
 		bra.s	loc_153A
 ; End of function NemDec4
 GetAngleMaps:
-           moveq  #02,d0
+           moveq  #0,d0
            move.b (Current_Zone).w,d0
            add.w   d0,d0 ;2
            add.w   d0,d0 ;4
