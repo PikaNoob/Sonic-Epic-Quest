@@ -1369,7 +1369,7 @@ loc_1574:
 		bra.s	loc_153A
 ; End of function NemDec4
 GetAngleMaps:
-           moveq  #0,d0
+           moveq  #02,d0
            move.b (Current_Zone).w,d0
            add.w   d0,d0 ;2
            add.w   d0,d0 ;4
@@ -1391,9 +1391,9 @@ AngleMapsAndCollsionsIndex:
              dc.l  CollArray1
              dc.l  CollArray2
              ;  $02
-             dc.l  AngleMap
-             dc.l  CollArray1
-             dc.l  CollArray2
+             dc.l  AngleMapSW
+             dc.l  CollArray1SW
+             dc.l  CollArray2SW
              ;  $03
              dc.l  AngleMap
              dc.l  CollArray1
