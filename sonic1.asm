@@ -2966,26 +2966,26 @@ loc_24BC:
                 move.w  #$28,($FFFFF632).w
                 move.w  #0,($FFFFF662).w
                 move.w  #0,($FFFFF660).w
-                move.w  #$B4,($FFFFF614).w
+                move.w  #$D7,($FFFFF614).w ; the amount of frames the segascreen goes on for
                 move.w  ($FFFFF60C).w,d0
                 ori.b   #$40,d0
                 move.w  d0,($C00004).l
 
 Loc_2528:                               ; CODE XREF: 00002542?j
-				move.b	#2,($FFFFF62A).w
-				bsr.w	DelayProgram	
+		move.b	#2,($FFFFF62A).w
+		bsr.w	DelayProgram	
                 bsr.w   PalCycle_SEGA
                 tst.w   ($FFFFF614).w
                 beq.s   loc_2544
-				andi.b	#$80,($FFFFF605).w ; is	Start button pressed?
+		andi.b	#$80,($FFFFF605).w ; is	Start button pressed?
                 beq.s   loc_2528
 
 loc_2544:                               ; CODE XREF: 0000253A?j
 
-				move.b	#4,($FFFFF600).w	; go to Title Screen
+		move.b	#4,($FFFFF600).w	; go to Title Screen
                 rts
 
-byte_18720:  incbin   artnem\segaart.bin
+byte_18720:     incbin   artnem\segaart.bin
 		even
 
 byte_18A56:     dc.b 6, 0, 0, 1, 0, 0, $29, 3, $CF, $F, $F8, 0				 		
