@@ -1369,8 +1369,9 @@ loc_1574:
 		bra.s	loc_153A
 ; End of function NemDec4
 GetAngleMaps:
-           moveq  #02,d0
-           move.b (Current_Zone).w,d0
+           ;moveq  #0,d0
+          ; move.b (Current_Zone).w,d0
+          ; refrence our zone count from loadtiles
            add.w   d0,d0 ;2
            add.w   d0,d0 ;4
            move.w  d0,d1
@@ -3718,7 +3719,7 @@ Level:					; XREF: GameModeArray
 loc_37B6:
 		bsr.w	ClearPLC
 	    bsr.w	LoadPLC_Lifes
-	        jsr     GetAngleMaps
+
 		bsr.w	LoadPLC
 		bsr.w	Pal_FadeFrom
 		tst.w	($FFFFFFF0).w
@@ -3737,6 +3738,9 @@ loc_37B6:
 	    ;bne.s	Level_ClrRam
 		;moveq	#$20,d0 ;
 		move.b	($FFFFFE10).w,d0 ; move zone number to d0
+		movem.w	d0-d1,-(sp) ; store d0,d1
+		jsr     GetAngleMaps
+		movem.w	(sp)+,d0-d1  ; restore d0,d1
 		lsl.w	#4,d0		; multiple it by 2^4
 		lea	(MainLoadBlocks).l,a2
 		lea	(a2,d0.w),a2
