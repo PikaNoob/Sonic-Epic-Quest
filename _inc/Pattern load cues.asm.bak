@@ -178,11 +178,7 @@ PLC_LZ2:	dc.w $C
 PLC_MZ:		dc.w 9
 		dc.l Nem_MZ		; MZ main patterns
 		dc.w 0
-		dc.l Nem_Spikes		; spikes
-		dc.w $A360
-		dc.l Nem_Spikes		; spikes
-		dc.w $A360
-                dc.l Nem_BallHog	; ball hog enemy
+        dc.l Nem_BallHog	; ball hog enemy
 		dc.w $6040
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000

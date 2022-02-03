@@ -175,14 +175,10 @@ PLC_LZ2:	dc.w $C
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Marble
 ; ---------------------------------------------------------------------------
-PLC_MZ:		dc.w 9
+PLC_MZ:		dc.w 6
 		dc.l Nem_MZ		; MZ main patterns
 		dc.w 0
-		dc.l Nem_Spikes		; spikes
-		dc.w $A360
-		dc.l Nem_Spikes		; spikes
-		dc.w $A360
-                dc.l Nem_BallHog	; ball hog enemy
+        dc.l Nem_BallHog	; ball hog enemy
 		dc.w $6040
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
@@ -192,8 +188,6 @@ PLC_MZ:		dc.w 9
 	    dc.w $7540
 		dc.l Nem_Buzz		; buzz bomber enemy
 		dc.w $8880
-		dc.l Nem_Spikes		; spikes
-		dc.w $A360
 		dc.l Nem_Basaran	; basaran enemy
 		dc.w $9700
 PLC_MZ2:	dc.w 4

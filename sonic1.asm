@@ -38400,7 +38400,7 @@ AniArt_Pause:
 
 ; ===========================================================================
 AniArt_Index:	dc.w AniArt_GHZ-AniArt_Index, AniArt_none-AniArt_Index
-		dc.w AniArt_MZ-AniArt_Index, AniArt_none-AniArt_Index
+		dc.w AniArt_none-AniArt_Index
 		dc.w AniArt_none-AniArt_Index, AniArt_SBZ-AniArt_Index
 		dc.w AniArt_Ending-AniArt_Index
 ; ===========================================================================
