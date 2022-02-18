@@ -3213,7 +3213,7 @@ loc_317C:
 		jsr	ObjectsLoad
 		bsr.w	DeformBgLayer
 		jsr	BuildSprites
-		bsr.w	PalCycle_Title
+	;	bsr.w	PalCycle_Title
 		bsr.w	RunPLC_RAM
 		move.w	($FFFFD008).w,d0	; load Sonic's x-pos to d0
 		addq.w	#2,d0
@@ -7168,10 +7168,7 @@ Deform_GHZ_9:				; XREF: Deform_GHZ
 Deform_Title:
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#5,d4
-		move.l	d4,d1
-		asl.l	#1,d4
-		add.l	d1,d4
+		asl.l	#7,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock6
 		move.w	($FFFFF73A).w,d4
