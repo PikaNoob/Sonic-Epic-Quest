@@ -1554,11 +1554,11 @@ ClearPLC:				; XREF: LoadPLC2
 
 
 RunPLC_RAM:				; XREF: Pal_FadeTo
-		tst.l	($FFFFF680).w	; is PLC queue empty?
-		beq.s	RunPLC_Rts	; if yes, branch
+		tst.l	($FFFFF680).w
+		beq.s	locret_1640
 		tst.w	($FFFFF6F8).w
-		bne.s	RunPLC_Rts
-		movea.l	($FFFFF680).w,a0 ; load PLC queue
+		bne.s	locret_1640
+		movea.l	($FFFFF680).w,a0
 		lea	(loc_1502).l,a3
 		lea	($FFFFAA00).w,a1
 		move.w	(a0)+,d2
@@ -7169,9 +7169,6 @@ Deform_Title:
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
 		asl.l	#7,d4
-		moveq	#0,d6
-		asl.l	#1,d4
-		add.l	d1,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock6
 		move.w	($FFFFF73A).w,d4

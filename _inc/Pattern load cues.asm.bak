@@ -175,11 +175,9 @@ PLC_LZ2:	dc.w $C
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Marble
 ; ---------------------------------------------------------------------------
-PLC_MZ:		dc.w 9
+PLC_MZ:		dc.w 6
 		dc.l Nem_MZ		; MZ main patterns
 		dc.w 0
-        dc.l Nem_BallHog	; ball hog enemy
-		dc.w $6040
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
 		dc.l Nem_MzGlass	; green	glassy block
@@ -195,6 +193,8 @@ PLC_MZ2:	dc.w 4
 		dc.w $A260
 		dc.l Nem_Spikes		; spikes
 		dc.w $A360
+		dc.l Nem_BallHog	; ball hog enemy
+		dc.w $6040
 		dc.l Nem_HSpring	; horizontal spring
 		dc.w $A460
 		dc.l Nem_VSpring	; vertical spring
