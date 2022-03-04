@@ -4085,7 +4085,7 @@ loc_3BC8:
 InitPlayers:
         move.w	($FFFFFF8A).w,d0
 	    bne.s	InitPlayers_Alone ; branch if this isn't a Sonic and Tails game
-		move.b	#1,($FFFFD000).w ; load	Sonic object	
+		move.b	#1,($FFFFD000).w ; load	Sonic object
 		move.b	#5,$FFFFD1C0.w	; create Spin Dust object
 		rts
 InitPlayers_Alone:		
@@ -12776,7 +12776,7 @@ Obj1F_Main:				; XREF: Obj1F_Index
 		addq.b	#2,$24(a0)
 
 locret_955A:
-		rts	
+		rts
 ; ===========================================================================
 
 Obj1F_Action:				; XREF: Obj1F_Index
@@ -12943,7 +12943,7 @@ Obj1F_BallMove:				; XREF: Obj1F_Index
 		addi.w	#$E0,d0
 		cmp.w	$C(a0),d0	; has object moved below the level boundary?
 		bcs.s	Obj1F_Delete2	; if yes, branch
-		rts	
+		rts
 ; ===========================================================================
 
 Obj1F_Delete2:
@@ -19998,7 +19998,7 @@ Obj40_Main:				; XREF: Obj40_Index
 		bchg	#0,$22(a0)	; change object's orientation
 
 locret_F68A:
-		rts	
+		rts
 ; ===========================================================================
 
 Obj40_SetSmoke:				; XREF: Obj40_Main
@@ -31756,7 +31756,23 @@ Object_Fall_Delete:				; XREF: Obj3D_ShipIndex
 Object_Delete_Exploaded_Badnick:
 		jmp	(DeleteObject).l
 
+ObjsTargetSonic:
+		moveq	#0,d0
+		moveq	#0,d1
+		lea	($FFFFD000).w,a1
+		move.w	$8(a0),d2
+		sub.w	$8(a1),d2
 
+		moveq	#0,d1
+		move.w	$C(a0),d3
+		sub.w	$C(a1),d3
+		bpl.s	.return
+		neg.w	d3
+		addq.w	#2,d1
+
+.return:
+		rts
+; End of function Find_SonicTails
 ; ===========================================================================
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -31770,9 +31786,11 @@ Obj3D:					; XREF: Obj_Index
 		jmp	Obj3D_Index(pc,d1.w)
 ; ===========================================================================
 Obj3D_Index:	dc.w Obj3D_Main-Obj3D_Index
-		dc.w Obj3D_ShipMain-Obj3D_Index	 ; for ship object
-		dc.w Obj3D_FaceMain-Obj3D_Index  ; for face object
-		dc.w Obj3D_FlameMain-Obj3D_Index ; for flame object
+		dc.w Obj3D_ShipMain-Obj3D_Index	 ; for ship object    ;2
+		dc.w Obj3D_FaceMain-Obj3D_Index  ; for face object    ;4
+		dc.w Obj3D_FlameMain-Obj3D_Index ; for flame object   ;6
+		dc.w Obj3D_CumBlast-Obj3D_Index ; for Cum object      ;8
+		dc.w Obj3D_CumBlast_Main-Obj3D_Index ; for Cum object
 
 		; routine counter, animation:
 Obj3D_ObjData:	dc.b 2,	0	; for ship
@@ -31826,7 +31844,7 @@ Obj3D_ShipMain:				; XREF: Obj3D_Index
 		jmp	DisplaySprite
 ; ===========================================================================
 Obj3D_ShipIndex:dc.w Obj3D_ShipStart-Obj3D_ShipIndex	; 0
-		dc.w Obj3D_MakeBall-Obj3D_ShipIndex	; 2
+		dc.w StartFollowingSonic-Obj3D_ShipIndex	; 2
 		dc.w Obj3D_ShipMove-Obj3D_ShipIndex	; 4
 		dc.w Obj3D_ShipMove2-Obj3D_ShipIndex	; 6
 		dc.w Obj3D_Explode-Obj3D_ShipIndex	; 8
@@ -31835,13 +31853,58 @@ Obj3D_ShipIndex:dc.w Obj3D_ShipStart-Obj3D_ShipIndex	; 0
 ; ===========================================================================
 
 Obj3D_ShipStart:			; XREF: Obj3D_ShipIndex
-		move.w	#$100,$12(a0)	; move ship down
-		bsr.w	BossMove
-		cmpi.w	#$338,$38(a0)	; has the ship reached $338 on Y-axis?
-		bne.s	Obj3D_ShipProcess ; if not, branch
+                bsr.w   Obj3D_ShipProcess
+                move.w  #$100,$12(a0)
+                cmpi.w	#$338,$38(a0)	; has the ship reached $338 on Y-axis?
+		bne.w	ObjMoveBranch3D ; if not, branch
 		move.w	#0,$12(a0)	; stop ship
 		addq.b	#2,$25(a0)	; goto next routine
+		rts
+StartFollowingSonic:
+                bsr.w   Obj3D_ShipProcess
+		jsr  ObjsTargetSonic
+		neg.w   d2
+		asl.w   #$3,d2
+		move.w  d2,$10(a0)
+ObjMoveBranch3D:
+		jsr     SpeedToPos
+		add.l  d0,$38(a0)
+		move.b   $25(a0),d0
+		beq.w   locret_1784A
+		bsr.w   BossDecideFacing
+		move.b   #$8,d2
+                bra.w   SpawnCummmmmmmmmmmmmm
+BossDecideFacing:
+                move.w  $8(a0),d0
+                lea     Cordnatesmomment(pc),a2
+                moveq   #$2,d1
+.Loop:
 
+                cmp.w  (a2)+,d0
+                dbeq	d1,.Loop
+                bcc.w	.BossChnageTestic
+
+                move.b  $26(a0),d0
+                bne.s    .returnDeezNuts
+                st      $26(a0)
+                 btst   #0,$22(a0)   ; is he already facing deez nuts ?
+                 bne.w  .returnDeezNuts  ;; if yea then dont rotate
+                 bchg	#0,$22(a0)
+.returnDeezNuts:
+                rts
+
+	;	bsr.w	BossMove
+.BossChnageTestic:
+            clr.b  $26(a0)
+        ;  subi.b  #$1,$26(a0)
+         ; bpl.w  IgnoreCumSpawn
+          ;move.b  #$E,$26(a0)
+
+          rts
+Cordnatesmomment: dc.w  $2A64
+
+                  dc.w  $29AE
+Cordnatesmomment_End                  
 
 ; This routine does the main ship stuff
 
@@ -31849,11 +31912,11 @@ Obj3D_ShipProcess:
 		; Move ship slightly up and down during the flight
 		move.b	$3F(a0),d0	; Y-amplitude
 		jsr	(CalcSine).l
-		asr.w	#6,d0		; d0 contains sine
+		asr.w	#4,d0		; d0 contains sine
 		add.w	$38(a0),d0	; add secondary Y-pos to d0
 		move.w	d0,$C(a0)	; and we've got Y-pos with the amplitude
-		move.w	$30(a0),8(a0)
-		addq.b	#2,$3F(a0)	; reduce the amplitude
+	;	move.w	$30(a0),8(a0)
+		addq.b	#1,$3F(a0)	; reduce the amplitude
 
 		; Touch repsonse stuff
 		cmpi.b	#8,$25(a0)	; is routine more or equals to 8?
@@ -31891,6 +31954,45 @@ Obj3D_ShipGone:				; XREF: Obj3D_ShipProcess
 		move.b	#8,$25(a0)	; set routine to 8 (Obj3D_Explode)
 		move.w	#179,$3C(a0)	; set timer to 179 (3 seconds)
 		rts
+SpawnCummmmmmmmmmmmmm:
+                subi.b  #$2,$27(a0)
+                bpl.s  IgnoreCumSpawn
+                move.b  #$40,$27(a0)
+                jsr	SingleObjLoad
+		bne.s	IgnoreCumSpawn
+		move.b	(a0),0(a1)	; load explosion object
+                move.b   d2,routine(a1)
+		move.w	8(a0),8(a1)
+		move.w	$C(a0),$C(a1)
+IgnoreCumSpawn:
+		rts
+Obj3D_CumBlast:
+        	addq.b	#2,$24(a0)
+		move.l	#Map_obj1F,4(a0)
+		move.w	#$400,2(a0)
+		move.b	#4,1(a0)
+		move.b	#3,$18(a0)
+		move.b	#$87,$20(a0)
+		move.b	#8,$19(a0)
+		move.w	#-$400,$12(a0)
+Obj3D_CumBlast_Main:
+               lea	(Ani_obj1F).l,a1
+		jsr	AnimateSprite
+		jsr	ObjectFall
+		jsr     (ObjHitFloor).l
+                tst.w   d1
+                bpl.s   .BranchToDispaly
+                add.w   d1,$C(a0)
+                move.b  #$3F,0(a0)
+                clr.b   $24(a0)
+.BranchToDispaly:
+		jmp	DisplaySprite
+
+  .ChangeFaceDirectionWhenAlreadyLeftFacing:
+               bchg	#0,$22(a0)
+               rts
+
+
 
 ; ---------------------------------------------------------------------------
 ; Subroutine to generate explosions arround the boss
@@ -31941,7 +32043,7 @@ BossMove:
 		add.l	d0,d3
 		move.l	d2,$30(a0)
 		move.l	d3,$38(a0)
-		rts	
+		rts
 ; End of function BossMove
 
 ; ===========================================================================
@@ -32034,7 +32136,7 @@ loc_17984:
 		move.b	#1,($FFFFF7A7).w
 
 locret_179AA:
-		rts	
+		rts
 ; ===========================================================================
 
 ;loc_179AC:
@@ -32068,7 +32170,7 @@ Obj3D_ShipRise:
 		jsr	(PlaySound).l	; play GHZ music
 
 loc_179EE:
-		bsr.w	BossMove
+		jsr	SpeedToPos
 		bra.w	Obj3D_ShipProcess
 ; ===========================================================================
 
@@ -32086,7 +32188,7 @@ loc_17A10:
 		bpl.s	Obj3D_ShipDel	; if yes, branch
 
 loc_17A16:
-		bsr.w	BossMove
+		jsr	SpeedToPos
 		bra.w	Obj3D_ShipProcess
 
 Obj3D_ShipDel:
