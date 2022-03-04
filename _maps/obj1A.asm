@@ -1,92 +1,42 @@
-; ---------------------------------------------------------------------------
-; Sprite mappings - GHZ	collapsing ledge
-; ---------------------------------------------------------------------------
-		dc.w byte_85A8-Map_obj1A, byte_85F9-Map_obj1A
-		dc.w byte_864A-Map_obj1A, byte_86C8-Map_obj1A
-byte_85A8:	dc.b $10
-		dc.b $C8, $E, 0, $57, $10 ; ledge facing left
-		dc.b $D0, $D, 0, $63, $F0
-		dc.b $E0, $D, 0, $6B, $10
-		dc.b $E0, $D, 0, $73, $F0
-		dc.b $D8, 6, 0,	$7B, $E0
-		dc.b $D8, 6, 0,	$81, $D0
-		dc.b $F0, $D, 0, $87, $10
-		dc.b $F0, $D, 0, $8F, $F0
-		dc.b $F0, 5, 0,	$97, $E0
-		dc.b $F0, 5, 0,	$9B, $D0
-		dc.b 0,	$D, 0, $9F, $10
-		dc.b 0,	5, 0, $A7, 0
-		dc.b 0,	$D, 0, $AB, $E0
-		dc.b 0,	5, 0, $B3, $D0
-		dc.b $10, $D, 0, $AB, $10
-		dc.b $10, 5, 0,	$B7, 0
-byte_85F9:	dc.b $10
-		dc.b $C8, $E, 0, $57, $10 ; ledge facing right
-		dc.b $D0, $D, 0, $63, $F0
-		dc.b $E0, $D, 0, $6B, $10
-		dc.b $E0, $D, 0, $73, $F0
-		dc.b $D8, 6, 0,	$7B, $E0
-		dc.b $D8, 6, 0,	$BB, $D0
-		dc.b $F0, $D, 0, $87, $10
-		dc.b $F0, $D, 0, $8F, $F0
-		dc.b $F0, 5, 0,	$97, $E0
-		dc.b $F0, 5, 0,	$C1, $D0
-		dc.b 0,	$D, 0, $9F, $10
-		dc.b 0,	5, 0, $A7, 0
-		dc.b 0,	$D, 0, $AB, $E0
-		dc.b 0,	5, 0, $B7, $D0
-		dc.b $10, $D, 0, $AB, $10
-		dc.b $10, 5, 0,	$B7, 0
-byte_864A:	dc.b $19
-		dc.b $C8, 6, 0,	$5D, $20 ; ledge facing	left in	pieces
-		dc.b $C8, 6, 0,	$57, $10
-		dc.b $D0, 5, 0,	$67, 0
-		dc.b $D0, 5, 0,	$63, $F0
-		dc.b $E0, 5, 0,	$6F, $20
-		dc.b $E0, 5, 0,	$6B, $10
-		dc.b $E0, 5, 0,	$77, 0
-		dc.b $E0, 5, 0,	$73, $F0
-		dc.b $D8, 6, 0,	$7B, $E0
-		dc.b $D8, 6, 0,	$81, $D0
-		dc.b $F0, 5, 0,	$8B, $20
-		dc.b $F0, 5, 0,	$87, $10
-		dc.b $F0, 5, 0,	$93, 0
-		dc.b $F0, 5, 0,	$8F, $F0
-		dc.b $F0, 5, 0,	$97, $E0
-		dc.b $F0, 5, 0,	$9B, $D0
-		dc.b 0,	5, 0, $8B, $20
-		dc.b 0,	5, 0, $8B, $10
-		dc.b 0,	5, 0, $A7, 0
-		dc.b 0,	5, 0, $AB, $F0
-		dc.b 0,	5, 0, $AB, $E0
-		dc.b 0,	5, 0, $B3, $D0
-		dc.b $10, 5, 0,	$AB, $20
-		dc.b $10, 5, 0,	$AB, $10
-		dc.b $10, 5, 0,	$B7, 0
-byte_86C8:	dc.b $19
-		dc.b $C8, 6, 0,	$5D, $20 ; ledge facing	right in pieces
-		dc.b $C8, 6, 0,	$57, $10
-		dc.b $D0, 5, 0,	$67, 0
-		dc.b $D0, 5, 0,	$63, $F0
-		dc.b $E0, 5, 0,	$6F, $20
-		dc.b $E0, 5, 0,	$6B, $10
-		dc.b $E0, 5, 0,	$77, 0
-		dc.b $E0, 5, 0,	$73, $F0
-		dc.b $D8, 6, 0,	$7B, $E0
-		dc.b $D8, 6, 0,	$BB, $D0
-		dc.b $F0, 5, 0,	$8B, $20
-		dc.b $F0, 5, 0,	$87, $10
-		dc.b $F0, 5, 0,	$93, 0
-		dc.b $F0, 5, 0,	$8F, $F0
-		dc.b $F0, 5, 0,	$97, $E0
-		dc.b $F0, 5, 0,	$C1, $D0
-		dc.b 0,	5, 0, $8B, $20
-		dc.b 0,	5, 0, $8B, $10
-		dc.b 0,	5, 0, $A7, 0
-		dc.b 0,	5, 0, $AB, $F0
-		dc.b 0,	5, 0, $AB, $E0
-		dc.b 0,	5, 0, $B7, $D0
-		dc.b $10, 5, 0,	$AB, $20
-		dc.b $10, 5, 0,	$AB, $10
-		dc.b $10, 5, 0,	$B7, 0
-		even
+Map_3129:
+Map_3129_0: 	dc.w Map_3129_8-Map_3129
+Map_3129_2: 	dc.w Map_3129_31-Map_3129
+Map_3129_4: 	dc.w Map_3129_5A-Map_3129
+Map_3129_6: 	dc.w Map_3129_83-Map_3129
+Map_3129_8: 	dc.b $8
+	dc.b $D4, $F, $3, $5F, $10
+	dc.b $DC, $F, $3, $6F, $F0
+	dc.b $E4, $F, $3, $7F, $D0
+	dc.b $F4, $F, $3, $8F, $10
+	dc.b $FC, $F, $3, $9F, $F0
+	dc.b $4, $E, $3, $AF, $D0
+	dc.b $14, $E, $3, $BB, $10
+	dc.b $1C, $5, $3, $C7, $0
+Map_3129_31: 	dc.b $8
+	dc.b $D4, $F, $3, $CB, $10
+	dc.b $DC, $F, $3, $DB, $F0
+	dc.b $E4, $F, $3, $EB, $D0
+	dc.b $F4, $F, $3, $FB, $10
+	dc.b $FC, $F, $4, $B, $F0
+	dc.b $4, $E, $4, $1B, $D0
+	dc.b $14, $E, $4, $27, $10
+	dc.b $1C, $5, $4, $33, $0
+Map_3129_5A: 	dc.b $8
+	dc.b $D4, $F, $3, $5F, $10
+	dc.b $DC, $F, $3, $6F, $F0
+	dc.b $E4, $F, $3, $7F, $D0
+	dc.b $F4, $F, $3, $8F, $10
+	dc.b $FC, $F, $3, $9F, $F0
+	dc.b $4, $E, $3, $AF, $D0
+	dc.b $14, $E, $3, $BB, $10
+	dc.b $1C, $5, $3, $C7, $0
+Map_3129_83: 	dc.b $8
+	dc.b $D4, $F, $3, $CB, $10
+	dc.b $DC, $F, $3, $DB, $F0
+	dc.b $E4, $F, $3, $EB, $D0
+	dc.b $F4, $F, $3, $FB, $10
+	dc.b $FC, $F, $4, $B, $F0
+	dc.b $4, $E, $4, $1B, $D0
+	dc.b $14, $E, $4, $27, $10
+	dc.b $1C, $5, $4, $33, $0
+	even
