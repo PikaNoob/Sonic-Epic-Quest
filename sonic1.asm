@@ -31877,34 +31877,53 @@ ObjMoveBranch3D:
 BossDecideFacing:
                 move.w  $8(a0),d0
                 lea     Cordnatesmomment(pc),a2
-                moveq   #$2,d1
+                moveq   #$1,d1
 .Loop:
-
+                move.w (a2)+,$14(a0)
                 cmp.w  (a2)+,d0
                 dbeq	d1,.Loop
-                bcc.w	.BossChnageTestic
+                bne.w	.BossChnageTestic
 
                 move.b  $26(a0),d0
                 bne.s    .returnDeezNuts
                 st      $26(a0)
+                move.w  $14(a0),d4
+                bne.s   .FlipBoss
                  btst   #0,$22(a0)   ; is he already facing deez nuts ?
                  bne.w  .returnDeezNuts  ;; if yea then dont rotate
+
                  bchg	#0,$22(a0)
 .returnDeezNuts:
                 rts
-
+.FlipBoss:
+                 btst   #0,$22(a0)   ; is he already facing deez nuts ?
+                 beq.w  .returnDeezNuts  ;; if yea then dont rotate
+                 bchg	#0,$22(a0)
+                 rts
 	;	bsr.w	BossMove
 .BossChnageTestic:
             clr.b  $26(a0)
+
         ;  subi.b  #$1,$26(a0)
          ; bpl.w  IgnoreCumSpawn
           ;move.b  #$E,$26(a0)
 
           rts
-Cordnatesmomment: dc.w  $2A64
+.BossChnageTestic_Normal:
+           rts
 
+       move.b  $14(a0),d0
+       bne.w    .returnDeezNuts
+       st   $14(a0)
+       bchg	#0,$22(a0)
+       rts
+Cordnatesmomment: dc.w  1
+                  dc.w  $2A56
+
+                  dc.w  0
                   dc.w  $29AE
-Cordnatesmomment_End                  
+
+Cordnatesmomment_End
 
 ; This routine does the main ship stuff
 
