@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "0c6143e7-7f47-4878-9e8c-767200f3509b",
+    "node": "08c287c0-d487-48cb-8b95-447a6c5c00b2",
     "objects": [
         {
             "uuid": "0c6143e7-7f47-4878-9e8c-767200f3509b",
@@ -198,7 +198,7 @@
             "name": "eggman normal",
             "palettes": [
                 {
-                    "path": "pallet\\syz.bin",
+                    "path": "pallet\\sonic.bin",
                     "length": 1
                 }
             ],
@@ -221,7 +221,8 @@
                 "customDefinition": "",
                 "label": ""
             },
-            "uuid": "08c287c0-d487-48cb-8b95-447a6c5c00b2"
+            "uuid": "08c287c0-d487-48cb-8b95-447a6c5c00b2",
+            "format": "Sonic 1.js"
         },
         {
             "name": "stupid tail",
