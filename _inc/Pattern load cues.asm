@@ -42,6 +42,10 @@
 	dc.w PLC_EndingTails-ArtLoadCues	; 38
 	dc.w PLC_SpeStResultTails-ArtLoadCues	; 39
 	dc.w PLC_SpeStResultKnuckles-ArtLoadCues	; 40
+	dc.w PLCExtraGhzBoss-ArtLoadCues             ;$29 
+PLCExtraGhzBoss:dc.w 0
+                dc.l NemBossExtraArt
+                dc.w  $380*$20
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - standard block 1
 ; ---------------------------------------------------------------------------

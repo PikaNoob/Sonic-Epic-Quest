@@ -9206,7 +9206,7 @@ Resize_GHZ3main:
 		move.w	#$4C0,($FFFFF72E).w
 
 loc_6E8E:
-		cmpi.w	#$2500,($FFFFF700).w 
+		cmpi.w	#$2500,($FFFFF700).w
 		bcc.s	loc_6E98
 
 locret_6E96:
@@ -9239,6 +9239,8 @@ loc_6ED0:
 		move.b	#1,($FFFFF7AA).w ; lock	screen
 		addq.b	#2,($FFFFF742).w
 		moveq	#$11,d0
+		jsr	LoadPLC		; load boss patterns
+		moveq	#$29,d0
 		jmp	LoadPLC		; load boss patterns
 ; ===========================================================================
 
@@ -9248,7 +9250,7 @@ locret_6EE8:
 
 Resize_GHZ3end:
 		move.w	($FFFFF700).w,($FFFFF728).w
-		rts	
+		rts
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Labyrinth Zone dynamic screen	resizing
@@ -9268,7 +9270,7 @@ Resize_LZx:	dc.w Resize_LZ12-Resize_LZx
 ; ===========================================================================
 
 Resize_LZ12:
-		rts	
+		rts
 ; ===========================================================================
 
 Resize_LZ3:
@@ -13306,7 +13308,7 @@ Obj25_Animate:				; XREF: Obj25_Index
 		sub.w	d1,d0
 		cmpi.w	#$280,d0
 		bhi.s	Obj25_Delete
-		rts	
+		rts
 ; ===========================================================================
 
 Obj25_Collect:				; XREF: Obj25_Index
@@ -31860,8 +31862,17 @@ Obj3D_ShipStart:			; XREF: Obj3D_ShipIndex
 		move.w	#0,$12(a0)	; stop ship
 		addq.b	#2,$25(a0)	; goto next routine
 		rts
+Obj3DSubtractXcordnatesToFrames:
+		  move.w   8(a0),d0
+		  subi.w   #$2972,d0
+		  bmi.w    .returnDeezNuts
+		  move.w	d0,($FFFFFE20).w ; add  to rings
+		ori.b	#1,($FFFFFE1D).w ; update the rings counter
+		rts
+
 StartFollowingSonic:
                 bsr.w   Obj3D_ShipProcess
+                bsr.s   Obj3DSubtractXcordnatesToFrames
 		jsr  ObjsTargetSonic
 		neg.w   d2
 		asl.w   #$3,d2
@@ -31987,8 +31998,8 @@ IgnoreCumSpawn:
 		rts
 Obj3D_CumBlast:
         	addq.b	#2,$24(a0)
-		move.l	#Map_obj1F,4(a0)
-		move.w	#$400,2(a0)
+		move.l	#Map_BossItems,4(a0)
+		move.w	#$380,2(a0)
 		move.b	#4,1(a0)
 		move.b	#3,$18(a0)
 		move.b	#$87,$20(a0)
@@ -40002,6 +40013,8 @@ ArtLoadCues:
 	include "_inc\Pattern load cues.asm"
 
 		incbin	misc\padding.bin
+		even
+NemBossExtraArt:	incbin	artnem\bossxtra.bin
 		even
 Nem_SegaLogo:	incbin	artnem\segalogo.bin	; large Sega logo
 		even
