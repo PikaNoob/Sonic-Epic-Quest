@@ -6873,7 +6873,7 @@ LoopTileNums:
     dc.b    $B5,    $7F,    $1F,    $20    ; Green Hill
     dc.b    $7F,    $7F,    $7F,    $7F    ; Labyrinth
     dc.b    $7F,    $7F,    $7F,    $7F    ; Marble
-    dc.b    $2A,    $30,    $36,    $36    ; Star Light
+    dc.b    $B0,    $B4,    $36,    $36    ; Star Light
     dc.b    $7F,    $7F,    $7F,    $7F    ; Spring Yard
     dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
@@ -7428,7 +7428,7 @@ deform_fz_5:
 Deform_MZ_Act2: 
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#6,d4
+		asl.l	#5,d4
 		move.l	d4,d1
 		asl.l	#1,d4
 		add.l	d1,d4
