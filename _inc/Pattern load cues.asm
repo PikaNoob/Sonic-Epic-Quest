@@ -190,8 +190,8 @@ PLC_MZ:		dc.w 6
 		dc.w $7000
 		dc.l Nem_MzGlass	; green	glassy block
 		dc.w $71C0
-		dc.l Nem_Ball		; giant	ball
-	    dc.w $7540
+		dc.l Nem_Cutter		; pizza	cutter
+		dc.w $76A0
 		dc.l Nem_Buzz		; buzz bomber enemy
 		dc.w $8880
 		dc.l Nem_Basaran	; basaran enemy

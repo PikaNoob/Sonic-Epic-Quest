@@ -42,6 +42,10 @@
 	dc.w PLC_EndingTails-ArtLoadCues	; 38
 	dc.w PLC_SpeStResultTails-ArtLoadCues	; 39
 	dc.w PLC_SpeStResultKnuckles-ArtLoadCues	; 40
+	dc.w PLCExtraGhzBoss-ArtLoadCues             ;$29 
+PLCExtraGhzBoss:dc.w 0
+                dc.l NemBossExtraArt
+                dc.w  $380*$20
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - standard block 1
 ; ---------------------------------------------------------------------------
@@ -178,6 +182,8 @@ PLC_LZ2:	dc.w $C
 PLC_MZ:		dc.w 6
 		dc.l Nem_MZ		; MZ main patterns
 		dc.w 0
+		dc.l Nem_MzFire		; fireballs
+		dc.w $68A0
 		dc.l Nem_Crabmeat	; crabmeat enemy
 		dc.w $8000
 		dc.l Nem_Swing		; swinging platform
