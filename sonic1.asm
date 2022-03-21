@@ -32024,6 +32024,18 @@ Obj3D_ShipProcess:
 		jsr	(CalcSine).l
 		asr.w	#4,d0		; d0 contains sine
 		add.w	$38(a0),d0	; add secondary Y-pos to d0
+		move.b	($FFFFFF8B).w,d2
+		subi.w   #1,d2
+		bmi.s    .GetSwingSizePerCharacter
+		beq.s    .GetSwingSizeForTails
+		move.b	($FFFFFF8B).w,d2
+		add.w   d2,d0    ; subtract character count from swinging size
+		addi.w  #$6,d0
+                bra.s  .GetSwingSizePerCharacter
+.GetSwingSizeForTails:
+                subi.w  #$60,d0
+
+.GetSwingSizePerCharacter:
 		move.w	d0,$C(a0)	; and we've got Y-pos with the amplitude
 	;	move.w	$30(a0),8(a0)
 		addq.b	#1,$3F(a0)	; reduce the amplitude
