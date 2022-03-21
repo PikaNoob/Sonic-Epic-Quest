@@ -32080,6 +32080,13 @@ SpawnCummmmmmmmmmmmmm:
                 subi.b  #$2,$27(a0)
                 bpl.s  IgnoreCumSpawn
                 move.b  #$40,$27(a0)
+               	move.b	($FFFFFF8B).w,d2
+		subi.w   #1,d2
+		beq.s    .GetSwingTimerForTails
+		bra.s    NormiBombSpawn
+.GetSwingTimerForTails:
+                addi.b  #$20,$27(a0)
+NormiBombSpawn:
                 jsr	SingleObjLoad
 		bne.s	IgnoreCumSpawn
 		move.b	(a0),0(a1)	; load explosion object
