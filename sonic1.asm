@@ -32080,8 +32080,8 @@ SpawnCummmmmmmmmmmmmm:
                 subi.b  #$2,$27(a0)
                 bpl.s  IgnoreCumSpawn
                 move.b  #$40,$27(a0)
-               	move.b	($FFFFFF8B).w,d2
-		subi.w   #1,d2
+               	move.b	($FFFFFF8B).w,d1
+		subi.w   #1,d1
 		beq.s    .GetSwingTimerForTails
 		bra.s    NormiBombSpawn
 .GetSwingTimerForTails:
