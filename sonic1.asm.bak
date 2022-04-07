@@ -6766,7 +6766,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
                ; MZ
                dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 1
-               dc.w $0004, $0000, $17BF, $0000, $0520, $0060 ; Act 2
+               dc.w $0004, $0000, $27BF, $0000, $0520, $0060 ; Act 2
                dc.w $0004, $0000, $1800, $0000, $0720, $0060 ; Act 3
                dc.w $0004, $0000, $16BF, $0000, $0720, $0060 ; Act 4 (Unused)
                ; SLZ
@@ -7321,62 +7321,6 @@ Deform_LZ_2:				; XREF: Deform_LZ
 		addq.b	#1,d2
 		addq.b	#1,d3
 		dbf	d1,Deform_LZ_2
-		lea	($FFFFCC00).w,a1	; load beginning address of horizontal scroll buffer to a1
-
-		move.w	($FFFFF700).w,d0	; load FG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		swap	d0			; send to the left side of d0
-		move.w	($FFFFF708).w,d0	; load BG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		asr.w	#2,d0			; divide by 4 (Slow down the scroll position)
-		move.w	#48-1,d1		; set number of scan lines to dump (minus 1 for dbf)
-lz_bg_1:
-		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
-		dbf	d1,lz_bg_1	; repeat d1 number of scanlines
-
-		move.w	($FFFFF700).w,d0	; load FG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		swap	d0			; send to the left side of d0
-		move.w	($FFFFF708).w,d0	; load BG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
-		move.w	#23-1,d1		; set number of scan lines to dump (minus 1 for dbf)
-lz_bg_2:
-		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
-		dbf	d1,lz_bg_2	; repeat d1 number of scanlines
-
-		move.w	($FFFFF700).w,d0	; load FG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		swap	d0			; send to the left side of d0
-		move.w	($FFFFF708).w,d0	; load BG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		asr.w	#5,d0			; divide by 32 (Slow down the scroll position)
-		move.w	#86-1,d1		; set number of scan lines to dump (minus 1 for dbf)
-lz_bg_3:
-		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
-		dbf	d1,lz_bg_3	; repeat d1 number of scanlines
-
-		move.w	($FFFFF700).w,d0	; load FG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		swap	d0			; send to the left side of d0
-		move.w	($FFFFF708).w,d0	; load BG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		asr.w	#2,d0			; divide by 4 (Slow down the scroll position)
-		move.w	#21-1,d1		; set number of scan lines to dump (minus 1 for dbf)
-lz_bg_4:
-		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
-		dbf	d1,lz_bg_4	; repeat d1 number of scanlines
-
-		move.w	($FFFFF700).w,d0	; load FG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		swap	d0			; send to the left side of d0
-		move.w	($FFFFF708).w,d0	; load BG screen's X position
-		neg.w	d0			; negate (positive to negative)
-		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
-		move.w	#50-1,d1		; set number of scan lines to dump (minus 1 for dbf)
-lz_bg_5:
-		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
-		dbf	d1,lz_bg_5	; repeat d1 number of scanlines
 		rts	
 ; End of function Deform_LZ
 
@@ -9571,7 +9515,7 @@ Resize_MZ2:
 		move.w	#$520,($FFFFF726).w
 		cmpi.w	#$1700,($FFFFF700).w
 		bcs.s	locret_7088
-		move.w	#$200,($FFFFF726).w
+		;move.w	#$200,($FFFFF726).w
 
 locret_7088:
 		rts	

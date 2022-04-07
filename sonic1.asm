@@ -6766,7 +6766,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
                ; MZ
                dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 1
-               dc.w $0004, $0000, $17BF, $0000, $0520, $0060 ; Act 2
+               dc.w $0004, $0000, $27BF, $0000, $0520, $0060 ; Act 2
                dc.w $0004, $0000, $1800, $0000, $0720, $0060 ; Act 3
                dc.w $0004, $0000, $16BF, $0000, $0720, $0060 ; Act 4 (Unused)
                ; SLZ
@@ -9515,7 +9515,8 @@ Resize_MZ2:
 		move.w	#$520,($FFFFF726).w
 		cmpi.w	#$1700,($FFFFF700).w
 		bcs.s	locret_7088
-		move.w	#$200,($FFFFF726).w
+		;move.w	#$200,($FFFFF726).w
+		nop
 
 locret_7088:
 		rts	
