@@ -6767,7 +6767,7 @@ LevelSizeArray:        ; GHZ
                ; MZ
                dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 1
                dc.w $0004, $0000, $27BF, $0000, $0520, $0060 ; Act 2
-               dc.w $0004, $0000, $1800, $0000, $0720, $0060 ; Act 3
+               dc.w $0004, $0000, $2800, $0000, $0720, $0060 ; Act 3
                dc.w $0004, $0000, $16BF, $0000, $0720, $0060 ; Act 4 (Unused)
                ; SLZ
                dc.w $0004, $0000, $1FBF, $0000, $0640, $0060 ; Act 1
@@ -9534,15 +9534,15 @@ off_7098:	dc.w Resize_MZ3boss-off_7098
 
 Resize_MZ3boss:
 		move.w	#$720,($FFFFF726).w
-		cmpi.w	#$1560,($FFFFF700).w
+		cmpi.w	#$2560,($FFFFF700).w
 		bcs.s	locret_70E8
 		move.w	#$210,($FFFFF726).w
-		cmpi.w	#$17F0,($FFFFF700).w
+		cmpi.w	#$27F0,($FFFFF700).w
 		bcs.s	locret_70E8
 		bsr.w	SingleObjLoad
 		bne.s	loc_70D0
 		move.b	#$73,0(a1)	; load MZ boss object
-		move.w	#$19F0,8(a1)
+		move.w	#$29F0,8(a1)
 		move.w	#$22C,$C(a1)
 
 loc_70D0:
@@ -43309,7 +43309,7 @@ MusicIndex00:
                 dc.l	Music06
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
-                dc.l    music0B
+                dc.l    music0B, music0C
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43332,6 +43332,8 @@ music09:	incbin	sound\lzboss.bin
 Music0A:	incbin	sound\music0B.bin
 		even
 music0B:	incbin	sound\chant.bin 
+		even
+music0C:	incbin	sound\BlueElectric.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
