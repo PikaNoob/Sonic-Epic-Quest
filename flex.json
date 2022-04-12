@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
+    "node": "08c287c0-d487-48cb-8b95-447a6c5c00b2",
     "objects": [
         {
             "uuid": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
@@ -227,7 +227,7 @@
             "name": "eggman normal",
             "palettes": [
                 {
-                    "path": "pallet\\sonic.bin",
+                    "path": "",
                     "length": 1
                 }
             ],
