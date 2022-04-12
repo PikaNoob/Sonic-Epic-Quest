@@ -1,8 +1,28 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "08c287c0-d487-48cb-8b95-447a6c5c00b2",
+    "node": "a87b0c79-7c7a-475f-9d8c-b4b024b35e2f",
     "objects": [
+        {
+            "uuid": "a87b0c79-7c7a-475f-9d8c-b4b024b35e2f",
+            "format": "Sonic 1.js",
+            "name": "eggspring",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\eggspring.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\eggspring.asm",
+                "label": "sprin"
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
         {
             "uuid": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
             "format": "Sonic 1.js",
