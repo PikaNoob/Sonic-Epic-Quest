@@ -33077,6 +33077,7 @@ Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 
 Obj73_Main:				; XREF: Obj73_Index
 		move.w	#$28A8,$8(a0)
+		move.w	#$2810,$2A(a0)
 		move.w	#$26A,$C(a0)
 		move.w  $C(a0),$2E(A0)
 		move.b	#$F,$20(a0)
@@ -33115,6 +33116,7 @@ Obj73_ShipMain:
 	        jsr	Obj73_ShipIndex(pc,d1.w)
 	;	lea	(Ani_Eggman).l,a1
 	;	jsr	AnimateSprite
+	        bsr.w   TargetAnXpos_EveryTimeYouReach_It
 		moveq	#3,d0
 		and.b	$22(a0),d0
 		andi.b	#$FC,1(a0)
@@ -33125,13 +33127,17 @@ Obj73_ShipIndex:dc.w loc_18302-Obj73_ShipIndex
                 dc.w BossBounceUp-Obj73_ShipIndex
 ; ===========================================================================
 
-loc_18302:	jsr   ObjectFall			; XREF: Obj73_ShipIndex
+loc_18302:
+                move.b	#$20,$16(a0)
+		move.b	#$24,$17(a0)
+           	jsr   ObjectFall			; XREF: Obj73_ShipIndex
                 jsr	ObjHitFloor
 		tst.w	d1		; is object above the ground?
 		bpl.s	@return	; if yes, branch
 		add.w	d1,$C(a0)	; match	object's position with the floor
 		addq.b  #2,$25(a0)
 		move.b  #$E,$28(a0)
+		move.b  #$60,$30(a0)
 
  @return:
 		rts
@@ -33139,8 +33145,12 @@ BossBounceUp:
                 jsr    ObjTargetInitialSwinging
                 neg.w   d3
 		asl.w	#2,d3
-	       	lsl.w   #$3,d3
+ 		      lsl.w   #$3,d3
 		move.w  d3,$12(a0)
+
+
+
+
 		jsr     SpeedToPos
 
 		subq.b  #1,$28(a0)
@@ -33160,6 +33170,69 @@ ObjTargetInitialSwinging:
 
 
          rts
+
+TargetAnXpos_EveryTimeYouReach_It:
+               	moveq	#0,d0
+		move.b	$29(a0),d0
+		move.b	Obj73MovementIndex(pc,d0.w),d0
+		jmp	Obj73MovementIndex(pc,d0.w)
+; ===========================================================================
+Obj73MovementIndex:	dc.b Obj73TargertTheEdge-Obj73MovementIndex
+                        dc.b Obj73TargertTheNext-Obj73MovementIndex
+Obj73TargertTheEdge:
+                jsr    ObjTargetInitialSwinging
+                neg.w   d2
+		asl.w	#2,d2
+		move.w  d2,$10(a0)
+                move.w  $8(a0),d2
+                cmpi.w  #$2920,d2
+                beq.s   @ChangeDirection
+                move.w  $2A(a0),d3
+                cmp.w   d2,d3
+                bne.s   @return
+@ChangeDirection:
+                move.w  #$2928,$2A(a0)
+                addq.b  #$1,$29(a0)
+
+
+@return:
+                 rts
+Obj73TargertTheNext:
+                jsr    ObjTargetInitialSwinging
+                neg.w   d2
+		asl.w	#2,d2
+		move.w  d2,$10(a0)
+                move.w  $8(a0),d2
+                cmpi.w  #$2820,d2
+                beq.s   @ChangeDirection
+                move.w  $2A(a0),d3
+                cmp.w   d2,d3
+                bne.s   @return
+@ChangeDirection:
+                move.w	#$2810,$2A(a0)
+                subq.b  #$1,$29(a0)
+
+@return:
+                 rts
+ObjMoveCappedX:   rts
+		move.w	$10(a0),d0	; load horizontal speed
+	        cmp.w  #$100,d0
+		bhs.s   @NoCapSpeed
+                bmi.s   @notNegative100
+                move.w   #-$100,d0
+                bra.s   @NoCapSpeed
+ @notNegative100:
+		move.w   #$100,d0
+ @NoCapSpeed:
+		ext.l	d0
+		lsl.l	#8,d0		; multiply speed by $100
+		add.l	d0,8(a0)	; add to x-axis	position
+		move.w	$12(a0),d0	; load vertical	speed
+
+		ext.l	d0
+		lsl.l	#8,d0		; multiply by $100
+		add.l	d0,$C(a0)	; add to y-axis	position
+		rts
 ; ===========================================================================
 
 Obj73_FaceMain:				; XREF: Obj73_Index
