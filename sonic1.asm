@@ -25092,6 +25092,17 @@ Obj01_Main:				; XREF: Obj01_Index
 		move.w	#$600,($FFFFF760).w	; Sonic's Top Speed
 		move.w	#$C,($FFFFF762).w	; Sonic's acceleration
 		move.w	#$80,($FFFFF764).w	; Sonic's deceleration
+		
+;obj01_topspeed:
+;	    cmpi.w 	#$500,($FFFFF760).w	; are you at Top Speed?
+;		bne.s   obj01_changeanim ; if yes, branch
+		
+;loll:		
+;	    rts	
+		
+;obj01_changeanim:
+	;	move.b	#20,$1C(a1)	; change but not ig	
+;		lea	(SonAni_Run2).l,a1 ; use	running	animation	
 
 Obj01_Control:                ; XREF: Obj01_Index
 	cmpi.b  #0,($FFFFFFBF).w
@@ -27040,6 +27051,9 @@ loc_13A78:
 		neg.w	d2
 
 loc_13A9C:
+		lea (SonAni_Run2).l,a1
+		cmpi.w #$A00,d2 ; is Sonic at super speed?
+		bcc.s loc_13AB4 ; if yes, branch
 		lea	(SonAni_Run).l,a1 ; use	running	animation
 		cmpi.w	#$600,d2	; is Sonic at running speed?
 		bcc.s	loc_13AB4	; if yes, branch
@@ -27055,7 +27069,7 @@ loc_13AB4:
 		addi.w	#$800,d2
 		bpl.s	loc_13AC2
 		moveq	#0,d2
-
+		
 loc_13AC2:
 		lsr.w	#8,d2
 		move.b	d2,$1E(a0)	; modify frame duration
