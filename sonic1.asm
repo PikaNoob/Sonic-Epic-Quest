@@ -33078,6 +33078,7 @@ Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 Obj73_Main:				; XREF: Obj73_Index
 		move.w	#$28A8,$8(a0)
 		move.w	#$26A,$C(a0)
+		move.w  $C(a0),$2E(A0)
 		move.b	#$F,$20(a0)
 		move.b	#var_BHits_MZ,$21(a0)
 		lea	Obj73_ObjData(pc),a2
@@ -33131,18 +33132,34 @@ loc_18302:	jsr   ObjectFall			; XREF: Obj73_ShipIndex
 		add.w	d1,$C(a0)	; match	object's position with the floor
 		addq.b  #2,$25(a0)
 		move.b  #$E,$28(a0)
-		move.w  #$200,$12(A0)
+
  @return:
 		rts
 BossBounceUp:
-
+                jsr    ObjTargetInitialSwinging
+                neg.w   d3
+		asl.w	#2,d3
+	       	lsl.w   #$3,d3
+		move.w  d3,$12(a0)
 		jsr     SpeedToPos
-		
+
 		subq.b  #1,$28(a0)
 		bpl.s   @return
 		subq.b  #2,$25(a0)
  @return:
           rts
+ObjTargetInitialSwinging:
+        	moveq	#0,d0
+		moveq	#0,d1
+		move.w	$8(a0),d2
+		sub.w	$2A(a0),d2
+
+		moveq	#0,d1
+		move.w	$C(a0),d3
+		sub.w	$2E(a0),d3
+
+
+         rts
 ; ===========================================================================
 
 Obj73_FaceMain:				; XREF: Obj73_Index
