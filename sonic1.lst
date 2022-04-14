@@ -619,7 +619,7 @@
 00000000 =00000060                  smpsPitch08hi:	EQU  +96	; $60
 00000000 =0000006C                  smpsPitch09hi:	EQU +108	; $6C
 00000000 =00000078                  smpsPitch10hi:	EQU +120	; $78
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Note Equates
 00000000 =00000080                  nRst:	EQU $80		; $80
@@ -718,7 +718,7 @@
 00000000 =000000DD                  nAb7:	EQU nG7+1	; $DD
 00000000 =000000DE                  nA7:	EQU nAb7+1	; $DE
 00000000 =000000DF                  nBb7:	EQU nA7+1	; $DF
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; PSG envelope equates
 00000000 =00000000                  fTone_00:	EQU $00
@@ -743,7 +743,7 @@
 00000000 =00000089                  dMidTimpani		EQU	$89
 00000000 =0000008A                  dLowTimpani		EQU	$8A
 00000000 =0000008B                  dVLowTimpani		EQU	$8B
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Channel IDs for SFX
 00000000 =00000080                  cPSG1				EQU $80
@@ -754,7 +754,7 @@
 00000000 =00000004                  cFM4				EQU $04
 00000000 =00000005                  cFM5				EQU $05
 00000000 =00000006                  cFM6				EQU $06	; Only in S3/S&K/S3D, overrides DAC
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ;---------------------------------------------
 00000000                            ; SMPS F_Tone Equates 
@@ -788,7 +788,7 @@
 00000000                            PSGPitch macro pitch
 00000000                            		dc.b	(pitch+psgdelta)&$FF
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            s1TempotoS2 macro tmod
 00000000                            	if tmod<$01
 00000000                            		dc.b ((($FF+tmod-1)*256+($FF+tmod/2))/$FF+tmod)&$FF 	
@@ -817,18 +817,18 @@
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Header Macros
 00000000 =00000000                  smpsHeaderStartSong = 0
-00000000                            
+00000000                            
 00000000                            smpsHeaderVoiceNull macro
 00000000                            	dc.w	$0000
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Voice Location
 00000000                            ; Common to music and SFX
 00000000                            smpsHeaderVoice macro loc
 00000000                            songStart set *
 00000000                            	dc.w	loc-songStart
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Voice Location as S3's Universal Voice Bank
 00000000                            ; Common to music and SFX
 00000000                            smpsHeaderVoiceUVB macro
@@ -838,18 +838,18 @@
 00000000                            	;dc.w	little_endian(z80_UniVoiceBank)
 00000000                            	z80_ptr	z80_UniVoiceBank
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header macros for music (not for SFX)
 00000000                            ; Header - Set up Channel Usage
 00000000                            smpsHeaderChan macro fm,psg
 00000000                            	dc.b	fm,psg
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Tempo
 00000000                            smpsHeaderTempo macro tdiv,tmod
 00000000                            	dc.b	tdiv,tmod
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up DAC Channel
 00000000                            smpsHeaderDAC macro loc,pitch,vol
 00000000                            	dc.w	loc-songStart
@@ -864,30 +864,30 @@
 00000000                            		dc.b	$00
 00000000                            	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up FM Channel
 00000000                            smpsHeaderFM macro loc,pitch,vol
 00000000                            	dc.w	loc-songStart
 00000000                            	dc.b	pitch,vol
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up PSG Channel
 00000000                            smpsHeaderPSG macro loc,pitch,vol,mod,voice
 00000000                            	dc.w	loc-songStart
 00000000                            	dc.b	pitch,vol,mod,voice
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header macros for SFX (not for music)
 00000000                            ; Header - Set up Tempo
 00000000                            smpsHeaderTempoSFX macro div
 00000000                            	dc.b	div
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Channel Usage
 00000000                            smpsHeaderChanSFX macro chan
 00000000                            	dc.b	chan
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up FM Channel
 00000000                            smpsHeaderSFXChannel macro chanid,loc,pitch,vol
 00000000                            	if (chanid=cNoise)
@@ -897,7 +897,7 @@
 00000000                            	dc.w	loc-songStart
 00000000                            	dc.b	pitch, vol
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Co-ord Flag Macros and Equates
 00000000                            ; E0xx - Panning, AMS, FMS
@@ -909,12 +909,12 @@
 00000000                            panCenter set $C0 ; silly Americans :U
 00000000                            	dc.b $E0,direction+amsfms
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E1xx - Set channel frequency displacement to xx
 00000000                            smpsAlterNote macro val
 00000000                            	dc.b	$E1,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E2xx - Useless
 00000000                            smpsNop macro val
 00000000                            	dc.b	$E2,val
@@ -923,29 +923,29 @@
 00000000                            smpsReturn macro val
 00000000                            	dc.b	$E3
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Fade in previous song (ie. 1-Up)
 00000000                            smpsFade macro val
 00000000                            	dc.b	$E4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E5xx - Set channel tempo divider to xx
 00000000                            smpsChanTempoDiv macro val
 00000000                            	dc.b	$E5,val
 00000000                            ;	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E6xx - Alter Volume by xx
 00000000                            smpsAlterVol macro val
 00000000                            	dc.b	$E6,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            sVol  macro val
 00000000                            	$E6,val
 00000000                            	endm
 00000000                            ; E7 - Prevent attack of next note
 00000000 =000000E7                  smpsNoAttack	EQU $E7
-00000000                            
+00000000                            
 00000000                            ; E8xx - Set note fill to xx
 00000000                            smpsNoteFill macro val
 00000000                            		dc.b	$E8,val
@@ -954,38 +954,38 @@
 00000000                            smpsAlterPitch 	macro	value
 00000000                            	dc.b $E9,value
 00000000                            	endm
-00000000                            
-00000000                            
+00000000                            
+00000000                            
 00000000                            ; Set music tempo modifier to xx
 00000000                            smpsSetTempoMod macro mod
 00000000                            	dc.b	$EA,mod
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set music tempo divider to xx
 00000000                            smpsSetTempoDiv macro val
 00000000                            	dc.b	$EB,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ECxx - Set Volume to xx
 00000000                            smpsSetVol macro val
 00000000                            	dc.b	$EC,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Works on all drivers
 00000000                            smpsPSGAlterVol macro vol
 00000000                            	dc.b	$EC,vol
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Clears pushing sound flag in S1
 00000000                            smpsClearPush macro	
 00000000                            	dc.b	$ED
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Stops special SFX (S1 only) and restarts overridden music track
 00000000                            smpsStopSpecial macro
 00000000                            		dc.b	$EE
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; EFxx[yy] - Set Voice of FM channel to xx; xx < 0 means yy present
 00000000                            smpsSetvoice macro voice,songID
 00000000                            	if narg<=1
@@ -994,57 +994,57 @@
 00000000                            		dc.b	$EF,voice|$80,songID+$81
 00000000                            	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F0wwxxyyzz - Modulation - ww: wait time - xx: modulation speed - yy: change per step - zz: number of steps
 00000000                            smpsModSet macro wait,speed,change,step
 00000000                            	dc.b	$F0
 00000000                            	dc.b	wait,speed,change,step
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Turn on Modulation
 00000000                            smpsModOn macro
 00000000                            	dc.b	$F1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F2 - End of channel
 00000000                            smpsStop macro
 00000000                            	dc.b	$F2
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F3xx - PSG waveform to xx
 00000000                            smpsPSGform macro form
 00000000                            	dc.b	$F3,form
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Turn off Modulation
 00000000                            smpsModOff macro
 00000000                            	dc.b	$F4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F5xx - PSG voice to xx
 00000000                            smpsPSGvoice macro voice
 00000000                            	dc.b	$F5,voice
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F6xxxx - Jump to xxxx
 00000000                            smpsJump macro loc
 00000000                            	dc.b	$F6
 00000000                            	dc.w	loc-*-1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F7xxyyzzzz - Loop back to zzzz yy times, xx being the loop index for loop recursion fixing
 00000000                            smpsLoop macro index,loops,loc
 00000000                            	dc.b	$F7
 00000000                            	dc.b	index,loops
 00000000                            	dc.w	loc-*-1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F8xxxx - Call pattern at xxxx, saving return point
 00000000                            smpsCall macro loc
 00000000                            	dc.b	$F8
 00000000                            	dc.w	loc-*-1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Alter Volume
 00000000                            smpsFMAlterVol macro val1,val2
@@ -1054,13 +1054,13 @@
 00000000                            		dc.b	$E5,val1,val2
 00000000                            	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; S3/S&K/S3D-only coordination flags
 00000000                            ; Silences FM channel then stops as per smpsStop
 00000000                            smpsStopFM macro
 00000000                            	dc.b	$E3
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Spindash Rev
 00000000                            smpsSpindashRev macro
 00000000                            	dc.b	$E9
@@ -1075,48 +1075,48 @@
 00000000                            	dc.b	index
 00000000                            	dc.w	loc-songStart
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set note values to xx-$40
 00000000                            smpsSetNote macro val
 00000000                            	dc.b	$ED,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsFMICommand macro reg,val
 00000000                            	dc.b	$EE,reg,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set Modulation
 00000000                            smpsModChange2 macro fmmod,psgmod
 00000000                            	dc.b	$F1,fmmod,psgmod
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set Modulation
 00000000                            smpsModChange macro val
 00000000                            	dc.b	$F4,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; FCxxxx - Jump to xxxx
 00000000                            smpsContinuousLoop macro loc
 00000000                            	dc.b	$FC
 00000000                            	dc.w	loc-songStart
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsAlternateSMPS macro flag
 00000000                            	dc.b	$FD,flag
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsFM3SpecialMode macro ind1,ind2,ind3,ind4
 00000000                            	dc.b	$FE,ind1,ind2,ind3,ind4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsPlaySound macro index
 00000000                            	dc.b	$FF,$01,index
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsHaltMusic macro flag
 00000000                            	dc.b	$FF,$02,flag
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsCopyData macro data,len
 00000000                            	fail "Coord. Flag to copy data should not be used. Complain to Flamewing if any music uses it."
 00000000                            	dc.b	$FF,$03
@@ -1124,35 +1124,35 @@
 00000000                            	z80_ptr	data
 00000000                            	dc.b	len
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsSSGEG macro op1,op2,op3,op4
 00000000                            	dc.b	$FF,$05,op1,op2,op3,op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsFMFlutter macro tone,mask
 00000000                            	dc.b	$FF,$06,tone,mask
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsResetSpindashRev macro val
 00000000                            	dc.b	$FF,$07
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Macros for FM instruments
 00000000                            ; Voices - Feedback
 00000000                            smpsVcFeedback macro val
 00000000                            vcFeedback set \val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Algorithm
 00000000                            smpsVcAlgorithm macro val
 00000000                            vcAlgorithm set \val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsVcUnusedBits macro val
 00000000                            vcUnusedBits set \val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Detune
 00000000                            smpsVcDetune macro op1,op2,op3,op4
 00000000                            vcDT1 set \op1
@@ -1160,7 +1160,7 @@
 00000000                            vcDT3 set \op3
 00000000                            vcDT4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Coarse-Frequency
 00000000                            smpsVcCoarseFreq macro op1,op2,op3,op4
 00000000                            vcCF1 set \op1
@@ -1168,7 +1168,7 @@
 00000000                            vcCF3 set \op3
 00000000                            vcCF4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Rate Scale
 00000000                            smpsVcRateScale macro op1,op2,op3,op4
 00000000                            vcRS1 set \op1
@@ -1176,7 +1176,7 @@
 00000000                            vcRS3 set \op3
 00000000                            vcRS4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Attack Rate
 00000000                            smpsVcAttackRate macro op1,op2,op3,op4
 00000000                            vcAR1 set \op1
@@ -1184,7 +1184,7 @@
 00000000                            vcAR3 set \op3
 00000000                            vcAR4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Amplitude Modulation
 00000000                            smpsVcAmpMod macro op1,op2,op3,op4
 00000000                            vcAM1 set \op1
@@ -1192,7 +1192,7 @@
 00000000                            vcAM3 set \op3
 00000000                            vcAM4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - First Decay Rate
 00000000                            smpsVcDecayRate1 macro op1,op2,op3,op4
 00000000                            vcD1R1 set \op1
@@ -1200,7 +1200,7 @@
 00000000                            vcD1R3 set \op3
 00000000                            vcD1R4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Second Decay Rate
 00000000                            smpsVcDecayRate2 macro op1,op2,op3,op4
 00000000                            vcD2R1 set \op1
@@ -1208,7 +1208,7 @@
 00000000                            vcD2R3 set \op3
 00000000                            vcD2R4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Decay Level
 00000000                            smpsVcDecayLevel macro op1,op2,op3,op4
 00000000                            vcDL1 set \op1
@@ -1216,7 +1216,7 @@
 00000000                            vcDL3 set \op3
 00000000                            vcDL4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Release Rate
 00000000                            smpsVcReleaseRate macro op1,op2,op3,op4
 00000000                            vcRR1 set \op1
@@ -1224,7 +1224,7 @@
 00000000                            vcRR3 set \op3
 00000000                            vcRR4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Total Level
 00000000                            smpsVcTotalLevel macro op1,op2,op3,op4
 00000000                            vcTL1 set \op1
@@ -1251,8 +1251,8 @@
 00000000                            	dc.b	(vcDL4<<4)+vcRR4,(vcDL3<<4)+vcRR3,(vcDL2<<4)+vcRR2,(vcDL1<<4)+vcRR1
 00000000                            	dc.b	vcTL4|vcTLMask4,vcTL3|vcTLMask3,vcTL2|vcTLMask2,vcTL1|vcTLMask1
 00000000                            	endm
-00000000                            
-00000000                            
+00000000                            
+00000000                            
 00000000                            
 00000000                            StartOfRom:
 00000000 00FF FE00 0000 0000 0000+  Vectors:	dc.l $FFFE00, EntryPoint, BusError, AddressError
@@ -4703,33 +4703,33 @@
 00002E1A                            ; This file stores level order in level select menu
 00002E1A                            ; The format of each item is: ZZAA, where ZZ is zone and AA is act number.
 00002E1A                            ; ===========================================================================
-00002E1A                            
+00002E1A                            
 00002E1A 0000                       		dc.w	$0000	; GHZ 1
 00002E1C 0001                       		dc.w	$0001	; GHZ 2
 00002E1E 0002                       		dc.w	$0002	; GHZ 3
-00002E20                            
+00002E20                            
 00002E20 0100                       		dc.w	$0100	; LZ 1
 00002E22 0101                       		dc.w	$0101	; LZ 2
 00002E24 0102                       		dc.w	$0102	; LZ 3
-00002E26                            
+00002E26                            
 00002E26 0200                       		dc.w	$0200	; MZ 1
 00002E28 0201                       		dc.w	$0201	; MZ 2
 00002E2A 0202                       		dc.w	$0202	; MZ 3
-00002E2C                            
+00002E2C                            
 00002E2C 0300                       		dc.w	$0300	; SLZ 1
 00002E2E 0301                       		dc.w	$0301	; SLZ 2
 00002E30 0302                       		dc.w	$0302	; SLZ 3
-00002E32                            
+00002E32                            
 00002E32 0400                       		dc.w	$0400	; SYZ 1
 00002E34 0401                       		dc.w	$0401	; SYZ 2
 00002E36 0402                       		dc.w	$0402	; SYZ 3
-00002E38                            
+00002E38                            
 00002E38 0500                       		dc.w	$0500	; SBZ 1
 00002E3A 0501                       		dc.w	$0501	; SBZ 2
 00002E3C 0103                       		dc.w	$0103	; SBZ 3 (actually LZ 4)
-00002E3E                            
+00002E3E                            
 00002E3E 0502                       		dc.w	$0502	; Final Zone (actually SBZ 3)
-00002E40                            
+00002E40                            
 00002E40 0700                       		dc.w	$0700	; Special Stage
 00002E42 8000                       		dc.w	$8000	; Sound select
 00002E44                                           
@@ -5388,10 +5388,10 @@
 0000333A                            ; ---------------------------------------------------------------------------
 0000333A                            ; Subroutine to	code test in the Sound Test
 0000333A                            ; ---------------------------------------------------------------------------
-0000333A                            
+0000333A                            
 0000333A                            ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-0000333A                            
-0000333A                            
+0000333A                            
+0000333A                            
 0000333A                            Menu_Code_Test:
 0000333A 3038 FF0C                  		move.w	($FFFFFF0C).w,d0	; Get the number of correct sound IDs entered so far
 0000333E D0C0                       		adda.w	d0,a0				; Skip to the next entry
@@ -5403,7 +5403,7 @@
 00003350 6600                       		bne.s	Menu_Code_Test_2	; If not, branch
 00003352 4A42                       		tst.w	d2					; Test this to determine which cheat to enable
 00003354 6600                       		bne.s	Menu_Set_DebugMode	; If not 0, branch
-00003356                            
+00003356                            
 00003356 12BC 0001                  		move.b	#$01,(a1)			; Enable the cheat (Level Select)		
 0000335A 6000                       		bra.s	Menu_Test_1_Sound
 0000335C                            ; ===========================================================================
@@ -5411,14 +5411,14 @@
 0000335C                            	;	move.w	#$0101,(a1)			; Enable the cheat (Debug Mode)	
 0000335C 11FC 0001 FFE1             		move.b	#$01,(Slow_Motion_Flag).w	; activate slow motion & frame advance cheat flag
 00003362 11FC 0001 FFE2             		move.b	#$01,(Debug_Mode_Flag).w	; activate debug mode cheat flag
-00003368                            
+00003368                            
 00003368                            Menu_Test_1_Sound:
 00003368 103C 00B5                  		move.b	#Ring_Snd,d0
 0000336C 6100 DD40                  		bsr.w	PlaySound		; play ring sound
-00003370                            
+00003370                            
 00003370                            Menu_Reset_Code_Counter:
 00003370 31FC 0000 FF0C             		move.w	#0,($FFFFFF0C).w	; Clear the number of correct entries
-00003376                            
+00003376                            
 00003376                            ; ===========================================================================
 00003376                            Menu_Code_Test_2:		; Do the same procedure with the other cheat
 00003376 3038 FF0E                  		move.w	($FFFFFF0E).w,d0	; Get the number of correct sound IDs entered so far
@@ -5431,7 +5431,7 @@
 0000338C 6600                       		bne.s	Menu_Code_Not_0xFF 
 0000338E 4A42                       		tst.w	d2					; Test this to determine which cheat to enable
 00003390 6600                       		bne.s	Menu_Set_All_Emeralds	; If not 0, branch
-00003392                            
+00003392                            
 00003392 11FC 000F FE18             		move.b	#$F,(Continue_count).w		; Give 15 continues
 00003398                            		; The next line causes the bug where the OOZ music plays until reset.
 00003398                            		; Remove "&$7F" to fix the bug.
@@ -5443,10 +5443,10 @@
 000033A2 11FC 0006 FE57             		move.b	#$06,($FFFFFE57).w	; set number of chaos emeralds to 6
 000033A8 103C 00F7                  		move.b	#Emerald_Snd,d0
 000033AC 6100 DD00                  		bsr.w	PlaySound			; play emerald music
-000033B0                            
+000033B0                            
 000033B0                            Menu_Reset_Code_Counter_2:
 000033B0 31FC 0000 FF0E             		move.w	#0,($FFFFFF0E).w	; Clear the number of correct entries
-000033B6                            
+000033B6                            
 000033B6                            Menu_Code_Not_0xFF:
 000033B6 4E75                       		rts
 000033B8                            ; End of function Menu_Code_Test
@@ -5467,14 +5467,14 @@
 000033CE 0401 0206 00               		dc.b	4, 1, 2, 6, 0
 000033D4 00                         		even
 000033D4                            ; ===========================================================================
-000033D4                            
+000033D4                            
 000033D4                            ; ---------------------------------------------------------------------------
 000033D4                            ; Subroutine to	Dynamic Menu
 000033D4                            ; ---------------------------------------------------------------------------
-000033D4                            
+000033D4                            
 000033D4                            ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-000033D4                            
-000033D4                            
+000033D4                            
+000033D4                            
 000033D4                            Dynamic_Menu:
 000033D4 5338 F7B9                  		subq.b	#$01,($FFFFF7B9).w			; Decrementa em 1 o Tempo
 000033D8 6A00                       		bpl.s	Exit_Dinamic_Menu			; Se for maior ou igual a 0 sai da função
@@ -5490,7 +5490,7 @@
 00003400 43F9 0000 0000             		lea		(Art_Sonic_Miles),a1
 00003406 43F1 0000                  		lea		$00(a1,d0),a1
 0000340A 303C 0009                  		move.w	#$0009,d0		; Tiles-1 a serem carregados por vez 
-0000340E                            
+0000340E                            
 0000340E                            Menu_Loop_Load_Tiles:
 0000340E 2C99                       		move.l	(a1)+,(a6)
 00003410 2C99                       		move.l	(a1)+,(a6)
@@ -5501,12 +5501,12 @@
 0000341A 2C99                       		move.l	(a1)+,(a6)
 0000341C 2C99                       		move.l	(a1)+,(a6)
 0000341E 51C8 FFEE                  		dbra	d0,Menu_Loop_Load_Tiles
-00003422                            
+00003422                            
 00003422                            Exit_Dinamic_Menu:
 00003422 4E75                       		rts
 00003424                            ; End of function Dynamic_Menu
-00003424                            
-00003424                            
+00003424                            
+00003424                            
 00003424                            ;-------------------------------------------------------------------------------
 00003424                            Sonic_Miles_Frame_Select:
 00003424 0000 0000 0000 0000 0000+  		dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -7858,7 +7858,7 @@
 0000530E                            ; --------------------------------------------------------------------------------
 0000530E                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 0000530E                            ; --------------------------------------------------------------------------------
-0000530E                            
+0000530E                            
 0000530E                            SME_uW2cA:	
 0000530E 0000 0000                  		dc.w SME_uW2cA_10-SME_uW2cA, SME_uW2cA_48-SME_uW2cA	
 00005312 0000 0000                  		dc.w SME_uW2cA_53-SME_uW2cA, SME_uW2cA_63-SME_uW2cA	
@@ -7903,7 +7903,7 @@
 0000539E                            ; --------------------------------------------------------------------------------
 0000539E                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 0000539E                            ; --------------------------------------------------------------------------------
-0000539E                            
+0000539E                            
 0000539E                            SME_ZbMlH:	
 0000539E 0000 0000                  		dc.w SME_ZbMlH_10-SME_ZbMlH, SME_ZbMlH_48-SME_ZbMlH	
 000053A2 0000 0000                  		dc.w SME_ZbMlH_53-SME_ZbMlH, SME_ZbMlH_63-SME_ZbMlH	
@@ -8643,7 +8643,7 @@
 00005C4A                            ; --------------------------------------------------------------------------------
 00005C4A                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 00005C4A                            ; --------------------------------------------------------------------------------
-00005C4A                            
+00005C4A                            
 00005C4A                            SME_cbV5U:	
 00005C4A 0000 0000                  		dc.w SME_cbV5U_4-SME_cbV5U, SME_cbV5U_23-SME_cbV5U	
 00005C4E 06                         SME_cbV5U_4:	dc.b 6	
@@ -16232,7 +16232,7 @@
 0000A7CC                            ; ================================================================================
 0000A7CC                            ; Sprite Mappings - generated by Flex 2 Fri Apr 02 2021 21:10:17 GMT+0200 (Midden-Europese zomertijd)
 0000A7CC                            ; ================================================================================
-0000A7CC                            
+0000A7CC                            
 0000A7CC                            DATAICS9EDI0D3G:
 0000A7CC 0000 0000                  	dc.w DATAICS9EDI0D3G_0-DATAICS9EDI0D3G, DATAICS9EDI0D3G_1-DATAICS9EDI0D3G
 0000A7D0 0000 0000                  	dc.w DATAICS9EDI0D3G_2-DATAICS9EDI0D3G, DATAICS9EDI0D3G_3-DATAICS9EDI0D3G
@@ -17553,7 +17553,7 @@
 0000B58E                            ; ================================================================================
 0000B58E                            ; Sprite Mappings - generated by Flex 2 Mon Jul 26 2021 16:25:44 GMT+0100 (GMT Summer Time)
 0000B58E                            ; ================================================================================
-0000B58E                            
+0000B58E                            
 0000B58E                            DATAM9LISANMQV:
 0000B58E 0000 0000                  	dc.w $0, DATAM9LISANMQV_1-DATAM9LISANMQV
 0000B592 0000 0000                  	dc.w DATAM9LISANMQV_2-DATAM9LISANMQV, DATAM9LISANMQV_3-DATAM9LISANMQV
@@ -17610,7 +17610,7 @@
 0000B65C                            ; ================================================================================
 0000B65C                            ; Sprite Mappings - generated by Flex 2 Sat Apr 17 2021 16:04:24 GMT+0100 (GMT Summer Time)
 0000B65C                            ; ================================================================================
-0000B65C                            
+0000B65C                            
 0000B65C                            DATAQWW2FZSPX4:
 0000B65C 0000 0000                  	dc.w DATAQWW2FZSPX4_0-DATAQWW2FZSPX4, DATAQWW2FZSPX4_1-DATAQWW2FZSPX4
 0000B660 0000 0000                  	dc.w DATAQWW2FZSPX4_2-DATAQWW2FZSPX4, DATAQWW2FZSPX4_3-DATAQWW2FZSPX4
@@ -23748,7 +23748,7 @@
 0000F722                            ; ================================================================================
 0000F722                            ; Sprite Mappings - generated by Flex 2 Fri Dec 04 2020 21:25:11 GMT+0000 (GMT Standard Time)
 0000F722                            ; ================================================================================
-0000F722                            
+0000F722                            
 0000F722                            DATA2BQHF0MEJHQ:
 0000F722 0000                       	dc.w DATA2BQHF0MEJHQ_0-DATA2BQHF0MEJHQ
 0000F724 08                         DATA2BQHF0MEJHQ_0: dc.b $8
@@ -24149,7 +24149,7 @@
 0000FB58                            ; ================================================================================
 0000FB58                            ; Sprite Mappings - generated by Flex 2 Fri Dec 18 2020 23:50:12 GMT+0000 (GMT Standard Time)
 0000FB58                            ; ================================================================================
-0000FB58                            
+0000FB58                            
 0000FB58                            DATARX01490IQWL:
 0000FB58 0000 0000                  	dc.w DATARX01490IQWL_0-DATARX01490IQWL, DATARX01490IQWL_1-DATARX01490IQWL
 0000FB5C 0000 0000                  	dc.w DATARX01490IQWL_2-DATARX01490IQWL, DATARX01490IQWL_3-DATARX01490IQWL
@@ -31543,7 +31543,7 @@
 000144D4                            ; ---------------------------------------------------------------------------
 000144D4                            ; If you use this makes sure to search for ;Peelout in Sonic1.asm
 000144D4                            ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-000144D4                            
+000144D4                            
 000144D4                            ;SCDPeelout:
 000144D4 0828 0001 0039             		btst	#1,$39(a0)
 000144DA 6600                       		bne.s	SCDPeelout_Launch
@@ -31606,13 +31606,13 @@
 00014588 6700                       		beq.s	@noshoes
 0001458A E242                       		asr.w	#1,d2
 0001458C 9242                       		sub.w	d2,d1
-0001458E                            
+0001458E                            
 0001458E                            @noshoes:
 0001458E 0668 0064 0014             		addi.w	#$64,$14(a0)		; increment speed
 00014594 B268 0014                  		cmp.w	$14(a0),d1
 00014598 6E00                       		bgt.s	@inctimer
 0001459A 3141 0014                  		move.w	d1,$14(a0)
-0001459E                            
+0001459E                            
 0001459E                            @inctimer:
 0001459E 5228 003A                  		addq.b	#1,$3A(a0)		; increment timer
 000145A2 0C28 001E 003A             		cmpi.b	#$1E,$3A(a0)
@@ -31625,7 +31625,7 @@
 000145BA 4EB9 0000 10D6             		jsr		(PlaySound_Special).l
 000145C0                            		; sfx 	sfx_PeeloutStop
 000145C0 4268 0014                  		clr.w	$14(a0)
-000145C4                            
+000145C4                            
 000145C4                            SCDPeelout_ResetScr:
 000145C4 588F                       		addq.l	#4,sp			; increase stack ptr ; was 4
 000145C6 0C78 0060 F73E             		cmpi.w	#$60,($FFFFF73E).w
@@ -42973,7 +42973,7 @@
 0001B7D8                            ; ================================================================================
 0001B7D8                            ; Sprite Mappings - generated by Flex 2 Sat Oct 10 2020 19:57:54 GMT+0100 (GMT Summer Time)
 0001B7D8                            ; ================================================================================
-0001B7D8                            
+0001B7D8                            
 0001B7D8                            DATA3EQY7I5NPW3:
 0001B7D8 0000 0000                  	dc.w DATA3EQY7I5NPW3_0-DATA3EQY7I5NPW3, DATA3EQY7I5NPW3_1-DATA3EQY7I5NPW3
 0001B7DC 0000 0000                  	dc.w DATA3EQY7I5NPW3_2-DATA3EQY7I5NPW3, DATA3EQY7I5NPW3_3-DATA3EQY7I5NPW3
@@ -47091,7 +47091,7 @@
 0001E320                            ; ================================================================================
 0001E320                            ; Sprite Mappings - generated by Flex 2 Thu Jan 28 2021 21:46:07 GMT+0100 (Midden-Europese standaardtijd)
 0001E320                            ; ================================================================================
-0001E320                            
+0001E320                            
 0001E320                            DATA61WSAW7JMY7:
 0001E320 0000 0000                  	dc.w DATA61WSAW7JMY7_0-DATA61WSAW7JMY7, DATA61WSAW7JMY7_1-DATA61WSAW7JMY7
 0001E324 0000 0000                  	dc.w DATA61WSAW7JMY7_2-DATA61WSAW7JMY7, DATA61WSAW7JMY7_3-DATA61WSAW7JMY7
@@ -53510,544 +53510,544 @@
 00026772                            ; ---------------------------------------------------------------------------
 00026772                            Map_Sonic:
 00026772                            	include "_maps\Sonic.asm"
-00026772                            Map_65f1:
-00026772 0000                       Map_65f1_0: 	dc.w Map_65f1_E0-Map_65f1
-00026774 0000                       Map_65f1_2: 	dc.w Map_65f1_E1-Map_65f1
-00026776 0000                       Map_65f1_4: 	dc.w Map_65f1_F6-Map_65f1
-00026778 0000                       Map_65f1_6: 	dc.w Map_65f1_10B-Map_65f1
-0002677A 0000                       Map_65f1_8: 	dc.w Map_65f1_120-Map_65f1
-0002677C 0000                       Map_65f1_A: 	dc.w Map_65f1_135-Map_65f1
-0002677E 0000                       Map_65f1_C: 	dc.w Map_65f1_145-Map_65f1
-00026780 0000                       Map_65f1_E: 	dc.w Map_65f1_15A-Map_65f1
-00026782 0000                       Map_65f1_10: 	dc.w Map_65f1_165-Map_65f1
-00026784 0000                       Map_65f1_12: 	dc.w Map_65f1_170-Map_65f1
-00026786 0000                       Map_65f1_14: 	dc.w Map_65f1_185-Map_65f1
-00026788 0000                       Map_65f1_16: 	dc.w Map_65f1_190-Map_65f1
-0002678A 0000                       Map_65f1_18: 	dc.w Map_65f1_1A0-Map_65f1
-0002678C 0000                       Map_65f1_1A: 	dc.w Map_65f1_1BA-Map_65f1
-0002678E 0000                       Map_65f1_1C: 	dc.w Map_65f1_1D9-Map_65f1
-00026790 0000                       Map_65f1_1E: 	dc.w Map_65f1_1EE-Map_65f1
-00026792 0000                       Map_65f1_20: 	dc.w Map_65f1_208-Map_65f1
-00026794 0000                       Map_65f1_22: 	dc.w Map_65f1_21D-Map_65f1
-00026796 0000                       Map_65f1_24: 	dc.w Map_65f1_237-Map_65f1
-00026798 0000                       Map_65f1_26: 	dc.w Map_65f1_24C-Map_65f1
-0002679A 0000                       Map_65f1_28: 	dc.w Map_65f1_257-Map_65f1
-0002679C 0000                       Map_65f1_2A: 	dc.w Map_65f1_262-Map_65f1
-0002679E 0000                       Map_65f1_2C: 	dc.w Map_65f1_277-Map_65f1
-000267A0 0000                       Map_65f1_2E: 	dc.w Map_65f1_282-Map_65f1
-000267A2 0000                       Map_65f1_30: 	dc.w Map_65f1_292-Map_65f1
-000267A4 0000                       Map_65f1_32: 	dc.w Map_65f1_2B1-Map_65f1
-000267A6 0000                       Map_65f1_34: 	dc.w Map_65f1_2D0-Map_65f1
-000267A8 0000                       Map_65f1_36: 	dc.w Map_65f1_2E5-Map_65f1
-000267AA 0000                       Map_65f1_38: 	dc.w Map_65f1_2FF-Map_65f1
-000267AC 0000                       Map_65f1_3A: 	dc.w Map_65f1_314-Map_65f1
-000267AE 0000                       Map_65f1_3C: 	dc.w Map_65f1_32E-Map_65f1
-000267B0 0000                       Map_65f1_3E: 	dc.w Map_65f1_339-Map_65f1
-000267B2 0000                       Map_65f1_40: 	dc.w Map_65f1_344-Map_65f1
-000267B4 0000                       Map_65f1_42: 	dc.w Map_65f1_34F-Map_65f1
-000267B6 0000                       Map_65f1_44: 	dc.w Map_65f1_35A-Map_65f1
-000267B8 0000                       Map_65f1_46: 	dc.w Map_65f1_36F-Map_65f1
-000267BA 0000                       Map_65f1_48: 	dc.w Map_65f1_37F-Map_65f1
-000267BC 0000                       Map_65f1_4A: 	dc.w Map_65f1_394-Map_65f1
-000267BE 0000                       Map_65f1_4C: 	dc.w Map_65f1_3A4-Map_65f1
-000267C0 0000                       Map_65f1_4E: 	dc.w Map_65f1_3AF-Map_65f1
-000267C2 0000                       Map_65f1_50: 	dc.w Map_65f1_3BA-Map_65f1
-000267C4 0000                       Map_65f1_52: 	dc.w Map_65f1_3C5-Map_65f1
-000267C6 0000                       Map_65f1_54: 	dc.w Map_65f1_3D0-Map_65f1
-000267C8 0000                       Map_65f1_56: 	dc.w Map_65f1_3E5-Map_65f1
-000267CA 0000                       Map_65f1_58: 	dc.w Map_65f1_3F0-Map_65f1
-000267CC 0000                       Map_65f1_5A: 	dc.w Map_65f1_405-Map_65f1
-000267CE 0000                       Map_65f1_5C: 	dc.w Map_65f1_410-Map_65f1
-000267D0 0000                       Map_65f1_5E: 	dc.w Map_65f1_416-Map_65f1
-000267D2 0000                       Map_65f1_60: 	dc.w Map_65f1_41C-Map_65f1
-000267D4 0000                       Map_65f1_62: 	dc.w Map_65f1_422-Map_65f1
-000267D6 0000                       Map_65f1_64: 	dc.w Map_65f1_428-Map_65f1
-000267D8 0000                       Map_65f1_66: 	dc.w Map_65f1_42E-Map_65f1
-000267DA 0000                       Map_65f1_68: 	dc.w Map_65f1_439-Map_65f1
-000267DC 0000                       Map_65f1_6A: 	dc.w Map_65f1_43F-Map_65f1
-000267DE 0000                       Map_65f1_6C: 	dc.w Map_65f1_44A-Map_65f1
-000267E0 0000                       Map_65f1_6E: 	dc.w Map_65f1_450-Map_65f1
-000267E2 0000                       Map_65f1_70: 	dc.w Map_65f1_45B-Map_65f1
-000267E4 0000                       Map_65f1_72: 	dc.w Map_65f1_470-Map_65f1
-000267E6 0000                       Map_65f1_74: 	dc.w Map_65f1_47B-Map_65f1
-000267E8 0000                       Map_65f1_76: 	dc.w Map_65f1_48B-Map_65f1
-000267EA 0000                       Map_65f1_78: 	dc.w Map_65f1_49B-Map_65f1
-000267EC 0000                       Map_65f1_7A: 	dc.w Map_65f1_4AB-Map_65f1
-000267EE 0000                       Map_65f1_7C: 	dc.w Map_65f1_4B6-Map_65f1
-000267F0 0000                       Map_65f1_7E: 	dc.w Map_65f1_4C6-Map_65f1
-000267F2 0000                       Map_65f1_80: 	dc.w Map_65f1_4D6-Map_65f1
-000267F4 0000                       Map_65f1_82: 	dc.w Map_65f1_4E1-Map_65f1
-000267F6 0000                       Map_65f1_84: 	dc.w Map_65f1_4F6-Map_65f1
-000267F8 0000                       Map_65f1_86: 	dc.w Map_65f1_50B-Map_65f1
-000267FA 0000                       Map_65f1_88: 	dc.w Map_65f1_525-Map_65f1
-000267FC 0000                       Map_65f1_8A: 	dc.w Map_65f1_53F-Map_65f1
-000267FE 0000                       Map_65f1_8C: 	dc.w Map_65f1_54A-Map_65f1
-00026800 0000                       Map_65f1_8E: 	dc.w Map_65f1_55A-Map_65f1
-00026802 0000                       Map_65f1_90: 	dc.w Map_65f1_565-Map_65f1
-00026804 0000                       Map_65f1_92: 	dc.w Map_65f1_575-Map_65f1
-00026806 0000                       Map_65f1_94: 	dc.w Map_65f1_580-Map_65f1
-00026808 0000                       Map_65f1_96: 	dc.w Map_65f1_590-Map_65f1
-0002680A 0000                       Map_65f1_98: 	dc.w Map_65f1_5A0-Map_65f1
-0002680C 0000                       Map_65f1_9A: 	dc.w Map_65f1_5BA-Map_65f1
-0002680E 0000                       Map_65f1_9C: 	dc.w Map_65f1_5D4-Map_65f1
-00026810 0000                       Map_65f1_9E: 	dc.w Map_65f1_5DF-Map_65f1
-00026812 0000                       Map_65f1_A0: 	dc.w Map_65f1_5EF-Map_65f1
-00026814 0000                       Map_65f1_A2: 	dc.w Map_65f1_5F5-Map_65f1
-00026816 0000                       Map_65f1_A4: 	dc.w Map_65f1_5FB-Map_65f1
-00026818 0000                       Map_65f1_A6: 	dc.w Map_65f1_601-Map_65f1
-0002681A 0000                       Map_65f1_A8: 	dc.w Map_65f1_611-Map_65f1
-0002681C 0000                       Map_65f1_AA: 	dc.w Map_65f1_621-Map_65f1
-0002681E 0000                       Map_65f1_AC: 	dc.w Map_65f1_631-Map_65f1
-00026820 0000                       Map_65f1_AE: 	dc.w Map_65f1_641-Map_65f1
-00026822 0000                       Map_65f1_B0: 	dc.w Map_65f1_651-Map_65f1
-00026824 0000                       Map_65f1_B2: 	dc.w Map_65f1_657-Map_65f1
-00026826 0000                       Map_65f1_B4: 	dc.w Map_65f1_65D-Map_65f1
-00026828 0000                       Map_65f1_B6: 	dc.w Map_65f1_663-Map_65f1
-0002682A 0000                       Map_65f1_B8: 	dc.w Map_65f1_669-Map_65f1
-0002682C 0000                       Map_65f1_BA: 	dc.w Map_65f1_66F-Map_65f1
-0002682E 0000                       Map_65f1_BC: 	dc.w Map_65f1_675-Map_65f1
-00026830 0000                       Map_65f1_BE: 	dc.w Map_65f1_685-Map_65f1
-00026832 0000                       Map_65f1_C0: 	dc.w Map_65f1_695-Map_65f1
-00026834 0000                       Map_65f1_C2: 	dc.w Map_65f1_6A5-Map_65f1
-00026836 0000                       Map_65f1_C4: 	dc.w Map_65f1_6B5-Map_65f1
-00026838 0000                       Map_65f1_C6: 	dc.w Map_65f1_6C0-Map_65f1
-0002683A 0000                       Map_65f1_C8: 	dc.w Map_65f1_6D0-Map_65f1
-0002683C 0000                       Map_65f1_CA: 	dc.w Map_65f1_6E0-Map_65f1
-0002683E 0000                       Map_65f1_CC: 	dc.w Map_65f1_6EB-Map_65f1
-00026840 0000                       Map_65f1_CE: 	dc.w Map_65f1_6F6-Map_65f1
-00026842 0000                       Map_65f1_D0: 	dc.w Map_65f1_701-Map_65f1
-00026844 0000                       Map_65f1_D2: 	dc.w Map_65f1_711-Map_65f1
-00026846 0000                       Map_65f1_D4: 	dc.w Map_65f1_721-Map_65f1
-00026848 0000                       Map_65f1_D6: 	dc.w Map_65f1_72C-Map_65f1
-0002684A 0000                       Map_65f1_D8: 	dc.w Map_65f1_73C-Map_65f1
-0002684C 0000                       Map_65f1_DA: 	dc.w Map_65f1_74C-Map_65f1
-0002684E 0000                       Map_65f1_DC: 	dc.w Map_65f1_75C-Map_65f1
-00026850 0000                       Map_65f1_DE: 	dc.w Map_65f1_76C-Map_65f1
-00026852 00                         Map_65f1_E0: 	dc.b $0
-00026853 04                         Map_65f1_E1: 	dc.b $4
+00026772                            Map_1048:
+00026772 0000                       Map_1048_0: 	dc.w Map_1048_E0-Map_1048
+00026774 0000                       Map_1048_2: 	dc.w Map_1048_E1-Map_1048
+00026776 0000                       Map_1048_4: 	dc.w Map_1048_F6-Map_1048
+00026778 0000                       Map_1048_6: 	dc.w Map_1048_10B-Map_1048
+0002677A 0000                       Map_1048_8: 	dc.w Map_1048_120-Map_1048
+0002677C 0000                       Map_1048_A: 	dc.w Map_1048_135-Map_1048
+0002677E 0000                       Map_1048_C: 	dc.w Map_1048_145-Map_1048
+00026780 0000                       Map_1048_E: 	dc.w Map_1048_15A-Map_1048
+00026782 0000                       Map_1048_10: 	dc.w Map_1048_165-Map_1048
+00026784 0000                       Map_1048_12: 	dc.w Map_1048_170-Map_1048
+00026786 0000                       Map_1048_14: 	dc.w Map_1048_185-Map_1048
+00026788 0000                       Map_1048_16: 	dc.w Map_1048_190-Map_1048
+0002678A 0000                       Map_1048_18: 	dc.w Map_1048_1A0-Map_1048
+0002678C 0000                       Map_1048_1A: 	dc.w Map_1048_1BA-Map_1048
+0002678E 0000                       Map_1048_1C: 	dc.w Map_1048_1D9-Map_1048
+00026790 0000                       Map_1048_1E: 	dc.w Map_1048_1EE-Map_1048
+00026792 0000                       Map_1048_20: 	dc.w Map_1048_208-Map_1048
+00026794 0000                       Map_1048_22: 	dc.w Map_1048_21D-Map_1048
+00026796 0000                       Map_1048_24: 	dc.w Map_1048_237-Map_1048
+00026798 0000                       Map_1048_26: 	dc.w Map_1048_24C-Map_1048
+0002679A 0000                       Map_1048_28: 	dc.w Map_1048_257-Map_1048
+0002679C 0000                       Map_1048_2A: 	dc.w Map_1048_262-Map_1048
+0002679E 0000                       Map_1048_2C: 	dc.w Map_1048_277-Map_1048
+000267A0 0000                       Map_1048_2E: 	dc.w Map_1048_282-Map_1048
+000267A2 0000                       Map_1048_30: 	dc.w Map_1048_292-Map_1048
+000267A4 0000                       Map_1048_32: 	dc.w Map_1048_2B1-Map_1048
+000267A6 0000                       Map_1048_34: 	dc.w Map_1048_2D0-Map_1048
+000267A8 0000                       Map_1048_36: 	dc.w Map_1048_2E5-Map_1048
+000267AA 0000                       Map_1048_38: 	dc.w Map_1048_2FF-Map_1048
+000267AC 0000                       Map_1048_3A: 	dc.w Map_1048_314-Map_1048
+000267AE 0000                       Map_1048_3C: 	dc.w Map_1048_32E-Map_1048
+000267B0 0000                       Map_1048_3E: 	dc.w Map_1048_339-Map_1048
+000267B2 0000                       Map_1048_40: 	dc.w Map_1048_344-Map_1048
+000267B4 0000                       Map_1048_42: 	dc.w Map_1048_34F-Map_1048
+000267B6 0000                       Map_1048_44: 	dc.w Map_1048_35A-Map_1048
+000267B8 0000                       Map_1048_46: 	dc.w Map_1048_36F-Map_1048
+000267BA 0000                       Map_1048_48: 	dc.w Map_1048_37F-Map_1048
+000267BC 0000                       Map_1048_4A: 	dc.w Map_1048_394-Map_1048
+000267BE 0000                       Map_1048_4C: 	dc.w Map_1048_3A4-Map_1048
+000267C0 0000                       Map_1048_4E: 	dc.w Map_1048_3AF-Map_1048
+000267C2 0000                       Map_1048_50: 	dc.w Map_1048_3BA-Map_1048
+000267C4 0000                       Map_1048_52: 	dc.w Map_1048_3C5-Map_1048
+000267C6 0000                       Map_1048_54: 	dc.w Map_1048_3D0-Map_1048
+000267C8 0000                       Map_1048_56: 	dc.w Map_1048_3E5-Map_1048
+000267CA 0000                       Map_1048_58: 	dc.w Map_1048_3F0-Map_1048
+000267CC 0000                       Map_1048_5A: 	dc.w Map_1048_405-Map_1048
+000267CE 0000                       Map_1048_5C: 	dc.w Map_1048_410-Map_1048
+000267D0 0000                       Map_1048_5E: 	dc.w Map_1048_416-Map_1048
+000267D2 0000                       Map_1048_60: 	dc.w Map_1048_41C-Map_1048
+000267D4 0000                       Map_1048_62: 	dc.w Map_1048_422-Map_1048
+000267D6 0000                       Map_1048_64: 	dc.w Map_1048_428-Map_1048
+000267D8 0000                       Map_1048_66: 	dc.w Map_1048_42E-Map_1048
+000267DA 0000                       Map_1048_68: 	dc.w Map_1048_439-Map_1048
+000267DC 0000                       Map_1048_6A: 	dc.w Map_1048_43F-Map_1048
+000267DE 0000                       Map_1048_6C: 	dc.w Map_1048_44A-Map_1048
+000267E0 0000                       Map_1048_6E: 	dc.w Map_1048_450-Map_1048
+000267E2 0000                       Map_1048_70: 	dc.w Map_1048_45B-Map_1048
+000267E4 0000                       Map_1048_72: 	dc.w Map_1048_470-Map_1048
+000267E6 0000                       Map_1048_74: 	dc.w Map_1048_47B-Map_1048
+000267E8 0000                       Map_1048_76: 	dc.w Map_1048_48B-Map_1048
+000267EA 0000                       Map_1048_78: 	dc.w Map_1048_49B-Map_1048
+000267EC 0000                       Map_1048_7A: 	dc.w Map_1048_4AB-Map_1048
+000267EE 0000                       Map_1048_7C: 	dc.w Map_1048_4B6-Map_1048
+000267F0 0000                       Map_1048_7E: 	dc.w Map_1048_4C6-Map_1048
+000267F2 0000                       Map_1048_80: 	dc.w Map_1048_4D6-Map_1048
+000267F4 0000                       Map_1048_82: 	dc.w Map_1048_4E1-Map_1048
+000267F6 0000                       Map_1048_84: 	dc.w Map_1048_4F6-Map_1048
+000267F8 0000                       Map_1048_86: 	dc.w Map_1048_50B-Map_1048
+000267FA 0000                       Map_1048_88: 	dc.w Map_1048_525-Map_1048
+000267FC 0000                       Map_1048_8A: 	dc.w Map_1048_53F-Map_1048
+000267FE 0000                       Map_1048_8C: 	dc.w Map_1048_54A-Map_1048
+00026800 0000                       Map_1048_8E: 	dc.w Map_1048_55A-Map_1048
+00026802 0000                       Map_1048_90: 	dc.w Map_1048_565-Map_1048
+00026804 0000                       Map_1048_92: 	dc.w Map_1048_575-Map_1048
+00026806 0000                       Map_1048_94: 	dc.w Map_1048_580-Map_1048
+00026808 0000                       Map_1048_96: 	dc.w Map_1048_590-Map_1048
+0002680A 0000                       Map_1048_98: 	dc.w Map_1048_5A0-Map_1048
+0002680C 0000                       Map_1048_9A: 	dc.w Map_1048_5BA-Map_1048
+0002680E 0000                       Map_1048_9C: 	dc.w Map_1048_5D4-Map_1048
+00026810 0000                       Map_1048_9E: 	dc.w Map_1048_5DF-Map_1048
+00026812 0000                       Map_1048_A0: 	dc.w Map_1048_5EF-Map_1048
+00026814 0000                       Map_1048_A2: 	dc.w Map_1048_5F5-Map_1048
+00026816 0000                       Map_1048_A4: 	dc.w Map_1048_5FB-Map_1048
+00026818 0000                       Map_1048_A6: 	dc.w Map_1048_601-Map_1048
+0002681A 0000                       Map_1048_A8: 	dc.w Map_1048_611-Map_1048
+0002681C 0000                       Map_1048_AA: 	dc.w Map_1048_621-Map_1048
+0002681E 0000                       Map_1048_AC: 	dc.w Map_1048_631-Map_1048
+00026820 0000                       Map_1048_AE: 	dc.w Map_1048_641-Map_1048
+00026822 0000                       Map_1048_B0: 	dc.w Map_1048_651-Map_1048
+00026824 0000                       Map_1048_B2: 	dc.w Map_1048_657-Map_1048
+00026826 0000                       Map_1048_B4: 	dc.w Map_1048_65D-Map_1048
+00026828 0000                       Map_1048_B6: 	dc.w Map_1048_663-Map_1048
+0002682A 0000                       Map_1048_B8: 	dc.w Map_1048_669-Map_1048
+0002682C 0000                       Map_1048_BA: 	dc.w Map_1048_66F-Map_1048
+0002682E 0000                       Map_1048_BC: 	dc.w Map_1048_675-Map_1048
+00026830 0000                       Map_1048_BE: 	dc.w Map_1048_685-Map_1048
+00026832 0000                       Map_1048_C0: 	dc.w Map_1048_695-Map_1048
+00026834 0000                       Map_1048_C2: 	dc.w Map_1048_6A5-Map_1048
+00026836 0000                       Map_1048_C4: 	dc.w Map_1048_6B5-Map_1048
+00026838 0000                       Map_1048_C6: 	dc.w Map_1048_6C0-Map_1048
+0002683A 0000                       Map_1048_C8: 	dc.w Map_1048_6D0-Map_1048
+0002683C 0000                       Map_1048_CA: 	dc.w Map_1048_6E0-Map_1048
+0002683E 0000                       Map_1048_CC: 	dc.w Map_1048_6EB-Map_1048
+00026840 0000                       Map_1048_CE: 	dc.w Map_1048_6F6-Map_1048
+00026842 0000                       Map_1048_D0: 	dc.w Map_1048_701-Map_1048
+00026844 0000                       Map_1048_D2: 	dc.w Map_1048_711-Map_1048
+00026846 0000                       Map_1048_D4: 	dc.w Map_1048_721-Map_1048
+00026848 0000                       Map_1048_D6: 	dc.w Map_1048_72C-Map_1048
+0002684A 0000                       Map_1048_D8: 	dc.w Map_1048_73C-Map_1048
+0002684C 0000                       Map_1048_DA: 	dc.w Map_1048_74C-Map_1048
+0002684E 0000                       Map_1048_DC: 	dc.w Map_1048_75C-Map_1048
+00026850 0000                       Map_1048_DE: 	dc.w Map_1048_76C-Map_1048
+00026852 00                         Map_1048_E0: 	dc.b $0
+00026853 04                         Map_1048_E1: 	dc.b $4
 00026854 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
 00026859 F40D 0003 F0               	dc.b $F4, $D, $0, $3, $F0
 0002685E 0408 000B F0               	dc.b $4, $8, $0, $B, $F0
 00026863 0C08 000E F8               	dc.b $C, $8, $0, $E, $F8
-00026868 04                         Map_65f1_F6: 	dc.b $4
+00026868 04                         Map_1048_F6: 	dc.b $4
 00026869 0B0D 0000 EB               	dc.b $B, $D, $0, $0, $EB
 0002686E EB0B 0008 F3               	dc.b $EB, $B, $0, $8, $F3
 00026873 0306 0014 09               	dc.b $3, $6, $0, $14, $9
 00026878 E802 001A 33               	dc.b $E8, $2, $0, $1A, $33
-0002687D 04                         Map_65f1_10B: 	dc.b $4
+0002687D 04                         Map_1048_10B: 	dc.b $4
 0002687E 0B0D 0000 EB               	dc.b $B, $D, $0, $0, $EB
 00026883 EB0B 0008 F3               	dc.b $EB, $B, $0, $8, $F3
 00026888 0306 0014 09               	dc.b $3, $6, $0, $14, $9
 0002688D E902 001A 33               	dc.b $E9, $2, $0, $1A, $33
-00026892 04                         Map_65f1_120: 	dc.b $4
+00026892 04                         Map_1048_120: 	dc.b $4
 00026893 EB0B 0000 F1               	dc.b $EB, $B, $0, $0, $F1
 00026898 0306 000C 09               	dc.b $3, $6, $0, $C, $9
 0002689D EB02 0012 11               	dc.b $EB, $2, $0, $12, $11
 000268A2 0B09 0015 F1               	dc.b $B, $9, $0, $15, $F1
-000268A7 03                         Map_65f1_135: 	dc.b $3
+000268A7 03                         Map_1048_135: 	dc.b $3
 000268A8 EC0A 0000 F0               	dc.b $EC, $A, $0, $0, $F0
 000268AD 0408 0009 F0               	dc.b $4, $8, $0, $9, $F0
 000268B2 0C08 000C F8               	dc.b $C, $8, $0, $C, $F8
-000268B7 04                         Map_65f1_145: 	dc.b $4
+000268B7 04                         Map_1048_145: 	dc.b $4
 000268B8 EB0D 0000 EC               	dc.b $EB, $D, $0, $0, $EC
 000268BD FB09 0008 EC               	dc.b $FB, $9, $0, $8, $EC
 000268C2 FB06 000E 04               	dc.b $FB, $6, $0, $E, $4
 000268C7 0B04 0014 EC               	dc.b $B, $4, $0, $14, $EC
-000268CC 02                         Map_65f1_15A: 	dc.b $2
+000268CC 02                         Map_1048_15A: 	dc.b $2
 000268CD EC0D 0000 ED               	dc.b $EC, $D, $0, $0, $ED
 000268D2 FC0E 0008 F5               	dc.b $FC, $E, $0, $8, $F5
-000268D7 02                         Map_65f1_165: 	dc.b $2
+000268D7 02                         Map_1048_165: 	dc.b $2
 000268D8 ED09 0000 F3               	dc.b $ED, $9, $0, $0, $F3
 000268DD FD0A 0006 F3               	dc.b $FD, $A, $0, $6, $F3
-000268E2 04                         Map_65f1_170: 	dc.b $4
+000268E2 04                         Map_1048_170: 	dc.b $4
 000268E3 EB09 0000 F4               	dc.b $EB, $9, $0, $0, $F4
 000268E8 FB09 0006 EC               	dc.b $FB, $9, $0, $6, $EC
 000268ED FB06 000C 04               	dc.b $FB, $6, $0, $C, $4
 000268F2 0B04 0012 EC               	dc.b $B, $4, $0, $12, $EC
-000268F7 02                         Map_65f1_185: 	dc.b $2
+000268F7 02                         Map_1048_185: 	dc.b $2
 000268F8 EC09 0000 F3               	dc.b $EC, $9, $0, $0, $F3
 000268FD FC0E 0006 EB               	dc.b $FC, $E, $0, $6, $EB
-00026902 03                         Map_65f1_190: 	dc.b $3
+00026902 03                         Map_1048_190: 	dc.b $3
 00026903 ED0D 0000 EC               	dc.b $ED, $D, $0, $0, $EC
 00026908 FD0C 0008 F4               	dc.b $FD, $C, $0, $8, $F4
 0002690D 0509 000C F4               	dc.b $5, $9, $0, $C, $F4
-00026912 05                         Map_65f1_1A0: 	dc.b $5
+00026912 05                         Map_1048_1A0: 	dc.b $5
 00026913 EB09 0000 EB               	dc.b $EB, $9, $0, $0, $EB
 00026918 EB06 0006 03               	dc.b $EB, $6, $0, $6, $3
 0002691D FB08 000C EB               	dc.b $FB, $8, $0, $C, $EB
 00026922 0309 000F F3               	dc.b $3, $9, $0, $F, $F3
 00026927 1300 0015 FB               	dc.b $13, $0, $0, $15, $FB
-0002692C 06                         Map_65f1_1BA: 	dc.b $6
+0002692C 06                         Map_1048_1BA: 	dc.b $6
 0002692D EC09 0000 EC               	dc.b $EC, $9, $0, $0, $EC
 00026932 EC01 0006 04               	dc.b $EC, $1, $0, $6, $4
 00026937 FC0C 0008 EC               	dc.b $FC, $C, $0, $8, $EC
 0002693C 0409 000C F4               	dc.b $4, $9, $0, $C, $F4
 00026941 FC05 0012 0C               	dc.b $FC, $5, $0, $12, $C
 00026946 F400 0016 14               	dc.b $F4, $0, $0, $16, $14
-0002694B 04                         Map_65f1_1D9: 	dc.b $4
+0002694B 04                         Map_1048_1D9: 	dc.b $4
 0002694C ED09 0000 ED               	dc.b $ED, $9, $0, $0, $ED
 00026951 ED01 0006 05               	dc.b $ED, $1, $0, $6, $5
 00026956 FD0D 0008 F5               	dc.b $FD, $D, $0, $8, $F5
 0002695B 0D08 0010 FD               	dc.b $D, $8, $0, $10, $FD
-00026960 05                         Map_65f1_1EE: 	dc.b $5
+00026960 05                         Map_1048_1EE: 	dc.b $5
 00026961 EB09 0000 EB               	dc.b $EB, $9, $0, $0, $EB
 00026966 EB05 0006 03               	dc.b $EB, $5, $0, $6, $3
 0002696B FB0D 000A F3               	dc.b $FB, $D, $0, $A, $F3
 00026970 0B08 0012 F3               	dc.b $B, $8, $0, $12, $F3
 00026975 1304 0015 FB               	dc.b $13, $4, $0, $15, $FB
-0002697A 04                         Map_65f1_208: 	dc.b $4
+0002697A 04                         Map_1048_208: 	dc.b $4
 0002697B EC09 0000 EC               	dc.b $EC, $9, $0, $0, $EC
 00026980 EC01 0006 04               	dc.b $EC, $1, $0, $6, $4
 00026985 FC0D 0008 F4               	dc.b $FC, $D, $0, $8, $F4
 0002698A 0C08 0010 FC               	dc.b $C, $8, $0, $10, $FC
-0002698F 05                         Map_65f1_21D: 	dc.b $5
+0002698F 05                         Map_1048_21D: 	dc.b $5
 00026990 ED09 0000 ED               	dc.b $ED, $9, $0, $0, $ED
 00026995 ED01 0006 05               	dc.b $ED, $1, $0, $6, $5
 0002699A FD00 0008 ED               	dc.b $FD, $0, $0, $8, $ED
 0002699F FD0D 0009 F5               	dc.b $FD, $D, $0, $9, $F5
 000269A4 0D08 0011 FD               	dc.b $D, $8, $0, $11, $FD
-000269A9 04                         Map_65f1_237: 	dc.b $4
+000269A9 04                         Map_1048_237: 	dc.b $4
 000269AA F407 0000 EB               	dc.b $F4, $7, $0, $0, $EB
 000269AF EC09 0008 FB               	dc.b $EC, $9, $0, $8, $FB
 000269B4 FC04 000E FB               	dc.b $FC, $4, $0, $E, $FB
 000269B9 0409 0010 FB               	dc.b $4, $9, $0, $10, $FB
-000269BE 02                         Map_65f1_24C: 	dc.b $2
+000269BE 02                         Map_1048_24C: 	dc.b $2
 000269BF F407 0000 EC               	dc.b $F4, $7, $0, $0, $EC
 000269C4 EC0B 0008 FC               	dc.b $EC, $B, $0, $8, $FC
-000269C9 02                         Map_65f1_257: 	dc.b $2
+000269C9 02                         Map_1048_257: 	dc.b $2
 000269CA F406 0000 ED               	dc.b $F4, $6, $0, $0, $ED
 000269CF F40A 0006 FD               	dc.b $F4, $A, $0, $6, $FD
-000269D4 04                         Map_65f1_262: 	dc.b $4
+000269D4 04                         Map_1048_262: 	dc.b $4
 000269D5 F406 0000 EB               	dc.b $F4, $6, $0, $0, $EB
 000269DA EC09 0006 FB               	dc.b $EC, $9, $0, $6, $FB
 000269DF FC04 000C FB               	dc.b $FC, $4, $0, $C, $FB
 000269E4 0409 000E FB               	dc.b $4, $9, $0, $E, $FB
-000269E9 02                         Map_65f1_277: 	dc.b $2
+000269E9 02                         Map_1048_277: 	dc.b $2
 000269EA F406 0000 EC               	dc.b $F4, $6, $0, $0, $EC
 000269EF F40B 0006 FC               	dc.b $F4, $B, $0, $6, $FC
-000269F4 03                         Map_65f1_282: 	dc.b $3
+000269F4 03                         Map_1048_282: 	dc.b $3
 000269F5 F407 0000 ED               	dc.b $F4, $7, $0, $0, $ED
 000269FA EC00 0008 FD               	dc.b $EC, $0, $0, $8, $FD
 000269FF F40A 0009 FD               	dc.b $F4, $A, $0, $9, $FD
-00026A04 06                         Map_65f1_292: 	dc.b $6
+00026A04 06                         Map_1048_292: 	dc.b $6
 00026A05 FD06 0000 EB               	dc.b $FD, $6, $0, $0, $EB
 00026A0A ED04 0006 F3               	dc.b $ED, $4, $0, $6, $F3
 00026A0F F504 0008 EB               	dc.b $F5, $4, $0, $8, $EB
 00026A14 F50A 000A FB               	dc.b $F5, $A, $0, $A, $FB
 00026A19 0D00 0013 FB               	dc.b $D, $0, $0, $13, $FB
 00026A1E FD00 0014 13               	dc.b $FD, $0, $0, $14, $13
-00026A23 06                         Map_65f1_2B1: 	dc.b $6
+00026A23 06                         Map_1048_2B1: 	dc.b $6
 00026A24 FC06 0000 EC               	dc.b $FC, $6, $0, $0, $EC
 00026A29 E408 0006 F4               	dc.b $E4, $8, $0, $6, $F4
 00026A2E EC04 0009 FC               	dc.b $EC, $4, $0, $9, $FC
 00026A33 F404 000B EC               	dc.b $F4, $4, $0, $B, $EC
 00026A38 F40A 000D FC               	dc.b $F4, $A, $0, $D, $FC
 00026A3D 0C00 0016 FC               	dc.b $C, $0, $0, $16, $FC
-00026A42 04                         Map_65f1_2D0: 	dc.b $4
+00026A42 04                         Map_1048_2D0: 	dc.b $4
 00026A43 FB06 0000 ED               	dc.b $FB, $6, $0, $0, $ED
 00026A48 F304 0006 ED               	dc.b $F3, $4, $0, $6, $ED
 00026A4D EB0A 0008 FD               	dc.b $EB, $A, $0, $8, $FD
 00026A52 0304 0011 FD               	dc.b $3, $4, $0, $11, $FD
-00026A57 05                         Map_65f1_2E5: 	dc.b $5
+00026A57 05                         Map_1048_2E5: 	dc.b $5
 00026A58 FD06 0000 EB               	dc.b $FD, $6, $0, $0, $EB
 00026A5D ED08 0006 F3               	dc.b $ED, $8, $0, $6, $F3
 00026A62 F504 0009 EB               	dc.b $F5, $4, $0, $9, $EB
 00026A67 F50D 000B FB               	dc.b $F5, $D, $0, $B, $FB
 00026A6C 0508 0013 FB               	dc.b $5, $8, $0, $13, $FB
-00026A71 04                         Map_65f1_2FF: 	dc.b $4
+00026A71 04                         Map_1048_2FF: 	dc.b $4
 00026A72 FC06 0000 EC               	dc.b $FC, $6, $0, $0, $EC
 00026A77 F404 0006 EC               	dc.b $F4, $4, $0, $6, $EC
 00026A7C EC0A 0008 FC               	dc.b $EC, $A, $0, $8, $FC
 00026A81 0404 0011 FC               	dc.b $4, $4, $0, $11, $FC
-00026A86 05                         Map_65f1_314: 	dc.b $5
+00026A86 05                         Map_1048_314: 	dc.b $5
 00026A87 FB06 0000 ED               	dc.b $FB, $6, $0, $0, $ED
 00026A8C EB0A 0006 FD               	dc.b $EB, $A, $0, $6, $FD
 00026A91 F304 000F ED               	dc.b $F3, $4, $0, $F, $ED
 00026A96 0304 0011 FD               	dc.b $3, $4, $0, $11, $FD
 00026A9B 0B00 0013 FD               	dc.b $B, $0, $0, $13, $FD
-00026AA0 02                         Map_65f1_32E: 	dc.b $2
+00026AA0 02                         Map_1048_32E: 	dc.b $2
 00026AA1 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
 00026AA6 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00026AAB 02                         Map_65f1_339: 	dc.b $2
+00026AAB 02                         Map_1048_339: 	dc.b $2
 00026AAC FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
 00026AB1 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00026AB6 02                         Map_65f1_344: 	dc.b $2
+00026AB6 02                         Map_1048_344: 	dc.b $2
 00026AB7 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
 00026ABC EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00026AC1 02                         Map_65f1_34F: 	dc.b $2
+00026AC1 02                         Map_1048_34F: 	dc.b $2
 00026AC2 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
 00026AC7 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00026ACC 04                         Map_65f1_35A: 	dc.b $4
+00026ACC 04                         Map_1048_35A: 	dc.b $4
 00026ACD EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
 00026AD2 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
 00026AD7 FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
 00026ADC FE00 0014 EE               	dc.b $FE, $0, $0, $14, $EE
-00026AE1 03                         Map_65f1_36F: 	dc.b $3
+00026AE1 03                         Map_1048_36F: 	dc.b $3
 00026AE2 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
 00026AE7 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
 00026AEC FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
-00026AF1 04                         Map_65f1_37F: 	dc.b $4
+00026AF1 04                         Map_1048_37F: 	dc.b $4
 00026AF2 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
 00026AF7 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
 00026AFC FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
 00026B01 FE00 0014 EE               	dc.b $FE, $0, $0, $14, $EE
-00026B06 03                         Map_65f1_394: 	dc.b $3
+00026B06 03                         Map_1048_394: 	dc.b $3
 00026B07 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
 00026B0C EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
 00026B11 FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
-00026B16 02                         Map_65f1_3A4: 	dc.b $2
+00026B16 02                         Map_1048_3A4: 	dc.b $2
 00026B17 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
 00026B1C F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00026B21 02                         Map_65f1_3AF: 	dc.b $2
+00026B21 02                         Map_1048_3AF: 	dc.b $2
 00026B22 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
 00026B27 F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00026B2C 02                         Map_65f1_3BA: 	dc.b $2
+00026B2C 02                         Map_1048_3BA: 	dc.b $2
 00026B2D F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
 00026B32 F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00026B37 02                         Map_65f1_3C5: 	dc.b $2
+00026B37 02                         Map_1048_3C5: 	dc.b $2
 00026B38 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
 00026B3D F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00026B42 04                         Map_65f1_3D0: 	dc.b $4
+00026B42 04                         Map_1048_3D0: 	dc.b $4
 00026B43 FA06 0000 EE               	dc.b $FA, $6, $0, $0, $EE
 00026B48 F204 0006 EE               	dc.b $F2, $4, $0, $6, $EE
 00026B4D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
 00026B52 0A00 0014 FE               	dc.b $A, $0, $0, $14, $FE
-00026B57 02                         Map_65f1_3E5: 	dc.b $2
+00026B57 02                         Map_1048_3E5: 	dc.b $2
 00026B58 F207 0000 EE               	dc.b $F2, $7, $0, $0, $EE
 00026B5D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
-00026B62 04                         Map_65f1_3F0: 	dc.b $4
+00026B62 04                         Map_1048_3F0: 	dc.b $4
 00026B63 FA06 0000 EE               	dc.b $FA, $6, $0, $0, $EE
 00026B68 F204 0006 EE               	dc.b $F2, $4, $0, $6, $EE
 00026B6D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
 00026B72 0A00 0014 FE               	dc.b $A, $0, $0, $14, $FE
-00026B77 02                         Map_65f1_405: 	dc.b $2
+00026B77 02                         Map_1048_405: 	dc.b $2
 00026B78 F207 0000 EE               	dc.b $F2, $7, $0, $0, $EE
 00026B7D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
-00026B82 01                         Map_65f1_410: 	dc.b $1
+00026B82 01                         Map_1048_410: 	dc.b $1
 00026B83 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026B88 01                         Map_65f1_416: 	dc.b $1
+00026B88 01                         Map_1048_416: 	dc.b $1
 00026B89 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026B8E 01                         Map_65f1_41C: 	dc.b $1
+00026B8E 01                         Map_1048_41C: 	dc.b $1
 00026B8F F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026B94 01                         Map_65f1_422: 	dc.b $1
+00026B94 01                         Map_1048_422: 	dc.b $1
 00026B95 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026B9A 01                         Map_65f1_428: 	dc.b $1
+00026B9A 01                         Map_1048_428: 	dc.b $1
 00026B9B F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026BA0 02                         Map_65f1_42E: 	dc.b $2
+00026BA0 02                         Map_1048_42E: 	dc.b $2
 00026BA1 F40E 0000 EC               	dc.b $F4, $E, $0, $0, $EC
 00026BA6 F402 000C 0C               	dc.b $F4, $2, $0, $C, $C
-00026BAB 01                         Map_65f1_439: 	dc.b $1
+00026BAB 01                         Map_1048_439: 	dc.b $1
 00026BAC F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026BB1 02                         Map_65f1_43F: 	dc.b $2
+00026BB1 02                         Map_1048_43F: 	dc.b $2
 00026BB2 EC0B 0000 F4               	dc.b $EC, $B, $0, $0, $F4
 00026BB7 0C08 000C F4               	dc.b $C, $8, $0, $C, $F4
-00026BBC 01                         Map_65f1_44A: 	dc.b $1
+00026BBC 01                         Map_1048_44A: 	dc.b $1
 00026BBD F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00026BC2 02                         Map_65f1_450: 	dc.b $2
+00026BC2 02                         Map_1048_450: 	dc.b $2
 00026BC3 ED09 0000 F0               	dc.b $ED, $9, $0, $0, $F0
 00026BC8 FD0E 0006 F0               	dc.b $FD, $E, $0, $6, $F0
-00026BCD 04                         Map_65f1_45B: 	dc.b $4
+00026BCD 04                         Map_1048_45B: 	dc.b $4
 00026BCE ED09 0000 F0               	dc.b $ED, $9, $0, $0, $F0
 00026BD3 FD0D 0006 F0               	dc.b $FD, $D, $0, $6, $F0
 00026BD8 0D04 000E 00               	dc.b $D, $4, $0, $E, $0
 00026BDD 0500 0010 E8               	dc.b $5, $0, $0, $10, $E8
-00026BE2 02                         Map_65f1_470: 	dc.b $2
+00026BE2 02                         Map_1048_470: 	dc.b $2
 00026BE3 F60B 0000 F9               	dc.b $F6, $B, $0, $0, $F9
 00026BE8 FE06 000C E9               	dc.b $FE, $6, $0, $C, $E9
-00026BED 03                         Map_65f1_47B: 	dc.b $3
+00026BED 03                         Map_1048_47B: 	dc.b $3
 00026BEE EC08 0800 E8               	dc.b $EC, $8, $8, $0, $E8
 00026BF3 F402 0803 00               	dc.b $F4, $2, $8, $3, $0
 00026BF8 F40F 0806 E0               	dc.b $F4, $F, $8, $6, $E0
-00026BFD 03                         Map_65f1_48B: 	dc.b $3
+00026BFD 03                         Map_1048_48B: 	dc.b $3
 00026BFE EC0E 0800 E8               	dc.b $EC, $E, $8, $0, $E8
 00026C03 040D 080C E0               	dc.b $4, $D, $8, $C, $E0
 00026C08 0C00 1814 00               	dc.b $C, $0, $18, $14, $0
-00026C0D 03                         Map_65f1_49B: 	dc.b $3
+00026C0D 03                         Map_1048_49B: 	dc.b $3
 00026C0E F40D 0000 FC               	dc.b $F4, $D, $0, $0, $FC
 00026C13 FC05 0008 EC               	dc.b $FC, $5, $0, $8, $EC
 00026C18 0408 000C FC               	dc.b $4, $8, $0, $C, $FC
-00026C1D 02                         Map_65f1_4AB: 	dc.b $2
+00026C1D 02                         Map_1048_4AB: 	dc.b $2
 00026C1E F40A 0000 E8               	dc.b $F4, $A, $0, $0, $E8
 00026C23 F40A 0800 00               	dc.b $F4, $A, $8, $0, $0
-00026C28 03                         Map_65f1_4B6: 	dc.b $3
+00026C28 03                         Map_1048_4B6: 	dc.b $3
 00026C29 F40D 0000 E4               	dc.b $F4, $D, $0, $0, $E4
 00026C2E FC00 0008 04               	dc.b $FC, $0, $0, $8, $4
 00026C33 040C 0009 EC               	dc.b $4, $C, $0, $9, $EC
-00026C38 03                         Map_65f1_4C6: 	dc.b $3
+00026C38 03                         Map_1048_4C6: 	dc.b $3
 00026C39 F40D 0000 FC               	dc.b $F4, $D, $0, $0, $FC
 00026C3E FC05 0008 EC               	dc.b $FC, $5, $0, $8, $EC
 00026C43 0408 000C FC               	dc.b $4, $8, $0, $C, $FC
-00026C48 02                         Map_65f1_4D6: 	dc.b $2
+00026C48 02                         Map_1048_4D6: 	dc.b $2
 00026C49 E80B 0000 F0               	dc.b $E8, $B, $0, $0, $F0
 00026C4E 020A 000C F5               	dc.b $2, $A, $0, $C, $F5
-00026C53 04                         Map_65f1_4E1: 	dc.b $4
+00026C53 04                         Map_1048_4E1: 	dc.b $4
 00026C54 F80E 0000 E8               	dc.b $F8, $E, $0, $0, $E8
 00026C59 0005 000C 08               	dc.b $0, $5, $0, $C, $8
 00026C5E F800 0010 08               	dc.b $F8, $0, $0, $10, $8
 00026C63 F000 0011 F8               	dc.b $F0, $0, $0, $11, $F8
-00026C68 04                         Map_65f1_4F6: 	dc.b $4
+00026C68 04                         Map_1048_4F6: 	dc.b $4
 00026C69 F80E 0000 E8               	dc.b $F8, $E, $0, $0, $E8
 00026C6E 0005 000C 08               	dc.b $0, $5, $0, $C, $8
 00026C73 F800 0010 08               	dc.b $F8, $0, $0, $10, $8
 00026C78 F000 0011 F8               	dc.b $F0, $0, $0, $11, $F8
-00026C7D 05                         Map_65f1_50B: 	dc.b $5
+00026C7D 05                         Map_1048_50B: 	dc.b $5
 00026C7E E80A 0000 F4               	dc.b $E8, $A, $0, $0, $F4
 00026C83 F001 0009 0C               	dc.b $F0, $1, $0, $9, $C
 00026C88 0009 000B F4               	dc.b $0, $9, $0, $B, $F4
 00026C8D 1004 0011 F4               	dc.b $10, $4, $0, $11, $F4
 00026C92 0000 0013 EC               	dc.b $0, $0, $0, $13, $EC
-00026C97 05                         Map_65f1_525: 	dc.b $5
+00026C97 05                         Map_1048_525: 	dc.b $5
 00026C98 E80A 0000 F4               	dc.b $E8, $A, $0, $0, $F4
 00026C9D E801 0009 0C               	dc.b $E8, $1, $0, $9, $C
 00026CA2 0009 000B F4               	dc.b $0, $9, $0, $B, $F4
 00026CA7 1004 0011 F4               	dc.b $10, $4, $0, $11, $F4
 00026CAC 0000 0013 EC               	dc.b $0, $0, $0, $13, $EC
-00026CB1 02                         Map_65f1_53F: 	dc.b $2
+00026CB1 02                         Map_1048_53F: 	dc.b $2
 00026CB2 ED0A 0000 F3               	dc.b $ED, $A, $0, $0, $F3
 00026CB7 050D 0009 EB               	dc.b $5, $D, $0, $9, $EB
-00026CBC 03                         Map_65f1_54A: 	dc.b $3
+00026CBC 03                         Map_1048_54A: 	dc.b $3
 00026CBD EC0A 0000 F3               	dc.b $EC, $A, $0, $0, $F3
 00026CC2 0408 0009 F3               	dc.b $4, $8, $0, $9, $F3
 00026CC7 0C04 000C F3               	dc.b $C, $4, $0, $C, $F3
-00026CCC 02                         Map_65f1_55A: 	dc.b $2
+00026CCC 02                         Map_1048_55A: 	dc.b $2
 00026CCD ED0A 0000 F3               	dc.b $ED, $A, $0, $0, $F3
 00026CD2 050D 0009 EB               	dc.b $5, $D, $0, $9, $EB
-00026CD7 03                         Map_65f1_565: 	dc.b $3
+00026CD7 03                         Map_1048_565: 	dc.b $3
 00026CD8 EC0A 0000 F3               	dc.b $EC, $A, $0, $0, $F3
 00026CDD 0408 0009 F3               	dc.b $4, $8, $0, $9, $F3
 00026CE2 0C04 000C F3               	dc.b $C, $4, $0, $C, $F3
-00026CE7 02                         Map_65f1_575: 	dc.b $2
+00026CE7 02                         Map_1048_575: 	dc.b $2
 00026CE8 EC09 0000 F0               	dc.b $EC, $9, $0, $0, $F0
 00026CED FC0E 0006 F0               	dc.b $FC, $E, $0, $6, $F0
-00026CF2 03                         Map_65f1_580: 	dc.b $3
+00026CF2 03                         Map_1048_580: 	dc.b $3
 00026CF3 EC0A 0000 F0               	dc.b $EC, $A, $0, $0, $F0
 00026CF8 0405 0009 F8               	dc.b $4, $5, $0, $9, $F8
 00026CFD E400 000D F8               	dc.b $E4, $0, $0, $D, $F8
-00026D02 03                         Map_65f1_590: 	dc.b $3
+00026D02 03                         Map_1048_590: 	dc.b $3
 00026D03 E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
 00026D08 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
 00026D0D F80B 000A F4               	dc.b $F8, $B, $0, $A, $F4
-00026D12 05                         Map_65f1_5A0: 	dc.b $5
+00026D12 05                         Map_1048_5A0: 	dc.b $5
 00026D13 E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
 00026D18 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
 00026D1D F809 000A F4               	dc.b $F8, $9, $0, $A, $F4
 00026D22 080C 0010 F4               	dc.b $8, $C, $0, $10, $F4
 00026D27 1000 0014 F4               	dc.b $10, $0, $0, $14, $F4
-00026D2C 05                         Map_65f1_5BA: 	dc.b $5
+00026D2C 05                         Map_1048_5BA: 	dc.b $5
 00026D2D E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
 00026D32 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
 00026D37 F809 000A F4               	dc.b $F8, $9, $0, $A, $F4
 00026D3C 080C 0010 F4               	dc.b $8, $C, $0, $10, $F4
 00026D41 1000 0014 F4               	dc.b $10, $0, $0, $14, $F4
-00026D46 02                         Map_65f1_5D4: 	dc.b $2
+00026D46 02                         Map_1048_5D4: 	dc.b $2
 00026D47 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
 00026D4C F40F 0003 F0               	dc.b $F4, $F, $0, $3, $F0
-00026D51 03                         Map_65f1_5DF: 	dc.b $3
+00026D51 03                         Map_1048_5DF: 	dc.b $3
 00026D52 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
 00026D57 F40E 0003 F0               	dc.b $F4, $E, $0, $3, $F0
 00026D5C 0C08 000F F8               	dc.b $C, $8, $0, $F, $F8
-00026D61 01                         Map_65f1_5EF: 	dc.b $1
+00026D61 01                         Map_1048_5EF: 	dc.b $1
 00026D62 F00B 0000 F4               	dc.b $F0, $B, $0, $0, $F4
-00026D67 01                         Map_65f1_5F5: 	dc.b $1
+00026D67 01                         Map_1048_5F5: 	dc.b $1
 00026D68 F406 0000 F8               	dc.b $F4, $6, $0, $0, $F8
-00026D6D 01                         Map_65f1_5FB: 	dc.b $1
+00026D6D 01                         Map_1048_5FB: 	dc.b $1
 00026D6E F801 0000 FC               	dc.b $F8, $1, $0, $0, $FC
-00026D73 03                         Map_65f1_601: 	dc.b $3
+00026D73 03                         Map_1048_601: 	dc.b $3
 00026D74 F40D 0800 E4               	dc.b $F4, $D, $8, $0, $E4
 00026D79 FC05 0808 04               	dc.b $FC, $5, $8, $8, $4
 00026D7E 0408 080C EC               	dc.b $4, $8, $8, $C, $EC
-00026D83 03                         Map_65f1_611: 	dc.b $3
+00026D83 03                         Map_1048_611: 	dc.b $3
 00026D84 F40D 0800 FC               	dc.b $F4, $D, $8, $0, $FC
 00026D89 FC00 0808 F4               	dc.b $FC, $0, $8, $8, $F4
 00026D8E 040C 0809 F4               	dc.b $4, $C, $8, $9, $F4
-00026D93 03                         Map_65f1_621: 	dc.b $3
+00026D93 03                         Map_1048_621: 	dc.b $3
 00026D94 F00D 0000 E8               	dc.b $F0, $D, $0, $0, $E8
 00026D99 0009 0008 F0               	dc.b $0, $9, $0, $8, $F0
 00026D9E F006 000E 08               	dc.b $F0, $6, $0, $E, $8
-00026DA3 03                         Map_65f1_631: 	dc.b $3
+00026DA3 03                         Map_1048_631: 	dc.b $3
 00026DA4 EB09 0000 F4               	dc.b $EB, $9, $0, $0, $F4
 00026DA9 FB0E 0006 EC               	dc.b $FB, $E, $0, $6, $EC
 00026DAE 0301 0012 0C               	dc.b $3, $1, $0, $12, $C
-00026DB3 03                         Map_65f1_641: 	dc.b $3
+00026DB3 03                         Map_1048_641: 	dc.b $3
 00026DB4 F00D 0000 E8               	dc.b $F0, $D, $0, $0, $E8
 00026DB9 0009 0008 F0               	dc.b $0, $9, $0, $8, $F0
 00026DBE F006 000E 08               	dc.b $F0, $6, $0, $E, $8
-00026DC3 01                         Map_65f1_651: 	dc.b $1
+00026DC3 01                         Map_1048_651: 	dc.b $1
 00026DC4 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00026DC9 01                         Map_65f1_657: 	dc.b $1
+00026DC9 01                         Map_1048_657: 	dc.b $1
 00026DCA F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00026DCF 01                         Map_65f1_65D: 	dc.b $1
+00026DCF 01                         Map_1048_65D: 	dc.b $1
 00026DD0 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00026DD5 01                         Map_65f1_663: 	dc.b $1
+00026DD5 01                         Map_1048_663: 	dc.b $1
 00026DD6 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00026DDB 01                         Map_65f1_669: 	dc.b $1
+00026DDB 01                         Map_1048_669: 	dc.b $1
 00026DDC F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00026DE1 01                         Map_65f1_66F: 	dc.b $1
+00026DE1 01                         Map_1048_66F: 	dc.b $1
 00026DE2 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00026DE7 03                         Map_65f1_675: 	dc.b $3
+00026DE7 03                         Map_1048_675: 	dc.b $3
 00026DE8 E80E 0000 F4               	dc.b $E8, $E, $0, $0, $F4
 00026DED F000 000C EC               	dc.b $F0, $0, $0, $C, $EC
 00026DF2 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
-00026DF7 03                         Map_65f1_685: 	dc.b $3
+00026DF7 03                         Map_1048_685: 	dc.b $3
 00026DF8 EE0E 0000 EB               	dc.b $EE, $E, $0, $0, $EB
 00026DFD 0609 000C F3               	dc.b $6, $9, $0, $C, $F3
 00026E02 0C08 0012 F8               	dc.b $C, $8, $0, $12, $F8
-00026E07 03                         Map_65f1_695: 	dc.b $3
-00026E08 F20E 0000 F4               	dc.b $F2, $E, $0, $0, $F4
-00026E0D 0201 000C EC               	dc.b $2, $1, $0, $C, $EC
-00026E12 0A09 000E F4               	dc.b $A, $9, $0, $E, $F4
-00026E17 03                         Map_65f1_6A5: 	dc.b $3
-00026E18 FE0E 0000 EA               	dc.b $FE, $E, $0, $0, $EA
-00026E1D EE09 000C FA               	dc.b $EE, $9, $0, $C, $FA
-00026E22 FE01 0012 0A               	dc.b $FE, $1, $0, $12, $A
-00026E27 02                         Map_65f1_6B5: 	dc.b $2
-00026E28 070D 0000 EF               	dc.b $7, $D, $0, $0, $EF
-00026E2D EF0E 0008 F7               	dc.b $EF, $E, $0, $8, $F7
-00026E32 03                         Map_65f1_6C0: 	dc.b $3
-00026E33 F20E 0000 F4               	dc.b $F2, $E, $0, $0, $F4
-00026E38 0201 000C EC               	dc.b $2, $1, $0, $C, $EC
-00026E3D 0A09 000E F4               	dc.b $A, $9, $0, $E, $F4
-00026E42 03                         Map_65f1_6D0: 	dc.b $3
+00026E07 03                         Map_1048_695: 	dc.b $3
+00026E08 F10E 0000 F4               	dc.b $F1, $E, $0, $0, $F4
+00026E0D 0101 000C EC               	dc.b $1, $1, $0, $C, $EC
+00026E12 0909 000E F4               	dc.b $9, $9, $0, $E, $F4
+00026E17 03                         Map_1048_6A5: 	dc.b $3
+00026E18 FD0E 0000 E9               	dc.b $FD, $E, $0, $0, $E9
+00026E1D ED09 000C F9               	dc.b $ED, $9, $0, $C, $F9
+00026E22 FD01 0012 09               	dc.b $FD, $1, $0, $12, $9
+00026E27 02                         Map_1048_6B5: 	dc.b $2
+00026E28 060D 0000 EF               	dc.b $6, $D, $0, $0, $EF
+00026E2D EE0E 0008 F7               	dc.b $EE, $E, $0, $8, $F7
+00026E32 03                         Map_1048_6C0: 	dc.b $3
+00026E33 F10E 0000 F4               	dc.b $F1, $E, $0, $0, $F4
+00026E38 0101 000C EC               	dc.b $1, $1, $0, $C, $EC
+00026E3D 0909 000E F4               	dc.b $9, $9, $0, $E, $F4
+00026E42 03                         Map_1048_6D0: 	dc.b $3
 00026E43 E80E 0000 F0               	dc.b $E8, $E, $0, $0, $F0
 00026E48 080D 000C F0               	dc.b $8, $D, $0, $C, $F0
 00026E4D 0008 0014 F8               	dc.b $0, $8, $0, $14, $F8
-00026E52 02                         Map_65f1_6E0: 	dc.b $2
+00026E52 02                         Map_1048_6E0: 	dc.b $2
 00026E53 E80F 0000 F0               	dc.b $E8, $F, $0, $0, $F0
 00026E58 080D 0010 F0               	dc.b $8, $D, $0, $10, $F0
-00026E5D 02                         Map_65f1_6EB: 	dc.b $2
+00026E5D 02                         Map_1048_6EB: 	dc.b $2
 00026E5E E80E 0000 F0               	dc.b $E8, $E, $0, $0, $F0
 00026E63 000A 000C F8               	dc.b $0, $A, $0, $C, $F8
-00026E68 02                         Map_65f1_6F6: 	dc.b $2
+00026E68 02                         Map_1048_6F6: 	dc.b $2
 00026E69 E80F 0000 F0               	dc.b $E8, $F, $0, $0, $F0
 00026E6E 080D 0010 F0               	dc.b $8, $D, $0, $10, $F0
-00026E73 03                         Map_65f1_701: 	dc.b $3
+00026E73 03                         Map_1048_701: 	dc.b $3
 00026E74 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
 00026E79 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
 00026E7E F405 000F 04               	dc.b $F4, $5, $0, $F, $4
-00026E83 03                         Map_65f1_711: 	dc.b $3
+00026E83 03                         Map_1048_711: 	dc.b $3
 00026E84 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
 00026E89 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
 00026E8E F405 000F 04               	dc.b $F4, $5, $0, $F, $4
-00026E93 02                         Map_65f1_721: 	dc.b $2
+00026E93 02                         Map_1048_721: 	dc.b $2
 00026E94 EC0B 0000 EC               	dc.b $EC, $B, $0, $0, $EC
 00026E99 F407 000C 04               	dc.b $F4, $7, $0, $C, $4
-00026E9E 03                         Map_65f1_72C: 	dc.b $3
+00026E9E 03                         Map_1048_72C: 	dc.b $3
 00026E9F EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
 00026EA4 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
 00026EA9 F405 000F 04               	dc.b $F4, $5, $0, $F, $4
-00026EAE 03                         Map_65f1_73C: 	dc.b $3
+00026EAE 03                         Map_1048_73C: 	dc.b $3
 00026EAF F00E 0000 E8               	dc.b $F0, $E, $0, $0, $E8
 00026EB4 0808 000C E8               	dc.b $8, $8, $0, $C, $E8
 00026EB9 F007 000F 08               	dc.b $F0, $7, $0, $F, $8
-00026EBE 03                         Map_65f1_74C: 	dc.b $3
+00026EBE 03                         Map_1048_74C: 	dc.b $3
 00026EBF F00E 0000 E8               	dc.b $F0, $E, $0, $0, $E8
 00026EC4 0800 000C F0               	dc.b $8, $0, $0, $C, $F0
 00026EC9 F007 000D 08               	dc.b $F0, $7, $0, $D, $8
-00026ECE 03                         Map_65f1_75C: 	dc.b $3
+00026ECE 03                         Map_1048_75C: 	dc.b $3
 00026ECF F00E 0000 E8               	dc.b $F0, $E, $0, $0, $E8
 00026ED4 0804 000C F0               	dc.b $8, $4, $0, $C, $F0
 00026ED9 F006 000E 08               	dc.b $F0, $6, $0, $E, $8
-00026EDE 02                         Map_65f1_76C: 	dc.b $2
+00026EDE 02                         Map_1048_76C: 	dc.b $2
 00026EDF F00F 0000 E8               	dc.b $F0, $F, $0, $0, $E8
 00026EE4 F007 0010 08               	dc.b $F0, $7, $0, $10, $8
 00026EEA 00                         	even
@@ -54058,527 +54058,527 @@
 00026EEA                            ; ---------------------------------------------------------------------------
 00026EEA                            SonicDynPLC:
 00026EEA                            	include "_inc\Sonic dynamic pattern load cues.asm"
-00026EEA                            DPLC_f1e7:
-00026EEA 0000                       DPLC_f1e7_0: 	dc.w DPLC_f1e7_E0-DPLC_f1e7
-00026EEC 0000                       DPLC_f1e7_2: 	dc.w DPLC_f1e7_E1-DPLC_f1e7
-00026EEE 0000                       DPLC_f1e7_4: 	dc.w DPLC_f1e7_EA-DPLC_f1e7
-00026EF0 0000                       DPLC_f1e7_6: 	dc.w DPLC_f1e7_F1-DPLC_f1e7
-00026EF2 0000                       DPLC_f1e7_8: 	dc.w DPLC_f1e7_F8-DPLC_f1e7
-00026EF4 0000                       DPLC_f1e7_A: 	dc.w DPLC_f1e7_FF-DPLC_f1e7
-00026EF6 0000                       DPLC_f1e7_C: 	dc.w DPLC_f1e7_106-DPLC_f1e7
-00026EF8 0000                       DPLC_f1e7_E: 	dc.w DPLC_f1e7_10F-DPLC_f1e7
-00026EFA 0000                       DPLC_f1e7_10: 	dc.w DPLC_f1e7_114-DPLC_f1e7
-00026EFC 0000                       DPLC_f1e7_12: 	dc.w DPLC_f1e7_119-DPLC_f1e7
-00026EFE 0000                       DPLC_f1e7_14: 	dc.w DPLC_f1e7_122-DPLC_f1e7
-00026F00 0000                       DPLC_f1e7_16: 	dc.w DPLC_f1e7_127-DPLC_f1e7
-00026F02 0000                       DPLC_f1e7_18: 	dc.w DPLC_f1e7_12E-DPLC_f1e7
-00026F04 0000                       DPLC_f1e7_1A: 	dc.w DPLC_f1e7_139-DPLC_f1e7
-00026F06 0000                       DPLC_f1e7_1C: 	dc.w DPLC_f1e7_146-DPLC_f1e7
-00026F08 0000                       DPLC_f1e7_1E: 	dc.w DPLC_f1e7_14F-DPLC_f1e7
-00026F0A 0000                       DPLC_f1e7_20: 	dc.w DPLC_f1e7_15A-DPLC_f1e7
-00026F0C 0000                       DPLC_f1e7_22: 	dc.w DPLC_f1e7_163-DPLC_f1e7
-00026F0E 0000                       DPLC_f1e7_24: 	dc.w DPLC_f1e7_16E-DPLC_f1e7
-00026F10 0000                       DPLC_f1e7_26: 	dc.w DPLC_f1e7_177-DPLC_f1e7
-00026F12 0000                       DPLC_f1e7_28: 	dc.w DPLC_f1e7_17C-DPLC_f1e7
-00026F14 0000                       DPLC_f1e7_2A: 	dc.w DPLC_f1e7_181-DPLC_f1e7
-00026F16 0000                       DPLC_f1e7_2C: 	dc.w DPLC_f1e7_18A-DPLC_f1e7
-00026F18 0000                       DPLC_f1e7_2E: 	dc.w DPLC_f1e7_18F-DPLC_f1e7
-00026F1A 0000                       DPLC_f1e7_30: 	dc.w DPLC_f1e7_196-DPLC_f1e7
-00026F1C 0000                       DPLC_f1e7_32: 	dc.w DPLC_f1e7_1A3-DPLC_f1e7
-00026F1E 0000                       DPLC_f1e7_34: 	dc.w DPLC_f1e7_1B0-DPLC_f1e7
-00026F20 0000                       DPLC_f1e7_36: 	dc.w DPLC_f1e7_1B9-DPLC_f1e7
-00026F22 0000                       DPLC_f1e7_38: 	dc.w DPLC_f1e7_1C4-DPLC_f1e7
-00026F24 0000                       DPLC_f1e7_3A: 	dc.w DPLC_f1e7_1CD-DPLC_f1e7
-00026F26 0000                       DPLC_f1e7_3C: 	dc.w DPLC_f1e7_1D8-DPLC_f1e7
-00026F28 0000                       DPLC_f1e7_3E: 	dc.w DPLC_f1e7_1DD-DPLC_f1e7
-00026F2A 0000                       DPLC_f1e7_40: 	dc.w DPLC_f1e7_1E2-DPLC_f1e7
-00026F2C 0000                       DPLC_f1e7_42: 	dc.w DPLC_f1e7_1E7-DPLC_f1e7
-00026F2E 0000                       DPLC_f1e7_44: 	dc.w DPLC_f1e7_1EC-DPLC_f1e7
-00026F30 0000                       DPLC_f1e7_46: 	dc.w DPLC_f1e7_1F5-DPLC_f1e7
-00026F32 0000                       DPLC_f1e7_48: 	dc.w DPLC_f1e7_1FC-DPLC_f1e7
-00026F34 0000                       DPLC_f1e7_4A: 	dc.w DPLC_f1e7_205-DPLC_f1e7
-00026F36 0000                       DPLC_f1e7_4C: 	dc.w DPLC_f1e7_20C-DPLC_f1e7
-00026F38 0000                       DPLC_f1e7_4E: 	dc.w DPLC_f1e7_211-DPLC_f1e7
-00026F3A 0000                       DPLC_f1e7_50: 	dc.w DPLC_f1e7_216-DPLC_f1e7
-00026F3C 0000                       DPLC_f1e7_52: 	dc.w DPLC_f1e7_21B-DPLC_f1e7
-00026F3E 0000                       DPLC_f1e7_54: 	dc.w DPLC_f1e7_220-DPLC_f1e7
-00026F40 0000                       DPLC_f1e7_56: 	dc.w DPLC_f1e7_229-DPLC_f1e7
-00026F42 0000                       DPLC_f1e7_58: 	dc.w DPLC_f1e7_22E-DPLC_f1e7
-00026F44 0000                       DPLC_f1e7_5A: 	dc.w DPLC_f1e7_237-DPLC_f1e7
-00026F46 0000                       DPLC_f1e7_5C: 	dc.w DPLC_f1e7_23C-DPLC_f1e7
-00026F48 0000                       DPLC_f1e7_5E: 	dc.w DPLC_f1e7_23F-DPLC_f1e7
-00026F4A 0000                       DPLC_f1e7_60: 	dc.w DPLC_f1e7_242-DPLC_f1e7
-00026F4C 0000                       DPLC_f1e7_62: 	dc.w DPLC_f1e7_245-DPLC_f1e7
-00026F4E 0000                       DPLC_f1e7_64: 	dc.w DPLC_f1e7_248-DPLC_f1e7
-00026F50 0000                       DPLC_f1e7_66: 	dc.w DPLC_f1e7_24B-DPLC_f1e7
-00026F52 0000                       DPLC_f1e7_68: 	dc.w DPLC_f1e7_250-DPLC_f1e7
-00026F54 0000                       DPLC_f1e7_6A: 	dc.w DPLC_f1e7_253-DPLC_f1e7
-00026F56 0000                       DPLC_f1e7_6C: 	dc.w DPLC_f1e7_258-DPLC_f1e7
-00026F58 0000                       DPLC_f1e7_6E: 	dc.w DPLC_f1e7_25B-DPLC_f1e7
-00026F5A 0000                       DPLC_f1e7_70: 	dc.w DPLC_f1e7_260-DPLC_f1e7
-00026F5C 0000                       DPLC_f1e7_72: 	dc.w DPLC_f1e7_269-DPLC_f1e7
-00026F5E 0000                       DPLC_f1e7_74: 	dc.w DPLC_f1e7_26E-DPLC_f1e7
-00026F60 0000                       DPLC_f1e7_76: 	dc.w DPLC_f1e7_275-DPLC_f1e7
-00026F62 0000                       DPLC_f1e7_78: 	dc.w DPLC_f1e7_27C-DPLC_f1e7
-00026F64 0000                       DPLC_f1e7_7A: 	dc.w DPLC_f1e7_283-DPLC_f1e7
-00026F66 0000                       DPLC_f1e7_7C: 	dc.w DPLC_f1e7_286-DPLC_f1e7
-00026F68 0000                       DPLC_f1e7_7E: 	dc.w DPLC_f1e7_28D-DPLC_f1e7
-00026F6A 0000                       DPLC_f1e7_80: 	dc.w DPLC_f1e7_294-DPLC_f1e7
-00026F6C 0000                       DPLC_f1e7_82: 	dc.w DPLC_f1e7_299-DPLC_f1e7
-00026F6E 0000                       DPLC_f1e7_84: 	dc.w DPLC_f1e7_2A2-DPLC_f1e7
-00026F70 0000                       DPLC_f1e7_86: 	dc.w DPLC_f1e7_2AB-DPLC_f1e7
-00026F72 0000                       DPLC_f1e7_88: 	dc.w DPLC_f1e7_2B6-DPLC_f1e7
-00026F74 0000                       DPLC_f1e7_8A: 	dc.w DPLC_f1e7_2C1-DPLC_f1e7
-00026F76 0000                       DPLC_f1e7_8C: 	dc.w DPLC_f1e7_2C6-DPLC_f1e7
-00026F78 0000                       DPLC_f1e7_8E: 	dc.w DPLC_f1e7_2CD-DPLC_f1e7
-00026F7A 0000                       DPLC_f1e7_90: 	dc.w DPLC_f1e7_2D2-DPLC_f1e7
-00026F7C 0000                       DPLC_f1e7_92: 	dc.w DPLC_f1e7_2D9-DPLC_f1e7
-00026F7E 0000                       DPLC_f1e7_94: 	dc.w DPLC_f1e7_2DE-DPLC_f1e7
-00026F80 0000                       DPLC_f1e7_96: 	dc.w DPLC_f1e7_2E5-DPLC_f1e7
-00026F82 0000                       DPLC_f1e7_98: 	dc.w DPLC_f1e7_2EC-DPLC_f1e7
-00026F84 0000                       DPLC_f1e7_9A: 	dc.w DPLC_f1e7_2F7-DPLC_f1e7
-00026F86 0000                       DPLC_f1e7_9C: 	dc.w DPLC_f1e7_302-DPLC_f1e7
-00026F88 0000                       DPLC_f1e7_9E: 	dc.w DPLC_f1e7_307-DPLC_f1e7
-00026F8A 0000                       DPLC_f1e7_A0: 	dc.w DPLC_f1e7_30E-DPLC_f1e7
-00026F8C 0000                       DPLC_f1e7_A2: 	dc.w DPLC_f1e7_311-DPLC_f1e7
-00026F8E 0000                       DPLC_f1e7_A4: 	dc.w DPLC_f1e7_314-DPLC_f1e7
-00026F90 0000                       DPLC_f1e7_A6: 	dc.w DPLC_f1e7_317-DPLC_f1e7
-00026F92 0000                       DPLC_f1e7_A8: 	dc.w DPLC_f1e7_31E-DPLC_f1e7
-00026F94 0000                       DPLC_f1e7_AA: 	dc.w DPLC_f1e7_325-DPLC_f1e7
-00026F96 0000                       DPLC_f1e7_AC: 	dc.w DPLC_f1e7_32A-DPLC_f1e7
-00026F98 0000                       DPLC_f1e7_AE: 	dc.w DPLC_f1e7_331-DPLC_f1e7
-00026F9A 0000                       DPLC_f1e7_B0: 	dc.w DPLC_f1e7_336-DPLC_f1e7
-00026F9C 0000                       DPLC_f1e7_B2: 	dc.w DPLC_f1e7_339-DPLC_f1e7
-00026F9E 0000                       DPLC_f1e7_B4: 	dc.w DPLC_f1e7_33C-DPLC_f1e7
-00026FA0 0000                       DPLC_f1e7_B6: 	dc.w DPLC_f1e7_33F-DPLC_f1e7
-00026FA2 0000                       DPLC_f1e7_B8: 	dc.w DPLC_f1e7_342-DPLC_f1e7
-00026FA4 0000                       DPLC_f1e7_BA: 	dc.w DPLC_f1e7_345-DPLC_f1e7
-00026FA6 0000                       DPLC_f1e7_BC: 	dc.w DPLC_f1e7_348-DPLC_f1e7
-00026FA8 0000                       DPLC_f1e7_BE: 	dc.w DPLC_f1e7_34D-DPLC_f1e7
-00026FAA 0000                       DPLC_f1e7_C0: 	dc.w DPLC_f1e7_354-DPLC_f1e7
-00026FAC 0000                       DPLC_f1e7_C2: 	dc.w DPLC_f1e7_359-DPLC_f1e7
-00026FAE 0000                       DPLC_f1e7_C4: 	dc.w DPLC_f1e7_35E-DPLC_f1e7
-00026FB0 0000                       DPLC_f1e7_C6: 	dc.w DPLC_f1e7_363-DPLC_f1e7
-00026FB2 0000                       DPLC_f1e7_C8: 	dc.w DPLC_f1e7_368-DPLC_f1e7
-00026FB4 0000                       DPLC_f1e7_CA: 	dc.w DPLC_f1e7_36D-DPLC_f1e7
-00026FB6 0000                       DPLC_f1e7_CC: 	dc.w DPLC_f1e7_372-DPLC_f1e7
-00026FB8 0000                       DPLC_f1e7_CE: 	dc.w DPLC_f1e7_377-DPLC_f1e7
-00026FBA 0000                       DPLC_f1e7_D0: 	dc.w DPLC_f1e7_37C-DPLC_f1e7
-00026FBC 0000                       DPLC_f1e7_D2: 	dc.w DPLC_f1e7_381-DPLC_f1e7
-00026FBE 0000                       DPLC_f1e7_D4: 	dc.w DPLC_f1e7_386-DPLC_f1e7
-00026FC0 0000                       DPLC_f1e7_D6: 	dc.w DPLC_f1e7_38B-DPLC_f1e7
-00026FC2 0000                       DPLC_f1e7_D8: 	dc.w DPLC_f1e7_390-DPLC_f1e7
-00026FC4 0000                       DPLC_f1e7_DA: 	dc.w DPLC_f1e7_395-DPLC_f1e7
-00026FC6 0000                       DPLC_f1e7_DC: 	dc.w DPLC_f1e7_39A-DPLC_f1e7
-00026FC8 0000                       DPLC_f1e7_DE: 	dc.w DPLC_f1e7_39F-DPLC_f1e7
-00026FCA 00                         DPLC_f1e7_E0: 	dc.b $0
-00026FCB 04                         DPLC_f1e7_E1: 	dc.b $4
+00026EEA                            DPLC_48c4:
+00026EEA 0000                       DPLC_48c4_0: 	dc.w DPLC_48c4_E0-DPLC_48c4
+00026EEC 0000                       DPLC_48c4_2: 	dc.w DPLC_48c4_E1-DPLC_48c4
+00026EEE 0000                       DPLC_48c4_4: 	dc.w DPLC_48c4_EA-DPLC_48c4
+00026EF0 0000                       DPLC_48c4_6: 	dc.w DPLC_48c4_F1-DPLC_48c4
+00026EF2 0000                       DPLC_48c4_8: 	dc.w DPLC_48c4_F8-DPLC_48c4
+00026EF4 0000                       DPLC_48c4_A: 	dc.w DPLC_48c4_FF-DPLC_48c4
+00026EF6 0000                       DPLC_48c4_C: 	dc.w DPLC_48c4_106-DPLC_48c4
+00026EF8 0000                       DPLC_48c4_E: 	dc.w DPLC_48c4_10F-DPLC_48c4
+00026EFA 0000                       DPLC_48c4_10: 	dc.w DPLC_48c4_114-DPLC_48c4
+00026EFC 0000                       DPLC_48c4_12: 	dc.w DPLC_48c4_119-DPLC_48c4
+00026EFE 0000                       DPLC_48c4_14: 	dc.w DPLC_48c4_122-DPLC_48c4
+00026F00 0000                       DPLC_48c4_16: 	dc.w DPLC_48c4_127-DPLC_48c4
+00026F02 0000                       DPLC_48c4_18: 	dc.w DPLC_48c4_12E-DPLC_48c4
+00026F04 0000                       DPLC_48c4_1A: 	dc.w DPLC_48c4_139-DPLC_48c4
+00026F06 0000                       DPLC_48c4_1C: 	dc.w DPLC_48c4_146-DPLC_48c4
+00026F08 0000                       DPLC_48c4_1E: 	dc.w DPLC_48c4_14F-DPLC_48c4
+00026F0A 0000                       DPLC_48c4_20: 	dc.w DPLC_48c4_15A-DPLC_48c4
+00026F0C 0000                       DPLC_48c4_22: 	dc.w DPLC_48c4_163-DPLC_48c4
+00026F0E 0000                       DPLC_48c4_24: 	dc.w DPLC_48c4_16E-DPLC_48c4
+00026F10 0000                       DPLC_48c4_26: 	dc.w DPLC_48c4_177-DPLC_48c4
+00026F12 0000                       DPLC_48c4_28: 	dc.w DPLC_48c4_17C-DPLC_48c4
+00026F14 0000                       DPLC_48c4_2A: 	dc.w DPLC_48c4_181-DPLC_48c4
+00026F16 0000                       DPLC_48c4_2C: 	dc.w DPLC_48c4_18A-DPLC_48c4
+00026F18 0000                       DPLC_48c4_2E: 	dc.w DPLC_48c4_18F-DPLC_48c4
+00026F1A 0000                       DPLC_48c4_30: 	dc.w DPLC_48c4_196-DPLC_48c4
+00026F1C 0000                       DPLC_48c4_32: 	dc.w DPLC_48c4_1A3-DPLC_48c4
+00026F1E 0000                       DPLC_48c4_34: 	dc.w DPLC_48c4_1B0-DPLC_48c4
+00026F20 0000                       DPLC_48c4_36: 	dc.w DPLC_48c4_1B9-DPLC_48c4
+00026F22 0000                       DPLC_48c4_38: 	dc.w DPLC_48c4_1C4-DPLC_48c4
+00026F24 0000                       DPLC_48c4_3A: 	dc.w DPLC_48c4_1CD-DPLC_48c4
+00026F26 0000                       DPLC_48c4_3C: 	dc.w DPLC_48c4_1D8-DPLC_48c4
+00026F28 0000                       DPLC_48c4_3E: 	dc.w DPLC_48c4_1DD-DPLC_48c4
+00026F2A 0000                       DPLC_48c4_40: 	dc.w DPLC_48c4_1E2-DPLC_48c4
+00026F2C 0000                       DPLC_48c4_42: 	dc.w DPLC_48c4_1E7-DPLC_48c4
+00026F2E 0000                       DPLC_48c4_44: 	dc.w DPLC_48c4_1EC-DPLC_48c4
+00026F30 0000                       DPLC_48c4_46: 	dc.w DPLC_48c4_1F5-DPLC_48c4
+00026F32 0000                       DPLC_48c4_48: 	dc.w DPLC_48c4_1FC-DPLC_48c4
+00026F34 0000                       DPLC_48c4_4A: 	dc.w DPLC_48c4_205-DPLC_48c4
+00026F36 0000                       DPLC_48c4_4C: 	dc.w DPLC_48c4_20C-DPLC_48c4
+00026F38 0000                       DPLC_48c4_4E: 	dc.w DPLC_48c4_211-DPLC_48c4
+00026F3A 0000                       DPLC_48c4_50: 	dc.w DPLC_48c4_216-DPLC_48c4
+00026F3C 0000                       DPLC_48c4_52: 	dc.w DPLC_48c4_21B-DPLC_48c4
+00026F3E 0000                       DPLC_48c4_54: 	dc.w DPLC_48c4_220-DPLC_48c4
+00026F40 0000                       DPLC_48c4_56: 	dc.w DPLC_48c4_229-DPLC_48c4
+00026F42 0000                       DPLC_48c4_58: 	dc.w DPLC_48c4_22E-DPLC_48c4
+00026F44 0000                       DPLC_48c4_5A: 	dc.w DPLC_48c4_237-DPLC_48c4
+00026F46 0000                       DPLC_48c4_5C: 	dc.w DPLC_48c4_23C-DPLC_48c4
+00026F48 0000                       DPLC_48c4_5E: 	dc.w DPLC_48c4_23F-DPLC_48c4
+00026F4A 0000                       DPLC_48c4_60: 	dc.w DPLC_48c4_242-DPLC_48c4
+00026F4C 0000                       DPLC_48c4_62: 	dc.w DPLC_48c4_245-DPLC_48c4
+00026F4E 0000                       DPLC_48c4_64: 	dc.w DPLC_48c4_248-DPLC_48c4
+00026F50 0000                       DPLC_48c4_66: 	dc.w DPLC_48c4_24B-DPLC_48c4
+00026F52 0000                       DPLC_48c4_68: 	dc.w DPLC_48c4_250-DPLC_48c4
+00026F54 0000                       DPLC_48c4_6A: 	dc.w DPLC_48c4_253-DPLC_48c4
+00026F56 0000                       DPLC_48c4_6C: 	dc.w DPLC_48c4_258-DPLC_48c4
+00026F58 0000                       DPLC_48c4_6E: 	dc.w DPLC_48c4_25B-DPLC_48c4
+00026F5A 0000                       DPLC_48c4_70: 	dc.w DPLC_48c4_260-DPLC_48c4
+00026F5C 0000                       DPLC_48c4_72: 	dc.w DPLC_48c4_269-DPLC_48c4
+00026F5E 0000                       DPLC_48c4_74: 	dc.w DPLC_48c4_26E-DPLC_48c4
+00026F60 0000                       DPLC_48c4_76: 	dc.w DPLC_48c4_275-DPLC_48c4
+00026F62 0000                       DPLC_48c4_78: 	dc.w DPLC_48c4_27C-DPLC_48c4
+00026F64 0000                       DPLC_48c4_7A: 	dc.w DPLC_48c4_283-DPLC_48c4
+00026F66 0000                       DPLC_48c4_7C: 	dc.w DPLC_48c4_286-DPLC_48c4
+00026F68 0000                       DPLC_48c4_7E: 	dc.w DPLC_48c4_28D-DPLC_48c4
+00026F6A 0000                       DPLC_48c4_80: 	dc.w DPLC_48c4_294-DPLC_48c4
+00026F6C 0000                       DPLC_48c4_82: 	dc.w DPLC_48c4_299-DPLC_48c4
+00026F6E 0000                       DPLC_48c4_84: 	dc.w DPLC_48c4_2A2-DPLC_48c4
+00026F70 0000                       DPLC_48c4_86: 	dc.w DPLC_48c4_2AB-DPLC_48c4
+00026F72 0000                       DPLC_48c4_88: 	dc.w DPLC_48c4_2B6-DPLC_48c4
+00026F74 0000                       DPLC_48c4_8A: 	dc.w DPLC_48c4_2C1-DPLC_48c4
+00026F76 0000                       DPLC_48c4_8C: 	dc.w DPLC_48c4_2C6-DPLC_48c4
+00026F78 0000                       DPLC_48c4_8E: 	dc.w DPLC_48c4_2CD-DPLC_48c4
+00026F7A 0000                       DPLC_48c4_90: 	dc.w DPLC_48c4_2D2-DPLC_48c4
+00026F7C 0000                       DPLC_48c4_92: 	dc.w DPLC_48c4_2D9-DPLC_48c4
+00026F7E 0000                       DPLC_48c4_94: 	dc.w DPLC_48c4_2DE-DPLC_48c4
+00026F80 0000                       DPLC_48c4_96: 	dc.w DPLC_48c4_2E5-DPLC_48c4
+00026F82 0000                       DPLC_48c4_98: 	dc.w DPLC_48c4_2EC-DPLC_48c4
+00026F84 0000                       DPLC_48c4_9A: 	dc.w DPLC_48c4_2F7-DPLC_48c4
+00026F86 0000                       DPLC_48c4_9C: 	dc.w DPLC_48c4_302-DPLC_48c4
+00026F88 0000                       DPLC_48c4_9E: 	dc.w DPLC_48c4_307-DPLC_48c4
+00026F8A 0000                       DPLC_48c4_A0: 	dc.w DPLC_48c4_30E-DPLC_48c4
+00026F8C 0000                       DPLC_48c4_A2: 	dc.w DPLC_48c4_311-DPLC_48c4
+00026F8E 0000                       DPLC_48c4_A4: 	dc.w DPLC_48c4_314-DPLC_48c4
+00026F90 0000                       DPLC_48c4_A6: 	dc.w DPLC_48c4_317-DPLC_48c4
+00026F92 0000                       DPLC_48c4_A8: 	dc.w DPLC_48c4_31E-DPLC_48c4
+00026F94 0000                       DPLC_48c4_AA: 	dc.w DPLC_48c4_325-DPLC_48c4
+00026F96 0000                       DPLC_48c4_AC: 	dc.w DPLC_48c4_32A-DPLC_48c4
+00026F98 0000                       DPLC_48c4_AE: 	dc.w DPLC_48c4_331-DPLC_48c4
+00026F9A 0000                       DPLC_48c4_B0: 	dc.w DPLC_48c4_336-DPLC_48c4
+00026F9C 0000                       DPLC_48c4_B2: 	dc.w DPLC_48c4_339-DPLC_48c4
+00026F9E 0000                       DPLC_48c4_B4: 	dc.w DPLC_48c4_33C-DPLC_48c4
+00026FA0 0000                       DPLC_48c4_B6: 	dc.w DPLC_48c4_33F-DPLC_48c4
+00026FA2 0000                       DPLC_48c4_B8: 	dc.w DPLC_48c4_342-DPLC_48c4
+00026FA4 0000                       DPLC_48c4_BA: 	dc.w DPLC_48c4_345-DPLC_48c4
+00026FA6 0000                       DPLC_48c4_BC: 	dc.w DPLC_48c4_348-DPLC_48c4
+00026FA8 0000                       DPLC_48c4_BE: 	dc.w DPLC_48c4_34D-DPLC_48c4
+00026FAA 0000                       DPLC_48c4_C0: 	dc.w DPLC_48c4_354-DPLC_48c4
+00026FAC 0000                       DPLC_48c4_C2: 	dc.w DPLC_48c4_359-DPLC_48c4
+00026FAE 0000                       DPLC_48c4_C4: 	dc.w DPLC_48c4_35E-DPLC_48c4
+00026FB0 0000                       DPLC_48c4_C6: 	dc.w DPLC_48c4_363-DPLC_48c4
+00026FB2 0000                       DPLC_48c4_C8: 	dc.w DPLC_48c4_368-DPLC_48c4
+00026FB4 0000                       DPLC_48c4_CA: 	dc.w DPLC_48c4_36D-DPLC_48c4
+00026FB6 0000                       DPLC_48c4_CC: 	dc.w DPLC_48c4_372-DPLC_48c4
+00026FB8 0000                       DPLC_48c4_CE: 	dc.w DPLC_48c4_377-DPLC_48c4
+00026FBA 0000                       DPLC_48c4_D0: 	dc.w DPLC_48c4_37C-DPLC_48c4
+00026FBC 0000                       DPLC_48c4_D2: 	dc.w DPLC_48c4_381-DPLC_48c4
+00026FBE 0000                       DPLC_48c4_D4: 	dc.w DPLC_48c4_386-DPLC_48c4
+00026FC0 0000                       DPLC_48c4_D6: 	dc.w DPLC_48c4_38B-DPLC_48c4
+00026FC2 0000                       DPLC_48c4_D8: 	dc.w DPLC_48c4_390-DPLC_48c4
+00026FC4 0000                       DPLC_48c4_DA: 	dc.w DPLC_48c4_395-DPLC_48c4
+00026FC6 0000                       DPLC_48c4_DC: 	dc.w DPLC_48c4_39A-DPLC_48c4
+00026FC8 0000                       DPLC_48c4_DE: 	dc.w DPLC_48c4_39F-DPLC_48c4
+00026FCA 00                         DPLC_48c4_E0: 	dc.b $0
+00026FCB 04                         DPLC_48c4_E1: 	dc.b $4
 00026FCC 2000                       	dc.b $20, $0
 00026FCE 7003                       	dc.b $70, $3
 00026FD0 200B                       	dc.b $20, $B
 00026FD2 200E                       	dc.b $20, $E
-00026FD4 03                         DPLC_f1e7_EA: 	dc.b $3
+00026FD4 03                         DPLC_48c4_EA: 	dc.b $3
 00026FD5 F011                       	dc.b $F0, $11
 00026FD7 3021                       	dc.b $30, $21
 00026FD9 8025                       	dc.b $80, $25
-00026FDB 03                         DPLC_f1e7_F1: 	dc.b $3
+00026FDB 03                         DPLC_48c4_F1: 	dc.b $3
 00026FDC F011                       	dc.b $F0, $11
 00026FDE 3021                       	dc.b $30, $21
 00026FE0 8025                       	dc.b $80, $25
-00026FE2 03                         DPLC_f1e7_F8: 	dc.b $3
+00026FE2 03                         DPLC_48c4_F8: 	dc.b $3
 00026FE3 F02E                       	dc.b $F0, $2E
 00026FE5 4029                       	dc.b $40, $29
 00026FE7 503E                       	dc.b $50, $3E
-00026FE9 03                         DPLC_f1e7_FF: 	dc.b $3
+00026FE9 03                         DPLC_48c4_FF: 	dc.b $3
 00026FEA 8044                       	dc.b $80, $44
 00026FEC 200B                       	dc.b $20, $B
 00026FEE 200E                       	dc.b $20, $E
-00026FF0 04                         DPLC_f1e7_106: 	dc.b $4
+00026FF0 04                         DPLC_48c4_106: 	dc.b $4
 00026FF1 704D                       	dc.b $70, $4D
 00026FF3 5055                       	dc.b $50, $55
 00026FF5 505B                       	dc.b $50, $5B
 00026FF7 1061                       	dc.b $10, $61
-00026FF9 02                         DPLC_f1e7_10F: 	dc.b $2
+00026FF9 02                         DPLC_48c4_10F: 	dc.b $2
 00026FFA 704D                       	dc.b $70, $4D
 00026FFC B063                       	dc.b $B0, $63
-00026FFE 02                         DPLC_f1e7_114: 	dc.b $2
+00026FFE 02                         DPLC_48c4_114: 	dc.b $2
 00026FFF 506F                       	dc.b $50, $6F
 00027001 8075                       	dc.b $80, $75
-00027003 04                         DPLC_f1e7_119: 	dc.b $4
+00027003 04                         DPLC_48c4_119: 	dc.b $4
 00027004 506F                       	dc.b $50, $6F
 00027006 507E                       	dc.b $50, $7E
 00027008 5084                       	dc.b $50, $84
 0002700A 108A                       	dc.b $10, $8A
-0002700C 02                         DPLC_f1e7_122: 	dc.b $2
+0002700C 02                         DPLC_48c4_122: 	dc.b $2
 0002700D 506F                       	dc.b $50, $6F
 0002700F B08C                       	dc.b $B0, $8C
-00027011 03                         DPLC_f1e7_127: 	dc.b $3
+00027011 03                         DPLC_48c4_127: 	dc.b $3
 00027012 704D                       	dc.b $70, $4D
 00027014 3098                       	dc.b $30, $98
 00027016 509C                       	dc.b $50, $9C
-00027018 05                         DPLC_f1e7_12E: 	dc.b $5
+00027018 05                         DPLC_48c4_12E: 	dc.b $5
 00027019 50A2                       	dc.b $50, $A2
 0002701B 50A8                       	dc.b $50, $A8
 0002701D 20AE                       	dc.b $20, $AE
 0002701F 50B1                       	dc.b $50, $B1
 00027021 00B7                       	dc.b $0, $B7
-00027023 06                         DPLC_f1e7_139: 	dc.b $6
+00027023 06                         DPLC_48c4_139: 	dc.b $6
 00027024 50A2                       	dc.b $50, $A2
 00027026 10B8                       	dc.b $10, $B8
 00027028 30BA                       	dc.b $30, $BA
 0002702A 50BE                       	dc.b $50, $BE
 0002702C 30C4                       	dc.b $30, $C4
 0002702E 00C8                       	dc.b $0, $C8
-00027030 04                         DPLC_f1e7_146: 	dc.b $4
+00027030 04                         DPLC_48c4_146: 	dc.b $4
 00027031 50C9                       	dc.b $50, $C9
 00027033 10CF                       	dc.b $10, $CF
 00027035 70D1                       	dc.b $70, $D1
 00027037 20D9                       	dc.b $20, $D9
-00027039 05                         DPLC_f1e7_14F: 	dc.b $5
+00027039 05                         DPLC_48c4_14F: 	dc.b $5
 0002703A 50DC                       	dc.b $50, $DC
 0002703C 30E2                       	dc.b $30, $E2
 0002703E 70E6                       	dc.b $70, $E6
 00027040 20EE                       	dc.b $20, $EE
 00027042 10F1                       	dc.b $10, $F1
-00027044 04                         DPLC_f1e7_15A: 	dc.b $4
+00027044 04                         DPLC_48c4_15A: 	dc.b $4
 00027045 50DC                       	dc.b $50, $DC
 00027047 10F3                       	dc.b $10, $F3
 00027049 70F5                       	dc.b $70, $F5
 0002704B 20FD                       	dc.b $20, $FD
-0002704D 05                         DPLC_f1e7_163: 	dc.b $5
+0002704D 05                         DPLC_48c4_163: 	dc.b $5
 0002704E 50A2                       	dc.b $50, $A2
 00027050 10B8                       	dc.b $10, $B8
 00027052 00AE                       	dc.b $0, $AE
 00027054 7100                       	dc.b $71, $0
 00027056 2108                       	dc.b $21, $8
-00027058 04                         DPLC_f1e7_16E: 	dc.b $4
+00027058 04                         DPLC_48c4_16E: 	dc.b $4
 00027059 710B                       	dc.b $71, $B
 0002705B 5113                       	dc.b $51, $13
 0002705D 1119                       	dc.b $11, $19
 0002705F 511B                       	dc.b $51, $1B
-00027061 02                         DPLC_f1e7_177: 	dc.b $2
+00027061 02                         DPLC_48c4_177: 	dc.b $2
 00027062 710B                       	dc.b $71, $B
 00027064 B121                       	dc.b $B1, $21
-00027066 02                         DPLC_f1e7_17C: 	dc.b $2
+00027066 02                         DPLC_48c4_17C: 	dc.b $2
 00027067 512D                       	dc.b $51, $2D
 00027069 8133                       	dc.b $81, $33
-0002706B 04                         DPLC_f1e7_181: 	dc.b $4
+0002706B 04                         DPLC_48c4_181: 	dc.b $4
 0002706C 512D                       	dc.b $51, $2D
 0002706E 513C                       	dc.b $51, $3C
 00027070 1142                       	dc.b $11, $42
 00027072 5144                       	dc.b $51, $44
-00027074 02                         DPLC_f1e7_18A: 	dc.b $2
+00027074 02                         DPLC_48c4_18A: 	dc.b $2
 00027075 512D                       	dc.b $51, $2D
 00027077 B14A                       	dc.b $B1, $4A
-00027079 03                         DPLC_f1e7_18F: 	dc.b $3
+00027079 03                         DPLC_48c4_18F: 	dc.b $3
 0002707A 710B                       	dc.b $71, $B
 0002707C 0121                       	dc.b $1, $21
 0002707E 8156                       	dc.b $81, $56
-00027080 06                         DPLC_f1e7_196: 	dc.b $6
+00027080 06                         DPLC_48c4_196: 	dc.b $6
 00027081 515F                       	dc.b $51, $5F
 00027083 1165                       	dc.b $11, $65
 00027085 1167                       	dc.b $11, $67
 00027087 8169                       	dc.b $81, $69
 00027089 0172                       	dc.b $1, $72
 0002708B 0173                       	dc.b $1, $73
-0002708D 06                         DPLC_f1e7_1A3: 	dc.b $6
+0002708D 06                         DPLC_48c4_1A3: 	dc.b $6
 0002708E 515F                       	dc.b $51, $5F
 00027090 2174                       	dc.b $21, $74
 00027092 1177                       	dc.b $11, $77
 00027094 1179                       	dc.b $11, $79
 00027096 817B                       	dc.b $81, $7B
 00027098 0172                       	dc.b $1, $72
-0002709A 04                         DPLC_f1e7_1B0: 	dc.b $4
+0002709A 04                         DPLC_48c4_1B0: 	dc.b $4
 0002709B 5184                       	dc.b $51, $84
 0002709D 118A                       	dc.b $11, $8A
 0002709F 818C                       	dc.b $81, $8C
 000270A1 1195                       	dc.b $11, $95
-000270A3 05                         DPLC_f1e7_1B9: 	dc.b $5
+000270A3 05                         DPLC_48c4_1B9: 	dc.b $5
 000270A4 5197                       	dc.b $51, $97
 000270A6 219D                       	dc.b $21, $9D
 000270A8 11A0                       	dc.b $11, $A0
 000270AA 71A2                       	dc.b $71, $A2
 000270AC 21AA                       	dc.b $21, $AA
-000270AE 04                         DPLC_f1e7_1C4: 	dc.b $4
+000270AE 04                         DPLC_48c4_1C4: 	dc.b $4
 000270AF 5197                       	dc.b $51, $97
 000270B1 11AD                       	dc.b $11, $AD
 000270B3 81AF                       	dc.b $81, $AF
 000270B5 11B8                       	dc.b $11, $B8
-000270B7 05                         DPLC_f1e7_1CD: 	dc.b $5
+000270B7 05                         DPLC_48c4_1CD: 	dc.b $5
 000270B8 515F                       	dc.b $51, $5F
 000270BA 81BA                       	dc.b $81, $BA
 000270BC 1179                       	dc.b $11, $79
 000270BE 11C3                       	dc.b $11, $C3
 000270C0 0172                       	dc.b $1, $72
-000270C2 02                         DPLC_f1e7_1D8: 	dc.b $2
+000270C2 02                         DPLC_48c4_1D8: 	dc.b $2
 000270C3 F1C5                       	dc.b $F1, $C5
 000270C5 11D5                       	dc.b $11, $D5
-000270C7 02                         DPLC_f1e7_1DD: 	dc.b $2
+000270C7 02                         DPLC_48c4_1DD: 	dc.b $2
 000270C8 F1D7                       	dc.b $F1, $D7
 000270CA 11E7                       	dc.b $11, $E7
-000270CC 02                         DPLC_f1e7_1E2: 	dc.b $2
+000270CC 02                         DPLC_48c4_1E2: 	dc.b $2
 000270CD F1E9                       	dc.b $F1, $E9
 000270CF 11F9                       	dc.b $11, $F9
-000270D1 02                         DPLC_f1e7_1E7: 	dc.b $2
+000270D1 02                         DPLC_48c4_1E7: 	dc.b $2
 000270D2 F1FB                       	dc.b $F1, $FB
 000270D4 120B                       	dc.b $12, $B
-000270D6 04                         DPLC_f1e7_1EC: 	dc.b $4
+000270D6 04                         DPLC_48c4_1EC: 	dc.b $4
 000270D7 520D                       	dc.b $52, $D
 000270D9 1213                       	dc.b $12, $13
 000270DB B215                       	dc.b $B2, $15
 000270DD 0221                       	dc.b $2, $21
-000270DF 03                         DPLC_f1e7_1F5: 	dc.b $3
+000270DF 03                         DPLC_48c4_1F5: 	dc.b $3
 000270E0 5222                       	dc.b $52, $22
 000270E2 1228                       	dc.b $12, $28
 000270E4 B22A                       	dc.b $B2, $2A
-000270E6 04                         DPLC_f1e7_1FC: 	dc.b $4
+000270E6 04                         DPLC_48c4_1FC: 	dc.b $4
 000270E7 520D                       	dc.b $52, $D
 000270E9 1236                       	dc.b $12, $36
 000270EB B238                       	dc.b $B2, $38
 000270ED 0221                       	dc.b $2, $21
-000270EF 03                         DPLC_f1e7_205: 	dc.b $3
+000270EF 03                         DPLC_48c4_205: 	dc.b $3
 000270F0 5222                       	dc.b $52, $22
 000270F2 1228                       	dc.b $12, $28
 000270F4 B244                       	dc.b $B2, $44
-000270F6 02                         DPLC_f1e7_20C: 	dc.b $2
+000270F6 02                         DPLC_48c4_20C: 	dc.b $2
 000270F7 5250                       	dc.b $52, $50
 000270F9 B256                       	dc.b $B2, $56
-000270FB 02                         DPLC_f1e7_211: 	dc.b $2
+000270FB 02                         DPLC_48c4_211: 	dc.b $2
 000270FC 512D                       	dc.b $51, $2D
 000270FE B262                       	dc.b $B2, $62
-00027100 02                         DPLC_f1e7_216: 	dc.b $2
+00027100 02                         DPLC_48c4_216: 	dc.b $2
 00027101 5250                       	dc.b $52, $50
 00027103 B26E                       	dc.b $B2, $6E
-00027105 02                         DPLC_f1e7_21B: 	dc.b $2
+00027105 02                         DPLC_48c4_21B: 	dc.b $2
 00027106 512D                       	dc.b $51, $2D
 00027108 B27A                       	dc.b $B2, $7A
-0002710A 04                         DPLC_f1e7_220: 	dc.b $4
+0002710A 04                         DPLC_48c4_220: 	dc.b $4
 0002710B 5286                       	dc.b $52, $86
 0002710D 128C                       	dc.b $12, $8C
 0002710F B28E                       	dc.b $B2, $8E
 00027111 029A                       	dc.b $2, $9A
-00027113 02                         DPLC_f1e7_229: 	dc.b $2
+00027113 02                         DPLC_48c4_229: 	dc.b $2
 00027114 729B                       	dc.b $72, $9B
 00027116 B2A3                       	dc.b $B2, $A3
-00027118 04                         DPLC_f1e7_22E: 	dc.b $4
+00027118 04                         DPLC_48c4_22E: 	dc.b $4
 00027119 5286                       	dc.b $52, $86
 0002711B 12AF                       	dc.b $12, $AF
 0002711D B2B1                       	dc.b $B2, $B1
 0002711F 029A                       	dc.b $2, $9A
-00027121 02                         DPLC_f1e7_237: 	dc.b $2
+00027121 02                         DPLC_48c4_237: 	dc.b $2
 00027122 729B                       	dc.b $72, $9B
 00027124 B2BD                       	dc.b $B2, $BD
-00027126 01                         DPLC_f1e7_23C: 	dc.b $1
+00027126 01                         DPLC_48c4_23C: 	dc.b $1
 00027127 F2C9                       	dc.b $F2, $C9
-00027129 01                         DPLC_f1e7_23F: 	dc.b $1
+00027129 01                         DPLC_48c4_23F: 	dc.b $1
 0002712A F2D9                       	dc.b $F2, $D9
-0002712C 01                         DPLC_f1e7_242: 	dc.b $1
+0002712C 01                         DPLC_48c4_242: 	dc.b $1
 0002712D F2E9                       	dc.b $F2, $E9
-0002712F 01                         DPLC_f1e7_245: 	dc.b $1
+0002712F 01                         DPLC_48c4_245: 	dc.b $1
 00027130 F2F9                       	dc.b $F2, $F9
-00027132 01                         DPLC_f1e7_248: 	dc.b $1
+00027132 01                         DPLC_48c4_248: 	dc.b $1
 00027133 F309                       	dc.b $F3, $9
-00027135 02                         DPLC_f1e7_24B: 	dc.b $2
+00027135 02                         DPLC_48c4_24B: 	dc.b $2
 00027136 B319                       	dc.b $B3, $19
 00027138 2325                       	dc.b $23, $25
-0002713A 01                         DPLC_f1e7_250: 	dc.b $1
+0002713A 01                         DPLC_48c4_250: 	dc.b $1
 0002713B F328                       	dc.b $F3, $28
-0002713D 02                         DPLC_f1e7_253: 	dc.b $2
+0002713D 02                         DPLC_48c4_253: 	dc.b $2
 0002713E B338                       	dc.b $B3, $38
 00027140 2344                       	dc.b $23, $44
-00027142 01                         DPLC_f1e7_258: 	dc.b $1
+00027142 01                         DPLC_48c4_258: 	dc.b $1
 00027143 F347                       	dc.b $F3, $47
-00027145 02                         DPLC_f1e7_25B: 	dc.b $2
+00027145 02                         DPLC_48c4_25B: 	dc.b $2
 00027146 5357                       	dc.b $53, $57
 00027148 B35D                       	dc.b $B3, $5D
-0002714A 04                         DPLC_f1e7_260: 	dc.b $4
+0002714A 04                         DPLC_48c4_260: 	dc.b $4
 0002714B 5369                       	dc.b $53, $69
 0002714D 736F                       	dc.b $73, $6F
 0002714F 1377                       	dc.b $13, $77
 00027151 0379                       	dc.b $3, $79
-00027153 02                         DPLC_f1e7_269: 	dc.b $2
+00027153 02                         DPLC_48c4_269: 	dc.b $2
 00027154 F37A                       	dc.b $F3, $7A
 00027156 138A                       	dc.b $13, $8A
-00027158 03                         DPLC_f1e7_26E: 	dc.b $3
+00027158 03                         DPLC_48c4_26E: 	dc.b $3
 00027159 238C                       	dc.b $23, $8C
 0002715B 238F                       	dc.b $23, $8F
 0002715D F392                       	dc.b $F3, $92
-0002715F 03                         DPLC_f1e7_275: 	dc.b $3
+0002715F 03                         DPLC_48c4_275: 	dc.b $3
 00027160 B3A2                       	dc.b $B3, $A2
 00027162 73AE                       	dc.b $73, $AE
 00027164 008C                       	dc.b $0, $8C
-00027166 03                         DPLC_f1e7_27C: 	dc.b $3
+00027166 03                         DPLC_48c4_27C: 	dc.b $3
 00027167 73B6                       	dc.b $73, $B6
 00027169 33BE                       	dc.b $33, $BE
 0002716B 23C2                       	dc.b $23, $C2
-0002716D 01                         DPLC_f1e7_283: 	dc.b $1
+0002716D 01                         DPLC_48c4_283: 	dc.b $1
 0002716E 83C5                       	dc.b $83, $C5
-00027170 03                         DPLC_f1e7_286: 	dc.b $3
+00027170 03                         DPLC_48c4_286: 	dc.b $3
 00027171 73CE                       	dc.b $73, $CE
 00027173 03D6                       	dc.b $3, $D6
 00027175 33D7                       	dc.b $33, $D7
-00027177 03                         DPLC_f1e7_28D: 	dc.b $3
+00027177 03                         DPLC_48c4_28D: 	dc.b $3
 00027178 73DB                       	dc.b $73, $DB
 0002717A 33E3                       	dc.b $33, $E3
 0002717C 23E7                       	dc.b $23, $E7
-0002717E 02                         DPLC_f1e7_294: 	dc.b $2
+0002717E 02                         DPLC_48c4_294: 	dc.b $2
 0002717F B3EA                       	dc.b $B3, $EA
 00027181 83F6                       	dc.b $83, $F6
-00027183 04                         DPLC_f1e7_299: 	dc.b $4
+00027183 04                         DPLC_48c4_299: 	dc.b $4
 00027184 B3FF                       	dc.b $B3, $FF
 00027186 340B                       	dc.b $34, $B
 00027188 040F                       	dc.b $4, $F
 0002718A 0410                       	dc.b $4, $10
-0002718C 04                         DPLC_f1e7_2A2: 	dc.b $4
+0002718C 04                         DPLC_48c4_2A2: 	dc.b $4
 0002718D B411                       	dc.b $B4, $11
 0002718F 341D                       	dc.b $34, $1D
 00027191 0421                       	dc.b $4, $21
 00027193 0422                       	dc.b $4, $22
-00027195 05                         DPLC_f1e7_2AB: 	dc.b $5
+00027195 05                         DPLC_48c4_2AB: 	dc.b $5
 00027196 8423                       	dc.b $84, $23
 00027198 142C                       	dc.b $14, $2C
 0002719A 542E                       	dc.b $54, $2E
 0002719C 1434                       	dc.b $14, $34
 0002719E 0436                       	dc.b $4, $36
-000271A0 05                         DPLC_f1e7_2B6: 	dc.b $5
+000271A0 05                         DPLC_48c4_2B6: 	dc.b $5
 000271A1 8437                       	dc.b $84, $37
 000271A3 1440                       	dc.b $14, $40
 000271A5 542E                       	dc.b $54, $2E
 000271A7 1434                       	dc.b $14, $34
 000271A9 0436                       	dc.b $4, $36
-000271AB 02                         DPLC_f1e7_2C1: 	dc.b $2
+000271AB 02                         DPLC_48c4_2C1: 	dc.b $2
 000271AC 8442                       	dc.b $84, $42
 000271AE 744B                       	dc.b $74, $4B
-000271B0 03                         DPLC_f1e7_2C6: 	dc.b $3
+000271B0 03                         DPLC_48c4_2C6: 	dc.b $3
 000271B1 8453                       	dc.b $84, $53
 000271B3 245C                       	dc.b $24, $5C
 000271B5 145F                       	dc.b $14, $5F
-000271B7 02                         DPLC_f1e7_2CD: 	dc.b $2
+000271B7 02                         DPLC_48c4_2CD: 	dc.b $2
 000271B8 8461                       	dc.b $84, $61
 000271BA 746A                       	dc.b $74, $6A
-000271BC 03                         DPLC_f1e7_2D2: 	dc.b $3
+000271BC 03                         DPLC_48c4_2D2: 	dc.b $3
 000271BD 8453                       	dc.b $84, $53
 000271BF 2472                       	dc.b $24, $72
 000271C1 1475                       	dc.b $14, $75
-000271C3 02                         DPLC_f1e7_2D9: 	dc.b $2
+000271C3 02                         DPLC_48c4_2D9: 	dc.b $2
 000271C4 5477                       	dc.b $54, $77
 000271C6 B47D                       	dc.b $B4, $7D
-000271C8 03                         DPLC_f1e7_2DE: 	dc.b $3
+000271C8 03                         DPLC_48c4_2DE: 	dc.b $3
 000271C9 8489                       	dc.b $84, $89
 000271CB 3492                       	dc.b $34, $92
 000271CD 0496                       	dc.b $4, $96
-000271CF 03                         DPLC_f1e7_2E5: 	dc.b $3
+000271CF 03                         DPLC_48c4_2E5: 	dc.b $3
 000271D0 7497                       	dc.b $74, $97
 000271D2 149F                       	dc.b $14, $9F
 000271D4 B4A1                       	dc.b $B4, $A1
-000271D6 05                         DPLC_f1e7_2EC: 	dc.b $5
+000271D6 05                         DPLC_48c4_2EC: 	dc.b $5
 000271D7 74AD                       	dc.b $74, $AD
 000271D9 14B5                       	dc.b $14, $B5
 000271DB 54B7                       	dc.b $54, $B7
 000271DD 34BD                       	dc.b $34, $BD
 000271DF 04C1                       	dc.b $4, $C1
-000271E1 05                         DPLC_f1e7_2F7: 	dc.b $5
+000271E1 05                         DPLC_48c4_2F7: 	dc.b $5
 000271E2 74C2                       	dc.b $74, $C2
 000271E4 14B5                       	dc.b $14, $B5
 000271E6 54CA                       	dc.b $54, $CA
 000271E8 34BD                       	dc.b $34, $BD
 000271EA 04C1                       	dc.b $4, $C1
-000271EC 02                         DPLC_f1e7_302: 	dc.b $2
+000271EC 02                         DPLC_48c4_302: 	dc.b $2
 000271ED 24D0                       	dc.b $24, $D0
 000271EF F4D3                       	dc.b $F4, $D3
-000271F1 03                         DPLC_f1e7_307: 	dc.b $3
+000271F1 03                         DPLC_48c4_307: 	dc.b $3
 000271F2 24E3                       	dc.b $24, $E3
 000271F4 B4E6                       	dc.b $B4, $E6
 000271F6 24F2                       	dc.b $24, $F2
-000271F8 01                         DPLC_f1e7_30E: 	dc.b $1
+000271F8 01                         DPLC_48c4_30E: 	dc.b $1
 000271F9 B4F5                       	dc.b $B4, $F5
-000271FB 01                         DPLC_f1e7_311: 	dc.b $1
+000271FB 01                         DPLC_48c4_311: 	dc.b $1
 000271FC 5501                       	dc.b $55, $1
-000271FE 01                         DPLC_f1e7_314: 	dc.b $1
+000271FE 01                         DPLC_48c4_314: 	dc.b $1
 000271FF 1507                       	dc.b $15, $7
-00027201 03                         DPLC_f1e7_317: 	dc.b $3
+00027201 03                         DPLC_48c4_317: 	dc.b $3
 00027202 73B6                       	dc.b $73, $B6
 00027204 33BE                       	dc.b $33, $BE
 00027206 23C2                       	dc.b $23, $C2
-00027208 03                         DPLC_f1e7_31E: 	dc.b $3
+00027208 03                         DPLC_48c4_31E: 	dc.b $3
 00027209 73CE                       	dc.b $73, $CE
 0002720B 03D6                       	dc.b $3, $D6
 0002720D 33D7                       	dc.b $33, $D7
-0002720F 02                         DPLC_f1e7_325: 	dc.b $2
+0002720F 02                         DPLC_48c4_325: 	dc.b $2
 00027210 F509                       	dc.b $F5, $9
 00027212 3519                       	dc.b $35, $19
-00027214 03                         DPLC_f1e7_32A: 	dc.b $3
+00027214 03                         DPLC_48c4_32A: 	dc.b $3
 00027215 551D                       	dc.b $55, $1D
 00027217 B523                       	dc.b $B5, $23
 00027219 1088                       	dc.b $10, $88
-0002721B 02                         DPLC_f1e7_331: 	dc.b $2
+0002721B 02                         DPLC_48c4_331: 	dc.b $2
 0002721C F509                       	dc.b $F5, $9
 0002721E 3519                       	dc.b $35, $19
-00027220 01                         DPLC_f1e7_336: 	dc.b $1
+00027220 01                         DPLC_48c4_336: 	dc.b $1
 00027221 F52F                       	dc.b $F5, $2F
-00027223 01                         DPLC_f1e7_339: 	dc.b $1
+00027223 01                         DPLC_48c4_339: 	dc.b $1
 00027224 F53F                       	dc.b $F5, $3F
-00027226 01                         DPLC_f1e7_33C: 	dc.b $1
+00027226 01                         DPLC_48c4_33C: 	dc.b $1
 00027227 F54F                       	dc.b $F5, $4F
-00027229 01                         DPLC_f1e7_33F: 	dc.b $1
+00027229 01                         DPLC_48c4_33F: 	dc.b $1
 0002722A F55F                       	dc.b $F5, $5F
-0002722C 01                         DPLC_f1e7_342: 	dc.b $1
+0002722C 01                         DPLC_48c4_342: 	dc.b $1
 0002722D F56F                       	dc.b $F5, $6F
-0002722F 01                         DPLC_f1e7_345: 	dc.b $1
+0002722F 01                         DPLC_48c4_345: 	dc.b $1
 00027230 F57F                       	dc.b $F5, $7F
-00027232 02                         DPLC_f1e7_348: 	dc.b $2
+00027232 02                         DPLC_48c4_348: 	dc.b $2
 00027233 F58F                       	dc.b $F5, $8F
 00027235 259F                       	dc.b $25, $9F
-00027237 03                         DPLC_f1e7_34D: 	dc.b $3
+00027237 03                         DPLC_48c4_34D: 	dc.b $3
 00027238 F5A2                       	dc.b $F5, $A2
 0002723A 15B2                       	dc.b $15, $B2
 0002723C 200E                       	dc.b $20, $E
-0002723E 02                         DPLC_f1e7_354: 	dc.b $2
+0002723E 02                         DPLC_48c4_354: 	dc.b $2
 0002723F F5B4                       	dc.b $F5, $B4
 00027241 35C4                       	dc.b $35, $C4
-00027243 02                         DPLC_f1e7_359: 	dc.b $2
+00027243 02                         DPLC_48c4_359: 	dc.b $2
 00027244 F5C8                       	dc.b $F5, $C8
 00027246 35D8                       	dc.b $35, $D8
-00027248 02                         DPLC_f1e7_35E: 	dc.b $2
+00027248 02                         DPLC_48c4_35E: 	dc.b $2
 00027249 F5DC                       	dc.b $F5, $DC
 0002724B 35EC                       	dc.b $35, $EC
-0002724D 02                         DPLC_f1e7_363: 	dc.b $2
+0002724D 02                         DPLC_48c4_363: 	dc.b $2
 0002724E F5F0                       	dc.b $F5, $F0
 00027250 3600                       	dc.b $36, $0
-00027252 02                         DPLC_f1e7_368: 	dc.b $2
+00027252 02                         DPLC_48c4_368: 	dc.b $2
 00027253 F604                       	dc.b $F6, $4
 00027255 6614                       	dc.b $66, $14
-00027257 02                         DPLC_f1e7_36D: 	dc.b $2
+00027257 02                         DPLC_48c4_36D: 	dc.b $2
 00027258 F61B                       	dc.b $F6, $1B
 0002725A 762B                       	dc.b $76, $2B
-0002725C 02                         DPLC_f1e7_372: 	dc.b $2
+0002725C 02                         DPLC_48c4_372: 	dc.b $2
 0002725D F633                       	dc.b $F6, $33
 0002725F 4643                       	dc.b $46, $43
-00027261 02                         DPLC_f1e7_377: 	dc.b $2
+00027261 02                         DPLC_48c4_377: 	dc.b $2
 00027262 F648                       	dc.b $F6, $48
 00027264 7658                       	dc.b $76, $58
-00027266 02                         DPLC_f1e7_37C: 	dc.b $2
+00027266 02                         DPLC_48c4_37C: 	dc.b $2
 00027267 F660                       	dc.b $F6, $60
 00027269 2670                       	dc.b $26, $70
-0002726B 02                         DPLC_f1e7_381: 	dc.b $2
+0002726B 02                         DPLC_48c4_381: 	dc.b $2
 0002726C F673                       	dc.b $F6, $73
 0002726E 2683                       	dc.b $26, $83
-00027270 02                         DPLC_f1e7_386: 	dc.b $2
+00027270 02                         DPLC_48c4_386: 	dc.b $2
 00027271 F686                       	dc.b $F6, $86
 00027273 3696                       	dc.b $36, $96
-00027275 02                         DPLC_f1e7_38B: 	dc.b $2
+00027275 02                         DPLC_48c4_38B: 	dc.b $2
 00027276 F69A                       	dc.b $F6, $9A
 00027278 26AA                       	dc.b $26, $AA
-0002727A 02                         DPLC_f1e7_390: 	dc.b $2
+0002727A 02                         DPLC_48c4_390: 	dc.b $2
 0002727B F6AD                       	dc.b $F6, $AD
 0002727D 66BD                       	dc.b $66, $BD
-0002727F 02                         DPLC_f1e7_395: 	dc.b $2
+0002727F 02                         DPLC_48c4_395: 	dc.b $2
 00027280 F6C4                       	dc.b $F6, $C4
 00027282 46D4                       	dc.b $46, $D4
-00027284 02                         DPLC_f1e7_39A: 	dc.b $2
+00027284 02                         DPLC_48c4_39A: 	dc.b $2
 00027285 F6D9                       	dc.b $F6, $D9
 00027287 36E9                       	dc.b $36, $E9
-00027289 02                         DPLC_f1e7_39F: 	dc.b $2
+00027289 02                         DPLC_48c4_39F: 	dc.b $2
 0002728A F6ED                       	dc.b $F6, $ED
 0002728C 76FD                       	dc.b $76, $FD
 0002728E                            	even
@@ -54603,7 +54603,7 @@
 00041A4E                            ; ================================================================================
 00041A4E                            ; Sprite Mappings - generated by Flex 2 Mon Aug 02 2021 20:48:03 GMT+0100 (GMT Summer Time)
 00041A4E                            ; ================================================================================
-00041A4E                            
+00041A4E                            
 00041A4E                            DATA2G2MY33QOJJ:
 00041A4E 0000 0000                  	dc.w $0, DATA2G2MY33QOJJ_1-DATA2G2MY33QOJJ
 00041A52 0000 0000                  	dc.w DATA2G2MY33QOJJ_2-DATA2G2MY33QOJJ, DATA2G2MY33QOJJ_3-DATA2G2MY33QOJJ
@@ -55075,7 +55075,7 @@
 00042122                            ; ================================================================================
 00042122                            ; Sprite DPLCs - generated by Flex 2 Mon Aug 02 2021 20:48:03 GMT+0100 (GMT Summer Time)
 00042122                            ; ================================================================================
-00042122                            
+00042122                            
 00042122                            DATANYOXSSP5PB8:
 00042122 0000 0000                  	dc.w DATANYOXSSP5PB8_0-DATANYOXSSP5PB8, DATANYOXSSP5PB8_1-DATANYOXSSP5PB8
 00042126 0000 0000                  	dc.w DATANYOXSSP5PB8_2-DATANYOXSSP5PB8, DATANYOXSSP5PB8_3-DATANYOXSSP5PB8
@@ -55556,7 +55556,7 @@
 000560F0                            ; --------------------------------------------------------------------------------
 000560F0                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 000560F0                            ; --------------------------------------------------------------------------------
-000560F0                            
+000560F0                            
 000560F0                            SME_rswtO:	
 000560F0 0000 0000                  		dc.w SME_rswtO_40-SME_rswtO, SME_rswtO_41-SME_rswtO	
 000560F4 0000 0000                  		dc.w SME_rswtO_47-SME_rswtO, SME_rswtO_4D-SME_rswtO	
@@ -55643,7 +55643,7 @@
 000561EC                            	include "_inc\TailsTail.asm"	
 000561EC                            ; --------------------------------------------------------------------------------
 000561EC                            ; Dynamic Pattern Loading Cues - output from SonMapEd - Sonic 1 format; --------------------------------------------------------------------------------
-000561EC                            
+000561EC                            
 000561EC                            SME_IfYBI:	
 000561EC 0000 0000                  		dc.w SME_IfYBI_40-SME_IfYBI, SME_IfYBI_41-SME_IfYBI	
 000561F0 0000 0000                  		dc.w SME_IfYBI_44-SME_IfYBI, SME_IfYBI_47-SME_IfYBI	
@@ -59405,7 +59405,7 @@
 00101324 0000                       	smpsHeaderVoice     theycallme_Voices
 00101326 0602                       	smpsHeaderChan      $06, $02
 00101328 0108                       	smpsHeaderTempo     $01, $08
-0010132A                            
+0010132A                            
 0010132E 0000 0008                  	smpsHeaderFM        theycallme_FM1,	$00, $08
 00101332 0000 000C                  	smpsHeaderFM        theycallme_FM2,	$00, $0C
 00101336 0000 000E                  	smpsHeaderFM        theycallme_FM3,	$00, $0E
@@ -59413,14 +59413,14 @@
 0010133E 0000 000C                  	smpsHeaderFM        theycallme_FM5,	$00, $0C
 00101342 0000 0008 0000             	smpsHeaderPSG       theycallme_PSG1,	$00, $08, $00, $00
 00101348 0000 0007 0000             	smpsHeaderPSG       theycallme_PSG2,	$00, $07, $00, $00
-0010134E                            
+0010134E                            
 0010134E                            ; DAC Data
 0010134E                            theycallme_DAC:
 0010134E E0C0                       	smpsPan             panCenter, $00
-00101350                            
+00101350                            
 00101350                            theycallme_Loop01:
 00101350 82                         	dc.b	dSnare
-00101351                            
+00101351                            
 00101351                            theycallme_Loop00:
 00101351 1407 0607                  	dc.b	$14, $07, $06, $07
 00101355 F700 03FF F8               	smpsLoop            $00, $03, theycallme_Loop00
@@ -59428,11 +59428,11 @@
 00101362 F701 04FF EA               	smpsLoop            $01, $04, theycallme_Loop01
 00101367 E0C0                       	smpsPan             panCenter, $00
 00101369 F6FF E3                    	smpsJump            theycallme_DAC
-0010136C                            
+0010136C                            
 0010136C                            ; FM1 Data
 0010136C                            theycallme_FM1:
 0010136C E0C0                       	smpsPan             panCenter, $00
-00101370                            
+00101370                            
 00101370                            theycallme_Loop04:
 00101370 990A 801E                  	dc.b	nC2, $0A, nRst, $1E
 00101374 F700 03FF F8               	smpsLoop            $00, $03, theycallme_Loop04
@@ -59441,7 +59441,7 @@
 00101390 F701 02FF DC               	smpsLoop            $01, $02, theycallme_Loop04
 00101395 E0C0                       	smpsPan             panCenter, $00
 00101399 F6FF D1                    	smpsJump            theycallme_FM1
-0010139C                            
+0010139C                            
 0010139C                            ; FM2 Data
 0010139C                            theycallme_FM2:
 0010139C E080                       	smpsPan             panLeft, $00
@@ -59459,11 +59459,11 @@
 001013E4 F1                         	smpsModOn
 001013E5 F1                         	smpsModOn
 001013E6 F6FF B4                    	smpsJump            theycallme_FM2
-001013E9                            
+001013E9                            
 001013E9                            ; FM3 Data
 001013E9                            theycallme_FM3:
 001013E9 E0C0                       	smpsPan             panCenter, $00
-001013ED                            
+001013ED                            
 001013ED                            theycallme_Loop03:
 001013ED 8014 990A 9DA0 1499 0A9D+  	dc.b	nRst, $14, nC2, $0A, nE2, nG2, $14, nC2, $0A, nE2, nG2, $50
 001013F9 8014 950A 999C 2880 1497+  	dc.b	nRst, $14, nAb1, $0A, nC2, nEb2, $28, nRst, $14, nBb1, $0A, nD2
@@ -59471,11 +59471,11 @@
 00101407 F700 02FF E2               	smpsLoop            $00, $02, theycallme_Loop03
 0010140C E0C0                       	smpsPan             panCenter, $00
 00101410 F6FF D7                    	smpsJump            theycallme_FM3
-00101413                            
+00101413                            
 00101413                            ; FM4 Data
 00101413                            theycallme_FM4:
 00101413 E040                       	smpsPan             panRight, $00
-00101417                            
+00101417                            
 00101417                            theycallme_Loop02:
 00101417 BD0A BCBA B8               	dc.b	nC5, $0A, nB4, nA4, nG4
 0010141C F700 04FF F7               	smpsLoop            $00, $04, theycallme_Loop02
@@ -59484,7 +59484,7 @@
 00101431 F701 02FF E2               	smpsLoop            $01, $02, theycallme_Loop02
 00101436 E040                       	smpsPan             panRight, $00
 0010143A F6FF D7                    	smpsJump            theycallme_FM4
-0010143D                            
+0010143D                            
 0010143D                            ; FM5 Data
 0010143D                            theycallme_FM5:
 0010143D E040                       	smpsPan             panRight, $00
@@ -59503,7 +59503,7 @@
 00101487 F1                         	smpsModOn
 00101488 F1                         	smpsModOn
 00101489 F6FF B2                    	smpsJump            theycallme_FM5
-0010148C                            
+0010148C                            
 0010148C                            ; PSG1 Data
 0010148C                            theycallme_PSG1:
 0010148C 8014 990A 9DA0 1499 0A9D+  	dc.b	nRst, $14, nC2, $0A, nE2, nG2, $14, nC2, $0A, nE2, nG2, $50
@@ -59512,7 +59512,7 @@
 001014A6 F700 02FF E2               	smpsLoop            $00, $02, theycallme_PSG1
 001014AB F500                       	smpsPSGvoice        $00
 001014AD F6FF DD                    	smpsJump            theycallme_PSG1
-001014B0                            
+001014B0                            
 001014B0                            ; PSG2 Data
 001014B0                            theycallme_PSG2:
 001014B0 8014 9D9B 9D99 0A96 801E+  	dc.b	nRst, $14, nE2, nD2, nE2, nC2, $0A, nA1, nRst, $1E, nA1, $0A
@@ -59522,9 +59522,9 @@
 001014E0 0A9D 9D9D 9B14 801E        	dc.b	$0A, nE2, nE2, nE2, nD2, $14, nRst, $1E
 001014E8 F500                       	smpsPSGvoice        $00
 001014EA F6FF C4                    	smpsJump            theycallme_PSG2
-001014ED                            
+001014ED                            
 001014ED                            theycallme_voices:
-001014ED                            
+001014ED                            
 001014ED                            ;	Voice $00
 001014ED                            ;	$35
 001014ED                            ;	$3F, $31, $58, $51, 	$1F, $9E, $1F, $9E, 	$0F, $11, $0E, $12
@@ -59542,7 +59542,7 @@
 001014ED                            	smpsVcDecayLevel    $00, $06, $00, $05
 001014ED                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 001014ED 353F 3158 511F 9E1F 9E0F+  	smpsVcTotalLevel    $80, $2F, $2D, $25
-00101506                            
+00101506                            
 00101506                            ;	Voice $01
 00101506                            ;	$3D
 00101506                            ;	$01, $08, $01, $01, 	$90, $8D, $8F, $53, 	$0E, $0E, $0E, $05
@@ -59560,7 +59560,7 @@
 00101506                            	smpsVcDecayLevel    $00, $01, $0F, $01
 00101506                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00101506 3D01 0801 0190 8D8F 530E+  	smpsVcTotalLevel    $80, $27, $28, $16
-0010151F                            
+0010151F                            
 0010151F                            ;	Voice $02
 0010151F                            ;	$3A
 0010151F                            ;	$61, $3C, $13, $32, 	$98, $D8, $9D, $DA, 	$05, $09, $05, $06
@@ -59578,7 +59578,7 @@
 0010151F                            	smpsVcDecayLevel    $0A, $00, $00, $01
 0010151F                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 0010151F 3A61 3C13 3298 D89D DA05+  	smpsVcTotalLevel    $80, $31, $47, $21
-00101538                            
+00101538                            
 00101538                            ;	Voice $03
 00101538                            ;	$3C
 00101538                            ;	$01, $01, $00, $01, 	$CF, $0E, $CF, $0E, 	$00, $02, $00, $02
@@ -59596,7 +59596,7 @@
 00101538                            	smpsVcDecayLevel    $03, $00, $03, $00
 00101538                            	smpsVcReleaseRate   $08, $02, $07, $02
 00101538 3C01 0100 01CF 0ECF 0E00+  	smpsVcTotalLevel    $80, $1F, $80, $1E
-00101551                            
+00101551                            
 00101551                            ;	Voice $04
 00101551                            ;	$3A
 00101551                            ;	$14, $03, $05, $14, 	$8C, $58, $4E, $4E, 	$0A, $0D, $06, $06
@@ -59614,8 +59614,8 @@
 00101551                            	smpsVcDecayLevel    $05, $00, $0F, $01
 00101551                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00101551 3A14 0305 148C 584E 4E0A+  	smpsVcTotalLevel    $80, $3B, $2E, $1F
-0010156A                            
-0010156A                            
+0010156A                            
+0010156A                            
 0010156A                            		even
 0010156A                            Music03:	incbin	sound\music03.bin
 00105766                            		even
@@ -59627,33 +59627,33 @@
 00109302 0000                       	smpsHeaderVoice     music05_Voices
 00109304 0601                       	smpsHeaderChan      $06, $01
 00109306 0108                       	smpsHeaderTempo     $01, $08
-00109308                            
+00109308                            
 0010930C 0000 000E                  	smpsHeaderFM        music05_FM1,	$00, $0E
 00109310 0000 000E                  	smpsHeaderFM        music05_FM2,	$00, $0E
 00109314 0000 0013                  	smpsHeaderFM        music05_FM3,	$00, $13
 00109318 0000 000E                  	smpsHeaderFM        music05_FM4,	$00, $0E
 0010931C 0000 0008                  	smpsHeaderFM        music05_FM5,	$00, $08
 00109320 0000 0000 0000             	smpsHeaderPSG       music05_PSG1,	$00, $00, $00, $00
-00109326                            
+00109326                            
 00109326                            ; DAC Data
 00109326                            music05_DAC:
 00109326 E0C0                       	smpsPan             panCenter, $00
 00109328 8012 8848 2482 0404 0A09+  	dc.b	nRst, $12, dHiTimpani, $48, $24, dSnare, $04, $04, $0A, $09, $09, dHiTimpani
 00109334 4804 8282 0A09 0988 24     	dc.b	$48, $04, dSnare, dSnare, $0A, $09, $09, dHiTimpani, $24
-0010933D                            
+0010933D                            
 0010933D                            music05_Loop00:
 0010933D 8109 82                    	dc.b	dKick, $09, dSnare
 00109340 F700 07FF F9               	smpsLoop            $00, $07, music05_Loop00
 00109345 8182 0504                  	dc.b	dKick, dSnare, $05, $04
-00109349                            
+00109349                            
 00109349                            music05_Loop01:
 00109349 8109 82                    	dc.b	dKick, $09, dSnare
 0010934C F700 06FF F9               	smpsLoop            $00, $06, music05_Loop01
 00109351 8104 8282 0109             	dc.b	dKick, $04, dSnare, dSnare, $01, $09
-00109357                            
+00109357                            
 00109357                            music05_Loop03:
 00109357 8182 0504                  	dc.b	dKick, dSnare, $05, $04
-0010935B                            
+0010935B                            
 0010935B                            music05_Loop02:
 0010935B 8109 82                    	dc.b	dKick, $09, dSnare
 0010935E F700 07FF F9               	smpsLoop            $00, $07, music05_Loop02
@@ -59661,88 +59661,88 @@
 00109368 8182 053A                  	dc.b	dKick, dSnare, $05, $3A
 0010936C E0C0                       	smpsPan             panCenter, $00
 0010936E F6FF B6                    	smpsJump            music05_DAC
-00109371                            
+00109371                            
 00109371                            ; FM1 Data
 00109371                            music05_FM1:
 00109371 E0C0                       	smpsPan             panCenter, $00
 00109375 BC04 8001 B004 80          	dc.b	nB4, $04, nRst, $01, nB3, $04, nRst
-0010937C                            
+0010937C                            
 0010937C                            music05_Loop0F:
 0010937C 6D                         	dc.b	$6D
 0010937D F700 1BFF FB               	smpsLoop            $00, $1B, music05_Loop0F
 00109382 E0C0                       	smpsPan             panCenter, $00
 00109386 F6FF E9                    	smpsJump            music05_FM1
-00109389                            
+00109389                            
 00109389                            ; FM2 Data
 00109389                            music05_FM2:
 00109389 E0C0                       	smpsPan             panCenter, $00
 0010938D 8012                       	dc.b	nRst, $12
-0010938F                            
+0010938F                            
 0010938F                            music05_Loop0E:
 0010938F A748 A8A9 AA               	dc.b	nD3, $48, nEb3, nE3, nF3
 00109394 F700 0AFF F7               	smpsLoop            $00, $0A, music05_Loop0E
 00109399 8036                       	dc.b	nRst, $36
 0010939B E0C0                       	smpsPan             panCenter, $00
 0010939F F6FF E8                    	smpsJump            music05_FM2
-001093A2                            
+001093A2                            
 001093A2                            ; FM3 Data
 001093A2                            music05_FM3:
 001093A2 E0C0                       	smpsPan             panCenter, $00
 001093A6 8012                       	dc.b	nRst, $12
-001093A8                            
+001093A8                            
 001093A8                            music05_Loop0D:
 001093A8 A448 A5A6 A7               	dc.b	nB2, $48, nC3, nCs3, nD3
 001093AD F700 0AFF F7               	smpsLoop            $00, $0A, music05_Loop0D
 001093B2 8036                       	dc.b	nRst, $36
 001093B4 E0C0                       	smpsPan             panCenter, $00
 001093B8 F6FF E8                    	smpsJump            music05_FM3
-001093BB                            
+001093BB                            
 001093BB                            ; FM4 Data
 001093BB                            music05_FM4:
 001093BB E0C0                       	smpsPan             panCenter, $00
 001093BF 807F 7F34                  	dc.b	nRst, $7F, $7F, $34
-001093C3                            
+001093C3                            
 001093C3                            music05_Loop05:
 001093C3 A404 8005                  	dc.b	nB2, $04, nRst, $05
 001093C7 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop05
-001093CC                            
+001093CC                            
 001093CC                            music05_Loop06:
 001093CC A504 8005                  	dc.b	nC3, $04, nRst, $05
 001093D0 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop06
-001093D5                            
+001093D5                            
 001093D5                            music05_Loop07:
 001093D5 A604 8005                  	dc.b	nCs3, $04, nRst, $05
 001093D9 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop07
-001093DE                            
+001093DE                            
 001093DE                            music05_Loop08:
 001093DE A704 8005                  	dc.b	nD3, $04, nRst, $05
 001093E2 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop08
 001093E7 F701 08FF D8               	smpsLoop            $01, $08, music05_Loop05
-001093EC                            
+001093EC                            
 001093EC                            music05_Loop09:
 001093EC A404 8005                  	dc.b	nB2, $04, nRst, $05
 001093F0 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop09
-001093F5                            
+001093F5                            
 001093F5                            music05_Loop0A:
 001093F5 A504 8005                  	dc.b	nC3, $04, nRst, $05
 001093F9 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop0A
-001093FE                            
+001093FE                            
 001093FE                            music05_Loop0B:
 001093FE A604 8005                  	dc.b	nCs3, $04, nRst, $05
 00109402 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop0B
-00109407                            
+00109407                            
 00109407                            music05_Loop0C:
 00109407 A704 8005                  	dc.b	nD3, $04, nRst, $05
 0010940B F700 07FF F8               	smpsLoop            $00, $07, music05_Loop0C
 00109410 A704 803B                  	dc.b	nD3, $04, nRst, $3B
 00109414 E0C0                       	smpsPan             panCenter, $00
 00109418 F6FF A1                    	smpsJump            music05_FM4
-0010941B                            
+0010941B                            
 0010941B                            ; FM5 Data
 0010941B                            music05_FM5:
 0010941B E0C0                       	smpsPan             panCenter, $00
 0010941F 8063 6363 6363 63          	dc.b	nRst, $63, $63, $63, $63, $63, $63
-00109426                            
+00109426                            
 00109426                            music05_Loop04:
 00109426 B31B B8B9 36B8 12BD BC1B+  	dc.b	nD4, $1B, nG4, nAb4, $36, nG4, $12, nC5, nB4, $1B, nG4, nBb4
 00109432 121B BA04 8001 B904 B824+  	dc.b	$12, $1B, nA4, $04, nRst, $01, nAb4, $04, nG4, $24, nD4, $1B
@@ -59752,27 +59752,27 @@
 00109456 8036                       	dc.b	nRst, $36
 00109458 E0C0                       	smpsPan             panCenter, $00
 0010945C F6FF BD                    	smpsJump            music05_FM5
-0010945F                            
+0010945F                            
 0010945F                            ; PSG1 Data
 0010945F                            music05_PSG1:
 0010945F 8012                       	dc.b	nRst, $12
-00109461                            
+00109461                            
 00109461                            music05_Loop11:
 00109461 9C09 97                    	dc.b	nEb2, $09, nBb1
 00109464 F700 07FF F7               	smpsLoop            $00, $07, music05_PSG1
 00109469 8012 9C09 9707             	dc.b	nRst, $12, nEb2, $09, nBb1, $07
-0010946F                            
+0010946F                            
 0010946F                            music05_Loop10:
 0010946F 8002 9780 0397 02          	dc.b	nRst, $02, nBb1, nRst, $03, nBb1, $02
 00109476 F700 02FF F5               	smpsLoop            $00, $02, music05_Loop10
 0010947B 80                         	dc.b	nRst
 0010947C F701 09FF E1               	smpsLoop            $01, $09, music05_Loop11
-00109481                            
+00109481                            
 00109481                            music05_Loop12:
 00109481 9C09 9780 12               	dc.b	nEb2, $09, nBb1, nRst, $12
 00109486 F700 07FF F7               	smpsLoop            $00, $07, music05_Loop12
 0010948B 9C09 9707                  	dc.b	nEb2, $09, nBb1, $07
-0010948F                            
+0010948F                            
 0010948F                            music05_Loop13:
 0010948F 8002 9780 0397 02          	dc.b	nRst, $02, nBb1, nRst, $03, nBb1, $02
 00109496 F700 02FF F5               	smpsLoop            $00, $02, music05_Loop13
@@ -59797,7 +59797,7 @@
 001094A2                            	smpsVcDecayLevel    $01, $00, $01, $00
 001094A2                            	smpsVcReleaseRate   $06, $00, $06, $00
 001094A2 2C72 7834 341F 121F 1200+  	smpsVcTotalLevel    $00, $17, $00, $16
-001094BB                            
+001094BB                            
 001094BB                            ;	Voice $01
 001094BB                            ;	$2C
 001094BB                            ;	$74, $74, $34, $34, 	$1F, $12, $1F, $1F, 	$00, $04, $00, $04
@@ -59815,7 +59815,7 @@
 001094BB                            	smpsVcDecayLevel    $00, $00, $00, $00
 001094BB                            	smpsVcReleaseRate   $08, $00, $08, $00
 001094BB 2C74 7434 341F 121F 1F00+  	smpsVcTotalLevel    $00, $17, $00, $16
-001094D4                            
+001094D4                            
 001094D4                            ;	Voice $02
 001094D4                            ;	$1F
 001094D4                            ;	$66, $31, $53, $22, 	$1C, $98, $1F, $1F, 	$12, $0F, $0F, $0F
@@ -59833,7 +59833,7 @@
 001094D4                            	smpsVcDecayLevel    $00, $00, $00, $0F
 001094D4                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 001094D4 1F66 3153 221C 981F 1F12+  	smpsVcTotalLevel    $00, $20, $02, $22
-001094ED                            
+001094ED                            
 001094ED                            ;	Voice $03
 001094ED                            ;	$3A
 001094ED                            ;	$01, $07, $01, $01, 	$8E, $8E, $8D, $53, 	$0E, $0E, $0E, $03
@@ -59851,7 +59851,7 @@
 001094ED                            	smpsVcDecayLevel    $00, $01, $0F, $01
 001094ED                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 001094ED 3A01 0701 018E 8E8D 530E+  	smpsVcTotalLevel    $00, $27, $28, $18
-00109506                            
+00109506                            
 00109506                            ;	Voice $04
 00109506                            ;	$20
 00109506                            ;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
@@ -59869,8 +59869,8 @@
 00109506                            	smpsVcDecayLevel    $0F, $01, $01, $02
 00109506                            	smpsVcReleaseRate   $08, $00, $00, $00
 00109506 2036 3530 31DF DF9F 9F07+  	smpsVcTotalLevel    $00, $13, $37, $19
-0010951F                            
-0010951F                            
+0010951F                            
+0010951F                            
 00109520 00                         		even
 00109520                            Music06:	incbin	sound\music06.bin
 0010B608 00                         		even
@@ -60008,21 +60008,21 @@
 00127834 0000                       	smpsHeaderVoice     Sound_B1_Voices
 00127836 01                         	smpsHeaderTempoSFX  $01
 00127837 01                         	smpsHeaderChanSFX   $01
-00127838                            
-0012783E                            
+00127838                            
+0012783E                            
 0012783E                            ; FM5 Data
 0012783E                            Sound_B1_FM5:
 00127840 8001                       	dc.b	nRst, $01
 00127842 F003 015D 0F               	smpsModSet          $03, $01, $5D, $0F
 00127847 B00A                       	dc.b	nB3, $0A
 00127849 F4                         	smpsModOff
-0012784C                            
+0012784C                            
 0012784C                            Sound_B1_Loop00:
 0012784C BD02                       	dc.b	nC5, $02
 00127850 E7                         	dc.b	smpsNoAttack
 00127851 F700 19FF F7               	smpsLoop            $00, $19, Sound_B1_Loop00
 00127856 F2                         	smpsStop
-00127857                            
+00127857                            
 00127857                            Sound_B1_Voices:
 00127857                            ;	Voice $00
 00127857                            ;	$20
@@ -60041,7 +60041,7 @@
 00127857                            	smpsVcDecayLevel    $0F, $01, $01, $02
 00127857                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00127857 2036 3530 31DF DF9F 9F07+  	smpsVcTotalLevel    $00, $13, $30, $16
-00127870                            
+00127870                            
 00127870                            ;	Voice $01
 00127870                            ;	$20
 00127870                            ;	$31, $33, $30, $31, 	$9F, $9F, $9F, $9F, 	$07, $06, $09, $06
@@ -60059,8 +60059,8 @@
 00127870                            	smpsVcDecayLevel    $0F, $01, $01, $02
 00127870                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00127870 2031 3330 319F 9F9F 9F07+  	smpsVcTotalLevel    $00, $11, $23, $19
-00127889                            
-00127889                            
+00127889                            
+00127889                            
 0012788A 00                         		even
 0012788A                            SoundCD:	incbin	sound\soundCD.bin
 00127898                            		even
@@ -60090,22 +60090,22 @@
 00127AF8 0000                       	smpsHeaderVoice     SndBE_Roll_Voices
 00127AFA 01                         	smpsHeaderTempoSFX  $01
 00127AFB 01                         	smpsHeaderChanSFX   $01
-00127AFC                            
-00127B02                            
+00127AFC                            
+00127B02                            
 00127B02                            ; FM4 Data
 00127B02                            SndBE_Roll_FM4:
 00127B04 8002                       	dc.b	nRst, $02
 00127B06 F003 0109 FF               	smpsModSet          $03, $01, $09, $FF
 00127B0B CA25                       	dc.b	nCs6, $25
 00127B0D F4                         	smpsModOff
-00127B0E                            
+00127B0E                            
 00127B0E                            SndBE_Roll_Loop00:
 00127B0E E7                         	dc.b	smpsNoAttack
 00127B0F E601                       	smpsAlterVol        $01
 00127B11 D002                       	dc.b	nG6, $02
 00127B13 F700 2AFF F7               	smpsLoop            $00, $2A, SndBE_Roll_Loop00
 00127B18 F2                         	smpsStop
-00127B19                            
+00127B19                            
 00127B19                            SndBE_Roll_Voices:
 00127B19                            ;	Voice $00
 00127B19                            ;	$3C
@@ -60124,8 +60124,8 @@
 00127B19                            	smpsVcDecayLevel    $00, $00, $00, $00
 00127B19                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00127B19 3C00 4402 021F 1F1F 1500+  	smpsVcTotalLevel    $00, $28, $00, $0D
-00127B32                            
-00127B32                            
+00127B32                            
+00127B32                            
 00127B32                            		even				
 00127B32                            SegaPCM:	incbin	sound\segapcm.bin
 0012FF90                            		even
@@ -60142,7 +60142,7 @@
 00131E82                            ; --------------------------------------------------------------------------------
 00131E82                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 00131E82                            ; --------------------------------------------------------------------------------
-00131E82                            
+00131E82                            
 00131E82                            SME_JvcIx:	
 00131E82 0000 0000                  		dc.w SME_JvcIx_10-SME_JvcIx, SME_JvcIx_1B-SME_JvcIx	
 00131E86 0000 0000                  		dc.w SME_JvcIx_2B-SME_JvcIx, SME_JvcIx_4A-SME_JvcIx	
@@ -60202,7 +60202,7 @@
 00131F5E                            ; --------------------------------------------------------------------------------
 00131F5E                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 00131F5E                            ; --------------------------------------------------------------------------------
-00131F5E                            
+00131F5E                            
 00131F5E                            SME_DTuGR:	
 00131F5E 0000 0000                  		dc.w SME_DTuGR_10-SME_DTuGR, SME_DTuGR_20-SME_DTuGR	
 00131F62 0000 0000                  		dc.w SME_DTuGR_35-SME_DTuGR, SME_DTuGR_45-SME_DTuGR	
