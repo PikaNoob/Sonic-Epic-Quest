@@ -53261,7 +53261,7 @@
 00022550                            ; ---------------------------------------------------------------------------
 00022550                            ; Pattern load cues - ending sequence
 00022550                            ; ---------------------------------------------------------------------------
-00022550 000D                       PLC_Ending:	dc.w $D
+00022550 000A                       PLC_Ending:	dc.w $A
 00022552 0000 0000                  		dc.l Nem_GHZ_1st	; GHZ main patterns
 00022556 0000                       		dc.w 0
 00022558 0000 0000                  		dc.l Nem_GHZ_2nd	; GHZ secondary	patterns
@@ -60585,82 +60585,82 @@
 0013318C                            ; ---------------------------------------------------------------
 0013318C                            
 0013318C                            BusError:
-001331C8                            
-001331C8                            AddressError:
-00133208                            
-00133208                            
-00133208                            IllegalInstr:
-0013324E                            ZeroDivide:
-0013324E 4EB9 0000 0000 5A45 524F+  	__ErrorMessage "ZERO DIVIDE", _eh_default
-00133262                            
-00133262                            ChkInstr:
-00133262 4EB9 0000 0000 4348 4B20+  	__ErrorMessage "CHK INSTRUCTION", _eh_default
-0013327A                            
-0013327A                            TrapvInstr:
-0013327A 4EB9 0000 0000 5452 4150+  	__ErrorMessage "TRAPV INSTRUCTION", _eh_default
-00133294                            
-00133294                            PrivilegeViol:
-00133294 4EB9 0000 0000 5052 4956+  	__ErrorMessage "PRIVILEGE VIOLATION", _eh_default
-001332B0                            
-001332B0                            Trace:
-001332B0 4EB9 0000 0000 5452 4143+  	__ErrorMessage "TRACE", _eh_default
-001332BE                            
-001332BE                            Line1010Emu:
-001332BE 4EB9 0000 0000 4C49 4E45+  	__ErrorMessage "LINE 1010 EMULATOR", _eh_default
-001332D8                            
-001332D8                            Line1111Emu:
-001332D8 4EB9 0000 0000 4C49 4E45+  	__ErrorMessage "LINE 1111 EMULATOR", _eh_default
+001331CA                            
+001331CA                            AddressError:
+0013320C                            
+0013320C                            
+0013320C                            IllegalInstr:
+00133254                            ZeroDivide:
+00133254 4EB9 0000 0000 5A45 524F+  	__ErrorMessage "ZERO DIVIDE", _eh_default
+00133268                            
+00133268                            ChkInstr:
+00133268 4EB9 0000 0000 4348 4B20+  	__ErrorMessage "CHK INSTRUCTION", _eh_default
+00133280                            
+00133280                            TrapvInstr:
+00133280 4EB9 0000 0000 5452 4150+  	__ErrorMessage "TRAPV INSTRUCTION", _eh_default
+0013329A                            
+0013329A                            PrivilegeViol:
+0013329A 4EB9 0000 0000 5052 4956+  	__ErrorMessage "PRIVILEGE VIOLATION", _eh_default
+001332B6                            
+001332B6                            Trace:
+001332B6 4EB9 0000 0000 5452 4143+  	__ErrorMessage "TRACE", _eh_default
+001332C4                            
+001332C4                            Line1010Emu:
+001332C4 4EB9 0000 0000 7768 6174+  	__ErrorMessage "what the fuck is a LINE 1010 EMULATOR", _eh_default
 001332F2                            
-001332F2                            ErrorExcept:
-001332F2 4EB9 0000 0000 4552 524F+  	__ErrorMessage "ERROR EXCEPTION", _eh_default
-0013330A                            
-0013330A                            
-0013330A                            
-0013330A                            ; ---------------------------------------------------------------
-0013330A                            ; Import error handler global functions
-0013330A                            ; ---------------------------------------------------------------
-0013330A                            
-0013330A                            ErrorHandler.__global__error_initconsole equ ErrorHandler+$146
-0013330A                            ErrorHandler.__global__errorhandler_setupvdp equ ErrorHandler+$234
-0013330A                            ErrorHandler.__global__console_loadpalette equ ErrorHandler+$A1C
-0013330A                            ErrorHandler.__global__console_setposasxy_stack equ ErrorHandler+$A58
-0013330A                            ErrorHandler.__global__console_setposasxy equ ErrorHandler+$A5E
-0013330A                            ErrorHandler.__global__console_getposasxy equ ErrorHandler+$A8A
-0013330A                            ErrorHandler.__global__console_startnewline equ ErrorHandler+$AAC
-0013330A                            ErrorHandler.__global__console_setbasepattern equ ErrorHandler+$AD4
-0013330A                            ErrorHandler.__global__console_setwidth equ ErrorHandler+$AE8
-0013330A                            ErrorHandler.__global__console_writeline_withpattern equ ErrorHandler+$AFE
-0013330A                            ErrorHandler.__global__console_writeline equ ErrorHandler+$B00
-0013330A                            ErrorHandler.__global__console_write equ ErrorHandler+$B04
-0013330A                            ErrorHandler.__global__console_writeline_formatted equ ErrorHandler+$BB0
-0013330A                            ErrorHandler.__global__console_write_formatted equ ErrorHandler+$BB4
-0013330A                            
-0013330A                            
-0013330A                            ; ---------------------------------------------------------------
-0013330A                            ; Error handler external functions (compiled only when used)
-0013330A                            ; ---------------------------------------------------------------
-0013330A                            
-0013330A                            
-0013330A                            
-0013330A                            
-0013330A                            
-0013330A                            ; ---------------------------------------------------------------
-0013330A                            ; Include error handler binary module
-0013330A                            ; ---------------------------------------------------------------
-0013330A                            
-0013330A                            ErrorHandler:
-0013330A                            	incbin	ErrorHandler\ErrorHandler.bin
-00133F0A                            
-00133F0A                            ; ---------------------------------------------------------------
-00133F0A                            ; WARNING!
-00133F0A                            ;	DO NOT put any data from now on! DO NOT use ROM padding!
-00133F0A                            ;	Symbol data should be appended here after ROM is compiled
-00133F0A                            ;	by ConvSym utility, otherwise debugger modules won't be able
-00133F0A                            ;	to resolve symbol names.
-00133F0A                            ; ---------------------------------------------------------------
-00133F0A                            ; ---------------------------------------------------------------
-00133F0A                            		
-00133F0A                            ; end of 'ROM'
-00133F0A                            EndOfRom:
-00133F0A                            
-00133F0A                            
+001332F2                            Line1111Emu:
+001332F2 4EB9 0000 0000 4C49 4E45+  	__ErrorMessage "LINE 1111 EMULATOR", _eh_default
+0013330C                            
+0013330C                            ErrorExcept:
+0013330C 4EB9 0000 0000 4552 524F+  	__ErrorMessage "ERROR EXCEPTION", _eh_default
+00133324                            
+00133324                            
+00133324                            
+00133324                            ; ---------------------------------------------------------------
+00133324                            ; Import error handler global functions
+00133324                            ; ---------------------------------------------------------------
+00133324                            
+00133324                            ErrorHandler.__global__error_initconsole equ ErrorHandler+$146
+00133324                            ErrorHandler.__global__errorhandler_setupvdp equ ErrorHandler+$234
+00133324                            ErrorHandler.__global__console_loadpalette equ ErrorHandler+$A1C
+00133324                            ErrorHandler.__global__console_setposasxy_stack equ ErrorHandler+$A58
+00133324                            ErrorHandler.__global__console_setposasxy equ ErrorHandler+$A5E
+00133324                            ErrorHandler.__global__console_getposasxy equ ErrorHandler+$A8A
+00133324                            ErrorHandler.__global__console_startnewline equ ErrorHandler+$AAC
+00133324                            ErrorHandler.__global__console_setbasepattern equ ErrorHandler+$AD4
+00133324                            ErrorHandler.__global__console_setwidth equ ErrorHandler+$AE8
+00133324                            ErrorHandler.__global__console_writeline_withpattern equ ErrorHandler+$AFE
+00133324                            ErrorHandler.__global__console_writeline equ ErrorHandler+$B00
+00133324                            ErrorHandler.__global__console_write equ ErrorHandler+$B04
+00133324                            ErrorHandler.__global__console_writeline_formatted equ ErrorHandler+$BB0
+00133324                            ErrorHandler.__global__console_write_formatted equ ErrorHandler+$BB4
+00133324                            
+00133324                            
+00133324                            ; ---------------------------------------------------------------
+00133324                            ; Error handler external functions (compiled only when used)
+00133324                            ; ---------------------------------------------------------------
+00133324                            
+00133324                            
+00133324                            
+00133324                            
+00133324                            
+00133324                            ; ---------------------------------------------------------------
+00133324                            ; Include error handler binary module
+00133324                            ; ---------------------------------------------------------------
+00133324                            
+00133324                            ErrorHandler:
+00133324                            	incbin	ErrorHandler\ErrorHandler.bin
+00133F24                            
+00133F24                            ; ---------------------------------------------------------------
+00133F24                            ; WARNING!
+00133F24                            ;	DO NOT put any data from now on! DO NOT use ROM padding!
+00133F24                            ;	Symbol data should be appended here after ROM is compiled
+00133F24                            ;	by ConvSym utility, otherwise debugger modules won't be able
+00133F24                            ;	to resolve symbol names.
+00133F24                            ; ---------------------------------------------------------------
+00133F24                            ; ---------------------------------------------------------------
+00133F24                            		
+00133F24                            ; end of 'ROM'
+00133F24                            EndOfRom:
+00133F24                            
+00133F24                            

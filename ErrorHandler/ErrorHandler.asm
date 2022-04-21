@@ -31,14 +31,14 @@ _eh_default			equ	0 ;_eh_show_sr_usp
 ; ---------------------------------------------------------------
 
 BusError:
-    __ErrorMessage "%<pal0>And then the game crashed...%<endl>not so epic %<pal1>BUS ERROR", _eh_default
+    __ErrorMessage "%<pal0>And then the game crashed...%<endl>a not so epic %<pal1>BUS ERROR", _eh_default
 
 AddressError:
- __ErrorMessage "%<pal0>And then the game crashed...%<endl>not so epic %<pal1>ADDRESS ERROR", _eh_default
+ __ErrorMessage "%<pal0>And then the game crashed...%<endl>a not so epic %<pal1>ADDRESS ERROR", _eh_default
 
 
 IllegalInstr:
-    __ErrorMessage "%<pal0>And then the game crashed...%<endl>not so epic %<pal1>ILLEGAL INSTRUCTION", _eh_default
+    __ErrorMessage "%<pal0>And then the game crashed...%<endl>a not so epic %<pal1>ILLEGAL INSTRUCTION", _eh_default
 ZeroDivide:
 	__ErrorMessage "ZERO DIVIDE", _eh_default
 
@@ -55,7 +55,7 @@ Trace:
 	__ErrorMessage "TRACE", _eh_default
 
 Line1010Emu:
-	__ErrorMessage "LINE 1010 EMULATOR", _eh_default
+	__ErrorMessage "what the fuck is a LINE 1010 EMULATOR", _eh_default
 
 Line1111Emu:
 	__ErrorMessage "LINE 1111 EMULATOR", _eh_default

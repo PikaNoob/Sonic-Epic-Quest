@@ -469,7 +469,7 @@ PLC_SpeStResult:dc.w 1
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - ending sequence
 ; ---------------------------------------------------------------------------
-PLC_Ending:	dc.w $D
+PLC_Ending:	dc.w $A
 		dc.l Nem_GHZ_1st	; GHZ main patterns
 		dc.w 0
 		dc.l Nem_GHZ_2nd	; GHZ secondary	patterns

@@ -182,8 +182,6 @@ PLC_LZ2:	dc.w $C
 PLC_MZ:		dc.w 6
 		dc.l Nem_MZ		; MZ main patterns
 		dc.w 0
-		dc.l Nem_MzFire		; fireballs
-		dc.w $68A0
 		dc.l Nem_Crabmeat	; crabmeat enemy
 		dc.w $8000
 		dc.l Nem_Swing		; swinging platform
