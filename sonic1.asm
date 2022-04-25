@@ -33018,30 +33018,38 @@ GiVeObjSpring:
 		rts
 Obj73SpringSprite:
 
-       		move.l	#Map_BossItems,4(a0)
-		move.w	#$246C,2(a0)
+       		move.l	#Map_af74,4(a0)
+		move.w	#$46C,2(a0)
 		move.b	#4,1(a0)
 		move.b	#$20,$19(a0)
                 move.b	#$4,$18(a0)
 		addq.b  #$2,$24(A0)  ; uwu
 		move.b  #$A,$1A(a0) ; frame for spring
 		clr.b   $1B(a0)
+		move.l  #animationQueuFeature,$3C(a0)
 		rts
 SpringDisplay_Follow:
                 movea.w  $28(a0),a1
                 move.w	8(a1),8(a0)
 		move.w	$C(a1),$C(a0)
 		addi.w  #$20,$C(a0)
+
+
+		moveq  #$A,d2 ; animation timer
+		move.l  $3C(a0),d3
+		move.w  #$CC,d4   ; play sound when needed
 		bsr.s  AnimateSpring
+;.DisplaySpring:
 		jmp     DisplaySprite
 AnimateSpring:
             lea   (SpringAnimation).l,a1
 
 
-            moveq  #$A,d2
+
             subq.b  #1,$1E(a0)
             bpl.s   SpringDelay
             move.b  d2,$1E(a0)
+
             moveq   #0,d0
             move.b  $1B(a0),d0
             beq.s   .NoAdditions
@@ -33059,15 +33067,37 @@ AnimateSpring:
 SpringDelay:
             rts
 SpringReachedFF:
+             tst.l  d3
+             beq.s  .normalAnimationFlags
+             move.l  d3,a2
+             jsr     (a2)
+ .normalAnimationFlags:
              cmpi.b #$FF,d1
              bne.s   SpringDelay
              move.b  #0,$1B(a0)
-             move.b  (a1),$1A(a0)
+
+
 
              rts
+
+
 SpringAnimation:
               dc.b   $9,$A,$FF
               even
+animationQueuFeature:
+                jsr	ObjHitFloor
+	        tst.w	d1		; is object above the ground?
+		bpl.w	SpringDelay	; if yes, branch
+		add.w	d1,$C(a0)	; match	object's position with the floor
+		;clr.l   $3C(a0)
+                ;move.b  #0,$1B(a0)
+
+               	move.w	d4,d0
+               	beq.w   SpringDelay
+		jsr	(PlaySound_Special).l ;	play spring sound
+                rts
+
+
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 73 - Eggman (MZ)
