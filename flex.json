@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "3665642f-4825-41e3-8ace-67261518343b",
+    "node": "08c287c0-d487-48cb-8b95-447a6c5c00b2",
     "objects": [
         {
             "uuid": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
@@ -112,7 +112,7 @@
             "name": "beta se ",
             "palettes": [
                 {
-                    "path": "pallet\\lz.bin",
+                    "path": "pallet\\lz_uw.bin",
                     "length": 3
                 },
                 {
@@ -241,7 +241,7 @@
                 "path": "_maps\\Boss items.asm",
                 "format": "Sonic 1",
                 "customDefinition": "",
-                "label": ""
+                "label": "Map_af74"
             },
             "dplcs": {
                 "enabled": false,
@@ -275,7 +275,8 @@
                 "customDefinition": "",
                 "label": ""
             },
-            "uuid": "87c0d487-d8cb-4b95-847a-6c5c00b23fba"
+            "uuid": "87c0d487-d8cb-4b95-847a-6c5c00b23fba",
+            "format": "Sonic 1.js"
         },
         {
             "name": "title",

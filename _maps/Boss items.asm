@@ -37,6 +37,6 @@ Map_af74_65: 	dc.b $2
 	dc.b $0, $D, $0, $2A, $F0
 	dc.b $F0, $5, $0, $32, $F8
 Map_af74_70: 	dc.b $2
-	dc.b $FE, $D, $0, $2A, $F0
-	dc.b $EE, $5, $0, $32, $F8
+	dc.b $FB, $D, $0, $2A, $F0
+	dc.b $EB, $5, $0, $32, $F8
 	even
