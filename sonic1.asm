@@ -33025,6 +33025,7 @@ Obj73SpringSprite:
                 move.b	#$4,$18(a0)
 		addq.b  #$2,$24(A0)  ; uwu
 		move.b  #$A,$1A(a0) ; frame for spring
+		clr.b   $1B(a0)
 		rts
 SpringDisplay_Follow:
                 movea.w  $28(a0),a1
@@ -33033,36 +33034,39 @@ SpringDisplay_Follow:
 		addi.w  #$20,$C(a0)
 		bsr.s  AnimateSpring
 		jmp     DisplaySprite
-AnimateSpring: rts
-            lea   SpringAnimation(pc),a1
+AnimateSpring:
+            lea   (SpringAnimation).l,a1
 
 
-            move.b  (a1)+,d2
+            moveq  #$A,d2
             subq.b  #1,$1E(a0)
             bpl.s   SpringDelay
             move.b  d2,$1E(a0)
             moveq   #0,d0
-            move.b  $1F(a0),d0
+            move.b  $1B(a0),d0
             beq.s   .NoAdditions
             add.w   d0,a1
 .NoAdditions:
             moveq   #0,d1
-            move.b  (a1)+,$1A(a0)
+
             move.b  (a1)+,d1
             cmpi.b  #$F0,d1
             bhs.s   SpringReachedFF
+            move.b  d1,$1A(a0)
 
+            addq.b  #$1,$1B(a0)
 
-            addq.b  #$1,$1F(a0)
 SpringDelay:
             rts
 SpringReachedFF:
-             cmpi.b #$FF,d0
+             cmpi.b #$FF,d1
              bne.s   SpringDelay
-             move.b  #0,$1F(a0)
+             move.b  #0,$1B(a0)
+             move.b  (a1),$1A(a0)
 
+             rts
 SpringAnimation:
-              dc.b   $E0,$A,$B,$FF
+              dc.b   $9,$A,$FF
               even
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
