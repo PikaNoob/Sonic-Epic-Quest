@@ -965,11 +965,11 @@ ChkSounds00to7F:
 		bge.s   LoadSlots00to7F
 		jmp	 NormalSoundRequest
 LoadSlots00to7F:
-		add.b   #$80,d0; Add $80 to get slot to starts at $81			
+		add.b   #$80,d0; Add $80 to get slot to starts at $81
 		move.b  #$01,($FFFFFFFC).w; Move $01 to $FFFFFC to make sound driver to load the secound index
 NormalSoundRequest:
 		move.b	d0,($FFFFF00A).w
-		rts	
+		rts
 ; End of function PlaySound
 
 ; ---------------------------------------------------------------------------
@@ -994,7 +994,7 @@ ChkSounds00to7F_Special:
 		bge.s   LoadSlots00to7F_Special
 		jmp	 NormalSoundRequest_Special
 LoadSlots00to7F_Special:
-		add.b   #$80,d0; Add $80 to get slot to starts at $81			
+		add.b   #$80,d0; Add $80 to get slot to starts at $81
 		move.b  #$01,($FFFFFFFC).w; Move $01 to $FFFFFC to make the sound driver to load the secound index
 NormalSoundRequest_Special:
 		move.b	d0,($FFFFF00B).w
@@ -1011,7 +1011,7 @@ NormalSoundRequest_Special:
 
 
 PauseGame:				; XREF: Level_MainLoop; et al
-		nop	
+		nop
 		tst.b	($FFFFFE12).w	; do you have any lives	left?
 		beq.s	Unpause		; if not, branch
 		tst.w	($FFFFF63A).w	; is game already paused?
@@ -18527,7 +18527,7 @@ Obj41:					; XREF: Obj_Index
 		sub.w	d1,d0
 		cmpi.w	#$280,d0
 		bhi.w	DeleteObject
-		rts	
+		rts
 ; ===========================================================================
 Obj41_Index:	dc.w Obj41_Main-Obj41_Index
 		dc.w Obj41_Up-Obj41_Index
@@ -18574,7 +18574,7 @@ loc_DB66:
 loc_DB72:
 		andi.w	#$F,d0
 		move.w	Obj41_Powers(pc,d0.w),$30(a0)
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_Up:				; XREF: Obj41_Index
@@ -18585,7 +18585,7 @@ Obj41_Up:				; XREF: Obj41_Index
 		bsr.w	SolidObject
 		tst.b	$25(a0)		; is Sonic on top of the spring?
 		bne.s	Obj41_BounceUp	; if yes, branch
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_BounceUp:				; XREF: Obj41_Up
@@ -18609,7 +18609,7 @@ Obj41_AniUp:				; XREF: Obj41_Index
 Obj41_ResetUp:				; XREF: Obj41_Index
 		move.b	#1,$1D(a0)	; reset	animation
 		subq.b	#4,$24(a0)	; goto "Obj41_Up" routine
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_LR:				; XREF: Obj41_Index
@@ -18625,7 +18625,7 @@ Obj41_LR:				; XREF: Obj41_Index
 loc_DC0C:
 		btst	#5,$22(a0)
 		bne.s	Obj41_BounceLR
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_BounceLR:				; XREF: Obj41_LR
@@ -31870,6 +31870,26 @@ ObjsTargetSonic:
 .return:
 		rts
 ; End of function Find_SonicTails
+Obj_GetOrientationToPlayer:
+		moveq	#0,d0
+		moveq	#0,d1
+		lea	($FFFFD000).w,a1
+		move.w	$8(a0),d2
+		sub.w	$8(a1),d2
+                bpl.s	returnorination
+		neg.w	d2
+		addq.w  #2,d0
+
+		moveq	#0,d1
+		move.w	$C(a0),d3
+		sub.w	$C(a1),d3
+		bpl.s	returnorination
+		neg.w	d3
+		addq.w	#2,d1
+
+returnorination:
+		rts
+; End of function Find_SonicTails
 ; ===========================================================================
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -33031,10 +33051,10 @@ Obj73SpringSprite:
 SpringDisplay_Follow:
                 movea.w  $28(a0),a1
                 move.w	8(a1),8(a0)
-		move.w	$C(a1),$C(a0)
-		addi.w  #$20,$C(a0)
-
-
+		move.w	$C(a1),d0 ;$C(a0)
+		addi.w  #$20,d0 ;$C(a0)
+                add.w   $30(a0),d0
+                move.w  d0,$C(A0)
 		moveq  #$A,d2 ; animation timer
 		move.l  $3C(a0),d3
 		move.w  #$CC,d4   ; play sound when needed
@@ -33084,20 +33104,33 @@ SpringReachedFF:
 SpringAnimation:
               dc.b   $9,$A,$FF
               even
-animationQueuFeature:
-                jsr	ObjHitFloor
-	        tst.w	d1		; is object above the ground?
-		bpl.w	SpringDelay	; if yes, branch
-		add.w	d1,$C(a0)	; match	object's position with the floor
+animationQueuFeature: rts
+                movem.l  d0-d1/d2-d3/d4-d5,-(sp)
+
+		movea.w  $28(a0),a1
+
+
+                cmpi.w   #$2AC,$C(a1)
+                bhs.s    .restoreStack
+                subq.b   #1,$1F(a0)
+                bpl.s    .restoreStack
+                move.b   #$A,$1F(a0)
 		;clr.l   $3C(a0)
                 ;move.b  #0,$1B(a0)
 
                	move.w	d4,d0
-               	beq.w   SpringDelay
+               	beq.w   .restoreStack
 		jsr	(PlaySound_Special).l ;	play spring sound
+ .restoreStack:
+		movem.l  (sp)+,d0-d1/d2-d3/d4-d5
                 rts
 
-
+ResetPlayingSound:  	move.b	($FFFFFE0F).w,d0
+		        andi.b	#$3F,d0
+	          	bne.s	.IgnoreCheckingForGround
+                    move.l  #animationQueuFeature,$3C(a0)
+ .IgnoreCheckingForGround:
+                    rts
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 73 - Eggman (MZ)
@@ -33124,9 +33157,11 @@ Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 ; ===========================================================================
 
 Obj73_Main:				; XREF: Obj73_Index
-		move.w	#$28A8,$8(a0)
+		move.w	#$2928,$8(a0)
 		move.w	#$2810,$2A(a0)
-		move.w	#$26A,$C(a0)
+		move.w	#$23A,$C(a0)
+		move.w  #$120,$10(a0)
+
 		move.w  $C(a0),$2E(A0)
 		move.b	#$F,$20(a0)
 		move.b	#var_BHits_MZ,$21(a0)
@@ -33177,7 +33212,7 @@ Obj73_ShipIndex:dc.w loc_18302-Obj73_ShipIndex
 
 loc_18302:
                 move.b	#$20,$16(a0)
-		move.b	#$24,$17(a0)
+		move.b	#$FF,$17(a0)
            	jsr   ObjectFall			; XREF: Obj73_ShipIndex
                 jsr	ObjHitFloor
 		tst.w	d1		; is object above the ground?
@@ -33186,14 +33221,17 @@ loc_18302:
 		addq.b  #2,$25(a0)
 		move.b  #$E,$28(a0)
 		move.b  #$60,$30(a0)
+                move.w  #$CC,d0
+		jsr	(PlaySound).l
+
 
  @return:
 		rts
 BossBounceUp:
                 jsr    ObjTargetInitialSwinging
                 neg.w   d3
-		asl.w	#2,d3
- 		      lsl.w   #$3,d3
+		asl.w	#3,d3
+
 		move.w  d3,$12(a0)
 
 
@@ -33201,9 +33239,13 @@ BossBounceUp:
 
 		jsr     SpeedToPos
 
+
+
 		subq.b  #1,$28(a0)
 		bpl.s   @return
+
 		subq.b  #2,$25(a0)
+
  @return:
           rts
 ObjTargetInitialSwinging:
@@ -33223,44 +33265,41 @@ TargetAnXpos_EveryTimeYouReach_It:
                	moveq	#0,d0
 		move.b	$29(a0),d0
 		move.b	Obj73MovementIndex(pc,d0.w),d0
-		jmp	Obj73MovementIndex(pc,d0.w)
+		JSR	Obj73MovementIndex(pc,d0.w)
+		jsr     SpeedToPos
+		bsr.w	Obj_GetOrientationToPlayer
+
+         	bclr	#0,1(a0)
+           	bclr	#0,$22(a0)
+            	tst.w	d0
+         	beq.s	return_36818
+         	bset	#0,1(a0)
+         	bset	#0,$22(a0)
+
+return_36818:
+	rts
 ; ===========================================================================
 Obj73MovementIndex:	dc.b Obj73TargertTheEdge-Obj73MovementIndex
-                        dc.b Obj73TargertTheNext-Obj73MovementIndex
+                        dc.b Obj73Negate-Obj73MovementIndex
+
 Obj73TargertTheEdge:
-                jsr    ObjTargetInitialSwinging
-                neg.w   d2
-		asl.w	#2,d2
-		move.w  d2,$10(a0)
-                move.w  $8(a0),d2
-                cmpi.w  #$2920,d2
-                beq.s   @ChangeDirection
-                move.w  $2A(a0),d3
-                cmp.w   d2,d3
-                bne.s   @return
-@ChangeDirection:
-                move.w  #$2928,$2A(a0)
-                addq.b  #$1,$29(a0)
+               subq.w   #1,$3C(a0)
+               bpl.s    @return
+               move.w   #$80,$3C(a0)
+               neg.w    $10(a0)
+               addq.b   #1,$29(a0)
+
+ @return: rts
+Obj73Negate:
+               subq.w   #1,$3C(a0)
+               bpl.s    @return
+               move.w   #$80,$3C(a0)
+               neg.w    $10(a0)
+               subq.b   #1,$29(a0)
 
 
-@return:
-                 rts
-Obj73TargertTheNext:
-                jsr    ObjTargetInitialSwinging
-                neg.w   d2
-		asl.w	#2,d2
-		move.w  d2,$10(a0)
-                move.w  $8(a0),d2
-                cmpi.w  #$2820,d2
-                beq.s   @ChangeDirection
-                move.w  $2A(a0),d3
-                cmp.w   d2,d3
-                bne.s   @return
-@ChangeDirection:
-                move.w	#$2810,$2A(a0)
-                subq.b  #$1,$29(a0)
+ @return:
 
-@return:
                  rts
 ObjMoveCappedX:   rts
 		move.w	$10(a0),d0	; load horizontal speed
