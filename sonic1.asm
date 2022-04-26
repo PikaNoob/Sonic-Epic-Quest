@@ -33158,7 +33158,7 @@ Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 
 Obj73_Main:				; XREF: Obj73_Index
 		move.w	#$2928,$8(a0)
-		move.w	#$2810,$2A(a0)
+               move.w	#$2810,$2A(a0)
 		move.w	#$23A,$C(a0)
 		move.w  #$120,$10(a0)
 
@@ -33264,9 +33264,44 @@ ObjTargetInitialSwinging:
 TargetAnXpos_EveryTimeYouReach_It:
                	moveq	#0,d0
 		move.b	$29(a0),d0
-		move.b	Obj73MovementIndex(pc,d0.w),d0
-		JSR	Obj73MovementIndex(pc,d0.w)
+		move.b	Obj73MovementIndex(pc,d0.w),d0 ;(caps movement to not go over the screen )
+		jsr	Obj73MovementIndex(pc,d0.w)
+
 		jsr     SpeedToPos
+		moveq   #0,d0
+		moveq   #0,d1
+		move.w	$2A(a0),d0
+		sub.w	8(a0),d0
+
+		bpl.s	.checkcordnatesdistance
+                move.w  d0,d1
+		neg.w	d0
+ .checkcordnatesdistance:
+                cmpi.w  #$30,d0
+                bcc.s	.GetObjFacingBits
+
+                tst.w   d1
+                bne.s   .addtoxvel
+                jsr   ObjTargetInitialSwinging
+                asr.w  #2,d2
+                add.w d2,$10(a0)
+
+
+
+                bra.s   .GetObjFacingBits
+ .addtoxvel:
+                jsr   ObjTargetInitialSwinging
+                asr.w  #2,d2
+                neg.w  d2
+
+
+
+                add.w d2,$10(a0)
+                move.w	#$AE,d0
+		jsr	(PlaySound_Special).l ;	play lava sound
+
+
+ .GetObjFacingBits:
 		bsr.w	Obj_GetOrientationToPlayer
 
          	bclr	#0,1(a0)
@@ -33283,19 +33318,51 @@ Obj73MovementIndex:	dc.b Obj73TargertTheEdge-Obj73MovementIndex
                         dc.b Obj73Negate-Obj73MovementIndex
 
 Obj73TargertTheEdge:
-               subq.w   #1,$3C(a0)
-               bpl.s    @return
-               move.w   #$80,$3C(a0)
-               neg.w    $10(a0)
-               addq.b   #1,$29(a0)
+              ; subq.w   #1,$3C(a0)
+               ;bpl.s    @return
+               cmpi.w   #$2920,$8(a0)
+               bcs.s    @CheckValues
 
- @return: rts
-Obj73Negate:
-               subq.w   #1,$3C(a0)
-               bpl.s    @return
-               move.w   #$80,$3C(a0)
                neg.w    $10(a0)
-               subq.b   #1,$29(a0)
+               move.b   #1,$29(a0)
+               move.w	#$2810,$2A(a0)
+               rts
+ @CheckValues:
+
+          ;asl.w #2,d2
+          ;tst.w  d0
+          ;beq.s  @blahblahblah
+     ;     move.w  #$120,d2
+; @blahblahblah:
+          move.w $10(a0),d2
+          beq.s   @stuck
+          bpl.s   @checkValueaading
+          neg.w   d2
+
+ @stuck:
+          move.w  #$120,d2
+          move.w d2,$10(a0)
+          rts
+ @checkValueaading: subi.w  #$40,d2
+              bpl.s   @return
+              addi.w  #$100,d2
+              rts
+ @addtovelbasdonplayer:
+          jsr  	Obj_GetOrientationToPlayer
+          add.w   d2,$10(A0)
+    @return:      
+          rts
+Obj73Negate:
+             ;  subq.w   #1,$3C(a0)
+              ; bpl.s    @return
+               ;move.w   #$80,$3C(a0)
+               cmpi.w   #$2810,$8(a0)
+               bhs.s    @return
+               neg.w    $10(a0)
+
+               move.b   #0,$29(a0)
+               move.w	#$2920,$2A(a0)
+
 
 
  @return:
