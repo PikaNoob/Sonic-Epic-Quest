@@ -965,11 +965,11 @@ ChkSounds00to7F:
 		bge.s   LoadSlots00to7F
 		jmp	 NormalSoundRequest
 LoadSlots00to7F:
-		add.b   #$80,d0; Add $80 to get slot to starts at $81			
+		add.b   #$80,d0; Add $80 to get slot to starts at $81
 		move.b  #$01,($FFFFFFFC).w; Move $01 to $FFFFFC to make sound driver to load the secound index
 NormalSoundRequest:
 		move.b	d0,($FFFFF00A).w
-		rts	
+		rts
 ; End of function PlaySound
 
 ; ---------------------------------------------------------------------------
@@ -994,7 +994,7 @@ ChkSounds00to7F_Special:
 		bge.s   LoadSlots00to7F_Special
 		jmp	 NormalSoundRequest_Special
 LoadSlots00to7F_Special:
-		add.b   #$80,d0; Add $80 to get slot to starts at $81			
+		add.b   #$80,d0; Add $80 to get slot to starts at $81
 		move.b  #$01,($FFFFFFFC).w; Move $01 to $FFFFFC to make the sound driver to load the secound index
 NormalSoundRequest_Special:
 		move.b	d0,($FFFFF00B).w
@@ -1011,7 +1011,7 @@ NormalSoundRequest_Special:
 
 
 PauseGame:				; XREF: Level_MainLoop; et al
-		nop	
+		nop
 		tst.b	($FFFFFE12).w	; do you have any lives	left?
 		beq.s	Unpause		; if not, branch
 		tst.w	($FFFFF63A).w	; is game already paused?
@@ -3363,8 +3363,8 @@ LevSel_Ending:				; XREF: LevelSelect
 
 LevSel_Credits:				; XREF: LevelSelect
 		move.b	#$1C,($FFFFF600).w ; set screen	mode to	$1C (Credits)
-		cmpi.b	#3,($FFFFD000).w ; Are you Knuckles?
-		jmp	knuxcred		; if yes, branch 
+		;cmpi.b	#3,($FFFFD000).w ; Are you Knuckles?
+	;	jmp	knuxcred		; if yes, branch 
 		move.b	#$9D,d0
 		bsr.w	PlaySound_Special ; play credits music
 		move.w	#0,($FFFFFFF4).w
@@ -6760,7 +6760,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2960, $0000, $0300, $0060 ; Act 3
                dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
                ; LZ
-               dc.w $0004, $0000, $19BF, $0000, $0530, $0060 ; Act 1
+               dc.w $0004, $0000, $29BF, $0000, $0530, $0060 ; Act 1
                dc.w $0004, $0000, $10AF, $0000, $0720, $0060 ; Act 2
                dc.w $0004, $0000, $202F, $FF00, $0800, $0060 ; Act 3
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
@@ -14038,7 +14038,7 @@ Obj2E_RingSound:
 
 Obj2E_ChkS:
                 cmpi.b    #7,d0        ; does monitor contain 'S'?
-                bne.s    Obj2E_ChkEnd    ; if not, branch
+                bne.s    Obj2E_ChkG    ; if not, branch
                 addq.b    #1,($FFFFFE18).w ; add 1 to number of continues
                 bcs.s    Obj2E_ContinueSound
 wiener:
@@ -14046,7 +14046,18 @@ wiener:
 Obj2E_ContinueSound:
                 move.w    #$BF,d0
                 jsr    (PlaySound).l    ; play extra continue sound
-
+	
+Obj2E_ChkG:
+                cmpi.b    #8,d0        ; does monitor contain 'G'?
+				bne.s    Obj2E_ChkEnd    ; if not, branch
+		        move.b	#1,($FFFFFE2E).w ; set speed shoes flag
+		        move.w	#$4B0,($FFFFD034).w ; time limit for the power-up
+		        move.w	#$600,($FFFFF760).w ; change Sonic's top speed
+		        move.w	#$18,($FFFFF762).w
+		        move.w	#$80,($FFFFF764).w
+		        move.w	#$0D,d0
+		        jmp	(PlaySound).l	; Speed	up the music
+								
 Obj2E_ChkEnd:
                 rts            ; 'S' and goggles monitors do nothing
 ; ===========================================================================
@@ -18527,7 +18538,7 @@ Obj41:					; XREF: Obj_Index
 		sub.w	d1,d0
 		cmpi.w	#$280,d0
 		bhi.w	DeleteObject
-		rts	
+		rts
 ; ===========================================================================
 Obj41_Index:	dc.w Obj41_Main-Obj41_Index
 		dc.w Obj41_Up-Obj41_Index
@@ -18574,7 +18585,7 @@ loc_DB66:
 loc_DB72:
 		andi.w	#$F,d0
 		move.w	Obj41_Powers(pc,d0.w),$30(a0)
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_Up:				; XREF: Obj41_Index
@@ -18585,7 +18596,7 @@ Obj41_Up:				; XREF: Obj41_Index
 		bsr.w	SolidObject
 		tst.b	$25(a0)		; is Sonic on top of the spring?
 		bne.s	Obj41_BounceUp	; if yes, branch
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_BounceUp:				; XREF: Obj41_Up
@@ -18609,7 +18620,7 @@ Obj41_AniUp:				; XREF: Obj41_Index
 Obj41_ResetUp:				; XREF: Obj41_Index
 		move.b	#1,$1D(a0)	; reset	animation
 		subq.b	#4,$24(a0)	; goto "Obj41_Up" routine
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_LR:				; XREF: Obj41_Index
@@ -18625,7 +18636,7 @@ Obj41_LR:				; XREF: Obj41_Index
 loc_DC0C:
 		btst	#5,$22(a0)
 		bne.s	Obj41_BounceLR
-		rts	
+		rts
 ; ===========================================================================
 
 Obj41_BounceLR:				; XREF: Obj41_LR
@@ -31870,6 +31881,26 @@ ObjsTargetSonic:
 .return:
 		rts
 ; End of function Find_SonicTails
+Obj_GetOrientationToPlayer:
+		moveq	#0,d0
+		moveq	#0,d1
+		lea	($FFFFD000).w,a1
+		move.w	$8(a0),d2
+		sub.w	$8(a1),d2
+                bpl.s	returnorination
+		neg.w	d2
+		addq.w  #2,d0
+
+		moveq	#0,d1
+		move.w	$C(a0),d3
+		sub.w	$C(a1),d3
+		bpl.s	returnorination
+		neg.w	d3
+		addq.w	#2,d1
+
+returnorination:
+		rts
+; End of function Find_SonicTails
 ; ===========================================================================
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -33018,52 +33049,99 @@ GiVeObjSpring:
 		rts
 Obj73SpringSprite:
 
-       		move.l	#Map_BossItems,4(a0)
-		move.w	#$246C,2(a0)
+       		move.l	#Map_af74,4(a0)
+		move.w	#$46C,2(a0)
 		move.b	#4,1(a0)
 		move.b	#$20,$19(a0)
                 move.b	#$4,$18(a0)
 		addq.b  #$2,$24(A0)  ; uwu
 		move.b  #$A,$1A(a0) ; frame for spring
+		clr.b   $1B(a0)
+		move.l  #animationQueuFeature,$3C(a0)
 		rts
 SpringDisplay_Follow:
                 movea.w  $28(a0),a1
                 move.w	8(a1),8(a0)
-		move.w	$C(a1),$C(a0)
-		addi.w  #$20,$C(a0)
+		move.w	$C(a1),d0 ;$C(a0)
+		addi.w  #$20,d0 ;$C(a0)
+                add.w   $30(a0),d0
+                move.w  d0,$C(A0)
+		moveq  #$A,d2 ; animation timer
+		move.l  $3C(a0),d3
+		move.w  #$CC,d4   ; play sound when needed
 		bsr.s  AnimateSpring
+;.DisplaySpring:
 		jmp     DisplaySprite
-AnimateSpring: rts
-            lea   SpringAnimation(pc),a1
+AnimateSpring:
+            lea   (SpringAnimation).l,a1
 
 
-            move.b  (a1)+,d2
+
             subq.b  #1,$1E(a0)
             bpl.s   SpringDelay
             move.b  d2,$1E(a0)
+
             moveq   #0,d0
-            move.b  $1F(a0),d0
+            move.b  $1B(a0),d0
             beq.s   .NoAdditions
             add.w   d0,a1
 .NoAdditions:
             moveq   #0,d1
-            move.b  (a1)+,$1A(a0)
+
             move.b  (a1)+,d1
             cmpi.b  #$F0,d1
             bhs.s   SpringReachedFF
+            move.b  d1,$1A(a0)
 
+            addq.b  #$1,$1B(a0)
 
-            addq.b  #$1,$1F(a0)
 SpringDelay:
             rts
 SpringReachedFF:
-             cmpi.b #$FF,d0
+             tst.l  d3
+             beq.s  .normalAnimationFlags
+             move.l  d3,a2
+             jsr     (a2)
+ .normalAnimationFlags:
+             cmpi.b #$FF,d1
              bne.s   SpringDelay
-             move.b  #0,$1F(a0)
+             move.b  #0,$1B(a0)
+
+
+
+             rts
+
 
 SpringAnimation:
-              dc.b   $E0,$A,$B,$FF
+              dc.b   $9,$A,$FF
               even
+animationQueuFeature: rts
+                movem.l  d0-d1/d2-d3/d4-d5,-(sp)
+
+		movea.w  $28(a0),a1
+
+
+                cmpi.w   #$2AC,$C(a1)
+                bhs.s    .restoreStack
+                subq.b   #1,$1F(a0)
+                bpl.s    .restoreStack
+                move.b   #$A,$1F(a0)
+		;clr.l   $3C(a0)
+                ;move.b  #0,$1B(a0)
+
+               	move.w	d4,d0
+               	beq.w   .restoreStack
+		jsr	(PlaySound_Special).l ;	play spring sound
+ .restoreStack:
+		movem.l  (sp)+,d0-d1/d2-d3/d4-d5
+                rts
+
+ResetPlayingSound:  	move.b	($FFFFFE0F).w,d0
+		        andi.b	#$3F,d0
+	          	bne.s	.IgnoreCheckingForGround
+                    move.l  #animationQueuFeature,$3C(a0)
+ .IgnoreCheckingForGround:
+                    rts
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 73 - Eggman (MZ)
@@ -33090,9 +33168,11 @@ Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 ; ===========================================================================
 
 Obj73_Main:				; XREF: Obj73_Index
-		move.w	#$28A8,$8(a0)
-		move.w	#$2810,$2A(a0)
-		move.w	#$26A,$C(a0)
+		move.w	#$2928,$8(a0)
+               move.w	#$2810,$2A(a0)
+		move.w	#$23A,$C(a0)
+		move.w  #$120,$10(a0)
+
 		move.w  $C(a0),$2E(A0)
 		move.b	#$F,$20(a0)
 		move.b	#var_BHits_MZ,$21(a0)
@@ -33143,7 +33223,7 @@ Obj73_ShipIndex:dc.w loc_18302-Obj73_ShipIndex
 
 loc_18302:
                 move.b	#$20,$16(a0)
-		move.b	#$24,$17(a0)
+		move.b	#$FF,$17(a0)
            	jsr   ObjectFall			; XREF: Obj73_ShipIndex
                 jsr	ObjHitFloor
 		tst.w	d1		; is object above the ground?
@@ -33152,14 +33232,17 @@ loc_18302:
 		addq.b  #2,$25(a0)
 		move.b  #$E,$28(a0)
 		move.b  #$60,$30(a0)
+                move.w  #$CC,d0
+		jsr	(PlaySound).l
+
 
  @return:
 		rts
 BossBounceUp:
                 jsr    ObjTargetInitialSwinging
                 neg.w   d3
-		asl.w	#2,d3
- 		      lsl.w   #$3,d3
+		asl.w	#3,d3
+
 		move.w  d3,$12(a0)
 
 
@@ -33167,9 +33250,13 @@ BossBounceUp:
 
 		jsr     SpeedToPos
 
+
+
 		subq.b  #1,$28(a0)
 		bpl.s   @return
+
 		subq.b  #2,$25(a0)
+
  @return:
           rts
 ObjTargetInitialSwinging:
@@ -33188,45 +33275,109 @@ ObjTargetInitialSwinging:
 TargetAnXpos_EveryTimeYouReach_It:
                	moveq	#0,d0
 		move.b	$29(a0),d0
-		move.b	Obj73MovementIndex(pc,d0.w),d0
-		jmp	Obj73MovementIndex(pc,d0.w)
+		move.b	Obj73MovementIndex(pc,d0.w),d0 ;(caps movement to not go over the screen )
+		jsr	Obj73MovementIndex(pc,d0.w)
+
+		jsr     SpeedToPos
+		moveq   #0,d0
+		moveq   #0,d1
+		move.w	$2A(a0),d0
+		sub.w	8(a0),d0
+
+		bpl.s	.checkcordnatesdistance
+                move.w  d0,d1
+		neg.w	d0
+ .checkcordnatesdistance:
+                cmpi.w  #$30,d0
+                bcc.s	.GetObjFacingBits
+
+                tst.w   d1
+                bne.s   .addtoxvel
+                jsr   ObjTargetInitialSwinging
+                asr.w  #2,d2
+                add.w d2,$10(a0)
+
+
+
+                bra.s   .GetObjFacingBits
+ .addtoxvel:
+                jsr   ObjTargetInitialSwinging
+                asr.w  #2,d2
+                neg.w  d2
+
+
+
+                add.w d2,$10(a0)
+                move.w	#$AE,d0
+		jsr	(PlaySound_Special).l ;	play lava sound
+
+
+ .GetObjFacingBits:
+		bsr.w	Obj_GetOrientationToPlayer
+
+         	bclr	#0,1(a0)
+           	bclr	#0,$22(a0)
+            	tst.w	d0
+         	beq.s	return_36818
+         	bset	#0,1(a0)
+         	bset	#0,$22(a0)
+
+return_36818:
+	rts
 ; ===========================================================================
 Obj73MovementIndex:	dc.b Obj73TargertTheEdge-Obj73MovementIndex
-                        dc.b Obj73TargertTheNext-Obj73MovementIndex
+                        dc.b Obj73Negate-Obj73MovementIndex
+
 Obj73TargertTheEdge:
-                jsr    ObjTargetInitialSwinging
-                neg.w   d2
-		asl.w	#2,d2
-		move.w  d2,$10(a0)
-                move.w  $8(a0),d2
-                cmpi.w  #$2920,d2
-                beq.s   @ChangeDirection
-                move.w  $2A(a0),d3
-                cmp.w   d2,d3
-                bne.s   @return
-@ChangeDirection:
-                move.w  #$2928,$2A(a0)
-                addq.b  #$1,$29(a0)
+              ; subq.w   #1,$3C(a0)
+               ;bpl.s    @return
+               cmpi.w   #$2920,$8(a0)
+               bcs.s    @CheckValues
+
+               neg.w    $10(a0)
+               move.b   #1,$29(a0)
+               move.w	#$2810,$2A(a0)
+               rts
+ @CheckValues:
+
+          ;asl.w #2,d2
+          ;tst.w  d0
+          ;beq.s  @blahblahblah
+     ;     move.w  #$120,d2
+; @blahblahblah:
+          move.w $10(a0),d2
+          beq.s   @stuck
+          bpl.s   @checkValueaading
+          neg.w   d2
+
+ @stuck:
+          move.w  #$120,d2
+          move.w d2,$10(a0)
+          rts
+ @checkValueaading: subi.w  #$40,d2
+              bpl.s   @return
+              addi.w  #$100,d2
+              rts
+ @addtovelbasdonplayer:
+          jsr  	Obj_GetOrientationToPlayer
+          add.w   d2,$10(A0)
+    @return:      
+          rts
+Obj73Negate:
+             ;  subq.w   #1,$3C(a0)
+              ; bpl.s    @return
+               ;move.w   #$80,$3C(a0)
+               cmpi.w   #$2810,$8(a0)
+               bhs.s    @return
+               neg.w    $10(a0)
+
+               move.b   #0,$29(a0)
+               move.w	#$2920,$2A(a0)
 
 
-@return:
-                 rts
-Obj73TargertTheNext:
-                jsr    ObjTargetInitialSwinging
-                neg.w   d2
-		asl.w	#2,d2
-		move.w  d2,$10(a0)
-                move.w  $8(a0),d2
-                cmpi.w  #$2820,d2
-                beq.s   @ChangeDirection
-                move.w  $2A(a0),d3
-                cmp.w   d2,d3
-                bne.s   @return
-@ChangeDirection:
-                move.w	#$2810,$2A(a0)
-                subq.b  #$1,$29(a0)
 
-@return:
+ @return:
+
                  rts
 ObjMoveCappedX:   rts
 		move.w	$10(a0),d0	; load horizontal speed
@@ -40055,8 +40206,8 @@ Nem_JapNames:	incbin	artnem\japcreds.bin	; Japanese credits
 		even
 Eni_MenuBg:	incbin	mapeni\menubg.bin	; level select s2 background (mappings)
 		even
-;Nem_LevelIcons:	incbin	artnem\levelico.bin	; level select s2 icons
-;		even
+Nem_LevelIcons:	incbin	artnem\levelico.bin	; level select s2 icons
+		even
 Eni_LevelIcons:	incbin	mapeni\levelico.bin	; level select s2 icons (mappings)
 		even
 Nem_MenuFont:	incbin	artnem\menufont.bin ; level select s2 font
@@ -43230,7 +43381,7 @@ MusicIndex00:
                 dc.l	Music06
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
-                dc.l    music0B, music0C
+                dc.l    music0B, music0C, music0D
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43255,6 +43406,8 @@ Music0A:	incbin	sound\music0B.bin
 music0B:	incbin	sound\chant.bin 
 		even
 music0C:	incbin	sound\BlueElectric.bin
+		even
+music0D:	incbin	sound\gogle.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5

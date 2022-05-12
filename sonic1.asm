@@ -3363,8 +3363,8 @@ LevSel_Ending:				; XREF: LevelSelect
 
 LevSel_Credits:				; XREF: LevelSelect
 		move.b	#$1C,($FFFFF600).w ; set screen	mode to	$1C (Credits)
-		cmpi.b	#3,($FFFFD000).w ; Are you Knuckles?
-		jmp	knuxcred		; if yes, branch 
+		;cmpi.b	#3,($FFFFD000).w ; Are you Knuckles?
+	;	jmp	knuxcred		; if yes, branch 
 		move.b	#$9D,d0
 		bsr.w	PlaySound_Special ; play credits music
 		move.w	#0,($FFFFFFF4).w
@@ -6760,7 +6760,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2960, $0000, $0300, $0060 ; Act 3
                dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
                ; LZ
-               dc.w $0004, $0000, $19BF, $0000, $0530, $0060 ; Act 1
+               dc.w $0004, $0000, $25BF, $0000, $0530, $0060 ; Act 1
                dc.w $0004, $0000, $10AF, $0000, $0720, $0060 ; Act 2
                dc.w $0004, $0000, $202F, $FF00, $0800, $0060 ; Act 3
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
@@ -14038,7 +14038,7 @@ Obj2E_RingSound:
 
 Obj2E_ChkS:
                 cmpi.b    #7,d0        ; does monitor contain 'S'?
-                bne.s    Obj2E_ChkEnd    ; if not, branch
+                bne.s    Obj2E_ChkG    ; if not, branch
                 addq.b    #1,($FFFFFE18).w ; add 1 to number of continues
                 bcs.s    Obj2E_ContinueSound
 wiener:
@@ -14046,7 +14046,18 @@ wiener:
 Obj2E_ContinueSound:
                 move.w    #$BF,d0
                 jsr    (PlaySound).l    ; play extra continue sound
-
+	
+Obj2E_ChkG:
+                cmpi.b    #8,d0        ; does monitor contain 'G'?
+				bne.s    Obj2E_ChkEnd    ; if not, branch
+		        move.b	#1,($FFFFFE2E).w ; set speed shoes flag
+		        move.w	#$4B0,($FFFFD034).w ; time limit for the power-up
+		        move.w	#$600,($FFFFF760).w ; change Sonic's top speed
+		        move.w	#$18,($FFFFF762).w
+		        move.w	#$80,($FFFFF764).w
+		        move.w	#$0D,d0
+		        jmp	(PlaySound).l	; Speed	up the music
+								
 Obj2E_ChkEnd:
                 rts            ; 'S' and goggles monitors do nothing
 ; ===========================================================================
@@ -43370,7 +43381,7 @@ MusicIndex00:
                 dc.l	Music06
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
-                dc.l    music0B, music0C
+                dc.l    music0B, music0C, music0D
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43395,6 +43406,8 @@ Music0A:	incbin	sound\music0B.bin
 music0B:	incbin	sound\chant.bin 
 		even
 music0C:	incbin	sound\BlueElectric.bin
+		even
+music0D:	incbin	sound\gogle.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
