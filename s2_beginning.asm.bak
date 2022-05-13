@@ -67,7 +67,7 @@ MenuScreen_ClrObjRam:
 		lea		(Nem_MenuBox).l,a0
 		bsr.w	NemDec
 		move.l	#$52000000,($00C00004).l
-;		lea		(Nem_LevelIcons).l,a0
+		;lea		(Nem_LevelIcons).l,a0
 		bsr.w	NemDec
 ;-------------------------------------------------------------------------------
 ; Carrega o Mapeamento do Fundo Sonic/Miles

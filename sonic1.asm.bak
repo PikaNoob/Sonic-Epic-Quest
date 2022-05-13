@@ -5885,8 +5885,8 @@ End_MainLoop:
 		cmpi.b	#$18,($FFFFF600).w	; is scene number $18 (ending)?
 		beq.s	loc_52DA		; if yes, branch
 		move.b	#$1C,($FFFFF600).w	; set scene to $1C (credits)
-		cmpi.b	#3,($FFFFD000).w ; Are you Knuckles?
-		beq.s	knuxcred		; if yes, branch 
+		;cmpi.b	#3,($FFFFD000).w ; Are you Knuckles?
+		;beq.s	knuxcred		; if yes, branch 
 		move.b	#$9D,d0
 		bsr.w	PlaySound_Special	; play credits music
 		move.w	#0,($FFFFFFF4).w	; set credits index number to 0
@@ -6760,7 +6760,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2960, $0000, $0300, $0060 ; Act 3
                dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
                ; LZ
-               dc.w $0004, $0000, $29BF, $0000, $0530, $0060 ; Act 1
+               dc.w $0004, $0000, $25BF, $0000, $0530, $0060 ; Act 1
                dc.w $0004, $0000, $10AF, $0000, $0720, $0060 ; Act 2
                dc.w $0004, $0000, $202F, $FF00, $0800, $0060 ; Act 3
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
@@ -7466,7 +7466,7 @@ loc_6426:
 Deform_SlZ:				; XREF: Deform_Index
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#6,d4
+		asl.l	#3,d4
 		move.w	($FFFFF73C).w,d5
 		ext.l	d5
 		asl.l	#4,d5
@@ -16757,7 +16757,7 @@ Obj3A_SBZ2:				; XREF: Obj3A_ChkPos2
 		addq.b	#2,$24(a0)
 		clr.b	($FFFFF7CC).w	; unlock controls
                 clr.b   ($FFFFF75D).w       ; clear victory anim
-		move.w	#$0B,d0
+		move.w	#$0A,d0
 		jmp	(PlaySound).l	; play FZ music
 ; ===========================================================================
 
@@ -40207,7 +40207,7 @@ Nem_JapNames:	incbin	artnem\japcreds.bin	; Japanese credits
 Eni_MenuBg:	incbin	mapeni\menubg.bin	; level select s2 background (mappings)
 		even
 Nem_LevelIcons:	incbin	artnem\levelico.bin	; level select s2 icons
-		even
+		;even
 Eni_LevelIcons:	incbin	mapeni\levelico.bin	; level select s2 icons (mappings)
 		even
 Nem_MenuFont:	incbin	artnem\menufont.bin ; level select s2 font
