@@ -6753,6 +6753,7 @@ LevelSizeLoad:				; XREF: TitleScreen; Level; EndingSequence
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Level size array and ending start location array
+;the format is Unused, left boundary, right boundary, top boundary, bottom boundary, Y camera shift
 ; ---------------------------------------------------------------------------
 LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $29B0, $0000, $0300, $0060 ; Act 1
@@ -6761,7 +6762,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
                ; LZ
                dc.w $0004, $0000, $25BF, $0000, $0530, $0060 ; Act 1
-               dc.w $0004, $0000, $10AF, $0000, $0720, $0060 ; Act 2
+               dc.w $0004, $0000, $20AF, $0000, $0720, $0060 ; Act 2
                dc.w $0004, $0000, $202F, $FF00, $0800, $0060 ; Act 3
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
                ; MZ
@@ -38674,7 +38675,90 @@ Obj09_NoGlass:
 ; Object 10 - blank
 ; ---------------------------------------------------------------------------
 
-Obj10:					; XREF: Obj_Index
+Obj10:					; XREF: Obj_Index			
+		tst.w	($FFFFFE08).w	; is debug mode	being used?
+		bne.w	locret_3F0A2	; if yes, branch
+	;	lea	(LZWind_Data2).l,a2
+		moveq	#0,d0
+		move.b	($FFFFFE11).w,d0
+		lsl.w	#3,d0
+		adda.w	d0,a2
+		moveq	#0,d1
+		tst.b	($FFFFFE11).w
+		bne.s	loc_3E562
+		moveq	#1,d1
+		subq.w	#8,a2
+
+loc_3E562:
+		lea	($FFFFD000).w,a1
+
+LZWind_Loop2:
+		move.w	8(a1),d0
+		cmp.w	(a2),d0
+		bcs.w	loc_3EF42
+		cmp.w	4(a2),d0
+		bcc.w	loc_3EF42
+		move.w	$C(a1),d2
+		cmp.w	2(a2),d2
+		bcs.w	loc_3EF42
+		cmp.w	6(a2),d2
+		bcc.w	loc_3EF42
+		move.b	($FFFFFE0F).w,d0
+		andi.b	#$3F,d0
+		bne.s	loc_3E902
+		move.w	#$D0,d0
+		jsr	(PlaySound_Special).l ;	play rushing water sound
+
+loc_3E902:
+		tst.b	($FFFFF7C9).w
+		bne.w	locret_3F0A2
+		cmpi.b	#4,$24(a1)
+		bcc.s	loc_3F062
+		move.b	#1,($FFFFF7C7).w
+		subi.w	#$80,d0
+		cmp.w	(a2),d0
+		bcc.s	LZWind_Move2
+		moveq	#2,d0
+		cmpi.b	#1,($FFFFFE11).w
+		bne.s	loc_3EBA2
+		neg.w	d0
+
+loc_3EBA2:
+		add.w	d0,$C(a1)
+
+LZWind_Move2:
+		addq.w	#4,8(a1)
+		move.w	#$400,$10(a1)	; move Sonic horizontally
+		move.w	#0,$12(a1)
+		move.b  #0,$21(a1)
+		move.b	#$F,$1C(a1)	; use floating animation
+		bset	#1,$22(a1)
+		btst	#iUp,(SonicControl|Held)	; is up pressed?
+		beq.s	LZWind_MoveDown2		; if not, branch
+		subq.w	#1,$C(a1)			; move Sonic up
+
+LZWind_MoveDown2:
+		btst	#iDown,(SonicControl|Held)	; is down being pressed?
+		beq.s	locret_3EF22		; if not, branch
+		addq.w	#1,$C(a1)			; move Sonic down
+
+locret_3EF22:
+		rts
+; ===========================================================================
+
+loc_3EF42:				; XREF: LZWindTunnels
+		addq.w	#8,a2
+		dbf	d1,LZWind_Loop2
+		tst.b	($FFFFF7C7).w
+		beq.s	locret_3F0A2
+		move.b	#0,$1C(a1)
+
+loc_3F062:
+		clr.b	($FFFFF7C7).w
+
+locret_3F0A2:
+		rts	
+; End of function LZWindTunnels
 		rts	
 ; ---------------------------------------------------------------------------
 ; Subroutine to	animate	level graphics

@@ -1,8 +1,37 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "823f1cc6-b04b-450b-8a34-9f9e98c8b3da",
+    "node": "bb121775-0295-45dd-a923-f86715a1196f",
     "objects": [
+        {
+            "uuid": "bb121775-0295-45dd-a923-f86715a1196f",
+            "format": "Sonic 1.js",
+            "name": "jaw",
+            "palettes": [
+                {
+                    "path": "",
+                    "length": 1
+                },
+                {
+                    "path": "",
+                    "length": 3
+                }
+            ],
+            "art": {
+                "path": "artnem\\jaws.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj2C.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
         {
             "uuid": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
             "format": "Sonic 1.js",
