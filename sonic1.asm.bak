@@ -23889,7 +23889,7 @@ locret_12106:
 
 Obj61_Type04:				; XREF: Obj61_TypeIndex
 		bsr.w	SpeedToPos
-		subq.w	#8,$12(a0)	; make object rise
+		subq.w	#5,(a0)	; make object rise
 		bsr.w	ObjHitCeiling
 		tst.w	d1
 		bpl.w	locret_12126
@@ -38678,7 +38678,7 @@ Obj09_NoGlass:
 Obj10:					; XREF: Obj_Index			
 		tst.w	($FFFFFE08).w	; is debug mode	being used?
 		bne.w	locret_3F0A2	; if yes, branch
-		lea	(LZWind_Data2).l,a2
+	;	lea	(LZWind_Data2).l,a2
 		moveq	#0,d0
 		move.b	($FFFFFE11).w,d0
 		lsl.w	#3,d0

@@ -23889,7 +23889,7 @@ locret_12106:
 
 Obj61_Type04:				; XREF: Obj61_TypeIndex
 		bsr.w	SpeedToPos
-		subq.w	#8,$12(a0)	; make object rise
+		subq.w	#3,$12(a0)	; make object rise
 		bsr.w	ObjHitCeiling
 		tst.w	d1
 		bpl.w	locret_12126
