@@ -124,7 +124,7 @@ PLC_GHZ2:	dc.w 5
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------
-PLC_LZ:		dc.w $B
+PLC_LZ:		dc.w $A
 		dc.l Nem_LZ		; LZ main patterns
 		dc.w 0
 		dc.l Nem_LzBlock1	; block
@@ -571,7 +571,7 @@ PLC_SignpostKnuckles:	dc.w 2
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - ending sequence
 ; ---------------------------------------------------------------------------
-PLC_EndingKnuckles:	dc.w $B
+PLC_EndingKnuckles:	dc.w $E
 		dc.l Nem_GHZ_1st	; GHZ main patterns
 		dc.w 0
 		dc.l Nem_GHZ_2nd	; GHZ secondary	patterns
