@@ -124,7 +124,7 @@ PLC_GHZ2:	dc.w 5
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------
-PLC_LZ:		dc.w 9
+PLC_LZ:		dc.w $E
 		dc.l Nem_LZ		; LZ main patterns
 		dc.w 0
 	;	dc.l Nem_LzBlock1	; block
