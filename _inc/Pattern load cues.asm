@@ -124,11 +124,11 @@ PLC_GHZ2:	dc.w 5
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------
-PLC_LZ:		dc.w $B
+PLC_LZ:		dc.w 8
 		dc.l Nem_LZ		; LZ main patterns
 		dc.w 0
-		dc.l Nem_LzBlock1	; block
-		dc.w $3C00
+	;	dc.l Nem_LzBlock1	; block
+	;	dc.w $3C00
 		dc.l Nem_LzBlock2	; blocks
 		dc.w $3E00
 		dc.l Nem_Splash		; waterfalls and splash
@@ -137,8 +137,8 @@ PLC_LZ:		dc.w $B
 		dc.w $6000
 		dc.l Nem_LzSpikeBall	; spiked ball
 		dc.w $6200
-		dc.l Nem_FlapDoor	; flapping door
-		dc.w $6500
+		;dc.l Nem_FlapDoor	; flapping door
+		;dc.w $6500
 		dc.l Nem_Bubbles	; bubbles and numbers
 		dc.w $6900
 		dc.l Nem_LzBlock3	; block
@@ -149,17 +149,17 @@ PLC_LZ:		dc.w $B
 		dc.w $7980
 		dc.l Nem_Burrobot	; burrobot enemy
 		dc.w $94C0
-PLC_LZ2:	dc.w $C
+PLC_LZ2:	dc.w 8
 		dc.l Nem_LzPole		; pole that breaks
 		dc.w $7BC0
-		dc.l Nem_LzDoor2	; large	horizontal door
-		dc.w $7CC0
-		dc.l Nem_LzWheel	; wheel
-		dc.w $7EC0
+	;	dc.l Nem_LzDoor2	; large	horizontal door
+	;	dc.w $7CC0
+;		dc.l Nem_LzWheel	; wheel
+;		dc.w $7EC0
 		dc.l Nem_Gargoyle	; gargoyle head
 		dc.w $5D20
-		dc.l Nem_LzSonic	; Sonic	holding	his breath
-		dc.w $8800
+		;dc.l Nem_LzSonic	; Sonic	holding	his breath
+		;dc.w $8800
 		dc.l Nem_LzPlatfm	; rising platform
 		dc.w $89E0
 		dc.l Nem_Orbinaut	; orbinaut enemy
@@ -168,8 +168,8 @@ PLC_LZ2:	dc.w $C
 		dc.w $90C0
 		dc.l Nem_LzSwitch	; switch
 		dc.w $A1E0
-		dc.l Nem_Cork		; cork block
-		dc.w $A000
+	;	dc.l Nem_Cork		; cork block
+	;	dc.w $A000
 		dc.l Nem_Spikes		; spikes
 		dc.w $A360
 		dc.l Nem_HSpring	; horizontal spring
