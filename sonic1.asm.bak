@@ -6771,7 +6771,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2800, $0000, $0720, $0060 ; Act 3
                dc.w $0004, $0000, $16BF, $0000, $0720, $0060 ; Act 4 (Unused)
                ; SLZ
-               dc.w $0004, $0000, $1FBF, $0000, $0640, $0060 ; Act 1
+               dc.w $0004, $0000, $2FBF, $0000, $0640, $0060 ; Act 1
                dc.w $0004, $0000, $1FBF, $0000, $0640, $0060 ; Act 2
                dc.w $0004, $0000, $2000, $0000, $06C0, $0060 ; Act 3
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
@@ -23889,7 +23889,7 @@ locret_12106:
 
 Obj61_Type04:				; XREF: Obj61_TypeIndex
 		bsr.w	SpeedToPos
-		subq.w	#5,(a0)	; make object rise
+		subq.w	#3,$12(a0)	; make object rise
 		bsr.w	ObjHitCeiling
 		tst.w	d1
 		bpl.w	locret_12126
@@ -43489,7 +43489,7 @@ Music0A:	incbin	sound\music0B.bin
 		even
 music0B:	incbin	sound\chant.bin 
 		even
-music0C:	incbin	sound\BlueElectric.bin
+music0C:	incbin	sound\music0C.bin
 		even
 music0D:	incbin	sound\gogle.bin
 		even

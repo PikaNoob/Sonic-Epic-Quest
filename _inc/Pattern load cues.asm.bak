@@ -124,11 +124,11 @@ PLC_GHZ2:	dc.w 5
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------
-PLC_LZ:		dc.w $E
+PLC_LZ:		dc.w $A
 		dc.l Nem_LZ		; LZ main patterns
 		dc.w 0
-	;	dc.l Nem_LzBlock1	; block
-	;	dc.w $3C00
+		dc.l Nem_LzBlock1	; block
+		dc.w $3C00
 		dc.l Nem_LzBlock2	; blocks
 		dc.w $3E00
 		dc.l Nem_Splash		; waterfalls and splash
@@ -217,6 +217,8 @@ PLC_SLZ:	dc.w 8
 		dc.w $8000
 		dc.l Nem_Orbinaut	; orbinaut enemy
 		dc.w $8520
+		dc.l Nem_Buzz		; buzz bomber enemy
+		dc.w $8880
 		dc.l Nem_MzFire		; fireballs
 		dc.w $9000
 		dc.l Nem_SlzBlock	; block

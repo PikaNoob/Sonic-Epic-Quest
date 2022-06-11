@@ -213,6 +213,8 @@ PLC_MZ2:	dc.w 4
 PLC_SLZ:	dc.w 8
 		dc.l Nem_SLZ		; SLZ main patterns
 		dc.w 0
+				dc.l Nem_BallHog	; ball hog enemy
+		dc.w $6040
 		dc.l Nem_Bomb		; bomb enemy
 		dc.w $8000
 		dc.l Nem_Orbinaut	; orbinaut enemy

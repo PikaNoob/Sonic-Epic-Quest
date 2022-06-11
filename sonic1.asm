@@ -6771,7 +6771,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2800, $0000, $0720, $0060 ; Act 3
                dc.w $0004, $0000, $16BF, $0000, $0720, $0060 ; Act 4 (Unused)
                ; SLZ
-               dc.w $0004, $0000, $1FBF, $0000, $0640, $0060 ; Act 1
+               dc.w $0004, $0000, $2FBF, $0000, $0640, $0060 ; Act 1
                dc.w $0004, $0000, $1FBF, $0000, $0640, $0060 ; Act 2
                dc.w $0004, $0000, $2000, $0000, $06C0, $0060 ; Act 3
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
@@ -19834,7 +19834,7 @@ loc_ECD0:
 		move.w	($FFFFFE20).w,d0 ; load	number of rings
 		mulu.w	#10,d0		; multiply by 10
 		move.w	d0,($FFFFF7D4).w ; set ring bonus
-		move.w	#$99,d0
+		move.w	#$0C,d0
 		jsr	(PlaySound_Special).l ;	play "Sonic got	through" music
 
 locret_ECEE:
@@ -43489,7 +43489,7 @@ Music0A:	incbin	sound\music0B.bin
 		even
 music0B:	incbin	sound\chant.bin 
 		even
-music0C:	incbin	sound\BlueElectric.bin
+music0C:	incbin	sound\music0C.bin
 		even
 music0D:	incbin	sound\gogle.bin
 		even
