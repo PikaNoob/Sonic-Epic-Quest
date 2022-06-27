@@ -1,8 +1,28 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "baba7ce4-8c9b-407c-b2d0-dd7b07259ab1",
+    "node": "3665642f-4825-41e3-8ace-67261518343b",
     "objects": [
+        {
+            "uuid": "8bc314fc-62da-4e6d-9692-c2e6471747ae",
+            "format": "Sonic 1.js",
+            "name": "t",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\lzblock1.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
         {
             "uuid": "bb121775-0295-45dd-a923-f86715a1196f",
             "format": "Sonic 1.js",

@@ -470,10 +470,9 @@ Menu_Reset_All_Emerald_Code_Counter:
 Menu_Code_Not_0xFF: 
                 rts               
 Code_Debug_Mode: 
-                dc.b    $07, $02, $06, $01, $09, $09, $01, $FF
-		even
+                dc.b    $01, $09, $09, $02, $01, $01, $02, $04, $FF
 Code_All_Emeralds: 
-                dc.b    $24, $12, $20, $20, $FF
+                dc.b    $04, $01, $02, $06, $FF
 		even
 ;-------------------------------------------------------------------------------                 
 Offset_0x027040:

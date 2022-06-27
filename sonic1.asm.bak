@@ -6875,7 +6875,7 @@ LoopTileNums:
     dc.b    $7F,    $7F,    $7F,    $7F    ; Labyrinth
     dc.b    $7F,    $7F,    $7F,    $7F    ; Marble
     dc.b    $AA,    $B0,    $36,    $36    ; Star Light
-    dc.b    $B6,    $7F,    $7F,    $7F    ; Spring Yard
+    dc.b    $C6,    $7F,    $7F,    $7F    ; Spring Yard
     dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
     dc.b    $7F,    $7F,    $7F,    $7F    ; Ending (Green Hill)

@@ -130,7 +130,7 @@ PLC_LZ:		dc.w $A
 		dc.l Nem_LzBlock1	; block
 		dc.w $3C00
 		dc.l Nem_LzBlock2	; blocks
-		dc.w $3E00
+		dc.w $9E00
 		dc.l Nem_Splash		; waterfalls and splash
 		dc.w $4B20
 		dc.l Nem_Water		; water	surface
