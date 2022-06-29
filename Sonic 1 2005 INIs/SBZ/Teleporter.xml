@@ -1,0 +1,3228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ObjDef xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Namespace="" TypeName="" Language="cs" Name="Teleporter" Image="ballhog" RememberState="false" Debug="false" xmlns="http://www.sonicretro.org">
+  <Images>
+    <ImageFromMappings id="ballhog">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="0" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhog2">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="5" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhog3">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="6" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhog4">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="7" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhog5">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="8" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogh2">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="1" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogh3">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="2" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogh4">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="3" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogh5">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="4" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogu">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="12" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogD">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="13" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogv">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="14" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogl">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="9" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogr">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="10" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="ballhogh">
+      <ArtFile filename="SBZ/TelePointerC.bin" offset="0" />
+      <MapFile type="ASM" filename="SBZ/TelePointerC.asm" frame="11" startpal="0" />
+    </ImageFromMappings>
+  </Images>
+  <Properties>
+    <BitsProperty name="TRingRequirement" displayname="Ring Requirement" type="bool" description="Determines whether or not the teleporter requires 50 rings to use." startbit="7" length="1" />
+    <BitsProperty name="TSkipStartUp" displayname="Skip Start Up" type="bool" description="Skip the start up animation." startbit="6" length="1" />
+    <BitsProperty name="TDirection" displayname="Direction" type="TeleDirection" description="Determines if Sonic moves vertically or horizontally." startbit="5" length="1" />
+    <BitsProperty name="TDistance" displayname="Distance" type="int" description="Determines how many pixels to move Sonic x 32 (0 will move Sonic in a curve.) " startbit="0" length="5" />
+  </Properties>
+  <Enums>
+    <Enum name="TeleDirection">
+      <EnumMember name="Vertical" />
+      <EnumMember name="Horizontal" />
+    </Enum>
+  </Enums>
+  <Display>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="True" />
+      <Condition property="YFlip" value="True" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog5" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="True" />
+      <Condition property="YFlip" value="False" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog3" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="False" />
+      <Condition property="YFlip" value="True" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog4" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="False" />
+      <Condition property="YFlip" value="False" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog2" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="True" />
+      <Condition property="YFlip" value="True" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhogh5" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="True" />
+      <Condition property="YFlip" value="False" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhogh3" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="False" />
+      <Condition property="YFlip" value="True" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhogh4" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="0" />
+      <Condition property="XFlip" value="False" />
+      <Condition property="YFlip" value="False" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhogh2" xflip="NeverFlip" yflip="NeverFlip" />
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="2" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogu">
+        <Offset Y="-32" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="3" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-64" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="4" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-96" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="5" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-128" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="6" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-160" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="7" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-192" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="8" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-224" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="9" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-256" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="10" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-288" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="11" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-320" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="12" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-352" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="13" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-384" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="14" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-416" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="15" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-448" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="16" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-480" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="17" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-512" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="18" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-544" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="19" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-576" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="20" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-608" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="21" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-640" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="22" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-672" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="23" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-704" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="24" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-736" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="25" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-768" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="26" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-800" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="27" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-832" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="28" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-864" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="29" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-864" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-896" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="30" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-864" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-896" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-928" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="31" />
+      <Condition property="TDirection" value="Vertical" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogv">
+        <Offset Y="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-864" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-896" />
+      </ImageRef>
+      <ImageRef image="ballhogv">
+        <Offset Y="-928" />
+      </ImageRef>
+      <ImageRef image="ballhogu">
+        <Offset Y="-960" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="2" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogl">
+        <Offset X="-32" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="3" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-64" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="4" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-96" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="5" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-128" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="6" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-160" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="7" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-192" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="8" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-224" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="9" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-256" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="10" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-288" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="11" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-320" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="12" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-352" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="13" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-384" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="14" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-416" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="15" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-448" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="16" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-480" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="17" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-512" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="18" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-544" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="19" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-576" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="20" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-608" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="21" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-640" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="22" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-672" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="23" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-704" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="24" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-736" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="25" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-768" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="26" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-800" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="27" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-832" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="28" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-864" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="29" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-864" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-896" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="30" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-864" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-896" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-928" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <Condition property="TDistance" value="31" />
+      <Condition property="TDirection" value="Horizontal" />
+      <ImageRef image="ballhog" />
+      <ImageRef image="ballhogh">
+        <Offset X="-32" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-64" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-96" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-128" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-160" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-192" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-224" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-256" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-288" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-320" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-352" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-384" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-416" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-448" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-480" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-512" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-544" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-576" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-608" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-640" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-672" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-704" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-736" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-768" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-800" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-832" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-864" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-896" />
+      </ImageRef>
+      <ImageRef image="ballhogh">
+        <Offset X="-928" />
+      </ImageRef>
+      <ImageRef image="ballhogl">
+        <Offset X="-960" />
+      </ImageRef>
+    </DisplayOption>
+    <DisplayOption>
+      <ImageRef image="ballhog" />
+    </DisplayOption>
+  </Display>
+</ObjDef>

@@ -32,6 +32,7 @@ Press		equ	1
 *$FFFFF604	Joypad|Held
 *$FFFFF605	Joypad|Press
 
+
 ; =============================================================
 ; Macro to check button presses
 ; Arguments:	1 - buttons to check
@@ -86,3 +87,18 @@ raise	macro
 	endc
 	bra.s	\2
 	endm
+	
+out_of_range:	macro exit,pos
+		if (narg=2)
+		move.w	pos,d0		; get object position (if specified as not obX)
+		else
+		move.w	8(a0),d0	; get object position
+		endc
+		andi.w	#$FF80,d0	; round down to nearest $80
+		move.w	($FFFFF700).w,d1 ; get screen position
+		subi.w	#128,d1
+		andi.w	#$FF80,d1
+		sub.w	d1,d0		; approx distance between object and screen
+		cmpi.w	#128+320+192,d0
+		bhi.\0	exit
+		endm
