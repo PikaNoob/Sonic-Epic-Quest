@@ -4110,7 +4110,7 @@ LZWaterEffects:				; XREF: Level
 		cmpi.b	#6,($FFFFD024).w
 		bcc.s	LZMoveWater
 		bsr.w	LZWindTunnels
-		bsr.w	LZWaterSlides
+	;	bsr.w	LZWaterSlides
 		bsr.w	LZDynamicWater
 
 LZMoveWater:
@@ -18610,7 +18610,6 @@ Obj41_BounceUp:				; XREF: Obj41_Up
 		move.b	#2,$24(a1)
 		bclr	#3,$22(a0)
 		clr.b	$25(a0)
-		move.b	#$20,$1C(a1)	; use "bouncing" animation
 		move.w	#$CC,d0
 		jsr	(PlaySound_Special).l ;	play spring sound
 
