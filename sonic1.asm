@@ -3225,50 +3225,51 @@ loc_317C:
 ; ===========================================================================
 
 Title_ChkRegion:
-		tst.b	($FFFFFFF8).w	; check	if the machine is US or	Japanese
-		bpl.s	@RegionJ	; if Japanese, branch
-		lea	(LSCode_US).l,a0 ; load US code
-		bra.s	Title_EnterCheat
-@RegionJ:
-		lea	(LSCode_J).l,a0 ; load J code
-
-Title_EnterCheat:			; XREF: Title_ChkRegion
-		move.w	($FFFFFFE4).w,d0
-		adda.w	d0,a0
-		move.b	(Joypad|Press),d0 	; get button presses
-		andi.b	#Up+Down+Left+Right,d0	; read only up/down/left/right buttons
-		cmp.b	(a0),d0			; does button press match the cheat code?
-		bne.s	loc_3210		; if not, branch
-		addq.w	#1,($FFFFFFE4).w	; next button press
-		tst.b	d0
-		bne.s	Title_CountC
-		lea	($FFFFFFE0).w,a0
-		move.w	($FFFFFFE6).w,d1
-		lsr.w	#1,d1
-		andi.w	#3,d1
-		beq.s	Title_PlayRing
-		tst.b	($FFFFFFF8).w
-		bpl.s	Title_PlayRing
-		moveq	#1,d1
-		move.b	d1,1(a0,d1.w)
-
-Title_PlayRing:
 		move.b	#1,(a0,d1.w)	; activate cheat
-		move.b	#$B5,d0		; play ring sound when code is entered
-		bsr.w	PlaySound_Special
-		bra.s	Title_CountC
+		;tst.b	($FFFFFFF8).w	; check	if the machine is US or	Japanese
+		;bpl.s	@RegionJ	; if Japanese, branch
+		;lea	(LSCode_US).l,a0 ; load US code
+		;bra.s	Title_EnterCheat
+;@RegionJ:
+;		lea	(LSCode_J).l,a0 ; load J code
+
+;Title_EnterCheat:			; XREF: Title_ChkRegion
+;		move.w	($FFFFFFE4).w,d0
+;		adda.w	d0,a0
+;		move.b	(Joypad|Press),d0 	; get button presses
+;		andi.b	#Up+Down+Left+Right,d0	; read only up/down/left/right buttons
+;		cmp.b	(a0),d0			; does button press match the cheat code?
+;		bne.s	loc_3210		; if not, branch
+;		addq.w	#1,($FFFFFFE4).w	; next button press
+;		tst.b	d0
+;		bne.s	Title_CountC
+;		lea	($FFFFFFE0).w,a0
+;		move.w	($FFFFFFE6).w,d1
+;		lsr.w	#1,d1
+;		andi.w	#3,d1
+;		beq.s	Title_PlayRing
+;		tst.b	($FFFFFFF8).w
+;		bpl.s	Title_PlayRing
+;		moveq	#1,d1
+;		move.b	d1,1(a0,d1.w)
+
+;Title_PlayRing:
+;		move.b	#1,(a0,d1.w)	; activate cheat
+;		move.b	#$B5,d0		; play ring sound when code is entered
+;		bsr.w	PlaySound_Special
+;		bra.s	Title_CountC
 ; ===========================================================================
 
 loc_3210:				; XREF: Title_EnterCheat
-		tst.b	d0
-		beq.s	Title_CountC
+;		tst.b	d0
+;		beq.s	Title_CountC
 		cmpi.w	#9,($FFFFFFE4).w
-		beq.s	Title_CountC
+;		beq.s	Title_CountC
 		move.w	#0,($FFFFFFE4).w
 
 Title_CountC:
-		tpress	C,(Joypad)		; is C button pressed?
-		beq.s	loc_3230		; if not, branch
+;		tpress	C,(Joypad)		; is C button pressed?
+;		beq.s	loc_3230		; if not, branch
 		addq.w	#1,($FFFFFFE6).w	; increment C button counter
 
 loc_3230:
@@ -3278,8 +3279,8 @@ loc_3230:
 		beq.w	loc_317C		; if not, branch
 
 Title_ChkLevSel:
-		tst.b	($FFFFFFE0).w		; check	if level select	code is	on
-		beq.w	PlayLevel2		; if not, play level
+;		tst.b	($FFFFFFE0).w		; check	if level select	code is	on
+;		beq.w	PlayLevel2		; if not, play level
 		btst	#iA,(Joypad|Held).w	; check if A is held
 		beq.w	PlayLevel2		; if not, play level
 		moveq	#2,d0
@@ -3517,6 +3518,8 @@ Demo_Level:
 		move.w	d0,($FFFFFE20).w ; clear rings
 		move.l	d0,($FFFFFE22).w ; clear time
 		move.l	d0,($FFFFFE26).w ; clear score
+		move.b	#$0A,d0		; play title screen music
+		bsr.w	PlaySound_Special
 		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -3897,7 +3900,7 @@ loc_3946:
 
 Level_ChkDebug:
 	if _DEBUG_=0
-		tst.b   ($FFFFFFE2).w   	; has debug cheat been entered?
+	;	tst.b   ($FFFFFFE2).w   	; has debug cheat been entered?
 		beq.s   Level_ChkWater  	; if not, branch
 		btst    #iA,(Joypad|Held).w	; is A button pressed?
 		beq.s   Level_ChkWater 		; if not, branch
@@ -4931,7 +4934,7 @@ SS_ClrNemRam_Continue2:
 		clr.b	($FFFFFE1B).w
 		move.w	#0,($FFFFFE08).w
 		move.w	#1800,($FFFFF614).w
-		tst.b	($FFFFFFE2).w	; has debug cheat been entered?
+		;tst.b	($FFFFFFE2).w	; has debug cheat been entered?
 		beq.s	SS_NoDebug	; if not, branch
 		btst	#iA,(Joypad|Held); is A	button pressed?
 		beq.s	SS_NoDebug	; if not, branch
