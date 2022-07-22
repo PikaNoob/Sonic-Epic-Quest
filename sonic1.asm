@@ -2223,76 +2223,19 @@ locret_1AC6:
 
 
 PalCycle_SBZ:				; XREF: PalCycle
-		lea	(Pal_SBZCycList).l,a2
-		tst.b	($FFFFFE11).w
-		beq.s	loc_1ADA
-		lea	(Pal_SBZCycList2).l,a2
-
-loc_1ADA:
-		lea	($FFFFF650).w,a1
-		move.w	(a2)+,d1
-
-loc_1AE0:
-		subq.b	#1,(a1)
-		bmi.s	loc_1AEA
-		addq.l	#2,a1
-		addq.l	#6,a2
-		bra.s	loc_1B06
-; ===========================================================================
-
-loc_1AEA:				; XREF: PalCycle_SBZ
-		move.b	(a2)+,(a1)+
-		move.b	(a1),d0
-		addq.b	#1,d0
-		cmp.b	(a2)+,d0
-		bcs.s	loc_1AF6
-		moveq	#0,d0
-
-loc_1AF6:
-		move.b	d0,(a1)+
-		andi.w	#$F,d0
-		add.w	d0,d0
-		movea.w	(a2)+,a0
-		movea.w	(a2)+,a3
-		move.w	(a0,d0.w),(a3)
-
-loc_1B06:				; XREF: PalCycle_SBZ
-		dbf	d1,loc_1AE0
 		subq.w	#1,($FFFFF634).w
-		bpl.s	locret_1B64
-		lea	(Pal_SBZCyc4).l,a0
-		move.w	#1,($FFFFF634).w
-		tst.b	($FFFFFE11).w
-		beq.s	loc_1B2E
-		lea	(Pal_SBZCyc10).l,a0
-		move.w	#0,($FFFFF634).w
-
-loc_1B2E:
-		moveq	#-1,d1
-		tst.b	($FFFFF7C0).w
-		beq.s	loc_1B38
-		neg.w	d1
-
-loc_1B38:
+		bpl.s	locret_1AC2
+		move.w	#5,($FFFFF634).w
 		move.w	($FFFFF632).w,d0
+		addq.w	#1,($FFFFF632).w
 		andi.w	#3,d0
-		add.w	d1,d0
-		cmpi.w	#3,d0
-		bcs.s	loc_1B52
+		lsl.w	#2,d0
 		move.w	d0,d1
-		moveq	#0,d0
-		tst.w	d1
-		bpl.s	loc_1B52
-		moveq	#2,d0
-
-loc_1B52:
-		move.w	d0,($FFFFF632).w
 		add.w	d0,d0
-		lea	($FFFFFB58).w,a1
-		move.l	(a0,d0.w),(a1)+
-		move.w	4(a0,d0.w),(a1)
+		lea	(Pal_SYZCyc1).l,a0
 
-locret_1B64:
+
+locret_1AC2:
 		rts	
 ; End of function PalCycle_SBZ
 
@@ -6878,7 +6821,7 @@ LoopTileNums:
     dc.b    $7F,    $7F,    $7F,    $7F    ; Labyrinth
     dc.b    $7F,    $7F,    $7F,    $7F    ; Marble
     dc.b    $AA,    $B0,    $36,    $36    ; Star Light
-    dc.b    $C6,    $7F,    $7F,    $7F    ; Spring Yard
+    dc.b    $7F,    $7F,    $7F,    $7F    ; Spring Yard
     dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
     dc.b    $7F,    $7F,    $7F,    $7F    ; Ending (Green Hill)
@@ -7562,113 +7505,81 @@ loc_653C:
 
 
 Deform_SBZ:
-		tst.b	($FFFFFE11).w
-		bne.w	Deform_SBZ_Act2
-		move.w	($FFFFF73A).w,d4
-		ext.l	d4
-		asl.l	#7,d4
-		moveq	#2,d6
-		bsr.w	ScrollBlock4
-		move.w	($FFFFF73A).w,d4
-		ext.l	d4
-		asl.l	#6,d4
-		moveq	#6,d6
-		bsr.w	ScrollBlock6
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
 		asl.l	#5,d4
 		move.l	d4,d1
 		asl.l	#1,d4
 		add.l	d1,d4
-		moveq	#4,d6
-		bsr.w	ScrollBlock5
-		moveq	#0,d4
-		move.w	($FFFFF73C).w,d5
-		ext.l	d5
-		asl.l	#5,d5
-		bsr.w	ScrollBlock1_2
-		move.w	($FFFFF70C).w,d0
-		move.w	d0,($FFFFF714).w
-		move.w	d0,($FFFFF71C).w
-		move.w	d0,($FFFFF618).w
-		move.b	($FFFFF756).w,d0
-		or.b	($FFFFF75A).w,d0
-		or.b	d0,($FFFFF758).w
-		clr.b	($FFFFF756).w
-		clr.b	($FFFFF75A).w
-		lea	($FFFFA800).w,a1
-		move.w	($FFFFF700).w,d2
-		neg.w	d2
-		asr.w	#2,d2
-		move.w	d2,d0
-		asr.w	#1,d0
-		sub.w	d2,d0
-		ext.l	d0
-		asl.l	#3,d0
-		divs.w	#4,d0
-		ext.l	d0
-		asl.l	#4,d0
-		asl.l	#8,d0
-		moveq	#0,d3
-		move.w	d2,d3
-		move.w	#3,d1
-
-Deform_SBZ_1:				; XREF: Deform_SBZ
-		move.w	d3,(a1)+
-		swap	d3
-		add.l	d0,d3
-		swap	d3
-		dbf	d1,Deform_SBZ_1
-		move.w	($FFFFF718).w,d0
-		neg.w	d0
-		move.w	#9,d1
-
-Deform_SBZ_2:				; XREF: Deform_SBZ
-		move.w	d0,(a1)+
-		dbf	d1,Deform_SBZ_2
-		move.w	($FFFFF710).w,d0
-		neg.w	d0
-		move.w	#6,d1
-
-Deform_SBZ_3:				; XREF: Deform_SBZ
-		move.w	d0,(a1)+
-		dbf	d1,Deform_SBZ_3
-		move.w	($FFFFF708).w,d0
-		neg.w	d0
-		move.w	#$A,d1
-
-Deform_SBZ_4:				; XREF: Deform_SBZ
-		move.w	d0,(a1)+
-		dbf	d1,Deform_SBZ_4
-		lea	($FFFFA800).w,a2
-		move.w	($FFFFF70C).w,d0
-		move.w	d0,d2
-		andi.w	#$1F0,d0
-		lsr.w	#3,d0
-		lea	(a2,d0.w),a2
-		bra.w	Deform_All
-; ===========================================================================
-
-Deform_SBZ_Act2:			; XREF: Deform_SBZ
-		move.w	($FFFFF73A).w,d4
-		ext.l	d4
-		asl.l	#6,d4
-		move.w	($FFFFF73C).w,d5
-		ext.l	d5
-		asl.l	#5,d5
+		moveq	#0,d5
 		bsr.w	ScrollBlock1
-		move.w	($FFFFF70C).w,($FFFFF618).w
+		bsr.w	ScrollBlock3
 		lea	($FFFFCC00).w,a1
-		move.w	#$DF,d1	; 'ß'
-		move.w	($FFFFF700).w,d0
+	;	move.w	($FFFFF704).w,d0
+	;	andi.w	#$7FF,d0
+		lsr.w	#5,d0
 		neg.w	d0
-		swap	d0
-		move.w	($FFFFF708).w,d0
-		neg.w	d0
+		addi.w	#$26,d0
+		move.w	d0,($FFFFF714).w
+		move.w	d0,d4
+	;	bsr.w	ScrollBlock3
+		move.w	($FFFFF70C).w,($FFFFF618).w
+		lea	($FFFFCC00).w,a1	; load beginning address of horizontal scroll buffer to a1
 
-Deform_SBZ_Act2_1:			; XREF: Deform_SBZ
-		move.l	d0,(a1)+
-		dbf	d1,Deform_SBZ_Act2_1
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
+		move.w	#33-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+sbz_DeformLoop_1:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,sbz_DeformLoop_1	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#2,d0			; divide by 4 (Slow down the scroll position)
+		move.w	#43-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+sbz_DeformLoop_2:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,sbz_DeformLoop_2	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#3,d0			; divide by 8 (Slow down the scroll position)
+		move.w	#20-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+sbz_DeformLoop_3:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,sbz_DeformLoop_3	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#4,d0			; divide by 16 (Slow down the scroll position)
+		move.w	#8-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+sbz_DeformLoop_4:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,sbz_DeformLoop_4	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
+		move.w	#124-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+sbz_DeformLoop_5:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,sbz_DeformLoop_5	; repeat d1 number of scanlines
 		rts	
 ; End of function Deform_SBZ
 
@@ -38546,7 +38457,7 @@ AniArt_Pause:
 ; ===========================================================================
 AniArt_Index:	dc.w AniArt_GHZ-AniArt_Index, AniArt_none-AniArt_Index
 		dc.w AniArt_none-AniArt_Index
-		dc.w AniArt_none-AniArt_Index, AniArt_SBZ-AniArt_Index
+		dc.w AniArt_none-AniArt_Index, AniArt_none-AniArt_Index
 		dc.w AniArt_Ending-AniArt_Index
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -38693,67 +38604,7 @@ locret_1C1EA:
 
 AniArt_SBZ:				; XREF: AniArt_Index
 		tst.b	($FFFFF7B4).w
-		beq.s	loc_1C1F8
 		subq.b	#1,($FFFFF7B4).w
-		bra.s	loc_1C250
-; ===========================================================================
-
-loc_1C1F8:
-		subq.b	#1,($FFFFF7B1).w
-		bpl.s	loc_1C250
-		move.b	#7,($FFFFF7B1).w
-		lea	(Art_SbzSmoke).l,a1 ; load smoke patterns
-		move.l	#$49000002,($C00004).l
-		move.b	($FFFFF7B0).w,d0
-		addq.b	#1,($FFFFF7B0).w
-		andi.w	#7,d0
-		beq.s	loc_1C234
-		subq.w	#1,d0
-		mulu.w	#$180,d0
-		lea	(a1,d0.w),a1
-		move.w	#$B,d1
-		bra.w	LoadTiles
-; ===========================================================================
-
-loc_1C234:
-		move.b	#$B4,($FFFFF7B4).w
-
-loc_1C23A:
-		move.w	#5,d1
-		bsr.w	LoadTiles
-		lea	(Art_SbzSmoke).l,a1
-		move.w	#5,d1
-		bra.w	LoadTiles
-; ===========================================================================
-
-loc_1C250:
-		tst.b	($FFFFF7B5).w
-		beq.s	loc_1C25C
-		subq.b	#1,($FFFFF7B5).w
-		bra.s	locret_1C2A0
-; ===========================================================================
-
-loc_1C25C:
-		subq.b	#1,($FFFFF7B3).w
-		bpl.s	locret_1C2A0
-		move.b	#7,($FFFFF7B3).w
-		lea	(Art_SbzSmoke).l,a1
-		move.l	#$4A800002,($C00004).l
-		move.b	($FFFFF7B2).w,d0
-		addq.b	#1,($FFFFF7B2).w
-		andi.w	#7,d0
-		beq.s	loc_1C298
-		subq.w	#1,d0
-		mulu.w	#$180,d0
-		lea	(a1,d0.w),a1
-		move.w	#$B,d1
-		bra.w	LoadTiles
-; ===========================================================================
-
-loc_1C298:
-		move.b	#$78,($FFFFF7B5).w
-		bra.s	loc_1C23A
-; ===========================================================================
 
 locret_1C2A0:
 		rts	
