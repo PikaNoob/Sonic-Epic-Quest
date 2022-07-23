@@ -5,7 +5,7 @@
 ;
 ; Disassembly created by Hivebrain
 ; thanks to drx and Stealth
-;Sonic's Epic Quest github disasm
+; Sonic's Epic Quest github disasm
 
 ; Processor:	    68000
 ; Target Assembler: 680x0 Assembler in MRI compatible mode
@@ -43065,7 +43065,7 @@ Music9D:	incbin	sound\music9D.bin
 		even	
 Music9E:	incbin	sound\music9E.bin
 		even		
-Music9F:	incbin	sound\music9F.bin
+Music9F:	include	sound\seqextralife.asm
 		even		
 MusicIndex00:
 		dc.l	Music01 ; Music for slot $01
