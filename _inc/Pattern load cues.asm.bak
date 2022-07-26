@@ -306,8 +306,8 @@ PLC_SBZ:	dc.w 7
 PLC_SBZ2:	dc.w $A
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
-		dc.l Nem_Burrobot	; burrobot enemy
-		dc.w $94C0
+		dc.l Nem_Cater		; caterkiller enemy
+		dc.w $9FE0
 		dc.l Nem_Orbinaut	; orbinaut enemy
 		dc.w $8520
 	;	dc.l Nem_SlideFloor	; floor	that slides away

@@ -6732,13 +6732,16 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $2080, $2460, $0510, $0510, $0060 ; Act 3 (Final Zone)
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Scrap Brain Act 3)
                ; Ending
-EndingstLocArray: 
+			   
                dc.w $0004, $0000, $0500, $0110, $0110, $0060 ; Act 1 (Good Ending)
                dc.w $0004, $0000, $0DC0, $0110, $0110, $0060 ; Act 2 (Bad Ending)
                dc.w $0004, $0000, $2FFF, $0000, $0320, $0060 ; Act 3 (Unused)
                dc.w $0004, $0000, $2FFF, $0000, $0320, $0060 ; Act 4 (Unused)
                even
-
+EndingstLocArray: 
+		incbin	misc\sloc_end.bin
+		even
+		
 ; ===========================================================================
 
 LevSz_ChkLamp:				; XREF: LevelSizeLoad
@@ -38456,8 +38459,8 @@ AniArt_Pause:
 
 ; ===========================================================================
 AniArt_Index:	dc.w AniArt_GHZ-AniArt_Index, AniArt_none-AniArt_Index
-		dc.w AniArt_none-AniArt_Index
-		dc.w AniArt_none-AniArt_Index, AniArt_none-AniArt_Index
+		dc.w AniArt_MZ-AniArt_Index, AniArt_none-AniArt_Index
+		dc.w AniArt_none-AniArt_Index, AniArt_SBZ-AniArt_Index
 		dc.w AniArt_Ending-AniArt_Index
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -38531,71 +38534,7 @@ byte_1C10E:	dc.b 0,	1, 2, 1
 ; ---------------------------------------------------------------------------
 
 AniArt_MZ:				; XREF: AniArt_Index
-		subq.b	#1,($FFFFF7B1).w
-		bpl.s	loc_1C150
-		move.b	#$13,($FFFFF7B1).w
-		moveq	#0,d0
-		move.b	($FFFFF7B0).w,d0
-		addq.b	#1,d0
-		cmpi.b	#3,d0
-		bne.s	loc_1C134
-		moveq	#0,d0
 
-loc_1C134:
-		move.b	d0,($FFFFF7B0).w
-		mulu.w	#$100,d0
-		adda.w	d0,a1
-		move.l	#$5C400001,($C00004).l
-		move.w	#7,d1
-		bsr.w	LoadTiles
-
-loc_1C150:
-		subq.b	#1,($FFFFF7B3).w
-		bpl.s	loc_1C1AE
-		move.b	#1,($FFFFF7B3).w
-		moveq	#0,d0
-		move.b	($FFFFF7B0).w,d0
-		ror.w	#7,d0
-		adda.w	d0,a4
-		move.l	#$5A400001,($C00004).l
-		moveq	#0,d3
-		move.b	($FFFFF7B2).w,d3
-		addq.b	#1,($FFFFF7B2).w
-		move.b	($FFFFFE68).w,d3
-		move.w	#3,d2
-
-loc_1C188:
-		move.w	d3,d0
-		add.w	d0,d0
-		andi.w	#$1E,d0
-		lea	(AniArt_MZextra).l,a3
-		move.w	(a3,d0.w),d0
-		lea	(a3,d0.w),a3
-		movea.l	a4,a1
-		move.w	#$1F,d1
-		jsr	(a3)
-		addq.w	#4,d3
-		dbf	d2,loc_1C188
-		rts	
-; ===========================================================================
-
-loc_1C1AE:
-		subq.b	#1,($FFFFF7B5).w
-		bpl.w	locret_1C1EA
-		move.b	#7,($FFFFF7B5).w
-		;lea	(Art_MzTorch).l,a1 ; load torch	patterns
-		moveq	#0,d0
-		move.b	($FFFFF7B6).w,d0
-		addq.b	#1,($FFFFF7B6).w
-		andi.b	#3,($FFFFF7B6).w
-		mulu.w	#$C0,d0
-		adda.w	d0,a1
-		move.l	#$5E400001,($C00004).l
-		move.w	#5,d1
-		bra.w	LoadTiles
-; ===========================================================================
-
-locret_1C1EA:
 		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -38603,10 +38542,7 @@ locret_1C1EA:
 ; ---------------------------------------------------------------------------
 
 AniArt_SBZ:				; XREF: AniArt_Index
-		tst.b	($FFFFF7B4).w
-		subq.b	#1,($FFFFF7B4).w
 
-locret_1C2A0:
 		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -40356,7 +40292,7 @@ Nem_EndFlower:	incbin	artnem\endflowe.bin	; ending sequence flowers
 Nem_CreditText:	incbin	artnem\credits.bin	; credits alphabet
 		even
 ;Nem_CreditText2:	incbin	artnem\credits2.bin	; credits alphabet
-		;even		
+	;	even		
 Nem_EndStH:	incbin	artnem\endtext.bin	; ending sequence "Sonic the Hedgehog" text
 		even
 		incbin	misc\padding2.bin
