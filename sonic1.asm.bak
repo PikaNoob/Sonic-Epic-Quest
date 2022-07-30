@@ -2967,8 +2967,8 @@ Loc_2528:                               ; CODE XREF: 00002542?j
 
 loc_2544:                               ; CODE XREF: 0000253A?j
 
-		move.b	#4,($FFFFF600).w	; go to Title Screen
-                rts
+        bsr.w   SegaScreen2 ; go to next screen
+        rts
 
 byte_18720:     incbin   artnem\segaart.bin
 		even
@@ -38542,7 +38542,10 @@ AniArt_MZ:				; XREF: AniArt_Index
 ; ---------------------------------------------------------------------------
 
 AniArt_SBZ:				; XREF: AniArt_Index
-
+		tst.b	($FFFFF7B4).w
+		;beq.s	loc_1C1F8
+		subq.b	#1,($FFFFF7B4).w
+		;bra.s	loc_1C250
 		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -40291,8 +40294,8 @@ Nem_EndFlower:	incbin	artnem\endflowe.bin	; ending sequence flowers
 		even
 Nem_CreditText:	incbin	artnem\credits.bin	; credits alphabet
 		even
-Nem_CreditText2:	incbin	artnem\credits2.bin	; credits alphabet
-		even		
+;Nem_CreditText2:	incbin	artnem\credits2.bin	; credits alphabet
+	;	even		
 Nem_EndStH:	incbin	artnem\endtext.bin	; ending sequence "Sonic the Hedgehog" text
 		even
 		incbin	misc\padding2.bin
@@ -43282,7 +43285,15 @@ Menu_Palette:
 ; --------------------------------------------------------------
 
    include   "ErrorHandler\ErrorHandler.asm"
-		
+ART_SEGA:       incbin    "NEWSEGASCREEN/SEGAARTNEM.bin"
+            even
+ 
+MAPS_SEGA:      incbin    "NEWSEGASCREEN/SEGAMAPSE.bin"
+            even
+ 
+Pal_SEGANew:        incbin    "NEWSEGASCREEN/SEGAPAL.bin"
+            even
+					
 ; end of 'ROM'
 EndOfRom:
 

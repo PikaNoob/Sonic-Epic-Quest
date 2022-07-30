@@ -2967,14 +2967,56 @@ Loc_2528:                               ; CODE XREF: 00002542?j
 
 loc_2544:                               ; CODE XREF: 0000253A?j
 
-		move.b	#4,($FFFFF600).w	; go to Title Screen
-                rts
+        bsr.w   SegaScreen2 ; go to next screen
+        rts
 
 byte_18720:     incbin   artnem\segaart.bin
 		even
 
 byte_18A56:     dc.b 6, 0, 0, 1, 0, 0, $29, 3, $CF, $F, $F8, 0				 		
 
+SegaScreen2:
+    move.b  #$E4,d0             ; set music ID to "stop music"
+    jsr     Playsound_Special.w     ; play ID
+    jsr     Pal_FadeFrom.w          ; fade palettes out
+    jsr     ClearScreen.w           ; clear the plane mappings
+    ; load art, mappings and the palette
+    lea     ($FF0000).l,a1          ; load dump location
+    lea     MAPS_SEGA.l,a0          ; load compressed mappings address
+    move.w  #320,d0             ; prepare pattern index value to patch to mappings
+    jsr     EniDec.w            ; decompress and dump
+    lea     ($FF0000).l,a1
+    move.l  #$60000003,d0
+    moveq   #39,d1
+    moveq   #30,d2
+    bsr.w   ShowVDPGraphics         ; flush mappings to VRAM
+    move.l  #$68000000,($FFC00004).l    ; set vdp loc
+    lea     ART_SEGA.l,a0           ; load background art
+    jsr     NemDec              ; run NemDec to decompress art for display
+    lea Pal_SEGANew.l,a0        ; load this palette
+    lea ($FFFFFB80).l,a1        ; set as line 2
+    move.w  #$F,d0	
+ 
+SegaScreen_PalLoop2:
+    move.l  (a0)+,(a1)+         ; copy colours to buffer
+    move.l  (a0)+,(a1)+         ; ''
+    dbf d0,SegaScreen_PalLoop2      ; repeat until done
+    jsr Pal_FadeTo          ; fade palette in
+   ; move.b  #$94,d0             ; set music ID to "splash" stdh: not yet
+    ;jsr     Playsound_Special.w     ; play ID
+    move.w  #3*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
+ 
+Sega_MainLoop2:
+    move.b  #2,($FFFFF62A).w        ; set V-blank routine to run
+    jsr DelayProgram.w          ; wait for V-blank (decreases "Demo_Time_left")
+    tst.b   ($FFFFF605).w           ; has player 1 pressed start button?
+    bmi.s   sega_GotoTitle2         ; if so, branch
+    tst.w   ($FFFFF614).w           ; has the delay time finished?
+    bne.s   Sega_MainLoop2          ; if not, branch
+ 
+sega_GotoTitle2:
+    move.b  #$04,($FFFFF600).w      ; set the screen mode to Title Screen
+    rts                     ; return
 ; ==========================================================================================
 ; ---------------------------------------------------------------------------
 ; Title	screen
@@ -38542,7 +38584,10 @@ AniArt_MZ:				; XREF: AniArt_Index
 ; ---------------------------------------------------------------------------
 
 AniArt_SBZ:				; XREF: AniArt_Index
-
+		tst.b	($FFFFF7B4).w
+		;beq.s	loc_1C1F8
+		subq.b	#1,($FFFFF7B4).w
+		;bra.s	loc_1C250
 		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -43282,7 +43327,15 @@ Menu_Palette:
 ; --------------------------------------------------------------
 
    include   "ErrorHandler\ErrorHandler.asm"
-		
+ART_SEGA:       incbin    "NEWSEGASCREEN/SEGAARTNEM.bin"
+            even
+ 
+MAPS_SEGA:      incbin    "NEWSEGASCREEN/SEGAMAPSE.bin"
+            even
+ 
+Pal_SEGANew:        incbin    "NEWSEGASCREEN/SEGAPAL.bin"
+            even
+					
 ; end of 'ROM'
 EndOfRom:
 
