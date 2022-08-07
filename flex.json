@@ -1,33 +1,8 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "9fb5fc50-0195-46de-962c-db736b1e667e",
+    "node": "3665642f-4825-41e3-8ace-67261518343b",
     "objects": [
-        {
-            "uuid": "9fb5fc50-0195-46de-962c-db736b1e667e",
-            "format": "Sonic 1.js",
-            "name": "green hill tiles",
-            "palettes": [
-                {
-                    "path": "",
-                    "length": 3
-                }
-            ],
-            "art": {
-                "path": "artnem\\ghzwall1.bin",
-                "compression": "Nemesis",
-                "offset": 0
-            },
-            "mappings": {
-                "path": "_maps\\obj3c.asm",
-                "label": ""
-            },
-            "dplcs": {
-                "enabled": false,
-                "path": "",
-                "label": ""
-            }
-        },
         {
             "uuid": "8bc314fc-62da-4e6d-9692-c2e6471747ae",
             "format": "Sonic 1.js",
