@@ -2161,8 +2161,15 @@ byte_1A3C:	dc.b 1,	0, 0, 1, 0, 0, 1, 0
 ; ===========================================================================
 
 PalCycle_MZ:				; XREF: PalCycle
-		rts	
+                subq.w  #$01, ($FFFFF634).w
+                move.w  #$0002, ($FFFFF634).w
+                lea     (Pal_WzCyc), A0         ; loc_2324
+                move.w  ($FFFFF632).w, D0
+                rts 
 
+Pal_WzCyc: ; loc_2324: ; $02 - Wood Rotating Palette 
+                dc.w    $0248, $046A, $048C, $06CE, $0248, $046A, $048C, $06CE
+				
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 
@@ -2981,6 +2988,7 @@ SegaScreen2:
     jsr     Pal_FadeFrom.w          ; fade palettes out
     jsr     ClearScreen.w           ; clear the plane mappings
     ; load art, mappings and the palette
+	
     lea     ($FF0000).l,a1          ; load dump location
     lea     MAPS_SEGA.l,a0          ; load compressed mappings address
     move.w  #320,d0             ; prepare pattern index value to patch to mappings
@@ -7366,8 +7374,8 @@ loc_6402:
 		swap	d0			; send to the left side of d0
 		move.w	($FFFFF708).w,d0	; load BG screen's X position
 		neg.w	d0			; negate (positive to negative)
-		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
-		move.w	#20-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+		asr.w	#4,d0			; divide by 16 (Slow down the scroll position)
+		move.w	#21-1,d1		; set number of scan lines to dump (minus 1 for dbf)
 deform_fz_1:
 		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
 		dbf	d1,deform_fz_1	; repeat d1 number of scanlines
@@ -7377,8 +7385,8 @@ deform_fz_1:
 		swap	d0			; send to the left side of d0
 		move.w	($FFFFF708).w,d0	; load BG screen's X position
 		neg.w	d0			; negate (positive to negative)
-		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
-		move.w	#45-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+		asr.w	#3,d0			; divide by 8 (Slow down the scroll position)
+		move.w	#25-1,d1		; set number of scan lines to dump (minus 1 for dbf)
 deform_fz_2:
 		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
 		dbf	d1,deform_fz_2	; repeat d1 number of scanlines
@@ -7388,8 +7396,8 @@ deform_fz_2:
 		swap	d0			; send to the left side of d0
 		move.w	($FFFFF708).w,d0	; load BG screen's X position
 		neg.w	d0			; negate (positive to negative)
-		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
-		move.w	#55-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+		asr.w	#2,d0			; divide by 4 (Slow down the scroll position)
+		move.w	#20-1,d1		; set number of scan lines to dump (minus 1 for dbf)
 deform_fz_3:
 		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
 		dbf	d1,deform_fz_3	; repeat d1 number of scanlines
@@ -7399,8 +7407,8 @@ deform_fz_3:
 		swap	d0			; send to the left side of d0
 		move.w	($FFFFF708).w,d0	; load BG screen's X position
 		neg.w	d0			; negate (positive to negative)
-		asl.w	#1,d0			; multiply by 2 (Speed up the scroll position)
-		move.w	#28-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
+		move.w	#53-1,d1		; set number of scan lines to dump (minus 1 for dbf)
 deform_fz_4:
 		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
 		dbf	d1,deform_fz_4	; repeat d1 number of scanlines
@@ -7411,7 +7419,7 @@ deform_fz_4:
 		move.w	($FFFFF708).w,d0	; load BG screen's X position
 		neg.w	d0			; negate (positive to negative)
 		asl.w	#1,d0			; multiply by 2 (Speed up the scroll position)
-		move.w	#80-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+		move.w	#109-1,d1		; set number of scan lines to dump (minus 1 for dbf)
 deform_fz_5:
 		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
 		dbf	d1,deform_fz_5	; repeat d1 number of scanlines
