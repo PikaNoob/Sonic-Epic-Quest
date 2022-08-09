@@ -6874,7 +6874,7 @@ LoopTileNums:
     dc.b    $7F,    $7F,    $7F,    $7F    ; Labyrinth
     dc.b    $7F,    $7F,    $7F,    $7F    ; Marble
     dc.b    $AA,    $B0,    $36,    $36    ; Star Light
-    dc.b    $7F,    $7F,    $7F,    $7F    ; Spring Yard
+    dc.b    $B5,    $7F,    $7F,    $7F    ; Spring Yard
     dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
     dc.b    $7F,    $7F,    $7F,    $7F    ; Ending (Green Hill)
@@ -27071,7 +27071,9 @@ locret_13914:
 Sonic_Loops:				; XREF: Obj01_Control
 		cmpi.b	#3,($FFFFFE10).w ; is level SLZ	?
 		beq.s	loc_13926	; if yes, branch
-		tst.b	($FFFFFE10).w	; is level GHZ ?
+                cmpi.b	#4,($FFFFFE10).w ; is level SYZ ?
+                beq.s	loc_13926	; if yes, branch
+                tst.b	($FFFFFE10).w	; is level GHZ ?
 		bne.w	locret_139C2	; if not, branch
 
 loc_13926:
