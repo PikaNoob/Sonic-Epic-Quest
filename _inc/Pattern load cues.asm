@@ -184,6 +184,8 @@ PLC_MZ:		dc.w 6
 		dc.w 0
 		dc.l Nem_Crabmeat	; crabmeat enemy
 		dc.w $8000
+		dc.l nem_Rhinobot
+        dc.w rhinoVramAddr*$20
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
 		dc.l Nem_MzGlass	; green	glassy block
@@ -192,8 +194,8 @@ PLC_MZ:		dc.w 6
 		dc.w $76A0
 		dc.l Nem_Buzz		; buzz bomber enemy
 		dc.w $8880
-		dc.l Nem_Basaran	; basaran enemy
-		dc.w $9700
+		;dc.l Nem_Basaran	; basaran enemy
+		;dc.w $9700
 PLC_MZ2:	dc.w 4
 		dc.l Nem_MzSwitch	; switch
 		dc.w $A260

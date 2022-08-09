@@ -19825,7 +19825,215 @@ Ani_obj0D:
 Map_obj0D:
 	include "_maps\obj0D.asm"
 
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Object 4D - Stego/Stegway from HPZ
+; ---------------------------------------------------------------------------
+obj4D:
+ 		moveq	#0,d0
+		move.b	routine(a0),d0
+		move.w	Obj4D_Index(pc,d0.w),d1
+		jmp	Obj4D_Index(pc,d1.w)
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+Obj4D_Index:	dc.w Obj4D_Init-Obj4D_Index ; DATA XREF: ROM:Obj4D_Indexo
+					; ROM:0001588Co
+		dc.w Obj4D_Main-Obj4D_Index
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
+Obj4D_Init:				; DATA XREF: ROM:Obj4D_Indexo
+		move.l	#Map_Obj4D,4(a0)
+		move.w    #rhinoVramAddr+0,2(a0)
+		ori.b	#4,1(a0)
+		move.b	#$A,$20(a0)
+		move.b	#4,$18(a0)
+		move.b	#$18,$19(a0)
+		move.b	#$10,$16(a0)
+		move.b	#$18,$17(a0)
+		bsr.w	j_ObjectMoveAndFall_0
+		jsr	ObjHitFloor
+		tst.w	d1
+		bpl.s	locret_158DC
+		add.w	d1,$C(a0)
+		move.w	#0,$12(a0)
+		addq.b	#2,routine(a0)
+
+locret_158DC:				; CODE XREF: ROM:000158CCj
+		rts
+
+rhinoVramAddr: equ $48D
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+Obj4D_Main:				; DATA XREF: ROM:0001588Co
+		moveq	#0,d0
+		move.b	$25(a0),d0
+		move.w	Obj4D_SubIndex(pc,d0.w),d1
+		jsr	Obj4D_SubIndex(pc,d1.w)
+		lea	(Ani_Obj4D).l,a1
+		bsr.w	j_AnimateSprite_0
+		bra.w	loc_15B38
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+Obj4D_SubIndex:	dc.w loc_158FE-Obj4D_SubIndex ;	DATA XREF: ROM:Obj4D_SubIndexo
+					; ROM:000158FCo
+		dc.w loc_15922-Obj4D_SubIndex
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+loc_158FE:				; DATA XREF: ROM:Obj4D_SubIndexo
+		subq.w	#1,$30(a0)
+		bpl.s	locret_15920
+		addq.b	#2,$25(a0)
+		move.w	#$FF80,$10(a0)
+		move.b	#0,$1C(a0)
+		bchg	#0,$22(a0)
+		bne.s	locret_15920
+		neg.w	$10(a0)
+
+locret_15920:				; CODE XREF: ROM:00015902j
+					; ROM:0001591Aj
+		rts
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+loc_15922:				; DATA XREF: ROM:000158FCo
+		bsr.w	sub_1596C
+		bsr.w	j_ObjectMoveAndFall_0
+		jsr	ObjHitFloor
+		cmpi.w	#$FFF8,d1
+		blt.s	loc_15948
+		cmpi.w	#$C,d1
+		bge.s	locret_15946
+		move.w	#0,$12(a0)
+		add.w	d1,$C(a0)
+
+locret_15946:				; CODE XREF: ROM:0001593Aj
+		rts
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+loc_15948:				; CODE XREF: ROM:00015934j
+		subq.b	#2,$25(a0)
+		move.w	#$3B,$30(a0) ; ';'
+		move.w	$10(a0),d0
+		ext.l	d0
+		asl.l	#8,d0
+		sub.l	d0,8(a0)
+		move.w	#0,$10(a0)
+		move.b	#1,$1C(a0)
+		rts
+
+; ÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛ S U B	R O U T	I N E ÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛ
+
+
+sub_1596C:				; CODE XREF: ROM:loc_15922p
+        move.w    x_pos(a0),d0
+        sub.w    (MainCharacter+x_pos).w,d0
+		bmi.s	loc_159A0
+		cmpi.w	#$60,d0	; '`'
+		bgt.s	locret_15990
+		btst	#0,$22(a0)
+		bne.s	loc_15992
+		move.b	#2,$1C(a0)
+		move.w	#$FE00,$10(a0)
+
+locret_15990:				; CODE XREF: sub_1596C+Ej
+					; sub_1596C+38j
+		rts
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+loc_15992:				; CODE XREF: sub_1596C+16j
+		move.b	#0,$1C(a0)
+		move.w	#$80,$10(a0) ; '€'
+		rts
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+loc_159A0:				; CODE XREF: sub_1596C+8j
+		cmpi.w	#$FFA0,d0
+		blt.s	locret_15990
+		btst	#0,$22(a0)
+		beq.s	loc_159BC
+		move.b	#2,$1C(a0)
+		move.w	#$200,$10(a0)
+		rts
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+loc_159BC:				; CODE XREF: sub_1596C+40j
+		move.b	#0,$1C(a0)
+		move.w	#$FF80,$10(a0)
+		rts
+; End of function sub_1596C
+
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+Ani_Obj4D:	dc.w byte_159D0-Ani_Obj4D ; DATA XREF: ROM:000158ECo
+					; ROM:Ani_Obj4Do ...
+		dc.w byte_159DE-Ani_Obj4D
+		dc.w byte_159E1-Ani_Obj4D
+byte_159D0:	dc.b   2,  0,  0,  0,  3,  3,  4,  1,  1,  2,  5,  5,  5,$FF; 0
+					; DATA XREF: ROM:Ani_Obj4Do
+byte_159DE:	dc.b  $F,  0,$FF	; 0 ; DATA XREF: ROM:000159CCo
+byte_159E1:	dc.b   2,  6,  7,$FF,  0; 0 ; DATA XREF: ROM:000159CEo
+Map_Obj4D:			dc.w map_obj4D_10-map_obj4D, map_obj4D_2A-map_obj4D	
+		dc.w map_obj4D_44-map_obj4D, map_obj4D_5E-map_obj4D	
+		dc.w map_obj4D_78-map_obj4D, map_obj4D_92-map_obj4D	
+		dc.w map_obj4D_AC-map_obj4D, map_obj4D_C1-map_obj4D	
+map_obj4D_10:	dc.b 5	
+		dc.b $F0, 5, 0, 0, $F0	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b $F8, 1, 0, 8, $E8	
+		dc.b 0, 5, 0, $A, $F0	
+		dc.b 0, 9, 0, $22, 0	
+map_obj4D_2A:	dc.b 5	
+		dc.b $F0, 5, 0, 0, $F0	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b $F8, 1, 0, 8, $E8	
+		dc.b 0, 5, 0, $E, $F0	
+		dc.b 0, 9, 0, $22, 0	
+map_obj4D_44:	dc.b 5	
+		dc.b $F0, 5, 0, 0, $F0	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b $F8, 1, 0, 8, $E8	
+		dc.b 0, 5, 0, $12, $F0	
+		dc.b 0, 9, 0, $22, 0	
+map_obj4D_5E:	dc.b 5	
+		dc.b $F0, 5, 0, 0, $F0	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b $F8, 1, 0, 8, $E8	
+		dc.b 0, 5, 0, $A, $F0	
+		dc.b 0, 9, 0, $28, 0	
+map_obj4D_78:	dc.b 5	
+		dc.b $F0, 5, 0, 0, $F0	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b $F8, 1, 0, 8, $E8	
+		dc.b 0, 5, 0, $E, $F0	
+		dc.b 0, 9, 0, $28, 0	
+map_obj4D_92:	dc.b 5	
+		dc.b $F0, 5, 0, 0, $F0	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b $F8, 1, 0, 8, $E8	
+		dc.b 0, 5, 0, $12, $F0	
+		dc.b 0, 9, 0, $28, 0	
+map_obj4D_AC:	dc.b 4	
+		dc.b $F0, $B, 0, $16, $E8	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b 0, 9, 0, $22, 0	
+		dc.b $FB, 1, 0, $2E, $1A	
+map_obj4D_C1:	dc.b 4	
+		dc.b $F0, $B, 0, $16, $E8	
+		dc.b $F0, 5, 0, 4, 0	
+		dc.b 0, 9, 0, $28, 0	
+		dc.b $FB, 1, 0, $30, $1A	
+		even
+
+loc_15B38:				; CODE XREF: ROM:000158F6j
+		jmp	MarkObjGone
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+j_AnimateSprite_0:			; CODE XREF: ROM:000158F2p
+		jmp	AnimateSprite
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+j_ObjectMoveAndFall_0:				; CODE XREF: ROM:000158C0p
+					; ROM:00015926p
+		jmp	ObjectFall
+; ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+		align 4  
+		
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 4E - advancing	wall of	lava (MZ)
@@ -20218,7 +20426,8 @@ Map_obj40:
 ; ---------------------------------------------------------------------------
 
 Obj4F:                             					; XREF: Obj_Index
-		rts	
+       rts
+
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
@@ -20382,7 +20591,7 @@ loc_F9FE:
 
 loc_FA12:
 		move.w	d4,d2
-		bsr.w	MvSonicOnPtfm
+		jsr	MvSonicOnPtfm
 		moveq	#0,d4
 		rts	
 ; ===========================================================================
@@ -20412,7 +20621,7 @@ loc_FA44:
 
 loc_FA58:
 		move.w	d4,d2
-		bsr.w	MvSonicOnPtfm
+		jsr	MvSonicOnPtfm
 		moveq	#0,d4
 		rts	
 ; ===========================================================================
@@ -40166,6 +40375,8 @@ Nem_Girder:	incbin	artnem\sbzgirde.bin	; SBZ crushing girder
 Nem_BallHog:	incbin	artnem\ballhog.bin	; ball hog
 		even
 Nem_Crabmeat:	incbin	artnem\crabmeat.bin	; crabmeat
+		even
+nem_Rhinobot:	incbin	artnem\Rhinobot.nem	; crabmeat
 		even
 Nem_Buzz:	incbin	artnem\buzzbomb.bin	; buzz bomber
 		even

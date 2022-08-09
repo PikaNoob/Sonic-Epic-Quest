@@ -20,7 +20,7 @@
 	dc.l Obj41, Obj42, Obj43, Obj44
 	dc.l Obj45, Obj46, Obj47, Obj48
 	dc.l Obj49, Obj4A, Obj4B, Obj4E
-	dc.l Obj4F, Obj50, Obj51, Obj52
+	dc.l obj4D, Obj50, Obj51, Obj52
 	dc.l Obj51, Obj52, Obj53, Obj54
 	dc.l Obj55, Obj56, Obj57, Obj58
 	dc.l Obj59, Obj5A, Obj5B, Obj5C
