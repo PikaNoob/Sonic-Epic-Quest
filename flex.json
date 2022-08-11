@@ -1,8 +1,33 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "43bbeb0b-7f1a-4506-a131-8baf9a4f3a51",
+    "node": "5bd17a93-1c41-4ba2-b8c8-14377c53e2a0",
     "objects": [
+        {
+            "uuid": "5bd17a93-1c41-4ba2-b8c8-14377c53e2a0",
+            "format": "Sonic 1.js",
+            "name": "collapsing floor",
+            "palettes": [
+                {
+                    "path": "",
+                    "length": 3
+                }
+            ],
+            "art": {
+                "path": "artnem\\mzblock.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj53.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
         {
             "uuid": "43bbeb0b-7f1a-4506-a131-8baf9a4f3a51",
             "format": "Sonic 1.js",

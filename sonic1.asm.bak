@@ -6874,7 +6874,7 @@ LoopTileNums:
     dc.b    $7F,    $7F,    $7F,    $7F    ; Labyrinth
     dc.b    $7F,    $7F,    $7F,    $7F    ; Marble
     dc.b    $AA,    $B0,    $36,    $36    ; Star Light
-    dc.b    $7F,    $7F,    $7F,    $7F    ; Spring Yard
+    dc.b    $B5,    $7F,    $7F,    $7F    ; Spring Yard
     dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
     dc.b    $7F,    $7F,    $7F,    $7F    ; Ending (Green Hill)
@@ -19842,7 +19842,7 @@ Obj4D_Index:	dc.w Obj4D_Init-Obj4D_Index ; DATA XREF: ROM:Obj4D_Indexo
 
 Obj4D_Init:				; DATA XREF: ROM:Obj4D_Indexo
 		move.l	#Map_Obj4D,4(a0)
-		move.w    #rhinoVramAddr+,2(a0)
+		move.w    #rhinoVramAddr+0,2(a0)
 		ori.b	#4,1(a0)
 		move.b	#$A,$20(a0)
 		move.b	#4,$18(a0)
@@ -27071,7 +27071,9 @@ locret_13914:
 Sonic_Loops:				; XREF: Obj01_Control
 		cmpi.b	#3,($FFFFFE10).w ; is level SLZ	?
 		beq.s	loc_13926	; if yes, branch
-		tst.b	($FFFFFE10).w	; is level GHZ ?
+                cmpi.b	#4,($FFFFFE10).w ; is level SYZ ?
+                beq.s	loc_13926	; if yes, branch
+                tst.b	($FFFFFE10).w	; is level GHZ ?
 		bne.w	locret_139C2	; if not, branch
 
 loc_13926:
@@ -40304,7 +40306,7 @@ Nem_GhzGrass:	incbin	artnem\xxxgrass.bin	; unused grass (GHZ or MZ?)
 Nem_MzFire:	incbin	artnem\mzfire.bin	; MZ fireballs
 		even
 
-Nem_MzBlock:	incbin	artnem\mzblock.bin	; MZ green pushable block
+Nem_MzBlock:	incbin	artnem\8x8mz.bin	; MZ green pushable block
 		even
 Nem_MzUnkBlock:	incbin	artnem\xxxmzblo.bin	; MZ unused background block
 		even
