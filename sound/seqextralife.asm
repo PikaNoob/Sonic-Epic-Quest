@@ -5,9 +5,9 @@ smpsHeaderStartSong = 1
 	smpsHeaderTempo     $02, $0F
 
 	smpsHeaderDAC       seqextralife_DAC
-	smpsHeaderFM        seqextralife_FM1,	$00, $0A
-	smpsHeaderFM        seqextralife_FM2,	$00, $0F
-	smpsHeaderFM        seqextralife_FM3,	$00, $10
+	smpsHeaderFM        seqextralife_FM1,	$00, $0D
+	smpsHeaderFM        seqextralife_FM2,	$00, $0D
+	smpsHeaderFM        seqextralife_FM3,	$00, $0C
 
 ; DAC Data
 seqextralife_DAC:
@@ -19,18 +19,18 @@ seqextralife_DAC:
 
 ; FM1 Data
 seqextralife_FM1:
-	smpsPan             panCenter, $00
+	smpsPan             panLeft, $00
 	smpsSetvoice        $00
-	dc.b	nG5, $0C, $09, nF5, nE5, $06, nF5, nE5, $1F
+	dc.b	nG3, $0C, $09, nF3, nE3, $06, nF3, nE3, $1F
 	smpsPan             panCenter, $00
 	smpsSetvoice        $00
 	smpsStop
 
 ; FM2 Data
 seqextralife_FM2:
-	smpsPan             panCenter, $00
+	smpsPan             panRight, $00
 	smpsSetvoice        $00
-	dc.b	nE5, $0C, $09, nD5, nC5, $06, nD5, nC5, $1F
+	dc.b	nE3, $0C, $09, nD3, nC3, $06, nD3, nC3, $1F
 	smpsPan             panCenter, $00
 	smpsSetvoice        $00
 	smpsStop
@@ -47,38 +47,38 @@ seqextralife_FM3:
 
 seqextralife_Voices:
 ;	Voice $00
-;	$3A
-;	$01, $07, $31, $71, 	$8E, $8E, $8D, $53, 	$0E, $0E, $0E, $06
-;	$00, $00, $00, $00, 	$1F, $FF, $1F, $2F, 	$18, $28, $27, $00
-	smpsVcAlgorithm     $02
-	smpsVcFeedback      $07
+;	$2C
+;	$74, $74, $34, $34, 	$1F, $12, $1F, $1F, 	$00, $04, $00, $04
+;	$00, $09, $00, $09, 	$00, $08, $00, $08, 	$16, $00, $17, $00
+	smpsVcAlgorithm     $04
+	smpsVcFeedback      $05
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $07, $03, $00, $00
-	smpsVcCoarseFreq    $01, $01, $07, $01
-	smpsVcRateScale     $01, $02, $02, $02
-	smpsVcAttackRate    $13, $0D, $0E, $0E
+	smpsVcDetune        $03, $03, $07, $07
+	smpsVcCoarseFreq    $04, $04, $04, $04
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $1F, $1F, $12, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $06, $0E, $0E, $0E
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $02, $01, $0F, $01
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $00, $27, $28, $18
+	smpsVcDecayRate1    $04, $00, $04, $00
+	smpsVcDecayRate2    $09, $00, $09, $00
+	smpsVcDecayLevel    $00, $00, $00, $00
+	smpsVcReleaseRate   $08, $00, $08, $00
+	smpsVcTotalLevel    $00, $17, $00, $16
 
 ;	Voice $01
-;	$20
-;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
-;	$07, $06, $06, $08, 	$20, $10, $10, $F8, 	$19, $37, $13, $00
+;	$08
+;	$0A, $70, $30, $00, 	$1F, $1F, $5F, $5F, 	$12, $0E, $0A, $0A
+;	$00, $04, $04, $03, 	$2F, $2F, $2F, $2F, 	$24, $2D, $13, $80
 	smpsVcAlgorithm     $00
-	smpsVcFeedback      $04
+	smpsVcFeedback      $01
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $03, $03, $03
-	smpsVcCoarseFreq    $01, $00, $05, $06
-	smpsVcRateScale     $02, $02, $03, $03
+	smpsVcDetune        $00, $03, $07, $00
+	smpsVcCoarseFreq    $00, $00, $00, $0A
+	smpsVcRateScale     $01, $01, $00, $00
 	smpsVcAttackRate    $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $06, $09, $06, $07
-	smpsVcDecayRate2    $08, $06, $06, $07
-	smpsVcDecayLevel    $0F, $01, $01, $02
-	smpsVcReleaseRate   $08, $00, $00, $00
-	smpsVcTotalLevel    $00, $13, $37, $19
+	smpsVcDecayRate1    $0A, $0A, $0E, $12
+	smpsVcDecayRate2    $03, $04, $04, $00
+	smpsVcDecayLevel    $02, $02, $02, $02
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $13, $2D, $24
 

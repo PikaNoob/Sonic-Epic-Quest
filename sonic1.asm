@@ -43318,7 +43318,7 @@ Music99:	incbin	sound\music99.bin
 		even	
 Music9A:	incbin	sound\music9A.bin
 		even	
-Music9B:	incbin	sound\music9B.bin
+Music9B:	include	sound\music9B.asm
 		even	
 Music9C:	incbin	sound\music9C.bin
 		even	
