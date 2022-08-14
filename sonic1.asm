@@ -2147,10 +2147,10 @@ loc_1A0A:
 		lea	($FFFFFB76).w,a1
 		move.l	(a0,d0.w),(a1)+
 		move.w	4(a0,d0.w),(a1)
-		lea	(Pal_LZCyc3).l,a0
-		lea	($FFFFFAF6).w,a1
-		move.l	(a0,d0.w),(a1)+
-		move.w	4(a0,d0.w),(a1)
+;		lea	(Pal_LZCyc3).l,a0
+;		lea	($FFFFFAF6).w,a1
+;		move.l	(a0,d0.w),(a1)+
+;		move.w	4(a0,d0.w),(a1)
 
 locret_1A3A:
 		rts	
