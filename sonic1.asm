@@ -6752,7 +6752,7 @@ LevelSizeLoad:				; XREF: TitleScreen; Level; EndingSequence
 ;the format is Unused, left boundary, right boundary, top boundary, bottom boundary, Y camera shift
 ; ---------------------------------------------------------------------------
 LevelSizeArray:        ; GHZ
-               dc.w $0004, $0000, $29B0, $0000, $0300, $0060 ; Act 1
+               dc.w $0004, $0000, $2A00, $0000, $0300, $0060 ; Act 1
                dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 2
                dc.w $0004, $0000, $2960, $0000, $0300, $0060 ; Act 3
                dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
