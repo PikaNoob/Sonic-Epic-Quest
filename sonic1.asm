@@ -31958,6 +31958,7 @@ Obj3D_ShipMain:				; XREF: Obj3D_Index
 		move.b	$25(a0),d0
 		move.w	Obj3D_ShipIndex(pc,d0.w),d1
 		jsr	Obj3D_ShipIndex(pc,d1.w)
+		jsr     ObjBossHnadleHits
 		lea	(Ani_Eggman).l,a1
 		jsr	AnimateSprite
 		move.b	$22(a0),d0
@@ -32080,14 +32081,16 @@ Obj3D_ShipProcess:
 		move.w	d0,$C(a0)	; and we've got Y-pos with the amplitude
 	;	move.w	$30(a0),8(a0)
 		addq.b	#1,$3F(a0)	; reduce the amplitude
-
+locret_1784a:
+		rts
+ObjBossHnadleHits:
 		; Touch repsonse stuff
 		cmpi.b	#8,$25(a0)	; is routine more or equals to 8?
-		bcc.s	locret_1784A	; if yes, branch
+		bcc.s	locret_1784C	; if yes, branch
 		tst.b	$22(a0)		; was boss defeated?
 		bmi.s	Obj3D_ShipGone	; if yes, branch
 		tst.b	$20(a0)		; is touch response zero?
-		bne.s	locret_1784A	; if not, branch
+		bne.s	locret_1784C	; if not, branch
 		tst.b	$3E(a0)		; is flashes counter zero?
 		bne.s	Obj3D_ShipFlash	; if not, branch
 		move.b	#$20,$3E(a0)	; set number of	times to flash
@@ -32104,10 +32107,10 @@ Obj3D_ShipFlash:
 loc_1783C:
 		move.w	d0,(a1)		; apply colour stored in d0
 		subq.b	#1,$3E(a0)	; subtract 1 from flashes counter
-		bne.s	locret_1784A	; if flashes counter is not zero, branch
+		bne.s	locret_1784C	; if flashes counter is not zero, branch
 		move.b	#$F,$20(a0)	; restore touch responsibility
 
-locret_1784A:
+locret_1784C:
 		rts
 ; ===========================================================================
 ;loc_1784C:
@@ -32115,7 +32118,7 @@ Obj3D_ShipGone:				; XREF: Obj3D_ShipProcess
 		moveq	#100,d0
 		bsr.w	AddPoints	; add 1000 points
 		move.b	#8,$25(a0)	; set routine to 8 (Obj3D_Explode)
-		move.w	#179,$3C(a0)	; set timer to 179 (3 seconds)
+		move.w	#$B3,$3C(a0)	; set timer to 179 (3 seconds)
 		rts
 SpawnCummmmmmmmmmmmmm:
                 subi.b  #$2,$27(a0)
@@ -32751,7 +32754,7 @@ loc_17F7E:
 		move.b	#$F,$20(a0)
 
 locret_17F8C:
-		rts	
+		rts
 ; ===========================================================================
 
 loc_17F8E:				; XREF: loc_17F48
@@ -32762,7 +32765,7 @@ loc_17F92:				; XREF: loc_17F48
 		moveq	#100,d0
 		bsr.w	AddPoints
 		move.b	#-1,$3D(a0)
-		rts	
+		rts
 ; ===========================================================================
 
 loc_17FA0:				; XREF: Obj77_ShipIndex
@@ -33205,6 +33208,7 @@ Obj73_ShipMain:
 	        jsr	Obj73_ShipIndex(pc,d1.w)
 	;	lea	(Ani_Eggman).l,a1
 	;	jsr	AnimateSprite
+	        jsr     ObjBossHnadleHits
 	        bsr.w   TargetAnXpos_EveryTimeYouReach_It
 		moveq	#3,d0
 		and.b	$22(a0),d0
@@ -33356,7 +33360,7 @@ Obj73TargertTheEdge:
  @addtovelbasdonplayer:
           jsr  	Obj_GetOrientationToPlayer
           add.w   d2,$10(A0)
-    @return:      
+    @return:
           rts
 Obj73Negate:
              ;  subq.w   #1,$3C(a0)
