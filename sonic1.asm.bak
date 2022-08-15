@@ -2138,17 +2138,19 @@ loc_19F0:
 		moveq	#2,d0
 
 loc_1A0A:
-		subq.w	#1,($FFFFF634).w
-		bpl.s	locret_1A3A
-		move.w	#5,($FFFFF634).w
-		move.w	($FFFFF632).w,d0
-		addq.w	#1,($FFFFF632).w
-		andi.w	#3,d0
-		lsl.w	#2,d0
+		move.w	d0,($FFFFF650).w
+		add.w	d0,d0
 		move.w	d0,d1
 		add.w	d0,d0
-		lea	(Pal_SYZCyc1).l,a0
-
+		add.w	d1,d0
+		lea	(Pal_LZCyc2).l,a0
+		lea	($FFFFFB76).w,a1
+		move.l	(a0,d0.w),(a1)+
+		move.w	4(a0,d0.w),(a1)
+;		lea	(Pal_LZCyc3).l,a0
+;		lea	($FFFFFAF6).w,a1
+;		move.l	(a0,d0.w),(a1)+
+;		move.w	4(a0,d0.w),(a1)
 
 locret_1A3A:
 		rts	
@@ -6750,7 +6752,7 @@ LevelSizeLoad:				; XREF: TitleScreen; Level; EndingSequence
 ;the format is Unused, left boundary, right boundary, top boundary, bottom boundary, Y camera shift
 ; ---------------------------------------------------------------------------
 LevelSizeArray:        ; GHZ
-               dc.w $0004, $0000, $29B0, $0000, $0300, $0060 ; Act 1
+               dc.w $0004, $0000, $2A00, $0000, $0300, $0060 ; Act 1
                dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 2
                dc.w $0004, $0000, $2960, $0000, $0300, $0060 ; Act 3
                dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
@@ -7201,7 +7203,7 @@ Deform_Title_2:				; XREF: Deform_GHZ
 		move.w	($FFFFA800).w,d0
 		add.w	($FFFFF718).w,d0
 		neg.w	d0
-		move.w	#$1F,d1
+		move.w	#$10,d1
 		sub.w	d4,d1
 		bcs.s	Deform_Title_4
 
@@ -43316,7 +43318,7 @@ Music99:	incbin	sound\music99.bin
 		even	
 Music9A:	incbin	sound\music9A.bin
 		even	
-Music9B:	incbin	sound\music9B.bin
+Music9B:	include	sound\music9B.asm
 		even	
 Music9C:	incbin	sound\music9C.bin
 		even	
