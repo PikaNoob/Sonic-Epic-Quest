@@ -33043,6 +33043,7 @@ GiVeObjSpring:
 		move.w	$C(a0),$C(a1)
 		move.b  #$8,$24(a1)
 		move.w  a0,$28(a1)
+		move.w  a1,$14(a0)
 .fail:
 		rts
 Obj73SpringSprite:
@@ -33158,6 +33159,8 @@ Obj73_Index:	dc.w Obj73_Main-Obj73_Index
 
 		dc.w Obj73SpringSprite-Obj73_Index
 		dc.w  SpringDisplay_Follow-Obj73_Index
+		dc.w  BossExploadingFor3Seconds-Obj73_Index ;$C
+		dc.w  BossLeaveAfterExploationIsDone-Obj73_Index  ;$E
 
 Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 		dc.b 4,	1, 4
@@ -33204,21 +33207,53 @@ Obj73_LoadBoss:				; XREF: Obj73_Main
 Obj73_ShipMain:
 		moveq	#0,d0
 		move.b	$25(a0),d0
-		move.w	Obj73_ShipIndex(pc,d0.w),d1
-	        jsr	Obj73_ShipIndex(pc,d1.w)
-	;	lea	(Ani_Eggman).l,a1
-	;	jsr	AnimateSprite
+		move.b  d0,-(sp)
+	        jsr	Obj73_ShipIndex(pc,d0.w)
 	        jsr     ObjBossHnadleHits
+	        move.b  (sp)+,d0
+	        cmp.b   #$8,d0
+	        bhs.s   .SkipTargetRoutine
 	        bsr.w   TargetAnXpos_EveryTimeYouReach_It
+ .SkipTargetRoutine:
 		moveq	#3,d0
 		and.b	$22(a0),d0
 		andi.b	#$FC,1(a0)
 		or.b	d0,1(a0)
 		jmp	DisplaySprite
 ; ===========================================================================
-Obj73_ShipIndex:dc.w loc_18302-Obj73_ShipIndex
-                dc.w BossBounceUp-Obj73_ShipIndex
+Obj73_ShipIndex: bra.w loc_18302  ;0
+                 bra.w BossBounceUp ;4
+                 bra.w BossDefeatRoutine  ;8
 ; ===========================================================================
+BossDefeatRoutine: movea.w $14(a0),a1
+                   move.b  #$8E,(a1)
+                   move.b  #$C,24(a0)
+                   clr.l   $10(a0) ; clear both x and y vel
+                   rts
+BossExploadingFor3Seconds:
+                ;subq.w	#1,$3C(a0)
+		;bmi.s	BossAdvancedScreenLeave
+		;jmp     (BadnickDefeated).l
+ BossAdvancedScreenLeave:
+                addq.b  #$2,$24(a0)
+                bchg    #$0,$22(a0)
+                move.w  #$400,10(a0)
+                rts
+BossLeaveAfterExploationIsDone:
+                 jsr SpeedToPos
+                 rts
+
+ObjSpringFallOffBoss:
+                tst.b 1(a0)
+                bpl.w DeleteFallenObj
+                jsr   ObjectFall
+                bchg  #0,$3F(a0)
+                bne.s  CauseFlickerBranchOb8E
+                jmp   DisplaySprite
+DeleteFallenObj:
+               jsr   DeleteObject
+CauseFlickerBranchOb8E:
+               rts
 
 loc_18302:
                 move.b	#$20,$16(a0)
@@ -33228,7 +33263,7 @@ loc_18302:
 		tst.w	d1		; is object above the ground?
 		bpl.s	@return	; if yes, branch
 		add.w	d1,$C(a0)	; match	object's position with the floor
-		addq.b  #2,$25(a0)
+		addq.b  #4,$25(a0)
 		move.b  #$E,$28(a0)
 		move.b  #$60,$30(a0)
                 move.w  #$CC,d0
@@ -33254,7 +33289,7 @@ BossBounceUp:
 		subq.b  #1,$28(a0)
 		bpl.s   @return
 
-		subq.b  #2,$25(a0)
+		subq.b  #4,$25(a0)
 
  @return:
           rts
@@ -39212,7 +39247,7 @@ sakasqsl:
                 cmpi.b	#9,($FFFFFE23).w ; have	9 minutes elapsed?
                 bne.s	Obj21_Display	; if not, branch               
                 move.w	#$05,d0
-                jsr     (PlaySound_Special).l             
+                jsr     (PlaySound_Special).l
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -39246,7 +39281,7 @@ loc_1C6AC:
 		move.l	d0,(a2)
 
 locret_1C6B6:
-		rts	
+		rts
 ; End of function AddPoints
 BadnickDefeated:
 		move.b	($FFFFFE0F).w,d0
