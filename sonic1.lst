@@ -59195,7 +59195,7 @@
 000AB214 226E 0020                  		movea.l	$20(a6),a1
 000AB218 4A2E 000E                  		tst.b	$E(a6)
 000AB21C 6B00                       		bmi.s	loc_72CD8
-000AB21E 226E 0020                  		movea.l	$20(a6),a1
+000AB21E 226D 0020                  		movea.l	$20(a5),a1
 000AB222                            
 000AB222                            loc_72CD8:
 000AB222 5340                       		subq.w	#1,d0

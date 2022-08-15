@@ -43063,7 +43063,7 @@ sub_72CB4:				; XREF: sub_72504; sub_7267C; loc_72BA4
 		movea.l	$20(a6),a1
 		tst.b	$E(a6)
 		bmi.s	loc_72CD8
-		movea.l	$20(a6),a1
+		movea.l	$20(a5),a1
 
 loc_72CD8:
 		subq.w	#1,d0
