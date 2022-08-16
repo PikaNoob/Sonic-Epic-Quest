@@ -3010,9 +3010,9 @@ SegaScreen_PalLoop2:
     move.l  (a0)+,(a1)+         ; ''
     dbf d0,SegaScreen_PalLoop2      ; repeat until done
     jsr Pal_FadeTo          ; fade palette in
-   ; move.b  #$94,d0             ; set music ID to "splash" stdh: not yet
-    ;jsr     Playsound_Special.w     ; play ID
-    move.w  #3*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
+    move.b  #$A3,d0             ; set music ID to "splash" stdh: hurt
+    jsr     Playsound_Special.w     ; play ID
+    move.w  #2*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
  
 Sega_MainLoop2:
     move.b  #2,($FFFFF62A).w        ; set V-blank routine to run

@@ -3010,9 +3010,9 @@ SegaScreen_PalLoop2:
     move.l  (a0)+,(a1)+         ; ''
     dbf d0,SegaScreen_PalLoop2      ; repeat until done
     jsr Pal_FadeTo          ; fade palette in
-   ; move.b  #$94,d0             ; set music ID to "splash" stdh: not yet
-    ;jsr     Playsound_Special.w     ; play ID
-    move.w  #3*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
+    move.b  #$A3,d0             ; set music ID to "splash" stdh: hurt
+    jsr     Playsound_Special.w     ; play ID
+  ;  move.w  #3*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
  
 Sega_MainLoop2:
     move.b  #2,($FFFFF62A).w        ; set V-blank routine to run
@@ -7203,7 +7203,7 @@ Deform_Title_2:				; XREF: Deform_GHZ
 		move.w	($FFFFA800).w,d0
 		add.w	($FFFFF718).w,d0
 		neg.w	d0
-		move.w	#$10,d1
+		move.w	#$1F,d1
 		sub.w	d4,d1
 		bcs.s	Deform_Title_4
 
@@ -31958,6 +31958,7 @@ Obj3D_ShipMain:				; XREF: Obj3D_Index
 		move.b	$25(a0),d0
 		move.w	Obj3D_ShipIndex(pc,d0.w),d1
 		jsr	Obj3D_ShipIndex(pc,d1.w)
+		jsr     ObjBossHnadleHits
 		lea	(Ani_Eggman).l,a1
 		jsr	AnimateSprite
 		move.b	$22(a0),d0
@@ -32080,14 +32081,16 @@ Obj3D_ShipProcess:
 		move.w	d0,$C(a0)	; and we've got Y-pos with the amplitude
 	;	move.w	$30(a0),8(a0)
 		addq.b	#1,$3F(a0)	; reduce the amplitude
-
+locret_1784a:
+		rts
+ObjBossHnadleHits:
 		; Touch repsonse stuff
 		cmpi.b	#8,$25(a0)	; is routine more or equals to 8?
-		bcc.s	locret_1784A	; if yes, branch
+		bcc.s	locret_1784C	; if yes, branch
 		tst.b	$22(a0)		; was boss defeated?
 		bmi.s	Obj3D_ShipGone	; if yes, branch
 		tst.b	$20(a0)		; is touch response zero?
-		bne.s	locret_1784A	; if not, branch
+		bne.s	locret_1784C	; if not, branch
 		tst.b	$3E(a0)		; is flashes counter zero?
 		bne.s	Obj3D_ShipFlash	; if not, branch
 		move.b	#$20,$3E(a0)	; set number of	times to flash
@@ -32104,10 +32107,10 @@ Obj3D_ShipFlash:
 loc_1783C:
 		move.w	d0,(a1)		; apply colour stored in d0
 		subq.b	#1,$3E(a0)	; subtract 1 from flashes counter
-		bne.s	locret_1784A	; if flashes counter is not zero, branch
+		bne.s	locret_1784C	; if flashes counter is not zero, branch
 		move.b	#$F,$20(a0)	; restore touch responsibility
 
-locret_1784A:
+locret_1784C:
 		rts
 ; ===========================================================================
 ;loc_1784C:
@@ -32115,7 +32118,7 @@ Obj3D_ShipGone:				; XREF: Obj3D_ShipProcess
 		moveq	#100,d0
 		bsr.w	AddPoints	; add 1000 points
 		move.b	#8,$25(a0)	; set routine to 8 (Obj3D_Explode)
-		move.w	#179,$3C(a0)	; set timer to 179 (3 seconds)
+		move.w	#$B3,$3C(a0)	; set timer to 179 (3 seconds)
 		rts
 SpawnCummmmmmmmmmmmmm:
                 subi.b  #$2,$27(a0)
@@ -32751,7 +32754,7 @@ loc_17F7E:
 		move.b	#$F,$20(a0)
 
 locret_17F8C:
-		rts	
+		rts
 ; ===========================================================================
 
 loc_17F8E:				; XREF: loc_17F48
@@ -32762,7 +32765,7 @@ loc_17F92:				; XREF: loc_17F48
 		moveq	#100,d0
 		bsr.w	AddPoints
 		move.b	#-1,$3D(a0)
-		rts	
+		rts
 ; ===========================================================================
 
 loc_17FA0:				; XREF: Obj77_ShipIndex
@@ -33040,6 +33043,7 @@ GiVeObjSpring:
 		move.w	$C(a0),$C(a1)
 		move.b  #$8,$24(a1)
 		move.w  a0,$28(a1)
+		move.w  a1,$14(a0)
 .fail:
 		rts
 Obj73SpringSprite:
@@ -33155,6 +33159,8 @@ Obj73_Index:	dc.w Obj73_Main-Obj73_Index
 
 		dc.w Obj73SpringSprite-Obj73_Index
 		dc.w  SpringDisplay_Follow-Obj73_Index
+		dc.w  BossExploadingFor3Seconds-Obj73_Index ;$C
+		dc.w  BossLeaveAfterExploationIsDone-Obj73_Index  ;$E
 
 Obj73_ObjData:	dc.b 2,	0, 4		; routine number, animation, priority
 		dc.b 4,	1, 4
@@ -33201,20 +33207,53 @@ Obj73_LoadBoss:				; XREF: Obj73_Main
 Obj73_ShipMain:
 		moveq	#0,d0
 		move.b	$25(a0),d0
-		move.w	Obj73_ShipIndex(pc,d0.w),d1
-	        jsr	Obj73_ShipIndex(pc,d1.w)
-	;	lea	(Ani_Eggman).l,a1
-	;	jsr	AnimateSprite
+		move.b  d0,-(sp)
+	        jsr	Obj73_ShipIndex(pc,d0.w)
+	        jsr     ObjBossHnadleHits
+	        move.b  (sp)+,d0
+	        cmp.b   #$8,d0
+	        bhs.s   .SkipTargetRoutine
 	        bsr.w   TargetAnXpos_EveryTimeYouReach_It
+ .SkipTargetRoutine:
 		moveq	#3,d0
 		and.b	$22(a0),d0
 		andi.b	#$FC,1(a0)
 		or.b	d0,1(a0)
 		jmp	DisplaySprite
 ; ===========================================================================
-Obj73_ShipIndex:dc.w loc_18302-Obj73_ShipIndex
-                dc.w BossBounceUp-Obj73_ShipIndex
+Obj73_ShipIndex: bra.w loc_18302  ;0
+                 bra.w BossBounceUp ;4
+                 bra.w BossDefeatRoutine  ;8
 ; ===========================================================================
+BossDefeatRoutine: movea.w $14(a0),a1
+                   move.b  #$8E,(a1)
+                   move.b  #$C,24(a0)
+                   clr.l   $10(a0) ; clear both x and y vel
+                   rts
+BossExploadingFor3Seconds:
+                ;subq.w	#1,$3C(a0)
+		;bmi.s	BossAdvancedScreenLeave
+		;jmp     (BadnickDefeated).l
+ BossAdvancedScreenLeave:
+                addq.b  #$2,$24(a0)
+                bchg    #$0,$22(a0)
+                move.w  #$400,10(a0)
+                rts
+BossLeaveAfterExploationIsDone:
+                 jsr SpeedToPos
+                 rts
+
+ObjSpringFallOffBoss:
+                tst.b 1(a0)
+                bpl.w DeleteFallenObj
+                jsr   ObjectFall
+                bchg  #0,$3F(a0)
+                bne.s  CauseFlickerBranchOb8E
+                jmp   DisplaySprite
+DeleteFallenObj:
+               jsr   DeleteObject
+CauseFlickerBranchOb8E:
+               rts
 
 loc_18302:
                 move.b	#$20,$16(a0)
@@ -33224,7 +33263,7 @@ loc_18302:
 		tst.w	d1		; is object above the ground?
 		bpl.s	@return	; if yes, branch
 		add.w	d1,$C(a0)	; match	object's position with the floor
-		addq.b  #2,$25(a0)
+		addq.b  #4,$25(a0)
 		move.b  #$E,$28(a0)
 		move.b  #$60,$30(a0)
                 move.w  #$CC,d0
@@ -33250,7 +33289,7 @@ BossBounceUp:
 		subq.b  #1,$28(a0)
 		bpl.s   @return
 
-		subq.b  #2,$25(a0)
+		subq.b  #4,$25(a0)
 
  @return:
           rts
@@ -33356,7 +33395,7 @@ Obj73TargertTheEdge:
  @addtovelbasdonplayer:
           jsr  	Obj_GetOrientationToPlayer
           add.w   d2,$10(A0)
-    @return:      
+    @return:
           rts
 Obj73Negate:
              ;  subq.w   #1,$3C(a0)
@@ -39208,7 +39247,7 @@ sakasqsl:
                 cmpi.b	#9,($FFFFFE23).w ; have	9 minutes elapsed?
                 bne.s	Obj21_Display	; if not, branch               
                 move.w	#$05,d0
-                jsr     (PlaySound_Special).l             
+                jsr     (PlaySound_Special).l
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -39242,7 +39281,7 @@ loc_1C6AC:
 		move.l	d0,(a2)
 
 locret_1C6B6:
-		rts	
+		rts
 ; End of function AddPoints
 BadnickDefeated:
 		move.b	($FFFFFE0F).w,d0
@@ -43063,7 +43102,7 @@ sub_72CB4:				; XREF: sub_72504; sub_7267C; loc_72BA4
 		movea.l	$20(a6),a1
 		tst.b	$E(a6)
 		bmi.s	loc_72CD8
-		movea.l	$20(a6),a1
+		movea.l	$20(a5),a1
 
 loc_72CD8:
 		subq.w	#1,d0
