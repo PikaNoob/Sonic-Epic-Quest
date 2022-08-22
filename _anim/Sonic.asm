@@ -40,7 +40,7 @@ SonAni_Roll:	dc.b $FE, $2E, $2F, $30, $31, $32, $FF,	$FF
 SonAni_Roll2:	dc.b $FE, $2E, $2F, $32, $30, $31, $32,	$FF
 SonAni_Push:	dc.b $FD, $45, $46, $47, $48, $FF, $FF,	$FF
 SonAni_Wait:	dc.b $17, 1, 1,	1, 1, 1, 1, 1, 1, 1, 1,	1, 1, 3, 2, 2, 2, 3, 4, $FE, 2, 0
-SonAni_Balance:	dc.b $1F, $3A, $3B, $FF
+SonAni_Balance:	dc.b $9, $73, $74, $75, $FF
 SonAni_LookUp:	dc.b $4, $5F, 5, $FD, 0 ;PikaNoob: Added another frame that Sonic 2 used
 SonAni_Duck:	dc.b $3F, $39, $FF, 0
 SonAni_Warp1:	dc.b $3F, $33, $FF, 0

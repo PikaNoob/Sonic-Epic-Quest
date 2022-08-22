@@ -2138,19 +2138,16 @@ loc_19F0:
 		moveq	#2,d0
 
 loc_1A0A:
-		move.w	d0,($FFFFF650).w
-		add.w	d0,d0
+		subq.w	#1,($FFFFF634).w
+		bpl.s	locret_1A3A
+		move.w	#5,($FFFFF634).w
+		move.w	($FFFFF632).w,d0
+		addq.w	#1,($FFFFF632).w
+		andi.w	#3,d0
+		lsl.w	#2,d0
 		move.w	d0,d1
 		add.w	d0,d0
-		add.w	d1,d0
-		lea	(Pal_LZCyc2).l,a0
-		lea	($FFFFFB76).w,a1
-		move.l	(a0,d0.w),(a1)+
-		move.w	4(a0,d0.w),(a1)
-;		lea	(Pal_LZCyc3).l,a0
-;		lea	($FFFFFAF6).w,a1
-;		move.l	(a0,d0.w),(a1)+
-;		move.w	4(a0,d0.w),(a1)
+		lea	(Pal_lzCyc2).l,a0
 
 locret_1A3A:
 		rts	
@@ -3012,7 +3009,7 @@ SegaScreen_PalLoop2:
     jsr Pal_FadeTo          ; fade palette in
     move.b  #$A3,d0             ; set music ID to "splash" stdh: hurt
     jsr     Playsound_Special.w     ; play ID
-  ;  move.w  #3*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
+    move.w  #2*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
  
 Sega_MainLoop2:
     move.b  #2,($FFFFF62A).w        ; set V-blank routine to run
