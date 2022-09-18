@@ -43377,6 +43377,7 @@ MusicIndex00:
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
+                dc.l    music0E				
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43403,6 +43404,8 @@ music0B:	incbin	sound\chant.bin
 music0C:	incbin	sound\music0C.bin
 		even
 music0D:	incbin	sound\gogle.bin
+		even
+music0E:	incbin	sound\music0E.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5

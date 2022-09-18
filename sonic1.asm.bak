@@ -2138,16 +2138,19 @@ loc_19F0:
 		moveq	#2,d0
 
 loc_1A0A:
-		subq.w	#1,($FFFFF634).w
-		bpl.s	locret_1A3A
-		move.w	#5,($FFFFF634).w
-		move.w	($FFFFF632).w,d0
-		addq.w	#1,($FFFFF632).w
-		andi.w	#3,d0
-		lsl.w	#2,d0
+		move.w	d0,($FFFFF650).w
+		add.w	d0,d0
 		move.w	d0,d1
 		add.w	d0,d0
-		lea	(Pal_lzCyc2).l,a0
+		add.w	d1,d0
+		lea	(Pal_LZCyc2).l,a0
+		lea	($FFFFFB76).w,a1
+		move.l	(a0,d0.w),(a1)+
+		move.w	4(a0,d0.w),(a1)
+;		lea	(Pal_LZCyc3).l,a0
+;		lea	($FFFFFAF6).w,a1
+;		move.l	(a0,d0.w),(a1)+
+;		move.w	4(a0,d0.w),(a1)
 
 locret_1A3A:
 		rts	
@@ -38464,8 +38467,8 @@ Obj09_Chk1Up:
 		move.l	a1,4(a2)
 
 Obj09_Get1Up:
-		addq.b	#1,($FFFFFE12).w ; add 1 to number of lives
-		addq.b	#1,($FFFFFE1C).w ; add 1 to lives counter
+	;	addq.b	#1,($FFFFFE12).w ; add 1 to number of lives
+	;	addq.b	#1,($FFFFFE1C).w ; add 1 to lives counter
 		move.w	#$9F,d0
 		jsr	(PlaySound).l	; play extra life music
 		moveq	#0,d4
@@ -43374,6 +43377,7 @@ MusicIndex00:
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
+                dc.l    music0E				
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43400,6 +43404,8 @@ music0B:	incbin	sound\chant.bin
 music0C:	incbin	sound\music0C.bin
 		even
 music0D:	incbin	sound\gogle.bin
+		even
+music0E:	incbin	sound\music0E.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
