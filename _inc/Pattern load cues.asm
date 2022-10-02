@@ -43,6 +43,8 @@
 	dc.w PLC_SpeStResultTails-ArtLoadCues	; 39
 	dc.w PLC_SpeStResultKnuckles-ArtLoadCues	; 40
 	dc.w PLCExtraGhzBoss-ArtLoadCues             ;$29 
+	dc.w PLC_ABZ-ArtLoadCues, PLC_ABZ2-ArtLoadCues, PLC_ABZAnimals-ArtLoadCues ; what are the values lol
+
 PLCExtraGhzBoss:dc.w 0
                 dc.l NemBossExtraArt
                 dc.w  $380*$20
@@ -680,4 +682,46 @@ PLC_SpeStResultKnuckles:dc.w 1
 		dc.w $A820
 		dc.l Nem_MiniKnuckles	; mini Sonic
 		dc.w $AA20		
+		even
+PLC_abz:	dc.w 8
+		dc.l Nem_ABZ	; GHZ main patterns
+		dc.w 0
+		;dc.l Nem_Stalk		; flower stalk
+		;dc.w $6B00
+		;dc.l Nem_PplRock	; purple rock
+		;dc.w $7A00
+		dc.l Nem_Crabmeat	; crabmeat enemy
+		dc.w $8000
+		dc.l Nem_Buzz		; buzz bomber enemy
+		dc.w $8880
+		dc.l Nem_Chopper	; chopper enemy
+		dc.w $8F60
+		dc.l Nem_Newtron	; newtron enemy
+		dc.w $9360
+		dc.l Nem_Motobug	; motobug enemy
+		dc.w $9E00
+		dc.l Nem_Spikes		; spikes
+		dc.w $A360
+		dc.l Nem_HSpring	; horizontal spring
+		dc.w $A460
+		dc.l Nem_VSpring	; vertical spring
+		dc.w $A660
+PLC_ABZ2:	dc.w 1
+		dc.l Nem_Swing		; swinging platform
+		dc.w $7000
+		;dc.l Nem_Bridge		; bridge
+		;dc.w $71C0
+	;	dc.l Nem_SpikePole	; spiked pole
+	;	dc.w $7300
+		dc.l Nem_Ball		; giant	ball
+		dc.w $7540
+	;	dc.l Nem_GhzWall1	; breakable wall
+	;	dc.w $A1E0
+	;	dc.l Nem_GhzWall2	; normal wall
+	;	dc.w $6980
+PLC_ABZAnimals:	dc.w 1
+		dc.l Nem_Pig		; pig
+		dc.w $B000
+		dc.l Nem_Chicken	; chicken
+		dc.w $B240
 		even

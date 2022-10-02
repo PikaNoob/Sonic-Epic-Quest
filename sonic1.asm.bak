@@ -1470,6 +1470,34 @@ LoadPalettesCharacterLZ:
 		dc.b	30	; Tails
 		dc.b	31	; Knuckles
         even
+		
+; ---------------------------------------------------------------------------
+; Subroutine to load the art for the animals for the current zone
+; ---------------------------------------------------------------------------
+
+; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
+
+
+LoadAnimalPLC:
+		moveq	#0,d0
+		move.b	($FFFFFE10).w,d0
+		cmpi.w	#7,d0
+		bhs.s	LoadAnimalPLC_New
+		addi.w	#$15,d0
+		bra.s	LoadPLC
+; ---------------------------------------------------------------------------
+
+LoadAnimalPLC_New:
+		subi.w	#7,d0
+		; multiply d0 by 3
+		move.w	d0,d1
+		add.w	d0,d0
+		add.w	d1,d0
+		; add $22 (this is the index of the animal PLC for the first added zone)
+		addi.w	#$3F,d0
+		; bra.s	LoadPLC
+; End of function LoadAnimalPLC
+
 ; ===========================================================================
 ; Subroutines to put PLC block into the queue
 ; ===========================================================================
@@ -2062,6 +2090,7 @@ PalCycle:	dc.w PalCycle_GHZ-PalCycle
 		dc.w PalCycle_SYZ-PalCycle
 		dc.w PalCycle_SBZ-PalCycle
 		dc.w PalCycle_GHZ-PalCycle
+		dc.w PalCycle_ABZ-PalCycle
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
@@ -2245,6 +2274,13 @@ PalCycle_SBZ:				; XREF: PalCycle
 locret_1AC2:
 		rts	
 ; End of function PalCycle_SBZ
+
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
+
+
+PalCycle_ABZ:				; XREF: PalCycle
+		rts	
+; End of function PalCycle_ABZ
 
 ; ===========================================================================
 Pal_TitleCyc:	incbin	pallet\c_title.bin
@@ -3695,7 +3731,7 @@ LevelMenuText:	incbin	misc\menutext.bin
 ; ---------------------------------------------------------------------------
 ; Music	playlist
 ; ---------------------------------------------------------------------------
-MusicList:	dc.b	$81, $84, $87, $8A, $8D, $90, $93, 0
+MusicList:	dc.b	$81, $84, $87, $8A, $8D, $90, $93, $06
 
 ; ===========================================================================
 
@@ -3992,10 +4028,7 @@ Level_DelayLoop:
 Level_ClrCardArt:
 		moveq	#2,d0
 		jsr	(LoadPLC).l	; load explosion patterns
-		moveq	#0,d0
-		move.b	($FFFFFE10).w,d0
-		addi.w	#$15,d0
-		jsr	(LoadPLC).l	; load animal patterns (level no. + $15)
+		jsr	(LoadAnimalPLC).l ; load animal patterns
 
 Level_StartGame:
 		bclr	#7,($FFFFF600).w ; subtract 80 from screen mode
@@ -6848,10 +6881,6 @@ loc_60EE:
 loc_60F8:
 		move.w	d0,($FFFFF704).w
 		bsr.w	BgScrollSpeed
-		moveq	#0,d0
-		move.b	($FFFFFE10).w,d0
-		lsl.b	#2,d0
-		move.l	LoopTileNums(pc,d0.w),($FFFFF7AC).w
 		bra.w	LevSz_Unk
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -6878,6 +6907,7 @@ LoopTileNums:
     dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
     dc.b    $7F,    $7F,    $7F,    $7F    ; Ending (Green Hill)
+    dc.b    $7F,    $7F,    $7F,    $7F    ; the beach level
 
 ; ===========================================================================
 
@@ -6889,6 +6919,10 @@ LevSz_Unk:				; XREF: LevelSizeLoad
 		lea	($FFFFF7F0).w,a2
 		move.l	(a1)+,(a2)+
 		move.l	(a1)+,(a2)+
+		moveq	#0,d0
+		move.b	($FFFFFE10).w,d0
+		lsl.b	#2,d0
+		move.l	LoopTileNums(pc,d0.w),($FFFFF7AC).w
 		rts	
 ; End of function LevelSizeLoad
 
@@ -6900,6 +6934,7 @@ dword_61B4:	dc.l $700100, $1000100
 		dc.l $8000100, $1000000
 		dc.l $8000100, $1000000
 		dc.l $700100, $1000100
+		dc.l $8000100, $1000000
 
 ; ---------------------------------------------------------------------------
 ; Subroutine to	set scroll speed of some backgrounds
@@ -6929,7 +6964,7 @@ loc_6206:
 BgScroll_Index:	dc.w BgScroll_GHZ-BgScroll_Index, BgScroll_LZ-BgScroll_Index
 		dc.w BgScroll_MZ-BgScroll_Index, BgScroll_SLZ-BgScroll_Index
 		dc.w BgScroll_SYZ-BgScroll_Index, BgScroll_SBZ-BgScroll_Index
-		dc.w BgScroll_End-BgScroll_Index
+		dc.w BgScroll_End-BgScroll_Index, BgScroll_ABZ-BgScroll_Index
 ; ===========================================================================
 BgScroll_GHZ:				; XREF: BgScroll_Index
 		clr.l	($FFFFF708).w
@@ -7006,6 +7041,11 @@ BgScroll_End:				; XREF: BgScroll_Index
 		move.w	#$1E,($FFFFF714).w
 		rts
 
+; ===========================================================================
+
+BgScroll_ABZ:				; XREF: BgScroll_Index
+		rts
+		
 ; ---------------------------------------------------------------------------
 ; Background layer deformation subroutines
 ; ---------------------------------------------------------------------------
@@ -7047,7 +7087,7 @@ loc_628E:
 Deform_Index:	dc.w Deform_GHZ-Deform_Index, Deform_LZ-Deform_Index
 		dc.w Deform_MZ-Deform_Index, Deform_SLZ-Deform_Index
 		dc.w Deform_SYZ-Deform_Index, Deform_SBZ-Deform_Index
-		dc.w Deform_GHZ-Deform_Index
+		dc.w Deform_GHZ-Deform_Index, Deform_ABZ-Deform_Index
 ; ---------------------------------------------------------------------------
 ; Green	Hill Zone background layer deformation code
 ; ---------------------------------------------------------------------------
@@ -7695,6 +7735,106 @@ sbz_DeformLoop_5:
 		rts	
 ; End of function Deform_SBZ
 
+Deform_ABZ:
+		move.w	($FFFFF73A).w,d4
+		ext.l	d4
+		asl.l	#7,d4
+		moveq	#0,d6
+		bsr.w	ScrollBlock6
+		move.w	($FFFFF73A).w,d4
+		ext.l	d4
+		asl.l	#7,d4
+		moveq	#0,d6
+		bsr.w	ScrollBlock5
+		lea	($FFFFCC00).w,a1
+		move.w	($FFFFF704).w,d0
+		andi.w	#$7FF,d0
+		lsr.w	#5,d0
+		neg.w	d0
+		addi.w	#$20,d0	; ' '
+		bpl.s	Deform_ABZ_1
+		moveq	#0,d0
+
+Deform_ABZ_1:				; XREF: Deform_GHZ
+		move.w	d0,d4
+		move.w	d0,($FFFFF618).w
+		move.w	($FFFFF700).w,d0
+		cmpi.b	#4,($FFFFF600).w
+		bne.s	Deform_ABZ_2
+		moveq	#0,d0
+
+Deform_ABZ_2:				; XREF: Deform_GHZ
+		neg.w	d0
+		swap	d0
+		lea	($FFFFA800).w,a2
+		addi.l	#$10000,(a2)+
+		addi.l	#$C000,(a2)+
+		addi.l	#$8000,(a2)+
+		move.w	($FFFFA800).w,d0
+		add.w	($FFFFF718).w,d0
+		neg.w	d0
+		move.w	#$1F,d1
+		sub.w	d4,d1
+		bcs.s	Deform_ABZ_4
+
+Deform_ABZ_3:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_ABZ_3
+
+Deform_ABZ_4:				; XREF: Deform_GHZ
+		move.w	($FFFFA804).w,d0
+		add.w	($FFFFF718).w,d0
+		neg.w	d0
+		move.w	#$F,d1
+
+Deform_ABZ_5:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_ABZ_5
+		move.w	($FFFFA808).w,d0
+		add.w	($FFFFF718).w,d0
+		neg.w	d0
+		move.w	#$F,d1
+
+Deform_ABZ_6:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_ABZ_6
+		move.w	#$2F,d1	; '/'
+		move.w	($FFFFF718).w,d0
+		neg.w	d0
+
+Deform_ABZ_7:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_ABZ_7
+		move.w	#$27,d1	; '''
+		move.w	($FFFFF710).w,d0
+		neg.w	d0
+
+Deform_ABZ_8:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_ABZ_8
+		move.w	($FFFFF710).w,d0
+		move.w	($FFFFF700).w,d2
+		sub.w	d0,d2
+		ext.l	d2
+		asl.l	#8,d2
+		divs.w	#$68,d2	; 'h'
+		ext.l	d2
+		asl.l	#8,d2
+		moveq	#0,d3
+		move.w	d0,d3
+		move.w	#$47,d1	; 'G'
+		add.w	d4,d1
+
+Deform_ABZ_9:				; XREF: Deform_GHZ
+		move.w	d3,d0
+		neg.w	d0
+		move.l	d0,(a1)+
+		swap	d3
+		add.l	d2,d3
+		swap	d3
+		dbf	d1,Deform_ABZ_9
+		rts	
+		
 ; ---------------------------------------------------------------------------
 ; Subroutine to	scroll the level horizontally as Sonic moves
 ; ---------------------------------------------------------------------------
@@ -9244,7 +9384,7 @@ Resize_Index:	dc.w Resize_GHZ-Resize_Index
 		dc.w Resize_SYZ-Resize_Index
 		dc.w Resize_SBZ-Resize_Index
 		dc.w Resize_Ending-Resize_Index
-
+        dc.w Resize_ABZ-Resize_Index
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Green	Hill Zone dynamic screen resizing
@@ -9880,6 +10020,13 @@ locret_7322:
 
 Resize_FZend2:
 		bra.s	loc_72C2
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Alpha Beta Zone sequence dynamic screen resizing (empty)
+; ---------------------------------------------------------------------------
+
+Resize_ABZ:				; XREF: Resize_Index
+		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Ending sequence dynamic screen resizing (empty)
@@ -12427,22 +12574,35 @@ Obj28_Index:	dc.w Obj28_Ending-Obj28_Index, loc_912A-Obj28_Index
 		dc.w loc_9314-Obj28_Index, loc_9370-Obj28_Index
 		dc.w loc_92D6-Obj28_Index
 
-Obj28_VarIndex:	dc.b 0,	5, 2, 3, 6, 3, 4, 5, 4,	1, 0, 1
+Obj28_VarIndex:	
+		dc.b 0, 5	; Pocky and Flicky in GHZ
+		dc.b 2, 3	; Pecky and Rocky in LZ
+		dc.b 6, 3	; Ricky and Rocky in MZ
+		dc.b 4, 5	; Picky and Flicky in SLZ
+		dc.b 4, 1	; Picky and Cucky in SYZ
+		dc.b 0, 1	; Pocky and Cucky in SBZ
+		dc.b 0, 5	; Pocky and Flicky in Ending (Unused)
+		dc.b 0, 5	; Pocky and Flicky in ABZ
 
-Obj28_Variables:dc.w $FE00, $FC00
+Obj28_Variables:
+		; horizontal speed, vertical speed
+		; mappings address
+		dc.w $FE00, $FC00	; Pocky and Flicky in GHZ
 		dc.l Map_obj28
-		dc.w $FE00, $FD00	; horizontal speed, vertical speed
-		dc.l Map_obj28a		; mappings address
-		dc.w $FE80, $FD00
+		dc.w $FE00, $FD00	; Pecky and Rocky in LZ
+		dc.l Map_obj28a
+		dc.w $FE80, $FD00	; Ricky and Rocky in MZ
 		dc.l Map_obj28
-		dc.w $FEC0, $FE80
+		dc.w $FEC0, $FE80	; Picky and Flicky in SLZ
 		dc.l Map_obj28a
-		dc.w $FE40, $FD00
+		dc.w $FE40, $FD00	; Picky and Cucky in SYZ
 		dc.l Map_obj28b
-		dc.w $FD00, $FC00
+		dc.w $FD00, $FC00	; Pocky and Cucky in SBZ
 		dc.l Map_obj28a
-		dc.w $FD80, $FC80
+		dc.w $FD80, $FC80	; Ending (Unused)
 		dc.l Map_obj28b
+		dc.w $FE00, $FC00	; Pocky and Flicky in ABZ
+		dc.l Map_obj28
 
 Obj28_EndSpeed:	dc.w $FBC0, $FC00, $FBC0, $FC00, $FBC0,	$FC00, $FD00, $FC00
 		dc.w $FD00, $FC00, $FE80, $FD00, $FE80,	$FD00, $FEC0, $FE80
@@ -16351,9 +16511,14 @@ Obj34_CheckSBZ3:			; XREF: Obj34_Index
 Obj34_CheckFZ:
 		move.w	d0,d2
 		cmpi.w	#$502,($FFFFFE10).w ; check if level is	FZ
-		bne.s	Obj34_LoadConfig
+		bne.s	Obj34_CheckNew
 		moveq	#6,d0		; load title card number 6 (FZ)
 		moveq	#$B,d2		; use "FINAL" mappings
+
+Obj34_CheckNew:
+		cmpi.b	#7,($FFFFFE10).w ; check if level is in the new zones
+		blo.s	Obj34_LoadConfig
+		addq.b	#$C-7,d2	; use correct mappings
 
 Obj34_LoadConfig:
 		lea	(Obj34_ConData).l,a3	; load pos data
@@ -16450,10 +16615,7 @@ Obj34_ChangeArt:			; XREF: Obj34_ChkPos2
 		bne.s	Obj34_Delete
 		moveq	#2,d0
 		jsr	(LoadPLC).l	; load explosion patterns
-		moveq	#0,d0
-		move.b	($FFFFFE10).w,d0
-		addi.w	#$15,d0
-		jsr	(LoadPLC).l	; load animal patterns
+		jsr	(LoadAnimalPLC).l ; load animal patterns
 
 Obj34_Delete:
 		bra.w	DeleteObject
@@ -16483,6 +16645,7 @@ Obj34_ConData:	dc.w $0000,$0120, $FEFC,$013C, $0414,$0154, $0214,$0154 ; GHZ
 		dc.w $0000,$0120, $FEFC,$013C, $0414,$0154, $0214,$0154 ; SYZ
 		dc.w $0000,$0120, $FEFC,$013C, $0414,$0154, $0214,$0154 ; SBZ
 		dc.w $0000,$0120, $FEE4,$0144, $03EC,$03EC, $0214,$0154 ; FZ
+		dc.w 0,	$120, $FF04, $144, $41C, $15C, $21C, $15C ; ABZ
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 39 - "GAME OVER" and "TIME OVER"
@@ -16749,12 +16912,65 @@ VBlank_Sub08A:				; XREF: Obj3A_ChkSS
 
 Obj3A_Display2:				; XREF: Obj3A_NextLevel, Obj3A_ChkSS
 		bra.w	DisplaySprite
+
+id_GHZ:		equ 0
+id_LZ:		equ 1
+id_MZ:		equ 2
+id_SLZ:		equ 3
+id_SYZ:		equ 4
+id_SBZ:		equ 5
+id_EndZ:	equ 6
+id_ABZ:		equ 7
+;id_ABZ:		equ 8
+
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Level	order array
 ; ---------------------------------------------------------------------------
-LevelOrder:	incbin	misc\lvl_ord.bin
+LevelOrder:
+
+		; Green Hill Zone
+		dc.b id_GHZ, 1	; Act 1
+		dc.b id_GHZ, 2	; Act 2
+		dc.b id_MZ, 0	; Act 3
+		dc.b 0, 0
+
+		; Labyrinth Zone
+		dc.b id_LZ, 1	; Act 1
+		dc.b id_LZ, 2	; Act 2
+		dc.b id_ABZ, 0	; act 3
+
+		; Marble Zone
+		dc.b id_MZ, 1	; Act 1
+		dc.b id_MZ, 2	; Act 2
+		dc.b id_SYZ, 0	; Act 3
+		dc.b 0, 0
+
+		; Star Light Zone
+		dc.b id_SLZ, 1	; Act 1
+		dc.b id_SLZ, 2	; Act 2
+		dc.b id_SBZ, 0	; Act 3
+		dc.b 0, 0
+
+		; Spring Yard Zone
+		dc.b id_SYZ, 1	; Act 1
+		dc.b id_SYZ, 2	; Act 2
+		dc.b id_LZ, 0	; Act 3
+		dc.b 0, 0
+
+		; Scrap Brain Zone
+		dc.b id_SBZ, 1	; Act 1
+		dc.b id_LZ, 3	; Act 2
+		dc.b 0, 0	; Final Zone
+		dc.b 0, 0
+		
+    ; THE BEACHHH
+	    dc.b id_ABZ, 1	; Act 1
+		dc.b id_ABZ, 2	; Act 2
+		dc.b id_SLZ, 0	; Act 3
+		dc.b 0, 0    
 		even
+		;zonewarning LevelOrder,8
 ; ===========================================================================
 
 Obj3A_ChkPos2:				; XREF: Obj3A_Index
@@ -17043,6 +17259,7 @@ Map_obj34:	dc.w byte_C9FE-Map_obj34
 		dc.w byte_CB3C-Map_obj34
 		dc.w byte_CB47-Map_obj34
 		dc.w byte_CB8A-Map_obj34
+		dc.w TitleCard_ABZ-Map_obj34
 
 ; Vladikcomper: Title Cards mappins were converted to binary data to be 
 ;		easily edited in S1HS.
@@ -17107,6 +17324,16 @@ byte_CADC:      dc.b $9                   ; CLOCK WORK
 	        dc.b $F9, $5, $0, $3A, $27
 	        dc.b $F9, $5, $0, $22, $37
 		dc.b 0
+TitleCard_ABZ:	dc.b 9	;  THE BEACH
+		dc.b $F8, 5, 0, $42, $80	; T
+		dc.b $F8, 5, 0, $1C, $90	; H
+		dc.b $F8, 5, 0, $10, $A0	; E
+		dc.b $F8, 0, 0, $56, $B0	; Space
+		dc.b $F8, 5, 0, 4, $C0		; B
+		dc.b $F8, 5, 0, $10, $D0	; E
+		dc.b $F8, 5, 0, 0, $E0		; A
+		dc.b $F8, 5, 0, 8, $F0		; C
+		dc.b $F8, 5, 0, $1C, $0	; H
 byte_CB10:	dc.b 4			; ZONE
 		dc.b $F8, 5, 0,	$4E, $E0
 		dc.b $F8, 5, 0,	$32, $F0
@@ -24430,8 +24657,7 @@ loc_12460:				; XREF: Obj63_Main
 		bne.w	DeleteObject
 		add.w	d0,d0
 		andi.w	#$1E,d0
-		addi.w	#$70,d0
-		lea	(ObjPos_Index).l,a2
+		lea	(ObjPos_LZxpf_Index).l,a2
 		adda.w	(a2,d0.w),a2
 		move.w	(a2)+,d1
 		movea.l	a0,a1
@@ -30719,8 +30945,7 @@ loc_16380:				; XREF: Obj6F_Main
 loc_1639A:
 		add.w	d0,d0
 		andi.w	#$1E,d0
-		addi.w	#$80,d0
-		lea	(ObjPos_Index).l,a2
+		lea	(ObjPos_SBZ1pf_Index).l,a2
 		adda.w	(a2,d0.w),a2
 		move.w	(a2)+,d1
 		movea.l	a0,a1
@@ -38467,8 +38692,8 @@ Obj09_Chk1Up:
 		move.l	a1,4(a2)
 
 Obj09_Get1Up:
-	;	addq.b	#1,($FFFFFE12).w ; add 1 to number of lives
-	;	addq.b	#1,($FFFFFE1C).w ; add 1 to lives counter
+		addq.b	#1,($FFFFFE12).w ; add 1 to number of lives
+		addq.b	#1,($FFFFFE1C).w ; add 1 to lives counter
 		move.w	#$9F,d0
 		jsr	(PlaySound).l	; play extra life music
 		moveq	#0,d4
@@ -38820,7 +39045,7 @@ AniArt_Pause:
 AniArt_Index:	dc.w AniArt_GHZ-AniArt_Index, AniArt_none-AniArt_Index
 		dc.w AniArt_MZ-AniArt_Index, AniArt_none-AniArt_Index
 		dc.w AniArt_none-AniArt_Index, AniArt_SBZ-AniArt_Index
-		dc.w AniArt_Ending-AniArt_Index
+		dc.w AniArt_Ending-AniArt_Index, AniArt_none-AniArt_Index
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Animated pattern routine - Green Hill
@@ -40164,7 +40389,12 @@ Debug_SBZ:
 ; ---------------------------------------------------------------------------
 Debug_Ending:
 	include "_inc\Debug list - Ending and SS.asm"
-
+	
+; ---------------------------------------------------------------------------
+; Debug	list - the beach
+; ---------------------------------------------------------------------------
+Debug_abz:
+	include "_inc\Debug list - the beach.asm"
 ; ---------------------------------------------------------------------------
 ; Main level load blocks
 ; ---------------------------------------------------------------------------
@@ -40624,6 +40854,12 @@ Nem_SBZ:	incbin	artnem\8x8sbz.bin	; SBZ primary patterns
 		even
 Blk256_SBZ:	incbin	map256\sbz.bin
 		even
+Blk16_ABZ:	incbin	map16\abz.bin
+		even
+Nem_ABZ:	incbin	artnem\8x8abz.bin	; ABZ primary patterns
+		even
+Blk256_ABZ:	incbin	map256\abz.bin
+		even
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - bosses and ending sequence
 ; ---------------------------------------------------------------------------
@@ -40694,6 +40930,8 @@ Col_SYZ:	incbin	collide\syz.bin		; SYZ index
 		even
 Col_SBZ:	incbin	collide\sbz.bin		; SBZ index
 		even
+Col_ABZ:	incbin	collide\abz.bin		; SBZ index
+		even
 ; ---------------------------------------------------------------------------
 ; Special layouts
 ; ---------------------------------------------------------------------------
@@ -40753,6 +40991,10 @@ Level_Index:	dc.w Level_GHZ1-Level_Index, Level_GHZbg-Level_Index, byte_68D70-Le
 		dc.w Level_End-Level_Index, Level_GHZbg-Level_Index, byte_6A320-Level_Index
 		dc.w Level_End-Level_Index, Level_GHZbg-Level_Index, byte_6A320-Level_Index
 		dc.w byte_6A320-Level_Index, byte_6A320-Level_Index, byte_6A320-Level_Index
+		dc.w byte_6A320-Level_Index, byte_6A320-Level_Index, byte_6A320-Level_Index
+		dc.w Level_ABZ1-Level_Index, Level_ABZbg-Level_Index, byte_6A320-Level_Index
+		dc.w Level_ABZ2-Level_Index, Level_ABZbg-Level_Index, byte_6A320-Level_Index
+		dc.w Level_ABZ3-Level_Index, Level_ABZbg-Level_Index, byte_6A320-Level_Index
 		dc.w byte_6A320-Level_Index, byte_6A320-Level_Index, byte_6A320-Level_Index
 
 Level_GHZ1:	incbin	levels\ghz1.bin
@@ -40836,6 +41078,14 @@ Level_End:	incbin	levels\ending.bin
 		even
 byte_6A320:	dc.b 0,	0, 0, 0
 
+Level_ABZ1:	incbin	levels\abz1.bin
+		even
+Level_ABZ2:	incbin	levels\abz2.bin
+		even
+Level_ABZ3:	incbin	levels\abz3.bin
+		even
+Level_ABZbg:	incbin	levels\abzbg.bin
+		even
 ; ---------------------------------------------------------------------------
 ; Animated uncompressed giant ring graphics
 ; ---------------------------------------------------------------------------
@@ -40884,6 +41134,26 @@ ObjPos_Index:	dc.w ObjPos_GHZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_SBZ1pf3-ObjPos_Index, ObjPos_SBZ1pf4-ObjPos_Index
 		dc.w ObjPos_SBZ1pf5-ObjPos_Index, ObjPos_SBZ1pf6-ObjPos_Index
 		dc.w ObjPos_SBZ1pf1-ObjPos_Index, ObjPos_SBZ1pf2-ObjPos_Index
+		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ2-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ3-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		
+ObjPos_LZxpf_Index:
+		dc.w ObjPos_LZ1pf1-ObjPos_LZxpf_Index, ObjPos_LZ1pf2-ObjPos_LZxpf_Index
+		dc.w ObjPos_LZ2pf1-ObjPos_LZxpf_Index, ObjPos_LZ2pf2-ObjPos_LZxpf_Index
+		dc.w ObjPos_LZ3pf1-ObjPos_LZxpf_Index, ObjPos_LZ3pf2-ObjPos_LZxpf_Index
+		dc.w ObjPos_LZ1pf1-ObjPos_LZxpf_Index, ObjPos_LZ1pf2-ObjPos_LZxpf_Index
+
+ObjPos_SBZ1pf_Index:
+		dc.w ObjPos_SBZ1pf1-ObjPos_SBZ1pf_Index, ObjPos_SBZ1pf2-ObjPos_SBZ1pf_Index
+		dc.w ObjPos_SBZ1pf3-ObjPos_SBZ1pf_Index, ObjPos_SBZ1pf4-ObjPos_SBZ1pf_Index
+		dc.w ObjPos_SBZ1pf5-ObjPos_SBZ1pf_Index, ObjPos_SBZ1pf6-ObjPos_SBZ1pf_Index
+		dc.w ObjPos_SBZ1pf1-ObjPos_SBZ1pf_Index, ObjPos_SBZ1pf2-ObjPos_SBZ1pf_Index
 		dc.b $FF, $FF, 0, 0, 0,	0
 ObjPos_GHZ1:	incbin	objpos\ghz1.bin
 		even
@@ -40950,6 +41220,13 @@ ObjPos_SBZ1pf6:	incbin	objpos\sbz1pf6.bin
 ObjPos_End:	incbin	objpos\ending.bin
 		even
 ObjPos_Null:	dc.b $FF, $FF, 0, 0, 0,	0
+
+ObjPos_ABZ1:	incbin	objpos\abz1.bin
+		even
+ObjPos_ABZ2:	incbin	objpos\abz2.bin
+		even
+ObjPos_ABZ3:	incbin	objpos\abz3.bin
+		even
 ; ---------------------------------------------------------------------------
 		incbin	misc\padding4.bin
 		even
@@ -43601,6 +43878,7 @@ Pal_SBZ3SonWat:	incbin	pallet\son_sbzu.bin	; Sonic (underwater in SBZ act 3) pal
 Pal_SpeResult:	incbin	pallet\ssresult.bin	; special stage results screen pallets
 Pal_SpeContinue:incbin	pallet\sscontin.bin	; special stage results screen continue pallet
 Pal_Ending:	incbin	pallet\ending.bin	; ending sequence pallets
+Pal_ABZ:	incbin	pallet\abz.bin
 Pal_Knux:	incbin	pallet\knuckles.bin
 Pal_SpecialKnux:	incbin	pallet\specialknuckles.bin	; special stage pallets
 Pal_EndingKnux:	incbin	pallet\EndingKnuckles.bin	; ending sequence pallets

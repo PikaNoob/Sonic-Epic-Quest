@@ -97,6 +97,7 @@
 	dc.l Pal_LZKnucklesWater
 	dc.w $FB00
 	dc.w 7
-	dc.l Pal_YSonic
-	dc.w $FB00
-	dc.w 7
+	dc.l Pal_ABZ
+	dc.w $FB20
+	dc.w $17
+	
