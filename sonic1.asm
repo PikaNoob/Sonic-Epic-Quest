@@ -3731,7 +3731,7 @@ LevelMenuText:	incbin	misc\menutext.bin
 ; ---------------------------------------------------------------------------
 ; Music	playlist
 ; ---------------------------------------------------------------------------
-MusicList:	dc.b	$81, $84, $87, $8A, $8D, $90, $93, $06
+MusicList:	dc.b	$81, $84, $87, $8A, $8D, $90, $93, $0F
 
 ; ===========================================================================
 
@@ -43654,7 +43654,7 @@ MusicIndex00:
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
-                dc.l    music0E				
+                dc.l    music0E, music0F		
                 ;dc.l    music11
 Music01:	incbin	sound\AUD_NOY1743.bin
 		even
@@ -43683,6 +43683,8 @@ music0C:	incbin	sound\music0C.bin
 music0D:	incbin	sound\gogle.bin
 		even
 music0E:	incbin	sound\music0E.bin
+		even
+music0F:	incbin	sound\music0F.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
