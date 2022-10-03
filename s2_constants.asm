@@ -175,4 +175,12 @@ Slow_Motion_Flag				equ	$FFFFFFE1
 Debug_Mode_Flag					equ	$FFFFFFE2
 Graphics_Flags					equ	$FFFFFFF8
 
+id_GHZ:		equ 0
+id_LZ:		equ 1
+id_MZ:		equ 2
+id_SLZ:		equ 3
+id_SYZ:		equ 4
+id_SBZ:		equ 5
+id_EndZ:	equ 6
+id_abz:		equ 7
 ; ===========================================================================
