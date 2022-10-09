@@ -68,5 +68,5 @@ SonAni_Float3:	dc.b 3,	$3C, $3D, $53, $3E, $54, $FF, 0
 SonAni_Float4:	dc.b 3,	$3C, $FD, 0
 SonAni_Spin_Dash:	dc.b 0, $58, $59, $58, $5A, $58, $5B, $58, $5C, $58, $5D, $FF
 SonAni_Run2:	dc.b $FF, $60, $61, $62, $63, $FF, $FF,	$FF
-SonAni_Fall:    dc.b 5,	$77, $70, $71, $72, $FE, 3, 0 ;EddyTF: Falling animation
+SonAni_Fall:    dc.b 5,	$73, $70, $71, $72, $FE, 3, 0 ;EddyTF: Falling animation
 		even

@@ -33076,7 +33076,7 @@
 000152E9 033C FD00                  SonAni_Float4:	dc.b 3,	$3C, $FD, 0
 000152ED 0058 5958 5A58 5B58 5C58+  SonAni_Spin_Dash:	dc.b 0, $58, $59, $58, $5A, $58, $5B, $58, $5C, $58, $5D, $FF
 000152F9 FF60 6162 63FF FFFF        SonAni_Run2:	dc.b $FF, $60, $61, $62, $63, $FF, $FF,	$FF
-00015301 0577 7071 72FE 0300        SonAni_Fall:    dc.b 5,	$77, $70, $71, $72, $FE, 3, 0 ;EddyTF: Falling animation
+00015301 0573 7071 72FE 0300        SonAni_Fall:    dc.b 5,	$73, $70, $71, $72, $FE, 3, 0 ;EddyTF: Falling animation
 0001530A 00                         		even
 0001530A 00                         		even
 0001530A                            
