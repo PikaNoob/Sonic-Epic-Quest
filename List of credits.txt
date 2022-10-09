@@ -1,0 +1,35 @@
+------team brickheads staff--------
+
+Directors:
+Sonic the dutch hedgehog
+Pikanoob
+
+Coders:
+Sonic the dutch hedgehog
+Pikanoob
+Dewmer
+lavagaming1
+
+Music composers:
+Chron D
+Pikanoob
+Protegent
+Dewmer
+
+Art and palletes:
+saan1ty
+EddyTF
+DeltaWooloo
+Sonic the dutch hedgehog
+Pikanoob
+
+Beta testers:
+Darkex
+rayisepic
+guester
+
+----sources for stuff-----
+ Joshwoakes - for the smart HUD
+ Kris (Deno) for the sonic 1 Style, Expanded sheet (for transision frames)
+Rosabelle for the sonic 1 expanded sheet (for the hurt sprite but we alterd it)
+and sega for sonic lol
