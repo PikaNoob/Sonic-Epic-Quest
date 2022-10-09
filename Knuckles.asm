@@ -2459,6 +2459,9 @@ obj03_Dead:					  ; ...
 ; ---------------------------------------------------------------------------
 
 loc_316E4A:					  ; ...
+        lea     ($FFFFD040).w,a1
+        move.b  #6,$24(a1)
+		clr.b   ($FFFFFE1E).w   ; stop time counter
 		bsr.w	obj03_CheckGameOver
 		jsr	ObjectFall
 		bsr.w	Knuckles_RecordPositions

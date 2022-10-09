@@ -1513,6 +1513,9 @@ locret_13860:
 ; ---------------------------------------------------------------------------
 
 Obj02_Death:				; XREF: Obj02_Index
+        lea     ($FFFFD040).w,a1
+        move.b  #6,$24(a1)
+		clr.b   ($FFFFFE1E).w   ; stop time counter
 		bsr.w	Tails_GameOver
 		jsr	ObjectFall
 		bsr.w	Tails_RecordPos
