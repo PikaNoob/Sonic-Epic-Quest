@@ -34,6 +34,7 @@
 		dc.w SonAni_Float4-SonicAniData
 		dc.w SonAni_Spin_Dash-SonicAniData
 		dc.w SonAni_Run2-SonicAniData
+		dc.w SonAni_Fall-SonicAniData
 SonAni_Walk:	dc.b $FF, 8, 9,	$A, $B,	6, 7, $FF
 SonAni_Run:	dc.b $FF, $1E, $1F, $20, $21, $FF, $FF,	$FF
 SonAni_Roll:	dc.b $FE, $2E, $2F, $30, $31, $32, $FF,	$FF
@@ -50,7 +51,7 @@ SonAni_Warp4:	dc.b $3F, $36, $FF, 0
 SonAni_Stop:	dc.b 7,	$37, $38, $FF
 SonAni_Float1:	dc.b 7,	$3C, $3F, $FF
 SonAni_Float2:	dc.b 7,	$3C, $3D, $53, $3E, $54, $FF, 0
-SonAni_Spring:	dc.b $13, $40, $40, $40, $70, $71, $72, $70, $71, $72, $FD, 0 ;PikaNoob: Changed some crap idk
+SonAni_Spring:	dc.b $2F, $40, $FD, $21 ;EddyTF: fixed animation
 SonAni_LZHang:	dc.b 4,	$41, $42, $FF
 SonAni_Leap1:	dc.b $F, $43, $43, $43,	$FE, 1
 SonAni_Leap2:	dc.b $10, $43, $44, $44, $FE, 1, 0
@@ -67,5 +68,5 @@ SonAni_Float3:	dc.b 3,	$3C, $3D, $53, $3E, $54, $FF, 0
 SonAni_Float4:	dc.b 3,	$3C, $FD, 0
 SonAni_Spin_Dash:	dc.b 0, $58, $59, $58, $5A, $58, $5B, $58, $5C, $58, $5D, $FF
 SonAni_Run2:	dc.b $FF, $60, $61, $62, $63, $FF, $FF,	$FF
-SonAni_Spring2: dc.b $15,  $70, $71, $72, $FD, 0 
+SonAni_Fall:    dc.b 5,	$77, $70, $71, $72, $FE, 3, 0 ;EddyTF: Falling animation
 		even

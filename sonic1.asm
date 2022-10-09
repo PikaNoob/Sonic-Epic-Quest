@@ -19962,6 +19962,8 @@ Obj0D_Spin:				; XREF: Obj0D_Index
 		addq.b	#2,$24(a0)
 
 Obj0D_Sparkle:
+        lea     ($FFFFD040).w,a1
+        move.b  #6,$24(a1)
 		subq.w	#1,$32(a0)	; subtract 1 from time delay
 		bpl.s	locret_EC42	; if time remains, branch
 		move.w	#$B,$32(a0)	; set time between sparkles to $B frames
@@ -27238,6 +27240,9 @@ Sonic_HurtStop:				; XREF: Obj01_Hurt
 ; ---------------------------------------------------------------------------
 
 Obj01_Death:				; XREF: Obj01_Index
+        lea     ($FFFFD040).w,a1
+        move.b  #6,$24(a1)
+		clr.b   ($FFFFFE1E).w   ; stop time counter
 		bsr.w	GameOver
 		jsr	ObjectFall
 		bsr.w	Sonic_RecordPos
@@ -32356,6 +32361,8 @@ Obj3D_CumBlast_Main:
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 BossDefeated:
+        lea     ($FFFFD040).w,a1
+        move.b  #6,$24(a1)
 		move.b	($FFFFFE0F).w,d0
 		andi.b	#7,d0
 		bne.s	locret_178A2
@@ -32374,6 +32381,7 @@ BossDefeated:
 		lsr.w	#8,d0
 		lsr.b	#3,d0
 		add.w	d0,$C(a1)
+		clr.b   ($FFFFFE1E).w   ; stop time counter
 
 locret_178A2:
 		rts
@@ -39390,18 +39398,33 @@ Obj21:					; XREF: Obj_Index
 		move.w	Obj21_Index(pc,d0.w),d1
 		jmp	Obj21_Index(pc,d1.w)
 ; ===========================================================================
-Obj21_Index:	dc.w Obj21_Main-Obj21_Index
-		dc.w Obj21_Flash-Obj21_Index
+Obj21_Index:    dc.w Obj21_Main-Obj21_Index
+        dc.w Obj21_MoveOnScreen-Obj21_Index
+        dc.w Obj21_Flash-Obj21_Index
+        dc.w Obj21_MoveOffScreen-Obj21_Index
 ; ===========================================================================
 
-Obj21_Main:				; XREF: Obj21_Main
-		addq.b	#2,$24(a0)
-		move.w	#$90,8(a0)
-		move.w	#$108,$A(a0)
-		move.l	#Map_obj21,4(a0)
-		move.w	#$6CA,2(a0)
-		move.b	#0,1(a0)
-		move.b	#0,$18(a0)
+Obj21_Main:                ; XREF: Obj21_Main
+        addq.b    #2,$24(a0)
+        move.w    #$0,8(a0)
+        move.w    #$108,$A(a0)
+        move.l    #Map_obj21,4(a0)
+        move.w    #$6CA,2(a0)
+        move.b    #0,1(a0)
+        move.b    #0,$18(a0)
+
+Obj21_MoveOnScreen:
+        addq.w    #$4,8(a0)                ; decrease delay timer
+        cmpi.w  #$90,8(a0)
+        bne.s   Obj21_Flash
+        addq.b  #2,$24(a0)
+        jmp Obj21_Flash
+
+Obj21_MoveOffScreen:
+        subq.w    #$1,8(a0)                
+        cmpi.w    #$0,8(a0)            
+        bne.w   Obj21_Flash                
+        jmp     DeleteObject
 
 Obj21_Flash:				; XREF: Obj21_Main
 		tst.w	($FFFFFE20).w	; do you have any rings?

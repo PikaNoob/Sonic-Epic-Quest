@@ -41,6 +41,7 @@
     dc.w TailsAni_Swim2-TailsAniData		; 35 ; $25
     dc.w TailsAni_SwimTired-TailsAniData		; 36 ; $26
     dc.w TailsAni_Transform-TailsAniData		; 38 ; $27
+	dc.w TailsAni_Fall-TailsAniData             ; 38 ; $28
 
 TailsAni_Walk:	dc.b $FF,$B,$C,$D,$E,$F,$10, $9, $A,$FF
 	even
@@ -78,7 +79,7 @@ TailsAni_Float:		dc.b   9,$62,$67,$FF
 	even
 TailsAni_Float2:	dc.b   9,$62,$63,$64,$65,$66,$FF
 	even
-TailsAni_Spring:	dc.b   3,$44,$45,$44,$45,$44,$45,$44,$45,$44,$45,$44,$45,$7A,$7A,$7A,$7A,$7A,$7A,$7A,$7A,$7A,$7A,$FD,  0 ;PikaNoob: falling sprite lolol
+TailsAni_Spring:	dc.b   7,$44,$45,$44,$45,$44,$45,$FD,$28 ;EddyTF: Fixed animation
 	even
 TailsAni_Hang:		dc.b   5,$60,$61,$FF
 	even
@@ -123,4 +124,6 @@ TailsAni_Swim2:	dc.b    3, $4C, $4D, $4E, $4F, $50, $FF
 TailsAni_SwimTired: dc.b   $B, $51, $52, $53, $FF
     even
 TailsAni_Transform:	dc.b    2, $77, $77, $78, $79, $78, $79, $78, $79, $78, $79, $78, $79, $FD,   0
+    even
+TailsAni_Fall:      dc.b 5,	$7A, $7B, $FE, 2, 0 ;EddyTF: Falling animation
 	even

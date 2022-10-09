@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "3665642f-4825-41e3-8ace-67261518343b",
+    "node": "cb327084-eb9f-44fb-bea6-8900a69e395c",
     "objects": [
         {
             "uuid": "5bd17a93-1c41-4ba2-b8c8-14377c53e2a0",
@@ -291,6 +291,31 @@
                     },
                     "uuid": "c287c0d4-87d8-4b4b-9544-7a6c5c00b23f",
                     "format": "Sonic 1.js"
+                },
+                {
+                    "uuid": "cb327084-eb9f-44fb-bea6-8900a69e395c",
+                    "format": "Sonic 1.js",
+                    "name": "knux the fuckles",
+                    "palettes": [
+                        {
+                            "path": "pallet\\knuckles.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "artunc\\Knuckles.bin",
+                        "compression": "Uncompressed",
+                        "offset": 0
+                    },
+                    "mappings": {
+                        "path": "_maps\\Knuckles.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "_inc\\Knuckles.asm",
+                        "label": ""
+                    }
                 }
             ],
             "isDirectory": true,
