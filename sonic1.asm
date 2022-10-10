@@ -43636,7 +43636,7 @@ MusicIndex00:
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F		
                 ;dc.l    music11
-Music01:	incbin	sound\AUD_NOY1743.bin
+Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
 Music02:	include	sound\music02.asm
 		even
