@@ -43634,7 +43634,7 @@ MusicIndex00:
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
-                dc.l    music0E, music0F		
+                dc.l    music0E, music0F, music10		
                 ;dc.l    music11
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
@@ -43665,6 +43665,8 @@ music0D:	incbin	sound\gogle.bin
 music0E:	incbin	sound\music0E.bin
 		even
 music0F:	incbin	sound\music0F.bin
+		even
+music10:	incbin	sound\music10.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5

@@ -285,20 +285,22 @@ PLC_SYZ2:	dc.w 7
 PLC_SBZ:	dc.w 7
 		dc.l Nem_SBZ		; SBZ main patterns
 		dc.w 0
-		dc.l Nem_Stomper	; moving platform and stomper
-		dc.w $5800
+		;dc.l Nem_Stomper	; moving platform and stomper
+		;dc.w $5800
 		dc.l Nem_SbzDoor1	; door
 		dc.w $5D00
 	;	dc.l Nem_Girder		; girder
 	;	dc.w $5E00
+		dc.l Nem_BallHog	; ball hog enemy
+		dc.w $6040
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
 		;dc.l Nem_SbzWheel1	; spot on large	wheel
 		;dc.w $6880
 		;dc.l Nem_SbzWheel2	; wheel	that grabs Sonic
 		;dc.w $6900
-	;	dc.l Nem_SyzSpike1	; large	spikeball
-	;	dc.w $7220
+		dc.l Nem_SyzSpike1	; large	spikeball
+		dc.w $7220
 		dc.l Nem_Cutter		; pizza	cutter
 		dc.w $76A0
 		dc.l Nem_FlamePipe	; flaming pipe
@@ -307,7 +309,7 @@ PLC_SBZ:	dc.w 7
 		dc.w $7EA0
 		dc.l Nem_SbzBlock	; vanishing block
 		dc.w $9860
-PLC_SBZ2:	dc.w $A
+PLC_SBZ2:	dc.w $B
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
 		dc.l Nem_Cater		; caterkiller enemy
@@ -320,8 +322,8 @@ PLC_SBZ2:	dc.w $A
 		dc.w $8DE0
 		dc.l Nem_Electric	; electric orb
 		dc.w $8FC0
-		;dc.l Nem_TrapDoor	; trapdoor
-		;dc.w $9240
+		dc.l Nem_TrapDoor	; trapdoor
+		dc.w $9240
 		dc.l Nem_SbzFloor	; collapsing floor
 		dc.w $7F20
 		dc.l Nem_SpinPform	; small	spinning platform

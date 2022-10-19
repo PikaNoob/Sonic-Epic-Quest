@@ -33,7 +33,6 @@
 	dc.w PLC_TryAgain-ArtLoadCues		; 29
 	dc.w PLC_EggmanSBZ2-ArtLoadCues		; 30
 	dc.w PLC_FZBoss-ArtLoadCues			; 31
-	dc.w PLC_ABZ-ArtLoadCues, PLC_ABZ2-ArtLoadCues, PLC_ABZAnimals-ArtLoadCues ; what are the values lol
 	dc.w PLC_MainKnuckles-ArtLoadCues   ; 32
 	dc.w PLC_Main2Knuckles-ArtLoadCues  ; 33
 	dc.w PLC_SignpostKnuckles-ArtLoadCues	; 34
@@ -44,6 +43,7 @@
 	dc.w PLC_SpeStResultTails-ArtLoadCues	; 39
 	dc.w PLC_SpeStResultKnuckles-ArtLoadCues	; 40
 	dc.w PLCExtraGhzBoss-ArtLoadCues             ;$29 
+	dc.w PLC_ABZ-ArtLoadCues, PLC_ABZ2-ArtLoadCues, PLC_ABZAnimals-ArtLoadCues ; what are the values lol
 
 PLCExtraGhzBoss:dc.w 0
                 dc.l NemBossExtraArt
@@ -285,12 +285,14 @@ PLC_SYZ2:	dc.w 7
 PLC_SBZ:	dc.w 7
 		dc.l Nem_SBZ		; SBZ main patterns
 		dc.w 0
-		dc.l Nem_Stomper	; moving platform and stomper
-		dc.w $5800
+		;dc.l Nem_Stomper	; moving platform and stomper
+		;dc.w $5800
 		dc.l Nem_SbzDoor1	; door
 		dc.w $5D00
 	;	dc.l Nem_Girder		; girder
 	;	dc.w $5E00
+		dc.l Nem_BallHog	; ball hog enemy
+		dc.w $6040
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
 		;dc.l Nem_SbzWheel1	; spot on large	wheel
@@ -307,7 +309,7 @@ PLC_SBZ:	dc.w 7
 		dc.w $7EA0
 		dc.l Nem_SbzBlock	; vanishing block
 		dc.w $9860
-PLC_SBZ2:	dc.w $A
+PLC_SBZ2:	dc.w $B
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
 		dc.l Nem_Cater		; caterkiller enemy
@@ -320,8 +322,8 @@ PLC_SBZ2:	dc.w $A
 		dc.w $8DE0
 		dc.l Nem_Electric	; electric orb
 		dc.w $8FC0
-		;dc.l Nem_TrapDoor	; trapdoor
-		;dc.w $9240
+		dc.l Nem_TrapDoor	; trapdoor
+		dc.w $9240
 		dc.l Nem_SbzFloor	; collapsing floor
 		dc.w $7F20
 		dc.l Nem_SpinPform	; small	spinning platform
