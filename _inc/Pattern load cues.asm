@@ -282,7 +282,7 @@ PLC_SYZ2:	dc.w 7
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Scrap Brain
 ; ---------------------------------------------------------------------------
-PLC_SBZ:	dc.w 7
+PLC_SBZ:	dc.w 8
 		dc.l Nem_SBZ		; SBZ main patterns
 		dc.w 0
 		;dc.l Nem_Stomper	; moving platform and stomper
@@ -295,8 +295,8 @@ PLC_SBZ:	dc.w 7
 		dc.w $6040
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
-		;dc.l Nem_SbzWheel1	; spot on large	wheel
-		;dc.w $6880
+		dc.l Nem_SbzWheel1	; spot on large	wheel
+		dc.w $6880
 		;dc.l Nem_SbzWheel2	; wheel	that grabs Sonic
 		;dc.w $6900
 		dc.l Nem_SyzSpike1	; large	spikeball
@@ -312,8 +312,8 @@ PLC_SBZ:	dc.w 7
 PLC_SBZ2:	dc.w $B
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
-		dc.l Nem_Cater		; caterkiller enemy
-		dc.w $9FE0
+		dc.l Nem_Bomb		; bomb enemy
+		dc.w $8000
 		dc.l Nem_Orbinaut	; orbinaut enemy
 		dc.w $8520
 	;	dc.l Nem_SlideFloor	; floor	that slides away

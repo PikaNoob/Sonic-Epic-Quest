@@ -6810,7 +6810,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2C00, $0000, $0620, $0060 ; Act 3
                dc.w $0004, $0000, $2EC0, $0000, $0620, $0060 ; Act 4 (Unused)
                ; SBZ
-               dc.w $0004, $0000, $21C0, $0000, $0720, $0060 ; Act 1
+               dc.w $0004, $0000, $31C0, $0000, $0720, $0060 ; Act 1
                dc.w $0004, $0000, $1E40, $FF00, $0800, $0060 ; Act 2
                dc.w $0004, $2080, $2460, $0510, $0510, $0060 ; Act 3 (Final Zone)
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Scrap Brain Act 3)
@@ -6904,7 +6904,7 @@ LoopTileNums:
     dc.b    $7F,    $7F,    $7F,    $7F    ; Marble
     dc.b    $AA,    $B0,    $36,    $36    ; Star Light
     dc.b    $B5,    $7F,    $7F,    $7F    ; Spring Yard
-    dc.b    $7F,    $7F,    $7F,    $7F    ; Scrap Brain
+    dc.b    $BF,    $7F,    $7F,    $7F    ; Scrap Brain
 ;   zonewarning LoopTileNums,4
     dc.b    $7F,    $7F,    $7F,    $7F    ; Ending (Green Hill)
     dc.b    $7F,    $7F,    $7F,    $7F    ; the beach level
@@ -9895,10 +9895,10 @@ Resize_SBZ1:
 		move.w	#$720,($FFFFF726).w
 		cmpi.w	#$1880,($FFFFF700).w
 		bcs.s	locret_7242
-		move.w	#$620,($FFFFF726).w
+		move.w	#$720,($FFFFF726).w
 		cmpi.w	#$2000,($FFFFF700).w
 		bcs.s	locret_7242
-		move.w	#$2A0,($FFFFF726).w
+		move.w	#$3A0,($FFFFF726).w
 
 locret_7242:
 		rts	
@@ -14168,6 +14168,8 @@ Obj2E_ChkShoes:
 		move.w	#$C00,($FFFFF760).w ; change Sonic's top speed
 		move.w	#$18,($FFFFF762).w
 		move.w	#$80,($FFFFF764).w
+    move.b  #$D9,d0             ; set music ID to "splash" stdh: hurt
+    jsr     Playsound_Special.w     ; play ID
 		move.w	#$E2,d0
 		jmp	(PlaySound).l	; Speed	up the music
 ; ===========================================================================
@@ -17074,6 +17076,9 @@ loc_C86C:				; XREF: Obj7E_ChkPos
 		addq.b	#2,$24(a0)
 		move.w	#180,$1E(a0)	; set time delay to 3 seconds
 		move.b	#$7F,($FFFFD800).w ; load chaos	emerald	object
+		move.w	#$DA,d0
+		jmp	(PlaySound_Special).l ; ring ring emerald bitch
+		
 
 Obj7E_Wait:				; XREF: Obj7E_Index
 		subq.w	#1,$1E(a0)	; subtract 1 from time delay
@@ -27319,6 +27324,8 @@ Sonic_Loops:				; XREF: Obj01_Control
 		cmpi.b	#3,($FFFFFE10).w ; is level SLZ	?
 		beq.s	loc_13926	; if yes, branch
                 cmpi.b	#4,($FFFFFE10).w ; is level SYZ ?
+                beq.s	loc_13926	; if yes, branch
+                cmpi.b	#5,($FFFFFE10).w ; is level CWZ ?
                 beq.s	loc_13926	; if yes, branch
                 tst.b	($FFFFFE10).w	; is level GHZ ?
 		bne.w	locret_139C2	; if not, branch
@@ -43634,7 +43641,7 @@ MusicIndex00:
                 dc.l	Music07
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
-                dc.l    music0E, music0F		
+                dc.l    music0E, music0F, music10		
                 ;dc.l    music11
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
@@ -43666,6 +43673,8 @@ music0E:	incbin	sound\music0E.bin
 		even
 music0F:	incbin	sound\music0F.bin
 		even
+music10:	incbin	sound\music10.bin
+		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
 
@@ -43692,8 +43701,9 @@ SoundIndex:	dc.l SoundA0, SoundA1, SoundA2
 		dc.l SoundCD, SoundCE, SoundCF
 		dc.l SoundD1, SoundD2, SoundD3
                 dc.l SoundD4, SoundD5, SoundD6
-                dc.l SoundD7, SoundD8
-SoundD0Index:	dc.l SoundD0 
+                dc.l SoundD7, SoundD8, SoundD9
+				dc.l SoundDA
+SoundD0Index:	dc.l SoundD0
 SoundA0:	incbin	sound\soundA0.bin
 		even
 SoundA1:	incbin	sound\soundA1.bin
@@ -43807,6 +43817,10 @@ SoundD6:	incbin	sound\PeeloutCharge.bin
 SoundD7:	incbin	sound\KnucklesSFX.bin
 		even
 SoundD8:	include	sound\soundD8.asm
+		even		
+SoundD9:	incbin	sound\1E.bin
+		even		
+SoundDA:	incbin	sound\DA.bin
 		even				
 SegaPCM:	incbin	sound\segapcm.bin
 		even
