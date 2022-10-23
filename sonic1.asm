@@ -36952,6 +36952,8 @@ locret_1AC60:
 ; ===========================================================================
 
 Obj3E_Explosion:			; XREF: Obj3E_Index
+        lea     ($FFFFD040).w,a1
+        move.b  #6,$24(a1)
 		moveq	#7,d0
 		and.b	($FFFFFE0F).w,d0
 		bne.s	loc_1ACA0
@@ -36977,7 +36979,7 @@ loc_1ACA0:
 ; ===========================================================================
 
 Obj3E_MakeAnimal:
-		move.b	#2,($FFFFF7A7).w
+        move.b	#2,($FFFFF7A7).w
 		move.b	#$C,$24(a0)	; replace explosions with animals
 		move.b	#6,$1A(a0)
 		move.w	#$96,$1E(a0)
@@ -39421,14 +39423,14 @@ Obj21_Main:                ; XREF: Obj21_Main
         move.b    #0,$18(a0)
 
 Obj21_MoveOnScreen:
-        addq.w    #$4,8(a0)                ; decrease delay timer
+        addq.w    #$2,8(a0)                ; decrease delay timer
         cmpi.w  #$90,8(a0)
         bne.s   Obj21_Flash
         addq.b  #2,$24(a0)
         jmp Obj21_Flash
 
 Obj21_MoveOffScreen:
-        subq.w    #$1,8(a0)                
+        subq.w    #$2,8(a0)                
         cmpi.w    #$0,8(a0)            
         bne.w   Obj21_Flash                
         jmp     DeleteObject
