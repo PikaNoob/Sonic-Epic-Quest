@@ -43704,7 +43704,6 @@ SoundIndex:	dc.l SoundA0, SoundA1, SoundA2
 		dc.l SoundD1, SoundD2, SoundD3
                 dc.l SoundD4, SoundD5, SoundD6
                 dc.l SoundD7, SoundD8, SoundD9
-				;dc.l SoundDA
 SoundD0Index:	dc.l SoundD0
 SoundA0:	incbin	sound\soundA0.bin
 		even
@@ -43821,9 +43820,7 @@ SoundD7:	incbin	sound\KnucklesSFX.bin
 SoundD8:	include	sound\soundD8.asm
 		even		
 SoundD9:	incbin	sound\1E.bin
-		even		
-;SoundDA:	incbin	sound\DA.bin
-;		even				
+		even					
 SegaPCM:	incbin	sound\segapcm.bin
 		even
 Art_Dust	incbin	artunc\spindust.bin
