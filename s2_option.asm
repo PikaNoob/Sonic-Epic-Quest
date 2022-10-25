@@ -475,7 +475,7 @@ TextOptScr_Sonic:			dc.b	$E,__,__,__,__,_S,_O,_N,_I,_C,__,__,__,__,__,__
 TextOptScr_Miles:			dc.b	$E,__,__,__,__,_M,_I,_L,_E,_S,__,__,__,__,__,__
 TextOptScr_Tails:			dc.b	$E,__,__,__,__,_T,_A,_I,_L,_S,__,__,__,__,__,__
 TextOptScr_Knuckles:		dc.b	$E,__,__,__,__,_K,_N,_U,_C,_K,_L,_E,_S,__,__,__
-TextOptScr_ExtendCamera:	dc.b	$10,_st,__,_E,_X,_T,_E,_N,_D,__,_C,_A,_M,_E,_R,_A,__,_st
+TextOptScr_ExtendCamera:	dc.b	$10,_st,_E,_X,_T,_E,_N,_D,_E,_D,__,_C,_A,_M,_E,_R,_A,_st
 TextOptScr_CameraON:	    dc.b	$E,__,__,__,__,__,__,_O,_F,_F,__,__,__,__,__,__
 TextOptScr_CameraOFF:	    dc.b	$E,__,__,__,__,__,__,_O,_N,__,__,__,__,__,__,__
 TextOptScr_SoundTest:		dc.b	$10,_st,__,__,_S,_O,_U,_N,_D,__,_T,_E,_S,_T,__,__,__,_st
