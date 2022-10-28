@@ -4916,8 +4916,7 @@
 00002F54 6700 0000                  		beq.w	MenuScreen_Options	; if yes, branch
 00002F58 0C38 0001 FFF7             		cmpi.b	#1,($FFFFFFF7).w	; is level select?
 00002F5E 4EF8 2C9C                  		jmp Title_ChkLevSel
-00002F62                            		
-00002F62                            		
+00002F5E 4EF8 2C9C                  		jmp Title_ChkLevSel
 00002F62                            ; ---------------------------------------------------------------------------
 00002F62                            ; Sonic 2 Menu Option
 00002F62                            ; ---------------------------------------------------------------------------
