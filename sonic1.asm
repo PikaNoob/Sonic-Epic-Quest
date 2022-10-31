@@ -20023,7 +20023,7 @@ loc_EC86:
 
 
 GotThroughAct:				; XREF: Obj3E_EndAct
-
+        
 		tst.b	($FFFFD5C0).w
 		bne.s	locret_ECEE
 		move.w	($FFFFF72A).w,($FFFFF728).w
@@ -36254,6 +36254,7 @@ loc_1A216:
 		blt.s	loc_1A23A		; if not, branch
 		move.b	#1,($FFFFF7CC).w	; lock controls
 		move.w	#0,(SonicControl)	; clear joypad input
+		move.w	#(Up)<<8,(SonicControl)	; hold Up button
 		clr.w	($FFFFD014).w		; clear Sonic's inertia
 		tst.w	$12(a0)			; is sonic's Y speed positive?
 		bpl.s	loc_1A248		; if yes, branch
