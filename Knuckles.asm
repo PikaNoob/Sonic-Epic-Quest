@@ -1698,7 +1698,7 @@ Knuckles_Spindash:				  ; ...
 		andi.b	#$70,d0			; pressing A/B/C ?
 		beq.w	locret2_1AC8Ck		; if not, return
 		move.b	#$1F,$1C(a0)		; set Spin Dash anim (9 in s2)
-		move.w	#$A5,d0			; spin sound ($E0 in s2)
+		move.w	#$D1,d0			; spin sound ($E0 in s2)
 		jsr	(PlaySound_Special).l	; play spin sound
 		addq.l	#4,sp			; increment stack ptr
 		move.b	#1,$39(a0)		; set Spin Dash flag
@@ -1739,7 +1739,7 @@ loc2_1ACD0k:					; TODO: figure this out
 		andi.w	#$1F00,d0		; mask it against $1F00
 		neg.w	d0			; negate it
 		addi.w	#$2000,d0		; add $2000
-		move.w	d0,($FFFFEED0).w	; move to $EED0
+		move.w	d0,($FFFFC904).w	; move to $EED0
 		btst	#0,$22(a0)		; is sonic facing right?
 		beq.s	loc2_1ACF4k		; if not, branch
 		neg.w	$14(a0)			; negate inertia
@@ -1788,7 +1788,7 @@ loc2_1AD48k:
 		andi.b	#$70,d0			; pressing A/B/C?
 		beq.w	loc2_1AD78k		; if not, branch
 		move.w	#$1F00,$1C(a0)		; reset spdsh animation
-		move.w	#$A5,d0			; was $E0 in sonic 2
+		move.w	#$D1,d0			; was $E0 in sonic 2
 		move.b	#2,$FFFFD1DC.w	; Set the Spin Dash dust animation to $2.
 		jsr	(PlaySound_Special).l	; play charge sound
 		addi.w	#$200,$3A(a0)		; increase charge count
@@ -1798,18 +1798,18 @@ loc2_1AD48k:
 
 loc2_1AD78k:
 		addq.l	#4,sp			; increase stack ptr
-		cmpi.w	#$60,($FFFFEED8).w	; $EED8 only ever seems
+		cmpi.w	#$60,($FFFFF73E).w	; $EED8 only ever seems
 		beq.s	loc2_1AD8Ck		; to be used in Spin Dash
 		bcc.s	loc2_1AD88k
-		addq.w	#4,($FFFFEED8).w
+		addq.w	#4,($FFFFF73E).w
 
 loc2_1AD88k:
-		subq.w	#2,($FFFFEED8).w
+		subq.w	#2,($FFFFF73E).w
 
 loc2_1AD8Ck:
 		bsr.w	Knuckles_LevelBoundaries
 		bsr.w	Sonic_AnglePos
-		move.w	#$60,($FFFFF73E).w	; reset looking up/down
+		;move.w	#$60,($FFFFF73E).w	; reset looking up/down
 		rts
 		endc
 ; End of subroutine Sonic_Spin_Dash
