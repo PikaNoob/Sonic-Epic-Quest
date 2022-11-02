@@ -11035,6 +11035,10 @@ Obj18_NotSYZ:
 		move.b	#3,$28(a0)
 
 Obj18_NotSLZ:
+		cmpi.b	#7,($FFFFFE10).w ; check if level is SYZ
+		;bne.s	Obj18_NotSYZ
+		move.l	#Map_obj18c,4(a0) ; beach	specific code
+		move.b	#$20,$19(a0)
 		move.b	#4,1(a0)
 		move.b	#4,$18(a0)
 		move.w	$C(a0),$2C(a0)
@@ -11330,7 +11334,11 @@ Map_obj18a:
 ; ---------------------------------------------------------------------------
 Map_obj18b:
 	include "_maps\obj18slz.asm"
-
+; ---------------------------------------------------------------------------
+; Sprite mappings - ABZ	platforms
+; ---------------------------------------------------------------------------
+Map_obj18c:
+	include "_maps\obj18abz.asm"
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 19 - blank
@@ -43694,7 +43702,7 @@ MusicIndex00:
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F, music10		
-                ;dc.l    music11
+                dc.l    music11
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
 Music02:	include	sound\music02.asm
@@ -43726,6 +43734,8 @@ music0E:	incbin	sound\music0E.bin
 music0F:	incbin	sound\music0F.bin
 		even
 music10:	incbin	sound\music10.bin
+		even
+music11:	incbin	sound\music11.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
