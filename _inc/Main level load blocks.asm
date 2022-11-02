@@ -35,8 +35,8 @@
 	dc.l Blk16_GHZ
 	dc.l Blk256_GHZ
 	dc.b 0,	$86, $13, $13
-	dc.l Nem_ABZ+$20000000
-	dc.l Blk16_ABZ+$21000000
+	dc.l Nem_ABZ+$2A000000
+	dc.l Blk16_ABZ+$2B000000
 	dc.l Blk256_ABZ
-	dc.b 0,	$8C, $26, $26
+	dc.b 0,	$8C, $20, $20
 	even

@@ -397,7 +397,7 @@ loc_315804:					  ; ...
 		move.b	#0,$1B(a0)
 		move.b	#3,$1F(a0)
 		move.w	8(a0),$A(a0)
-		move.w	#$BB,d0
+		move.w	#$D7,d0
 		jmp	(PlaySound_Special).l
 		;rts
 ; ---------------------------------------------------------------------------
@@ -468,7 +468,7 @@ loc_3158F0:					  ; ...
 		bsr.w	Knuckles_ResetOnFloor_Part2
 		move.w	#$F,$3E(a0)
 		move.b	#$C,$1C(a0)
-		move.w	#$BB,d0
+		move.w	#$DB,d0
 		jsr	(PlaySound_Special).l
 
 return_315900:					  ; ...
@@ -523,7 +523,7 @@ loc_315958:
 		move.b	($FFFFFE04+1).w,d0
 		andi.b	#7,d0
 		bne.s	return_3157AC
-		move.w	#$C0,d0
+		move.w	#$DA,d0
 		jsr	(PlaySound_Special).l ;	play jumping sound
 return_3157AC:		
         rts
@@ -1184,6 +1184,8 @@ loc_130BAk:
 		bclr	#0,$22(a0)
 		move.w	#$A4,d0
 		jsr	(PlaySound_Special).l ;	play stopping sound
+                move.b	#6,($FFFFD1E4).w	; create Spin Dust object
+                move.b    #$15,($FFFFD1DA).w
 
 locret_130E8k:
 		rts	
@@ -1233,6 +1235,8 @@ loc_13120k:
 		bset	#0,$22(a0)
 		move.w	#$A4,d0
 		jsr	(PlaySound_Special).l ;	play stopping sound
+                move.b	#6,($FFFFD1E4).w	; create Spin Dust object
+                move.b    #$15,($FFFFD1DA).w
 
 locret_1314EK:
 		rts	

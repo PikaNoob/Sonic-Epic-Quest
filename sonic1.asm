@@ -1409,6 +1409,10 @@ AngleMapsAndCollsionsIndex:
              dc.l  AngleMap
              dc.l  CollArray1
              dc.l  CollArray2
+			 ;  $07 ; Beach ZONE
+             dc.l  AngleMap
+             dc.l  CollArray1
+             dc.l  CollArray2
 
 
 LoadPLC_Lifes:
@@ -1494,7 +1498,7 @@ LoadAnimalPLC_New:
 		add.w	d0,d0
 		add.w	d1,d0
 		; add $22 (this is the index of the animal PLC for the first added zone)
-		addi.w	#$22,d0
+		addi.w	#$2C,d0
 		; bra.s	LoadPLC
 ; End of function LoadAnimalPLC
 
@@ -6810,7 +6814,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2C00, $0000, $0620, $0060 ; Act 3
                dc.w $0004, $0000, $2EC0, $0000, $0620, $0060 ; Act 4 (Unused)
                ; SBZ
-               dc.w $0004, $0000, $31C0, $0000, $0720, $0060 ; Act 1
+               dc.w $0004, $0000, $21C0, $0000, $0720, $0060 ; Act 1
                dc.w $0004, $0000, $1E40, $FF00, $0800, $0060 ; Act 2
                dc.w $0004, $2080, $2460, $0510, $0510, $0060 ; Act 3 (Final Zone)
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Scrap Brain Act 3)
@@ -6820,6 +6824,13 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $0DC0, $0110, $0110, $0060 ; Act 2 (Bad Ending)
                dc.w $0004, $0000, $2FFF, $0000, $0320, $0060 ; Act 3 (Unused)
                dc.w $0004, $0000, $2FFF, $0000, $0320, $0060 ; Act 4 (Unused)
+			   
+			   ; Beach
+			   
+			   dc.w $0004, $0000, $2A00, $0000, $0300, $0060 ; Act 1
+               dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 2
+               dc.w $0004, $0000, $2960, $0000, $0300, $0060 ; Act 3
+               dc.w $0004, $0000, $2ABF, $0000, $0300, $0060 ; Act 4 (Unused)
                even
 EndingstLocArray: 
 		incbin	misc\sloc_end.bin
@@ -6886,9 +6897,7 @@ loc_60F8:
 ; ---------------------------------------------------------------------------
 ; Sonic	start location array
 ; ---------------------------------------------------------------------------
-StartLocArray:	incbin	misc\sloc_lev.bin
-		even
-
+StartLocArray:	include	"_inc\Start Location Array - Levels.asm"
 ; ---------------------------------------------------------------------------
 ; Which	256x256	tiles contain loops or roll-tunnels
 ; ---------------------------------------------------------------------------
@@ -7044,7 +7053,15 @@ BgScroll_End:				; XREF: BgScroll_Index
 ; ===========================================================================
 
 BgScroll_ABZ:				; XREF: BgScroll_Index
-		rts
+		clr.l	($FFFFF708).w
+		clr.l	($FFFFF70C).w
+		clr.l	($FFFFF714).w
+		clr.l	($FFFFF71C).w
+		lea	($FFFFA800).w,a2
+		clr.l	(a2)+
+		clr.l	(a2)+
+		clr.l	(a2)+
+		rts 
 		
 ; ---------------------------------------------------------------------------
 ; Background layer deformation subroutines
@@ -7759,21 +7776,21 @@ Deform_ABZ_1:				; XREF: Deform_GHZ
 		move.w	d0,d4
 		move.w	d0,($FFFFF618).w
 		move.w	($FFFFF700).w,d0
-		cmpi.b	#4,($FFFFF600).w
-		bne.s	Deform_ABZ_2
-		moveq	#0,d0
+		;cmpi.b	#4,($FFFFF600).w
+		;bne.s	Deform_ABZ_2
+		;moveq	#0,d0
 
-Deform_ABZ_2:				; XREF: Deform_GHZ
+;Deform_ABZ_2:				; XREF: Deform_GHZ
 		neg.w	d0
 		swap	d0
 		lea	($FFFFA800).w,a2
 		addi.l	#$10000,(a2)+
 		addi.l	#$C000,(a2)+
-		addi.l	#$8000,(a2)+
+		;addi.l	#$8000,(a2)+
 		move.w	($FFFFA800).w,d0
 		add.w	($FFFFF718).w,d0
 		neg.w	d0
-		move.w	#$1F,d1
+		move.w	#$28,d1  ; Cloud 1
 		sub.w	d4,d1
 		bcs.s	Deform_ABZ_4
 
@@ -7785,33 +7802,25 @@ Deform_ABZ_4:				; XREF: Deform_GHZ
 		move.w	($FFFFA804).w,d0
 		add.w	($FFFFF718).w,d0
 		neg.w	d0
-		move.w	#$F,d1
+		move.w	#$1E,d1 ; Cloud 2
 
 Deform_ABZ_5:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_ABZ_5
-		move.w	($FFFFA808).w,d0
-		add.w	($FFFFF718).w,d0
+		move.w	#$3D,d1	; '/'
+		move.w	($FFFFF718).w,d0 ; Island
 		neg.w	d0
-		move.w	#$F,d1
 
 Deform_ABZ_6:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_ABZ_6
-		move.w	#$2F,d1	; '/'
-		move.w	($FFFFF718).w,d0
+		move.w	#$27,d1	; '''
+		move.w	($FFFFF710).w,d0
 		neg.w	d0
 
 Deform_ABZ_7:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_ABZ_7
-		move.w	#$27,d1	; '''
-		move.w	($FFFFF710).w,d0
-		neg.w	d0
-
-Deform_ABZ_8:				; XREF: Deform_GHZ
-		move.l	d0,(a1)+
-		dbf	d1,Deform_ABZ_8
 		move.w	($FFFFF710).w,d0
 		move.w	($FFFFF700).w,d2
 		sub.w	d0,d2
@@ -7822,17 +7831,17 @@ Deform_ABZ_8:				; XREF: Deform_GHZ
 		asl.l	#8,d2
 		moveq	#0,d3
 		move.w	d0,d3
-		move.w	#$47,d1	; 'G'
+		move.w	#$36,d1	; 'G'
 		add.w	d4,d1
 
-Deform_ABZ_9:				; XREF: Deform_GHZ
+Deform_ABZ_8:				; XREF: Deform_GHZ
 		move.w	d3,d0
 		neg.w	d0
 		move.l	d0,(a1)+
 		swap	d3
 		add.l	d2,d3
 		swap	d3
-		dbf	d1,Deform_ABZ_9
+		dbf	d1,Deform_ABZ_8
 		rts	
 		
 ; ---------------------------------------------------------------------------
@@ -7870,6 +7879,8 @@ locret_65B0:
 
 
 ScrollHoriz2:
+        cmpi.b	  #1,($FFFFFFBF).w ; Extended Camera On?
+		bne.w     ScrollHoriz2Original ; If not; branch
         move.w    ($FFFFD008).w,d0
         sub.w    ($FFFFF700).w,d0 ; Sonic's distance from left edge of screen
         sub.w    ($FFFFF7A0).w,d0    ; Horizontal camera pan value
@@ -7929,13 +7940,47 @@ loc_6610:
         move.w    #2,d0
         bra.s    SH_AheadOfMid
 
-loc_65D6:
+ScrollHoriz2Original:				; XREF: ScrollHoriz
+		move.w	($FFFFEED0).w,d1
+		beq.s	@cont1
+		sub.w	#$100,d1
+		move.w	d1,($FFFFEED0).w
+		moveq	#0,d1
+		move.b	($FFFFEED0).w,d1
+		lsl.b	#2,d1
+		addq.b	#4,d1
+		move.w	($FFFFF7A8).w,d0
+		sub.b	d1,d0
+		lea	($FFFFCB00).w,a1
+		move.w	(a1,d0.w),d0
+		and.w	#$3FFF,d0
+		bra.s	@cont2
+		
+@cont1:
+		move.w	($FFFFD008).w,d0
+		
+@cont2:
+		sub.w	($FFFFF700).w,d0
+		subi.w	#$90,d0
+		bcs.s	loc_65F6Original
+		subi.w	#$10,d0
+		bcc.s	loc_65CCOriginal
+		clr.w	($FFFFF73A).w
+		rts	
+; ===========================================================================
+
+loc_65CCOriginal:
+		cmpi.w	#$10,d0
+		bcs.s	loc_65D6Original
+		move.w	#$10,d0
+
+loc_65D6Original:
 		add.w	($FFFFF700).w,d0
 		cmp.w	($FFFFF72A).w,d0
-		blt.s	loc_65E4
+		blt.s	loc_65E4Original
 		move.w	($FFFFF72A).w,d0
 
-loc_65E4:
+loc_65E4Original:
 		move.w	d0,d1
 		sub.w	($FFFFF700).w,d1
 		asl.w	#8,d1
@@ -7944,20 +7989,18 @@ loc_65E4:
 		rts	
 ; ===========================================================================
 
-loc_65F6:				; XREF: ScrollHoriz2
+loc_65F6Original:				; XREF: ScrollHoriz2
+		cmpi.w	#-$10,d0
+		bgt.s	@cont
+		move.w	#-$10,d0	
+		
+@cont:
 		add.w	($FFFFF700).w,d0
 		cmp.w	($FFFFF728).w,d0
-		bgt.s	loc_65E4
+		bgt.s	loc_65E4Original
 		move.w	($FFFFF728).w,d0
-		bra.s	loc_65E4
+		bra.s	loc_65E4Original
 ; End of function ScrollHoriz2
-
-; ===========================================================================
-		tst.w	d0
-		bpl.s	loc_6610
-		move.w	#-2,d0
-		bra.s	loc_65F6
-; ===========================================================================
 
 ; ---------------------------------------------------------------------------
 ; Subroutine to	scroll the level vertically as Sonic moves
@@ -9083,6 +9126,8 @@ LoadTilesFromStart:
 		cmpi.w	#$500,($FFFFFE10).w
 		beq.w	loc_7288
 		cmpi.b	#6,($FFFFFE10).w
+		beq.w	loc_7220
+		cmpi.b	#7,($FFFFFE10).w
 		beq.w	loc_7220
 ; End of function LoadTilesFromStart
 
@@ -16887,7 +16932,7 @@ Obj3A_AddBonus:				; XREF: Obj3A_ChkBonus
 
 Obj3A_NextLevel:			; XREF: Obj3A_Index
 		move.b	($FFFFFE10).w,d0 ; move zone number to d0
-		andi.w	#7,d0
+		andi.w	#$1F,d0
 		lsl.w	#3,d0		; multiply by 8
 		move.b	($FFFFFE11).w,d1 ; move act number to d1
 		andi.w	#3,d1
@@ -40449,9 +40494,12 @@ Art_Sonic:	incbin	artunc\sonic.bin	; Sonic
 ; ---------------------------------------------------------------------------
 ; Uncompressed graphics	- Tails
 ; ---------------------------------------------------------------------------
-    
+        align $20000 
 Art_Tails:	incbin	artunc\Tails.bin	; Tails
-		even			
+		even	
+		align $30000 
+SK_Artunc_Knux:	incbin	artunc\Knuckles.bin	; Knuckles
+		even				
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - Tails
 ; ---------------------------------------------------------------------------
@@ -40461,16 +40509,12 @@ Map_Tails:
 ; Uncompressed graphics	loading	array for Tails
 ; ---------------------------------------------------------------------------
 TailsDynPLC:
-	include "_inc\Tails.asm"
-
-
-SK_Artunc_Knux:	incbin	artunc\Knuckles.bin	; Knuckles
-		even			   
+	include "_inc\Tails.asm"	   
 SK_Map_Knuckles:
-       incbin "_maps\Knuckles.bin"	
+       include "_maps\Knuckles.asm"	
 	   even
 SK_PLC_Knuckles:
-     incbin "_inc\Knuckles.bin"
+     include "_inc\Knuckles.asm"
 	 even
 	
 artunc_tails_tail:	incbin	artunc\TailsTail.bin	; Tails
@@ -41116,7 +41160,11 @@ ObjPos_Index:	dc.w ObjPos_GHZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
-		dc.w ObjPos_LZ1pf1-ObjPos_Index, ObjPos_LZ1pf2-ObjPos_Index
+		dc.w ObjPos_ABZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ2-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ3-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_ABZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		;dc.w ObjPos_LZ1pf1-ObjPos_Index, ObjPos_LZ1pf2-ObjPos_Index
 		dc.w ObjPos_LZ2pf1-ObjPos_Index, ObjPos_LZ2pf2-ObjPos_Index
 		dc.w ObjPos_LZ3pf1-ObjPos_Index, ObjPos_LZ3pf2-ObjPos_Index
 		dc.w ObjPos_LZ1pf1-ObjPos_Index, ObjPos_LZ1pf2-ObjPos_Index
@@ -41269,7 +41317,8 @@ MusicIndex:	dc.l Music81, Music82
 ; ---------------------------------------------------------------------------
 ; Type of sound	being played ($90 = music; $70 = normal	sound effect)
 ; ---------------------------------------------------------------------------
-SoundTypes:	dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
+SoundTypes:
+		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
@@ -41285,7 +41334,7 @@ SoundTypes:	dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90,	$90
 		dc.b $90, $90, $90, $90, $90, $90, $90,	$90, $90, $90, $90, $90, $90, $90, $90, $90
-                dc.b $70, $70, $70, $70, $70, $70, $70,	$70, $70, $70, $70, $70, $70, $70, $70, $70
+		even
 ; ===========================================================================
 ; Subroutine to update music
 ; ===========================================================================
@@ -43705,6 +43754,7 @@ SoundIndex:	dc.l SoundA0, SoundA1, SoundA2
 		dc.l SoundD1, SoundD2, SoundD3
                 dc.l SoundD4, SoundD5, SoundD6
                 dc.l SoundD7, SoundD8, SoundD9
+				dc.l SoundDA, SoundDB
 SoundD0Index:	dc.l SoundD0
 SoundA0:	incbin	sound\soundA0.bin
 		even
@@ -43816,12 +43866,16 @@ SoundD5:	incbin	sound\PeeloutStop.bin
 		even	
 SoundD6:	incbin	sound\PeeloutCharge.bin
 		even	
-SoundD7:	incbin	sound\KnucklesSFX.bin
+SoundD7:	incbin	sound\Grab.bin
 		even
 SoundD8:	include	sound\soundD8.asm
 		even		
 SoundD9:	incbin	sound\1E.bin
 		even					
+SoundDA:	incbin	sound\Slide.bin
+		even	
+SoundDB:	incbin	sound\Land.bin
+		even						
 SegaPCM:	incbin	sound\segapcm.bin
 		even
 Art_Dust	incbin	artunc\spindust.bin

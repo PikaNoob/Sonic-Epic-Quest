@@ -1,582 +1,673 @@
-; --------------------------------------------------------------------------------
-; Sprite mappings - output from SonMapEd - Sonic 1 format
-; --------------------------------------------------------------------------------
-
-SME_YNh6U:	
-		dc.w SME_YNh6U_104-SME_YNh6U, SME_YNh6U_105-SME_YNh6U	
-		dc.w SME_YNh6U_110-SME_YNh6U, SME_YNh6U_11B-SME_YNh6U	
-		dc.w SME_YNh6U_126-SME_YNh6U, SME_YNh6U_131-SME_YNh6U	
-		dc.w SME_YNh6U_13C-SME_YNh6U, SME_YNh6U_151-SME_YNh6U	
-		dc.w SME_YNh6U_16B-SME_YNh6U, SME_YNh6U_180-SME_YNh6U	
-		dc.w SME_YNh6U_195-SME_YNh6U, SME_YNh6U_1A5-SME_YNh6U	
-		dc.w SME_YNh6U_1B5-SME_YNh6U, SME_YNh6U_1CA-SME_YNh6U	
-		dc.w SME_YNh6U_1D5-SME_YNh6U, SME_YNh6U_1E0-SME_YNh6U	
-		dc.w SME_YNh6U_1F5-SME_YNh6U, SME_YNh6U_205-SME_YNh6U	
-		dc.w SME_YNh6U_215-SME_YNh6U, SME_YNh6U_220-SME_YNh6U	
-		dc.w SME_YNh6U_235-SME_YNh6U, SME_YNh6U_24A-SME_YNh6U	
-		dc.w SME_YNh6U_25A-SME_YNh6U, SME_YNh6U_26F-SME_YNh6U	
-		dc.w SME_YNh6U_27F-SME_YNh6U, SME_YNh6U_28F-SME_YNh6U	
-		dc.w SME_YNh6U_29F-SME_YNh6U, SME_YNh6U_2B4-SME_YNh6U	
-		dc.w SME_YNh6U_2C4-SME_YNh6U, SME_YNh6U_2CF-SME_YNh6U	
-		dc.w SME_YNh6U_2DF-SME_YNh6U, SME_YNh6U_2EF-SME_YNh6U	
-		dc.w SME_YNh6U_304-SME_YNh6U, SME_YNh6U_319-SME_YNh6U	
-		dc.w SME_YNh6U_329-SME_YNh6U, SME_YNh6U_334-SME_YNh6U	
-		dc.w SME_YNh6U_349-SME_YNh6U, SME_YNh6U_35E-SME_YNh6U	
-		dc.w SME_YNh6U_36E-SME_YNh6U, SME_YNh6U_383-SME_YNh6U	
-		dc.w SME_YNh6U_393-SME_YNh6U, SME_YNh6U_3A3-SME_YNh6U	
-		dc.w SME_YNh6U_3B3-SME_YNh6U, SME_YNh6U_3C3-SME_YNh6U	
-		dc.w SME_YNh6U_3CE-SME_YNh6U, SME_YNh6U_3D9-SME_YNh6U	
-		dc.w SME_YNh6U_3E9-SME_YNh6U, SME_YNh6U_3F9-SME_YNh6U	
-		dc.w SME_YNh6U_404-SME_YNh6U, SME_YNh6U_40F-SME_YNh6U	
-		dc.w SME_YNh6U_41A-SME_YNh6U, SME_YNh6U_425-SME_YNh6U	
-		dc.w SME_YNh6U_43A-SME_YNh6U, SME_YNh6U_44F-SME_YNh6U	
-		dc.w SME_YNh6U_45F-SME_YNh6U, SME_YNh6U_46F-SME_YNh6U	
-		dc.w SME_YNh6U_47A-SME_YNh6U, SME_YNh6U_485-SME_YNh6U	
-		dc.w SME_YNh6U_490-SME_YNh6U, SME_YNh6U_49B-SME_YNh6U	
-		dc.w SME_YNh6U_4B0-SME_YNh6U, SME_YNh6U_4C5-SME_YNh6U	
-		dc.w SME_YNh6U_4D5-SME_YNh6U, SME_YNh6U_4E5-SME_YNh6U	
-		dc.w SME_YNh6U_4EB-SME_YNh6U, SME_YNh6U_4F1-SME_YNh6U	
-		dc.w SME_YNh6U_4F7-SME_YNh6U, SME_YNh6U_4FD-SME_YNh6U	
-		dc.w SME_YNh6U_503-SME_YNh6U, SME_YNh6U_50E-SME_YNh6U	
-		dc.w SME_YNh6U_523-SME_YNh6U, SME_YNh6U_52E-SME_YNh6U	
-		dc.w SME_YNh6U_539-SME_YNh6U, SME_YNh6U_54E-SME_YNh6U	
-		dc.w SME_YNh6U_563-SME_YNh6U, SME_YNh6U_578-SME_YNh6U	
-		dc.w SME_YNh6U_58D-SME_YNh6U, SME_YNh6U_5A2-SME_YNh6U	
-		dc.w SME_YNh6U_5B7-SME_YNh6U, SME_YNh6U_5CC-SME_YNh6U	
-		dc.w SME_YNh6U_5E1-SME_YNh6U, SME_YNh6U_5F6-SME_YNh6U	
-		dc.w SME_YNh6U_60B-SME_YNh6U, SME_YNh6U_620-SME_YNh6U	
-		dc.w SME_YNh6U_635-SME_YNh6U, SME_YNh6U_645-SME_YNh6U	
-		dc.w SME_YNh6U_650-SME_YNh6U, SME_YNh6U_656-SME_YNh6U	
-		dc.w SME_YNh6U_661-SME_YNh6U, SME_YNh6U_671-SME_YNh6U	
-		dc.w SME_YNh6U_67C-SME_YNh6U, SME_YNh6U_68C-SME_YNh6U	
-		dc.w SME_YNh6U_692-SME_YNh6U, SME_YNh6U_6A2-SME_YNh6U	
-		dc.w SME_YNh6U_6AD-SME_YNh6U, SME_YNh6U_6BD-SME_YNh6U	
-		dc.w SME_YNh6U_6D2-SME_YNh6U, SME_YNh6U_6E7-SME_YNh6U	
-		dc.w SME_YNh6U_6FC-SME_YNh6U, SME_YNh6U_70C-SME_YNh6U	
-		dc.w SME_YNh6U_71C-SME_YNh6U, SME_YNh6U_72C-SME_YNh6U	
-		dc.w SME_YNh6U_73C-SME_YNh6U, SME_YNh6U_751-SME_YNh6U	
-		dc.w SME_YNh6U_766-SME_YNh6U, SME_YNh6U_780-SME_YNh6U	
-		dc.w SME_YNh6U_795-SME_YNh6U, SME_YNh6U_7AA-SME_YNh6U	
-		dc.w SME_YNh6U_7BF-SME_YNh6U, SME_YNh6U_7D4-SME_YNh6U	
-		dc.w SME_YNh6U_7E9-SME_YNh6U, SME_YNh6U_7F9-SME_YNh6U	
-		dc.w SME_YNh6U_809-SME_YNh6U, SME_YNh6U_814-SME_YNh6U	
-		dc.w SME_YNh6U_81A-SME_YNh6U, SME_YNh6U_825-SME_YNh6U	
-		dc.w SME_YNh6U_835-SME_YNh6U, SME_YNh6U_83B-SME_YNh6U	
-		dc.w SME_YNh6U_841-SME_YNh6U, SME_YNh6U_856-SME_YNh6U	
-		dc.w SME_YNh6U_861-SME_YNh6U, SME_YNh6U_871-SME_YNh6U	
-		dc.w SME_YNh6U_881-SME_YNh6U, SME_YNh6U_891-SME_YNh6U	
-		dc.w SME_YNh6U_8A1-SME_YNh6U, SME_YNh6U_8B1-SME_YNh6U	
-		dc.w SME_YNh6U_8C1-SME_YNh6U, SME_YNh6U_8CC-SME_YNh6U	
-		dc.w SME_YNh6U_8DC-SME_YNh6U, SME_YNh6U_8E7-SME_YNh6U	
-SME_YNh6U_104:	dc.b 0	
-SME_YNh6U_105:	dc.b 2	
-		dc.b $EC, 9, 0, 0, $F3	
-		dc.b $FC, $E, 0, 6, $F3	
-SME_YNh6U_110:	dc.b 2	
-		dc.b $EC, $B, 0, 0, $F2	
-		dc.b $C, $C, 0, $C, $F2	
-SME_YNh6U_11B:	dc.b 2	
-		dc.b $EC, $B, 0, 0, $F2	
-		dc.b $C, $C, 0, $C, $F2	
-SME_YNh6U_126:	dc.b 2	
-		dc.b $EC, $B, 0, 0, $F2	
-		dc.b $C, $C, 0, $C, $F2	
-SME_YNh6U_131:	dc.b 2	
-		dc.b $EC, 9, 0, 0, $F4	
-		dc.b $FC, $E, 0, 6, $F4	
-SME_YNh6U_13C:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $D, 0, 3, $F4	
-		dc.b 4, 8, 0, $B, $F4	
-		dc.b $C, $C, 0, $E, $F4	
-SME_YNh6U_151:	dc.b 5	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $C, 0, 3, $F4	
-		dc.b $FC, $C, 0, 7, $F4	
-		dc.b 4, 8, 0, $B, $F4	
-		dc.b $C, $C, 0, $E, $F4	
-SME_YNh6U_16B:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $D, 0, 3, $F4	
-		dc.b 4, 8, 0, $B, $F4	
-		dc.b $C, $C, 0, $E, $F4	
-SME_YNh6U_180:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $D, 0, 3, $F4	
-		dc.b 4, 8, 0, $B, $F4	
-		dc.b $C, $C, 0, $E, $F4	
-SME_YNh6U_195:	dc.b 3	
-		dc.b $EC, 8, 0, 0, $F6	
-		dc.b $F4, $D, 0, 3, $F6	
-		dc.b 4, 9, 0, $B, $F6	
-SME_YNh6U_1A5:	dc.b 3	
-		dc.b $EC, $A, 0, 0, $F7	
-		dc.b $F4, 5, 0, 9, $F	
-		dc.b 4, 9, 0, $D, $F7	
-SME_YNh6U_1B5:	dc.b 4	
-		dc.b $EC, $E, 0, 0, $F4	
-		dc.b $F4, 1, 0, $C, $14	
-		dc.b 4, 8, 0, $E, $F4	
-		dc.b $C, $C, 0, $11, $F4	
-SME_YNh6U_1CA:	dc.b 2	
-		dc.b $EC, 9, 0, 0, $F4	
-		dc.b $FC, $E, 0, 6, $F4	
-SME_YNh6U_1D5:	dc.b 2	
-		dc.b $EC, 9, 0, 0, $F4	
-		dc.b $FC, $E, 0, 6, $F4	
-SME_YNh6U_1E0:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F3	
-		dc.b $F4, $E, 0, 3, $F3	
-		dc.b $FC, 2, 0, $F, $EB	
-		dc.b $C, 4, 0, $12, 3	
-SME_YNh6U_1F5:	dc.b 3	
-		dc.b $EC, 4, 0, 0, $F9	
-		dc.b $F4, $F, 0, 2, $F1	
-		dc.b $FC, 2, 0, $12, $E9	
-SME_YNh6U_205:	dc.b 3	
-		dc.b $EC, 9, 0, 0, $F4	
-		dc.b $FC, $D, 0, 6, $EC	
-		dc.b $C, 4, 0, $E, $F4	
-SME_YNh6U_215:	dc.b 2	
-		dc.b $EC, 9, 0, 0, $F5	
-		dc.b $FC, $E, 0, 6, $ED	
-SME_YNh6U_220:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F3	
-		dc.b $F4, $E, 0, 3, $F3	
-		dc.b $FC, 1, 0, $F, $EB	
-		dc.b $C, $C, 0, $11, $EB	
-SME_YNh6U_235:	dc.b 4	
-		dc.b $EA, 4, 0, 0, $FA	
-		dc.b $F2, 8, 0, 2, $F2	
-		dc.b $FA, $E, 0, 5, $F2	
-		dc.b 2, 1, 0, $11, $EA	
-SME_YNh6U_24A:	dc.b 3	
-		dc.b $EC, 4, 0, 0, $F7	
-		dc.b $F4, $E, 0, 2, $EF	
-		dc.b $C, 8, 0, $E, $EF	
-SME_YNh6U_25A:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F3	
-		dc.b $F4, 8, 0, 3, $F3	
-		dc.b $FC, $E, 0, 6, $F3	
-		dc.b $FC, 0, 0, $12, $EB	
-SME_YNh6U_26F:	dc.b 3	
-		dc.b $ED, $E, 0, 0, $F2	
-		dc.b 5, 8, 0, $C, $F2	
-		dc.b $D, 5, 0, $F, $FA	
-SME_YNh6U_27F:	dc.b 3	
-		dc.b $EF, $F, 0, 0, $F0	
-		dc.b $F7, 2, 0, $10, $10	
-		dc.b $F, 4, 0, $13, $F8	
-SME_YNh6U_28F:	dc.b 3	
-		dc.b $EF, 8, 0, 0, $F4	
-		dc.b $F7, $E, 0, 3, $F4	
-		dc.b $F, 0, 0, $F, 4	
-SME_YNh6U_29F:	dc.b 4	
-		dc.b $F0, 8, 0, 0, $F3	
-		dc.b $F8, $D, 0, 3, $F3	
-		dc.b 8, 8, 0, $B, $F3	
-		dc.b $10, 4, 0, $E, $FB	
-SME_YNh6U_2B4:	dc.b 3	
-		dc.b $EB, $F, 0, 0, $F2	
-		dc.b $B, 4, 0, $10, $F2	
-		dc.b $13, 4, 0, $12, $FA	
-SME_YNh6U_2C4:	dc.b 2	
-		dc.b $EF, $E, 0, 0, $F5	
-		dc.b 7, 5, 0, $C, $F5	
-SME_YNh6U_2CF:	dc.b 3	
-		dc.b $F0, 8, 0, 0, $F5	
-		dc.b $F8, $E, 0, 3, $F5	
-		dc.b $10, 0, 0, $F, 5	
-SME_YNh6U_2DF:	dc.b 3	
-		dc.b $EC, 8, 0, 0, $F3	
-		dc.b $F4, $E, 0, 3, $F3	
-		dc.b $C, 4, 0, $F, $FB	
-SME_YNh6U_2EF:	dc.b 4	
-		dc.b $EE, $C, 0, 0, $F4	
-		dc.b $F6, $E, 0, 4, $EC	
-		dc.b $F6, 0, 0, $10, $C	
-		dc.b $E, 8, 0, $11, $FC	
-SME_YNh6U_304:	dc.b 4	
-		dc.b $F0, $C, 0, 0, $F4	
-		dc.b $F8, $D, 0, 4, $EC	
-		dc.b $F8, 0, 0, $C, $C	
-		dc.b 8, $D, 0, $D, $F4	
-SME_YNh6U_319:	dc.b 3	
-		dc.b $F5, $E, 0, 0, $EC	
-		dc.b $FD, 1, 0, $C, $C	
-		dc.b $D, 4, 0, $E, $FC	
-SME_YNh6U_329:	dc.b 2	
-		dc.b $F4, 6, 0, 0, $EC	
-		dc.b $F4, $B, 0, 6, $FC	
-SME_YNh6U_334:	dc.b 4	
-		dc.b $ED, 8, 0, 0, $F4	
-		dc.b $F5, $E, 0, 3, $EC	
-		dc.b $F5, 0, 0, $F, $C	
-		dc.b $D, 8, 0, $10, $FC	
-SME_YNh6U_349:	dc.b 4	
-		dc.b $EF, 8, 0, 0, $FB	
-		dc.b $F7, $E, 0, 3, $F3	
-		dc.b $F7, 1, 0, $F, $EB	
-		dc.b $F, 4, 0, $11, 3	
-SME_YNh6U_35E:	dc.b 3	
-		dc.b $F2, 8, 0, 0, $F4	
-		dc.b $FA, $E, 0, 3, $F4	
-		dc.b $FA, 1, 0, $F, $EC	
-SME_YNh6U_36E:	dc.b 4	
-		dc.b $EE, 4, 0, 0, $FC	
-		dc.b $F6, $E, 0, 2, $EC	
-		dc.b $F6, 2, 0, $E, $C	
-		dc.b $E, 0, 0, $11, $FC	
-SME_YNh6U_383:	dc.b 3	
-		dc.b $F0, 8, 0, 0, $EE	
-		dc.b $F8, $E, 0, 3, $EE	
-		dc.b $F8, 5, 0, $F, $E	
-SME_YNh6U_393:	dc.b 3	
-		dc.b $E9, 8, 0, 0, $F7	
-		dc.b $F1, $F, 0, 3, $EF	
-		dc.b $F9, 1, 0, $13, $F	
-SME_YNh6U_3A3:	dc.b 3	
-		dc.b $EB, 8, 0, 0, $F8	
-		dc.b $F3, $E, 0, 3, $F0	
-		dc.b $F3, 0, 0, $F, $10	
-SME_YNh6U_3B3:	dc.b 3	
-		dc.b $EC, 4, 0, 0, $FA	
-		dc.b $F4, $E, 0, 2, $F2	
-		dc.b $F4, 1, 0, $E, $12	
-SME_YNh6U_3C3:	dc.b 2	
-		dc.b $EE, $F, 0, 0, $EB	
-		dc.b $F6, 6, 0, $10, $B	
-SME_YNh6U_3CE:	dc.b 2	
-		dc.b $ED, $B, 0, 0, $EE	
-		dc.b $FD, 5, 0, $C, 6	
-SME_YNh6U_3D9:	dc.b 3	
-		dc.b $EB, 8, 0, 0, $F9	
-		dc.b $F3, $E, 0, 3, $F1	
-		dc.b $F3, 0, 0, $F, $11	
-SME_YNh6U_3E9:	dc.b 3	
-		dc.b $EC, 8, 0, 0, $F6	
-		dc.b $F4, $E, 0, 3, $EE	
-		dc.b $F4, 1, 0, $F, $E	
-SME_YNh6U_3F9:	dc.b 2	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $F, 0, 3, $EC	
-SME_YNh6U_404:	dc.b 2	
-		dc.b $ED, 8, 0, 0, $F4	
-		dc.b $F5, $F, 0, 3, $EC	
-SME_YNh6U_40F:	dc.b 2	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $F, 0, 3, $EC	
-SME_YNh6U_41A:	dc.b 2	
-		dc.b $ED, 8, 0, 0, $F4	
-		dc.b $F5, $F, 0, 3, $EC	
-SME_YNh6U_425:	dc.b 4	
-		dc.b $F0, 8, 0, 0, $EE	
-		dc.b $F8, $E, 0, 3, $EE	
-		dc.b 0, 1, 0, $F, $E	
-		dc.b $10, 8, 0, $11, $F6	
-SME_YNh6U_43A:	dc.b 4	
-		dc.b $F0, 8, 0, 0, $F1	
-		dc.b $F8, $E, 0, 3, $F1	
-		dc.b $F8, 1, 0, $F, $E9	
-		dc.b $10, 8, 0, $11, $F9	
-SME_YNh6U_44F:	dc.b 3	
-		dc.b $F1, 8, 0, 0, $EF	
-		dc.b $F9, $D, 0, 3, $EF	
-		dc.b 9, 9, 0, $B, $F7	
-SME_YNh6U_45F:	dc.b 3	
-		dc.b $F0, 8, 0, 0, $F1	
-		dc.b $F8, $F, 0, 3, $F1	
-		dc.b $F8, 1, 0, $13, $E9	
-SME_YNh6U_46F:	dc.b 2	
-		dc.b $F4, 2, 0, 0, $EA	
-		dc.b $F4, $F, 0, 3, $F2	
-SME_YNh6U_47A:	dc.b 2	
-		dc.b $F4, 2, 0, 0, $EB	
-		dc.b $F4, $F, 0, 3, $F3	
-SME_YNh6U_485:	dc.b 2	
-		dc.b $F4, 2, 0, 0, $EA	
-		dc.b $F4, $F, 0, 3, $F2	
-SME_YNh6U_490:	dc.b 2	
-		dc.b $F4, 2, 0, 0, $EB	
-		dc.b $F4, $F, 0, 3, $F3	
-SME_YNh6U_49B:	dc.b 4	
-		dc.b $EB, 4, 0, 0, 0	
-		dc.b $F3, $E, 0, 2, $F8	
-		dc.b $FB, 1, 0, $E, $F0	
-		dc.b $B, $C, 0, $10, $F0	
-SME_YNh6U_4B0:	dc.b 4	
-		dc.b $F0, $C, 0, 0, $F8	
-		dc.b $F8, $E, 0, 4, $F0	
-		dc.b $F8, 1, 0, $10, $10	
-		dc.b $10, 4, 0, $12, $F8	
-SME_YNh6U_4C5:	dc.b 3	
-		dc.b $F2, $E, 0, 0, $F9	
-		dc.b $FA, 1, 0, $C, $F1	
-		dc.b $A, 8, 0, $E, $F1	
-SME_YNh6U_4D5:	dc.b 3	
-		dc.b $F0, $F, 0, 0, $F8	
-		dc.b $F8, 2, 0, $10, $F0	
-		dc.b $10, 4, 0, $13, $F8	
-SME_YNh6U_4E5:	dc.b 1	
-		dc.b $F1, $F, 0, 0, $F0	
-SME_YNh6U_4EB:	dc.b 1	
-		dc.b $F1, $F, 0, 0, $F0	
-SME_YNh6U_4F1:	dc.b 1	
-		dc.b $F1, $F, 0, 0, $F0	
-SME_YNh6U_4F7:	dc.b 1	
-		dc.b $F1, $F, 0, 0, $F0	
-SME_YNh6U_4FD:	dc.b 1	
-		dc.b $F1, $F, 0, 0, $F0	
-SME_YNh6U_503:	dc.b 2	
-		dc.b $EC, 4, 0, 0, $F8	
-		dc.b $F4, $F, 0, 2, $F0	
-SME_YNh6U_50E:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $EE	
-		dc.b $F4, $F, 0, 3, $F6	
-		dc.b $F4, 0, 0, $13, $EE	
-		dc.b $FC, 5, 0, $14, $E6	
-SME_YNh6U_523:	dc.b 2	
-		dc.b $F4, 8, 0, 0, $F3	
-		dc.b $FC, $E, 0, 3, $F3	
-SME_YNh6U_52E:	dc.b 2	
-		dc.b $FC, 8, 0, 0, $F5	
-		dc.b 4, $D, 0, 3, $F5	
-SME_YNh6U_539:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F8	
-		dc.b $F4, $E, 0, 3, $F0	
-		dc.b $FC, 1, 0, $F, $10	
-		dc.b $C, 8, 0, $11, $F0	
-SME_YNh6U_54E:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F7	
-		dc.b $F4, $E, 0, 3, $EF	
-		dc.b $F4, 6, 0, $F, $F	
-		dc.b $C, 8, 0, $15, $EF	
-SME_YNh6U_563:	dc.b 4	
-		dc.b $E4, 0, 0, 0, $F6	
-		dc.b $EC, $E, 0, 1, $EE	
-		dc.b $EC, 7, 0, $D, $E	
-		dc.b 4, 9, 0, $15, $EE	
-SME_YNh6U_578:	dc.b 4	
-		dc.b $E8, $E, 0, 0, $F9	
-		dc.b $F0, 1, 0, $C, $19	
-		dc.b 0, 4, 0, $E, $F9	
-		dc.b 8, 9, 0, $10, $F1	
-SME_YNh6U_58D:	dc.b 4	
-		dc.b $E6, 0, 0, 0, $FE	
-		dc.b $EE, $E, 0, 1, $EE	
-		dc.b $F6, 5, 0, $D, $E	
-		dc.b 6, 9, 0, $11, $EE	
-SME_YNh6U_5A2:	dc.b 4	
-		dc.b $F1, $E, 0, 0, $F1	
-		dc.b $F1, 1, 0, $C, $11	
-		dc.b 9, 8, 0, $E, $F1	
-		dc.b $11, 4, 0, $11, $F9	
-SME_YNh6U_5B7:	dc.b 4	
-		dc.b $E4, 4, 0, 0, $F1	
-		dc.b $EC, 1, 0, 2, $11	
-		dc.b $EC, $E, 0, 4, $F1	
-		dc.b 4, 9, 0, $10, $F1	
-SME_YNh6U_5CC:	dc.b 4	
-		dc.b $EC, 6, 0, 0, $11	
-		dc.b $EC, $E, 0, 6, $F1	
-		dc.b 4, 8, 0, $12, $F9	
-		dc.b $C, 8, 0, $15, $F1	
-SME_YNh6U_5E1:	dc.b 4	
-		dc.b $EC, $E, 0, 0, $F6	
-		dc.b $F4, 1, 0, $C, $16	
-		dc.b 4, 9, 0, $E, $EE	
-		dc.b 4, 4, 0, $14, 6	
-SME_YNh6U_5F6:	dc.b 4	
-		dc.b $EC, 1, 0, 0, $16	
-		dc.b $EC, $D, 0, 2, $F6	
-		dc.b $FC, $A, 0, $A, $EE	
-		dc.b $FC, 5, 0, $13, 6	
-SME_YNh6U_60B:	dc.b 4	
-		dc.b $E4, 9, 0, 0, $F9	
-		dc.b $C, 4, 0, 6, $F9	
-		dc.b $F4, $E, 0, 8, $E9	
-		dc.b $F4, $A, 0, $14, 9	
-SME_YNh6U_620:	dc.b 4	
-		dc.b $E4, 4, 0, 0, 3	
-		dc.b $C, 4, 0, 2, $FB	
-		dc.b $EC, $F, 0, 4, $FB	
-		dc.b $F4, 6, 0, $14, $EB	
-SME_YNh6U_635:	dc.b 3	
-		dc.b $F4, $C, 0, 0, $F0	
-		dc.b $FC, $D, 0, 4, $E8	
-		dc.b $FC, 5, 0, $C, 8	
-SME_YNh6U_645:	dc.b 2	
-		dc.b $F4, $E, 0, 0, $F4	
-		dc.b $FC, 1, 0, $C, $EC	
-SME_YNh6U_650:	dc.b 1	
-		dc.b $F4, $E, 0, 0, $F0	
-SME_YNh6U_656:	dc.b 2	
-		dc.b $F4, $E, 8, 0, $EC	
-		dc.b $FC, 1, 8, $C, $C	
-SME_YNh6U_661:	dc.b 3	
-		dc.b $F4, $C, 8, 0, $F0	
-		dc.b $FC, $D, 8, 4, $F8	
-		dc.b $FC, 5, 8, $C, $E8	
-SME_YNh6U_671:	dc.b 2	
-		dc.b $F4, $E, 0, 0, $EB	
-		dc.b $F4, 6, 0, $C, $B	
-SME_YNh6U_67C:	dc.b 3	
-		dc.b $F4, $C, 0, 0, $F6	
-		dc.b $FC, $D, 0, 4, $EE	
-		dc.b $FC, 5, 0, $C, $E	
-SME_YNh6U_68C:	dc.b 1	
-		dc.b $F4, $E, 0, 0, $F0	
-SME_YNh6U_692:	dc.b 3	
-		dc.b $F4, $C, 8, 0, $EB	
-		dc.b $FC, $D, 8, 4, $F3	
-		dc.b $FC, 5, 8, $C, $E3	
-SME_YNh6U_6A2:	dc.b 2	
-		dc.b $F4, $E, 8, 0, $F6	
-		dc.b $F4, 6, 8, $C, $E6	
-SME_YNh6U_6AD:	dc.b 3	
-		dc.b $EC, 4, 0, 0, $FC	
-		dc.b $F4, $F, 0, 2, $F4	
-		dc.b $C, 0, 0, $12, $EC	
-SME_YNh6U_6BD:	dc.b 4	
-		dc.b $EF, $D, 0, 0, $F0	
-		dc.b $FF, $D, 0, 8, $E8	
-		dc.b $FF, 5, 0, $10, 8	
-		dc.b $F, 8, 0, $14, $E8	
-SME_YNh6U_6D2:	dc.b 4	
-		dc.b $E8, $E, 0, 0, $F0	
-		dc.b $F8, 0, 0, $C, $E8	
-		dc.b 0, $C, 0, $D, $E8	
-		dc.b 8, 5, 0, $11, $F8	
-SME_YNh6U_6E7:	dc.b 4	
-		dc.b $F3, 4, 0, 0, $FC	
-		dc.b $FB, $C, 0, 2, $F4	
-		dc.b 3, $C, 0, 6, $E4	
-		dc.b 3, 8, 0, $A, 4	
-SME_YNh6U_6FC:	dc.b 3	
-		dc.b $F4, 8, 0, 0, $F8	
-		dc.b $FC, $E, 0, 3, $F0	
-		dc.b 4, 1, 0, $F, $E8	
-SME_YNh6U_70C:	dc.b 3	
-		dc.b $E8, 4, 0, 0, $F6	
-		dc.b $F0, $A, 0, 2, $F6	
-		dc.b 8, 5, 0, $B, $F6	
-SME_YNh6U_71C:	dc.b 3	
-		dc.b $F4, $E, 0, 0, $E6	
-		dc.b $F4, 0, 0, $C, 6	
-		dc.b $FC, 9, 0, $D, 6	
-SME_YNh6U_72C:	dc.b 3	
-		dc.b $F4, $E, 0, 0, $E6	
-		dc.b $F4, 0, 0, $C, 6	
-		dc.b $FC, 9, 0, $D, 6	
-SME_YNh6U_73C:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $C, 0, 3, $F4	
-		dc.b $FC, $E, 0, 7, $EC	
-		dc.b $FC, 0, 0, $13, $C	
-SME_YNh6U_751:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $E, 0, 3, $F4	
-		dc.b $FC, 1, 0, $F, $EC	
-		dc.b $C, 8, 0, $11, $EC	
-SME_YNh6U_766:	dc.b 5	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $C, 0, 3, $F4	
-		dc.b $FC, 0, 0, 7, $EC	
-		dc.b $FC, $C, 0, 8, $F4	
-		dc.b 4, $D, 0, $C, $EC	
-SME_YNh6U_780:	dc.b 4	
-		dc.b $EC, 8, 0, 0, $F4	
-		dc.b $F4, $E, 0, 3, $F4	
-		dc.b $FC, 0, 0, $F, $EC	
-		dc.b $C, 8, 0, $10, $EC	
-SME_YNh6U_795:	dc.b 4	
-		dc.b $EE, $D, 0, 0, $EB	
-		dc.b $EE, 1, 0, 8, $B	
-		dc.b $FE, 9, 0, $A, $F3	
-		dc.b $E, $C, 0, $10, $F3	
-SME_YNh6U_7AA:	dc.b 4	
-		dc.b $EE, $D, 0, 0, $EB	
-		dc.b $EE, 1, 0, 8, $B	
-		dc.b $FE, 9, 0, $A, $F3	
-		dc.b $E, $C, 0, $10, $F3	
-SME_YNh6U_7BF:	dc.b 4	
-		dc.b $EE, $D, 0, 0, $F3	
-		dc.b $EE, 1, 0, 8, $EB	
-		dc.b $FE, 9, 0, $A, $F3	
-		dc.b $E, $C, 0, $10, $F3	
-SME_YNh6U_7D4:	dc.b 4	
-		dc.b $EB, $A, 0, 0, $F2	
-		dc.b $EB, 5, 0, 9, $A	
-		dc.b 3, $D, 0, $D, $F2	
-		dc.b 3, 0, 0, $15, $12	
-SME_YNh6U_7E9:	dc.b 3	
-		dc.b $EA, $C, 0, 0, $F4	
-		dc.b $F2, $F, 0, 4, $EC	
-		dc.b $F2, 0, 0, $14, $C	
-SME_YNh6U_7F9:	dc.b 3	
-		dc.b $EF, $B, 0, 0, $F0	
-		dc.b $EF, 6, 0, $C, 8	
-		dc.b $F, 4, 0, $12, $F8	
-SME_YNh6U_809:	dc.b 2	
-		dc.b $EE, $F, 0, 0, $EB	
-		dc.b $E, 0, 0, $10, 3	
-SME_YNh6U_814:	dc.b 1	
-		dc.b $F0, $F, 0, 0, $EB	
-SME_YNh6U_81A:	dc.b 2	
-		dc.b $EC, $F, 0, 0, $EB	
-		dc.b $C, 4, 0, $10, $FB	
-SME_YNh6U_825:	dc.b 3	
-		dc.b $EC, 8, 0, 0, $EB	
-		dc.b $F4, $E, 0, 3, $EB	
-		dc.b $C, 4, 0, $F, $FB	
-SME_YNh6U_835:	dc.b 1	
-		dc.b $EE, $F, 0, 0, $EB	
-SME_YNh6U_83B:	dc.b 1	
-		dc.b $EF, $F, 0, 0, $EB	
-SME_YNh6U_841:	dc.b 4	
-		dc.b $EC, $D, 0, 0, $F0	
-		dc.b $FC, 8, 0, 8, $F0	
-		dc.b 4, 4, 0, $B, $F8	
-		dc.b $C, 0, 0, $D, 0	
-SME_YNh6U_856:	dc.b 2	
-		dc.b $EC, $E, 0, 0, $F0	
-		dc.b 4, 5, 0, $C, $F0	
-SME_YNh6U_861:	dc.b 3	
-		dc.b $F8, 8, 0, 0, $FC	
-		dc.b 0, $D, 0, 3, $F4	
-		dc.b $10, 8, 0, $B, $F4	
-SME_YNh6U_871:	dc.b 3	
-		dc.b $F8, 8, 0, 0, $FC	
-		dc.b 0, $D, 0, 3, $F4	
-		dc.b $10, 8, 0, $B, $F4	
-SME_YNh6U_881:	dc.b 3	
-		dc.b $F8, 8, 0, 0, $FC	
-		dc.b 0, $D, 0, 3, $F4	
-		dc.b $10, 8, 0, $B, $F4	
-SME_YNh6U_891:	dc.b 3	
-		dc.b $F8, 8, 0, 0, $FC	
-		dc.b 0, $D, 0, 3, $F4	
-		dc.b $10, 8, 0, $B, $F4	
-SME_YNh6U_8A1:	dc.b 3	
-		dc.b $F8, 8, 0, 0, $FC	
-		dc.b 0, $D, 0, 3, $F4	
-		dc.b $10, 8, 0, $B, $F4	
-SME_YNh6U_8B1:	dc.b 3	
-		dc.b $F8, 8, 0, 0, $FC	
-		dc.b 0, $D, 0, 3, $F4	
-		dc.b $10, 8, 0, $B, $F4	
-SME_YNh6U_8C1:	dc.b 2	
-		dc.b $EC, 8, 0, 0, $F3	
-		dc.b $F4, $F, 0, 3, $F3	
-SME_YNh6U_8CC:	dc.b 3	
-		dc.b $EC, 8, 0, 0, $FB	
-		dc.b $F4, $F, 0, 3, $F3	
-		dc.b $FC, 2, 0, $13, $13	
-SME_YNh6U_8DC:	dc.b 2	
-		dc.b $EC, 4, 0, 0, $FC	
-		dc.b $F4, $F, 0, 2, $F4	
-SME_YNh6U_8E7:	dc.b 3	
-		dc.b $EC, 8, 0, 0, $FC	
-		dc.b $F4, $F, 0, 3, $F4	
-		dc.b $FC, 1, 0, $13, $14	
-		even
+Map_d37e:
+Map_d37e_0: 	dc.w Map_d37e_110-Map_d37e
+Map_d37e_2: 	dc.w Map_d37e_111-Map_d37e
+Map_d37e_4: 	dc.w Map_d37e_11C-Map_d37e
+Map_d37e_6: 	dc.w Map_d37e_127-Map_d37e
+Map_d37e_8: 	dc.w Map_d37e_132-Map_d37e
+Map_d37e_A: 	dc.w Map_d37e_13D-Map_d37e
+Map_d37e_C: 	dc.w Map_d37e_148-Map_d37e
+Map_d37e_E: 	dc.w Map_d37e_15D-Map_d37e
+Map_d37e_10: 	dc.w Map_d37e_177-Map_d37e
+Map_d37e_12: 	dc.w Map_d37e_18C-Map_d37e
+Map_d37e_14: 	dc.w Map_d37e_1A1-Map_d37e
+Map_d37e_16: 	dc.w Map_d37e_1B1-Map_d37e
+Map_d37e_18: 	dc.w Map_d37e_1C1-Map_d37e
+Map_d37e_1A: 	dc.w Map_d37e_1D6-Map_d37e
+Map_d37e_1C: 	dc.w Map_d37e_1E1-Map_d37e
+Map_d37e_1E: 	dc.w Map_d37e_1EC-Map_d37e
+Map_d37e_20: 	dc.w Map_d37e_201-Map_d37e
+Map_d37e_22: 	dc.w Map_d37e_211-Map_d37e
+Map_d37e_24: 	dc.w Map_d37e_221-Map_d37e
+Map_d37e_26: 	dc.w Map_d37e_22C-Map_d37e
+Map_d37e_28: 	dc.w Map_d37e_241-Map_d37e
+Map_d37e_2A: 	dc.w Map_d37e_256-Map_d37e
+Map_d37e_2C: 	dc.w Map_d37e_266-Map_d37e
+Map_d37e_2E: 	dc.w Map_d37e_27B-Map_d37e
+Map_d37e_30: 	dc.w Map_d37e_28B-Map_d37e
+Map_d37e_32: 	dc.w Map_d37e_29B-Map_d37e
+Map_d37e_34: 	dc.w Map_d37e_2AB-Map_d37e
+Map_d37e_36: 	dc.w Map_d37e_2C0-Map_d37e
+Map_d37e_38: 	dc.w Map_d37e_2D0-Map_d37e
+Map_d37e_3A: 	dc.w Map_d37e_2DB-Map_d37e
+Map_d37e_3C: 	dc.w Map_d37e_2EB-Map_d37e
+Map_d37e_3E: 	dc.w Map_d37e_2FB-Map_d37e
+Map_d37e_40: 	dc.w Map_d37e_310-Map_d37e
+Map_d37e_42: 	dc.w Map_d37e_325-Map_d37e
+Map_d37e_44: 	dc.w Map_d37e_335-Map_d37e
+Map_d37e_46: 	dc.w Map_d37e_340-Map_d37e
+Map_d37e_48: 	dc.w Map_d37e_355-Map_d37e
+Map_d37e_4A: 	dc.w Map_d37e_36A-Map_d37e
+Map_d37e_4C: 	dc.w Map_d37e_37A-Map_d37e
+Map_d37e_4E: 	dc.w Map_d37e_38F-Map_d37e
+Map_d37e_50: 	dc.w Map_d37e_39F-Map_d37e
+Map_d37e_52: 	dc.w Map_d37e_3AF-Map_d37e
+Map_d37e_54: 	dc.w Map_d37e_3BF-Map_d37e
+Map_d37e_56: 	dc.w Map_d37e_3CF-Map_d37e
+Map_d37e_58: 	dc.w Map_d37e_3DA-Map_d37e
+Map_d37e_5A: 	dc.w Map_d37e_3E5-Map_d37e
+Map_d37e_5C: 	dc.w Map_d37e_3F5-Map_d37e
+Map_d37e_5E: 	dc.w Map_d37e_405-Map_d37e
+Map_d37e_60: 	dc.w Map_d37e_410-Map_d37e
+Map_d37e_62: 	dc.w Map_d37e_41B-Map_d37e
+Map_d37e_64: 	dc.w Map_d37e_426-Map_d37e
+Map_d37e_66: 	dc.w Map_d37e_431-Map_d37e
+Map_d37e_68: 	dc.w Map_d37e_446-Map_d37e
+Map_d37e_6A: 	dc.w Map_d37e_45B-Map_d37e
+Map_d37e_6C: 	dc.w Map_d37e_46B-Map_d37e
+Map_d37e_6E: 	dc.w Map_d37e_47B-Map_d37e
+Map_d37e_70: 	dc.w Map_d37e_486-Map_d37e
+Map_d37e_72: 	dc.w Map_d37e_491-Map_d37e
+Map_d37e_74: 	dc.w Map_d37e_49C-Map_d37e
+Map_d37e_76: 	dc.w Map_d37e_4A7-Map_d37e
+Map_d37e_78: 	dc.w Map_d37e_4BC-Map_d37e
+Map_d37e_7A: 	dc.w Map_d37e_4D1-Map_d37e
+Map_d37e_7C: 	dc.w Map_d37e_4E1-Map_d37e
+Map_d37e_7E: 	dc.w Map_d37e_4F1-Map_d37e
+Map_d37e_80: 	dc.w Map_d37e_4F7-Map_d37e
+Map_d37e_82: 	dc.w Map_d37e_4FD-Map_d37e
+Map_d37e_84: 	dc.w Map_d37e_503-Map_d37e
+Map_d37e_86: 	dc.w Map_d37e_509-Map_d37e
+Map_d37e_88: 	dc.w Map_d37e_50F-Map_d37e
+Map_d37e_8A: 	dc.w Map_d37e_51A-Map_d37e
+Map_d37e_8C: 	dc.w Map_d37e_52F-Map_d37e
+Map_d37e_8E: 	dc.w Map_d37e_53A-Map_d37e
+Map_d37e_90: 	dc.w Map_d37e_545-Map_d37e
+Map_d37e_92: 	dc.w Map_d37e_55A-Map_d37e
+Map_d37e_94: 	dc.w Map_d37e_56F-Map_d37e
+Map_d37e_96: 	dc.w Map_d37e_584-Map_d37e
+Map_d37e_98: 	dc.w Map_d37e_599-Map_d37e
+Map_d37e_9A: 	dc.w Map_d37e_5AE-Map_d37e
+Map_d37e_9C: 	dc.w Map_d37e_5C3-Map_d37e
+Map_d37e_9E: 	dc.w Map_d37e_5D8-Map_d37e
+Map_d37e_A0: 	dc.w Map_d37e_5ED-Map_d37e
+Map_d37e_A2: 	dc.w Map_d37e_602-Map_d37e
+Map_d37e_A4: 	dc.w Map_d37e_617-Map_d37e
+Map_d37e_A6: 	dc.w Map_d37e_62C-Map_d37e
+Map_d37e_A8: 	dc.w Map_d37e_641-Map_d37e
+Map_d37e_AA: 	dc.w Map_d37e_651-Map_d37e
+Map_d37e_AC: 	dc.w Map_d37e_65C-Map_d37e
+Map_d37e_AE: 	dc.w Map_d37e_662-Map_d37e
+Map_d37e_B0: 	dc.w Map_d37e_66D-Map_d37e
+Map_d37e_B2: 	dc.w Map_d37e_67D-Map_d37e
+Map_d37e_B4: 	dc.w Map_d37e_688-Map_d37e
+Map_d37e_B6: 	dc.w Map_d37e_698-Map_d37e
+Map_d37e_B8: 	dc.w Map_d37e_69E-Map_d37e
+Map_d37e_BA: 	dc.w Map_d37e_6AE-Map_d37e
+Map_d37e_BC: 	dc.w Map_d37e_6B9-Map_d37e
+Map_d37e_BE: 	dc.w Map_d37e_6C9-Map_d37e
+Map_d37e_C0: 	dc.w Map_d37e_6DE-Map_d37e
+Map_d37e_C2: 	dc.w Map_d37e_6F3-Map_d37e
+Map_d37e_C4: 	dc.w Map_d37e_708-Map_d37e
+Map_d37e_C6: 	dc.w Map_d37e_718-Map_d37e
+Map_d37e_C8: 	dc.w Map_d37e_728-Map_d37e
+Map_d37e_CA: 	dc.w Map_d37e_738-Map_d37e
+Map_d37e_CC: 	dc.w Map_d37e_748-Map_d37e
+Map_d37e_CE: 	dc.w Map_d37e_75D-Map_d37e
+Map_d37e_D0: 	dc.w Map_d37e_772-Map_d37e
+Map_d37e_D2: 	dc.w Map_d37e_78C-Map_d37e
+Map_d37e_D4: 	dc.w Map_d37e_7A1-Map_d37e
+Map_d37e_D6: 	dc.w Map_d37e_7B6-Map_d37e
+Map_d37e_D8: 	dc.w Map_d37e_7CB-Map_d37e
+Map_d37e_DA: 	dc.w Map_d37e_7E0-Map_d37e
+Map_d37e_DC: 	dc.w Map_d37e_7F5-Map_d37e
+Map_d37e_DE: 	dc.w Map_d37e_805-Map_d37e
+Map_d37e_E0: 	dc.w Map_d37e_815-Map_d37e
+Map_d37e_E2: 	dc.w Map_d37e_820-Map_d37e
+Map_d37e_E4: 	dc.w Map_d37e_826-Map_d37e
+Map_d37e_E6: 	dc.w Map_d37e_831-Map_d37e
+Map_d37e_E8: 	dc.w Map_d37e_841-Map_d37e
+Map_d37e_EA: 	dc.w Map_d37e_847-Map_d37e
+Map_d37e_EC: 	dc.w Map_d37e_84D-Map_d37e
+Map_d37e_EE: 	dc.w Map_d37e_862-Map_d37e
+Map_d37e_F0: 	dc.w Map_d37e_86D-Map_d37e
+Map_d37e_F2: 	dc.w Map_d37e_87D-Map_d37e
+Map_d37e_F4: 	dc.w Map_d37e_88D-Map_d37e
+Map_d37e_F6: 	dc.w Map_d37e_89D-Map_d37e
+Map_d37e_F8: 	dc.w Map_d37e_8AD-Map_d37e
+Map_d37e_FA: 	dc.w Map_d37e_8BD-Map_d37e
+Map_d37e_FC: 	dc.w Map_d37e_8CD-Map_d37e
+Map_d37e_FE: 	dc.w Map_d37e_8DD-Map_d37e
+Map_d37e_100: 	dc.w Map_d37e_8ED-Map_d37e
+Map_d37e_102: 	dc.w Map_d37e_8FD-Map_d37e
+Map_d37e_104: 	dc.w Map_d37e_90D-Map_d37e
+Map_d37e_106: 	dc.w Map_d37e_918-Map_d37e
+Map_d37e_108: 	dc.w Map_d37e_928-Map_d37e
+Map_d37e_10A: 	dc.w Map_d37e_933-Map_d37e
+Map_d37e_10C: 	dc.w Map_d37e_943-Map_d37e
+Map_d37e_10E: 	dc.w Map_d37e_953-Map_d37e
+Map_d37e_110: 	dc.b $0
+Map_d37e_111: 	dc.b $2
+	dc.b $EC, $9, $0, $0, $F3
+	dc.b $FC, $E, $0, $6, $F3
+Map_d37e_11C: 	dc.b $2
+	dc.b $EC, $B, $0, $0, $F2
+	dc.b $C, $C, $0, $C, $F2
+Map_d37e_127: 	dc.b $2
+	dc.b $EC, $B, $0, $0, $F2
+	dc.b $C, $C, $0, $C, $F2
+Map_d37e_132: 	dc.b $2
+	dc.b $EC, $B, $0, $0, $F2
+	dc.b $C, $C, $0, $C, $F2
+Map_d37e_13D: 	dc.b $2
+	dc.b $EC, $9, $0, $0, $F4
+	dc.b $FC, $E, $0, $6, $F4
+Map_d37e_148: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $D, $0, $3, $F4
+	dc.b $4, $8, $0, $B, $F4
+	dc.b $C, $C, $0, $E, $F4
+Map_d37e_15D: 	dc.b $5
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $C, $0, $3, $F4
+	dc.b $FC, $C, $0, $7, $F4
+	dc.b $4, $8, $0, $B, $F4
+	dc.b $C, $C, $0, $E, $F4
+Map_d37e_177: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $D, $0, $3, $F4
+	dc.b $4, $8, $0, $B, $F4
+	dc.b $C, $C, $0, $E, $F4
+Map_d37e_18C: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $D, $0, $3, $F4
+	dc.b $4, $8, $0, $B, $F4
+	dc.b $C, $C, $0, $E, $F4
+Map_d37e_1A1: 	dc.b $3
+	dc.b $EC, $8, $0, $0, $F6
+	dc.b $F4, $D, $0, $3, $F6
+	dc.b $4, $9, $0, $B, $F6
+Map_d37e_1B1: 	dc.b $3
+	dc.b $EC, $A, $0, $0, $F7
+	dc.b $F4, $5, $0, $9, $F
+	dc.b $4, $9, $0, $D, $F7
+Map_d37e_1C1: 	dc.b $4
+	dc.b $EC, $E, $0, $0, $F4
+	dc.b $F4, $1, $0, $C, $14
+	dc.b $4, $8, $0, $E, $F4
+	dc.b $C, $C, $0, $11, $F4
+Map_d37e_1D6: 	dc.b $2
+	dc.b $EC, $9, $0, $0, $F4
+	dc.b $FC, $E, $0, $6, $F4
+Map_d37e_1E1: 	dc.b $2
+	dc.b $EC, $9, $0, $0, $F4
+	dc.b $FC, $E, $0, $6, $F4
+Map_d37e_1EC: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F3
+	dc.b $F4, $E, $0, $3, $F3
+	dc.b $FC, $2, $0, $F, $EB
+	dc.b $C, $4, $0, $12, $3
+Map_d37e_201: 	dc.b $3
+	dc.b $EC, $4, $0, $0, $F9
+	dc.b $F4, $F, $0, $2, $F1
+	dc.b $FC, $2, $0, $12, $E9
+Map_d37e_211: 	dc.b $3
+	dc.b $EC, $9, $0, $0, $F4
+	dc.b $FC, $D, $0, $6, $EC
+	dc.b $C, $4, $0, $E, $F4
+Map_d37e_221: 	dc.b $2
+	dc.b $EC, $9, $0, $0, $F5
+	dc.b $FC, $E, $0, $6, $ED
+Map_d37e_22C: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F3
+	dc.b $F4, $E, $0, $3, $F3
+	dc.b $FC, $1, $0, $F, $EB
+	dc.b $C, $C, $0, $11, $EB
+Map_d37e_241: 	dc.b $4
+	dc.b $EA, $4, $0, $0, $FA
+	dc.b $F2, $8, $0, $2, $F2
+	dc.b $FA, $E, $0, $5, $F2
+	dc.b $2, $1, $0, $11, $EA
+Map_d37e_256: 	dc.b $3
+	dc.b $EC, $4, $0, $0, $F7
+	dc.b $F4, $E, $0, $2, $EF
+	dc.b $C, $8, $0, $E, $EF
+Map_d37e_266: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F3
+	dc.b $F4, $8, $0, $3, $F3
+	dc.b $FC, $E, $0, $6, $F3
+	dc.b $FC, $0, $0, $12, $EB
+Map_d37e_27B: 	dc.b $3
+	dc.b $ED, $E, $0, $0, $F2
+	dc.b $5, $8, $0, $C, $F2
+	dc.b $D, $5, $0, $F, $FA
+Map_d37e_28B: 	dc.b $3
+	dc.b $EF, $F, $0, $0, $F0
+	dc.b $F7, $2, $0, $10, $10
+	dc.b $F, $4, $0, $13, $F8
+Map_d37e_29B: 	dc.b $3
+	dc.b $EF, $8, $0, $0, $F4
+	dc.b $F7, $E, $0, $3, $F4
+	dc.b $F, $0, $0, $F, $4
+Map_d37e_2AB: 	dc.b $4
+	dc.b $F0, $8, $0, $0, $F3
+	dc.b $F8, $D, $0, $3, $F3
+	dc.b $8, $8, $0, $B, $F3
+	dc.b $10, $4, $0, $E, $FB
+Map_d37e_2C0: 	dc.b $3
+	dc.b $EB, $F, $0, $0, $F2
+	dc.b $B, $4, $0, $10, $F2
+	dc.b $13, $4, $0, $12, $FA
+Map_d37e_2D0: 	dc.b $2
+	dc.b $EF, $E, $0, $0, $F5
+	dc.b $7, $5, $0, $C, $F5
+Map_d37e_2DB: 	dc.b $3
+	dc.b $F0, $8, $0, $0, $F5
+	dc.b $F8, $E, $0, $3, $F5
+	dc.b $10, $0, $0, $F, $5
+Map_d37e_2EB: 	dc.b $3
+	dc.b $EC, $8, $0, $0, $F3
+	dc.b $F4, $E, $0, $3, $F3
+	dc.b $C, $4, $0, $F, $FB
+Map_d37e_2FB: 	dc.b $4
+	dc.b $EE, $C, $0, $0, $F4
+	dc.b $F6, $E, $0, $4, $EC
+	dc.b $F6, $0, $0, $10, $C
+	dc.b $E, $8, $0, $11, $FC
+Map_d37e_310: 	dc.b $4
+	dc.b $F0, $C, $0, $0, $F4
+	dc.b $F8, $D, $0, $4, $EC
+	dc.b $F8, $0, $0, $C, $C
+	dc.b $8, $D, $0, $D, $F4
+Map_d37e_325: 	dc.b $3
+	dc.b $F5, $E, $0, $0, $EC
+	dc.b $FD, $1, $0, $C, $C
+	dc.b $D, $4, $0, $E, $FC
+Map_d37e_335: 	dc.b $2
+	dc.b $F4, $6, $0, $0, $EC
+	dc.b $F4, $B, $0, $6, $FC
+Map_d37e_340: 	dc.b $4
+	dc.b $ED, $8, $0, $0, $F4
+	dc.b $F5, $E, $0, $3, $EC
+	dc.b $F5, $0, $0, $F, $C
+	dc.b $D, $8, $0, $10, $FC
+Map_d37e_355: 	dc.b $4
+	dc.b $EF, $8, $0, $0, $FB
+	dc.b $F7, $E, $0, $3, $F3
+	dc.b $F7, $1, $0, $F, $EB
+	dc.b $F, $4, $0, $11, $3
+Map_d37e_36A: 	dc.b $3
+	dc.b $F2, $8, $0, $0, $F4
+	dc.b $FA, $E, $0, $3, $F4
+	dc.b $FA, $1, $0, $F, $EC
+Map_d37e_37A: 	dc.b $4
+	dc.b $EE, $4, $0, $0, $FC
+	dc.b $F6, $E, $0, $2, $EC
+	dc.b $F6, $2, $0, $E, $C
+	dc.b $E, $0, $0, $11, $FC
+Map_d37e_38F: 	dc.b $3
+	dc.b $F0, $8, $0, $0, $EE
+	dc.b $F8, $E, $0, $3, $EE
+	dc.b $F8, $5, $0, $F, $E
+Map_d37e_39F: 	dc.b $3
+	dc.b $E9, $8, $0, $0, $F7
+	dc.b $F1, $F, $0, $3, $EF
+	dc.b $F9, $1, $0, $13, $F
+Map_d37e_3AF: 	dc.b $3
+	dc.b $EB, $8, $0, $0, $F8
+	dc.b $F3, $E, $0, $3, $F0
+	dc.b $F3, $0, $0, $F, $10
+Map_d37e_3BF: 	dc.b $3
+	dc.b $EC, $4, $0, $0, $FA
+	dc.b $F4, $E, $0, $2, $F2
+	dc.b $F4, $1, $0, $E, $12
+Map_d37e_3CF: 	dc.b $2
+	dc.b $EE, $F, $0, $0, $EB
+	dc.b $F6, $6, $0, $10, $B
+Map_d37e_3DA: 	dc.b $2
+	dc.b $ED, $B, $0, $0, $EE
+	dc.b $FD, $5, $0, $C, $6
+Map_d37e_3E5: 	dc.b $3
+	dc.b $EB, $8, $0, $0, $F9
+	dc.b $F3, $E, $0, $3, $F1
+	dc.b $F3, $0, $0, $F, $11
+Map_d37e_3F5: 	dc.b $3
+	dc.b $EC, $8, $0, $0, $F6
+	dc.b $F4, $E, $0, $3, $EE
+	dc.b $F4, $1, $0, $F, $E
+Map_d37e_405: 	dc.b $2
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $F, $0, $3, $EC
+Map_d37e_410: 	dc.b $2
+	dc.b $ED, $8, $0, $0, $F4
+	dc.b $F5, $F, $0, $3, $EC
+Map_d37e_41B: 	dc.b $2
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $F, $0, $3, $EC
+Map_d37e_426: 	dc.b $2
+	dc.b $ED, $8, $0, $0, $F4
+	dc.b $F5, $F, $0, $3, $EC
+Map_d37e_431: 	dc.b $4
+	dc.b $F0, $8, $0, $0, $EE
+	dc.b $F8, $E, $0, $3, $EE
+	dc.b $0, $1, $0, $F, $E
+	dc.b $10, $8, $0, $11, $F6
+Map_d37e_446: 	dc.b $4
+	dc.b $F0, $8, $0, $0, $F1
+	dc.b $F8, $E, $0, $3, $F1
+	dc.b $F8, $1, $0, $F, $E9
+	dc.b $10, $8, $0, $11, $F9
+Map_d37e_45B: 	dc.b $3
+	dc.b $F1, $8, $0, $0, $EF
+	dc.b $F9, $D, $0, $3, $EF
+	dc.b $9, $9, $0, $B, $F7
+Map_d37e_46B: 	dc.b $3
+	dc.b $F0, $8, $0, $0, $F1
+	dc.b $F8, $F, $0, $3, $F1
+	dc.b $F8, $1, $0, $13, $E9
+Map_d37e_47B: 	dc.b $2
+	dc.b $F4, $2, $0, $0, $EA
+	dc.b $F4, $F, $0, $3, $F2
+Map_d37e_486: 	dc.b $2
+	dc.b $F4, $2, $0, $0, $EB
+	dc.b $F4, $F, $0, $3, $F3
+Map_d37e_491: 	dc.b $2
+	dc.b $F4, $2, $0, $0, $EA
+	dc.b $F4, $F, $0, $3, $F2
+Map_d37e_49C: 	dc.b $2
+	dc.b $F4, $2, $0, $0, $EB
+	dc.b $F4, $F, $0, $3, $F3
+Map_d37e_4A7: 	dc.b $4
+	dc.b $EB, $4, $0, $0, $0
+	dc.b $F3, $E, $0, $2, $F8
+	dc.b $FB, $1, $0, $E, $F0
+	dc.b $B, $C, $0, $10, $F0
+Map_d37e_4BC: 	dc.b $4
+	dc.b $F0, $C, $0, $0, $F8
+	dc.b $F8, $E, $0, $4, $F0
+	dc.b $F8, $1, $0, $10, $10
+	dc.b $10, $4, $0, $12, $F8
+Map_d37e_4D1: 	dc.b $3
+	dc.b $F2, $E, $0, $0, $F9
+	dc.b $FA, $1, $0, $C, $F1
+	dc.b $A, $8, $0, $E, $F1
+Map_d37e_4E1: 	dc.b $3
+	dc.b $F0, $F, $0, $0, $F8
+	dc.b $F8, $2, $0, $10, $F0
+	dc.b $10, $4, $0, $13, $F8
+Map_d37e_4F1: 	dc.b $1
+	dc.b $F1, $F, $0, $0, $F0
+Map_d37e_4F7: 	dc.b $1
+	dc.b $F1, $F, $0, $0, $F0
+Map_d37e_4FD: 	dc.b $1
+	dc.b $F1, $F, $0, $0, $F0
+Map_d37e_503: 	dc.b $1
+	dc.b $F1, $F, $0, $0, $F0
+Map_d37e_509: 	dc.b $1
+	dc.b $F1, $F, $0, $0, $F0
+Map_d37e_50F: 	dc.b $2
+	dc.b $EC, $4, $0, $0, $F8
+	dc.b $F4, $F, $0, $2, $F0
+Map_d37e_51A: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $EE
+	dc.b $F4, $F, $0, $3, $F6
+	dc.b $F4, $0, $0, $13, $EE
+	dc.b $FC, $5, $0, $14, $E6
+Map_d37e_52F: 	dc.b $2
+	dc.b $F4, $8, $0, $0, $F3
+	dc.b $FC, $E, $0, $3, $F3
+Map_d37e_53A: 	dc.b $2
+	dc.b $FC, $8, $0, $0, $F5
+	dc.b $4, $D, $0, $3, $F5
+Map_d37e_545: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F8
+	dc.b $F4, $E, $0, $3, $F0
+	dc.b $FC, $1, $0, $F, $10
+	dc.b $C, $8, $0, $11, $F0
+Map_d37e_55A: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F7
+	dc.b $F4, $E, $0, $3, $EF
+	dc.b $F4, $6, $0, $F, $F
+	dc.b $C, $8, $0, $15, $EF
+Map_d37e_56F: 	dc.b $4
+	dc.b $E4, $0, $0, $0, $F6
+	dc.b $EC, $E, $0, $1, $EE
+	dc.b $EC, $7, $0, $D, $E
+	dc.b $4, $9, $0, $15, $EE
+Map_d37e_584: 	dc.b $4
+	dc.b $E8, $E, $0, $0, $F9
+	dc.b $F0, $1, $0, $C, $19
+	dc.b $0, $4, $0, $E, $F9
+	dc.b $8, $9, $0, $10, $F1
+Map_d37e_599: 	dc.b $4
+	dc.b $E6, $0, $0, $0, $FE
+	dc.b $EE, $E, $0, $1, $EE
+	dc.b $F6, $5, $0, $D, $E
+	dc.b $6, $9, $0, $11, $EE
+Map_d37e_5AE: 	dc.b $4
+	dc.b $F1, $E, $0, $0, $F1
+	dc.b $F1, $1, $0, $C, $11
+	dc.b $9, $8, $0, $E, $F1
+	dc.b $11, $4, $0, $11, $F9
+Map_d37e_5C3: 	dc.b $4
+	dc.b $E4, $4, $0, $0, $F1
+	dc.b $EC, $1, $0, $2, $11
+	dc.b $EC, $E, $0, $4, $F1
+	dc.b $4, $9, $0, $10, $F1
+Map_d37e_5D8: 	dc.b $4
+	dc.b $EC, $6, $0, $0, $11
+	dc.b $EC, $E, $0, $6, $F1
+	dc.b $4, $8, $0, $12, $F9
+	dc.b $C, $8, $0, $15, $F1
+Map_d37e_5ED: 	dc.b $4
+	dc.b $EC, $E, $0, $0, $F6
+	dc.b $F4, $1, $0, $C, $16
+	dc.b $4, $9, $0, $E, $EE
+	dc.b $4, $4, $0, $14, $6
+Map_d37e_602: 	dc.b $4
+	dc.b $EC, $1, $0, $0, $16
+	dc.b $EC, $D, $0, $2, $F6
+	dc.b $FC, $A, $0, $A, $EE
+	dc.b $FC, $5, $0, $13, $6
+Map_d37e_617: 	dc.b $4
+	dc.b $E4, $9, $0, $0, $F9
+	dc.b $C, $4, $0, $6, $F9
+	dc.b $F4, $E, $0, $8, $E9
+	dc.b $F4, $A, $0, $14, $9
+Map_d37e_62C: 	dc.b $4
+	dc.b $E4, $4, $0, $0, $3
+	dc.b $C, $4, $0, $2, $FB
+	dc.b $EC, $F, $0, $4, $FB
+	dc.b $F4, $6, $0, $14, $EB
+Map_d37e_641: 	dc.b $3
+	dc.b $F4, $C, $0, $0, $F0
+	dc.b $FC, $D, $0, $4, $E8
+	dc.b $FC, $5, $0, $C, $8
+Map_d37e_651: 	dc.b $2
+	dc.b $F4, $E, $0, $0, $F4
+	dc.b $FC, $1, $0, $C, $EC
+Map_d37e_65C: 	dc.b $1
+	dc.b $F4, $E, $0, $0, $F0
+Map_d37e_662: 	dc.b $2
+	dc.b $F4, $E, $8, $0, $EC
+	dc.b $FC, $1, $8, $C, $C
+Map_d37e_66D: 	dc.b $3
+	dc.b $F4, $C, $8, $0, $F0
+	dc.b $FC, $D, $8, $4, $F8
+	dc.b $FC, $5, $8, $C, $E8
+Map_d37e_67D: 	dc.b $2
+	dc.b $F4, $E, $0, $0, $EB
+	dc.b $F4, $6, $0, $C, $B
+Map_d37e_688: 	dc.b $3
+	dc.b $F4, $C, $0, $0, $F6
+	dc.b $FC, $D, $0, $4, $EE
+	dc.b $FC, $5, $0, $C, $E
+Map_d37e_698: 	dc.b $1
+	dc.b $F4, $E, $0, $0, $F0
+Map_d37e_69E: 	dc.b $3
+	dc.b $F4, $C, $8, $0, $EB
+	dc.b $FC, $D, $8, $4, $F3
+	dc.b $FC, $5, $8, $C, $E3
+Map_d37e_6AE: 	dc.b $2
+	dc.b $F4, $E, $8, $0, $F6
+	dc.b $F4, $6, $8, $C, $E6
+Map_d37e_6B9: 	dc.b $3
+	dc.b $EC, $4, $0, $0, $FC
+	dc.b $F4, $F, $0, $2, $F4
+	dc.b $C, $0, $0, $12, $EC
+Map_d37e_6C9: 	dc.b $4
+	dc.b $EF, $D, $0, $0, $F0
+	dc.b $FF, $D, $0, $8, $E8
+	dc.b $FF, $5, $0, $10, $8
+	dc.b $F, $8, $0, $14, $E8
+Map_d37e_6DE: 	dc.b $4
+	dc.b $E8, $E, $0, $0, $F0
+	dc.b $F8, $0, $0, $C, $E8
+	dc.b $0, $C, $0, $D, $E8
+	dc.b $8, $5, $0, $11, $F8
+Map_d37e_6F3: 	dc.b $4
+	dc.b $F3, $4, $0, $0, $FC
+	dc.b $FB, $C, $0, $2, $F4
+	dc.b $3, $C, $0, $6, $E4
+	dc.b $3, $8, $0, $A, $4
+Map_d37e_708: 	dc.b $3
+	dc.b $F4, $8, $0, $0, $F8
+	dc.b $FC, $E, $0, $3, $F0
+	dc.b $4, $1, $0, $F, $E8
+Map_d37e_718: 	dc.b $3
+	dc.b $E8, $4, $0, $0, $F6
+	dc.b $F0, $A, $0, $2, $F6
+	dc.b $8, $5, $0, $B, $F6
+Map_d37e_728: 	dc.b $3
+	dc.b $F4, $E, $0, $0, $E6
+	dc.b $F4, $0, $0, $C, $6
+	dc.b $FC, $9, $0, $D, $6
+Map_d37e_738: 	dc.b $3
+	dc.b $F4, $E, $0, $0, $E6
+	dc.b $F4, $0, $0, $C, $6
+	dc.b $FC, $9, $0, $D, $6
+Map_d37e_748: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $C, $0, $3, $F4
+	dc.b $FC, $E, $0, $7, $EC
+	dc.b $FC, $0, $0, $13, $C
+Map_d37e_75D: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $E, $0, $3, $F4
+	dc.b $FC, $1, $0, $F, $EC
+	dc.b $C, $8, $0, $11, $EC
+Map_d37e_772: 	dc.b $5
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $C, $0, $3, $F4
+	dc.b $FC, $0, $0, $7, $EC
+	dc.b $FC, $C, $0, $8, $F4
+	dc.b $4, $D, $0, $C, $EC
+Map_d37e_78C: 	dc.b $4
+	dc.b $EC, $8, $0, $0, $F4
+	dc.b $F4, $E, $0, $3, $F4
+	dc.b $FC, $0, $0, $F, $EC
+	dc.b $C, $8, $0, $10, $EC
+Map_d37e_7A1: 	dc.b $4
+	dc.b $EE, $D, $0, $0, $EB
+	dc.b $EE, $1, $0, $8, $B
+	dc.b $FE, $9, $0, $A, $F3
+	dc.b $E, $C, $0, $10, $F3
+Map_d37e_7B6: 	dc.b $4
+	dc.b $EE, $D, $0, $0, $EB
+	dc.b $EE, $1, $0, $8, $B
+	dc.b $FE, $9, $0, $A, $F3
+	dc.b $E, $C, $0, $10, $F3
+Map_d37e_7CB: 	dc.b $4
+	dc.b $EE, $D, $0, $0, $F3
+	dc.b $EE, $1, $0, $8, $EB
+	dc.b $FE, $9, $0, $A, $F3
+	dc.b $E, $C, $0, $10, $F3
+Map_d37e_7E0: 	dc.b $4
+	dc.b $EB, $A, $0, $0, $F2
+	dc.b $EB, $5, $0, $9, $A
+	dc.b $3, $D, $0, $D, $F2
+	dc.b $3, $0, $0, $15, $12
+Map_d37e_7F5: 	dc.b $3
+	dc.b $EA, $C, $0, $0, $F4
+	dc.b $F2, $F, $0, $4, $EC
+	dc.b $F2, $0, $0, $14, $C
+Map_d37e_805: 	dc.b $3
+	dc.b $EF, $B, $0, $0, $F0
+	dc.b $EF, $6, $0, $C, $8
+	dc.b $F, $4, $0, $12, $F8
+Map_d37e_815: 	dc.b $2
+	dc.b $EE, $F, $0, $0, $EB
+	dc.b $E, $0, $0, $10, $3
+Map_d37e_820: 	dc.b $1
+	dc.b $F0, $F, $0, $0, $EB
+Map_d37e_826: 	dc.b $2
+	dc.b $EC, $F, $0, $0, $EB
+	dc.b $C, $4, $0, $10, $FB
+Map_d37e_831: 	dc.b $3
+	dc.b $EC, $8, $0, $0, $EB
+	dc.b $F4, $E, $0, $3, $EB
+	dc.b $C, $4, $0, $F, $FB
+Map_d37e_841: 	dc.b $1
+	dc.b $EE, $F, $0, $0, $EB
+Map_d37e_847: 	dc.b $1
+	dc.b $EF, $F, $0, $0, $EB
+Map_d37e_84D: 	dc.b $4
+	dc.b $EC, $D, $0, $0, $F0
+	dc.b $FC, $8, $0, $8, $F0
+	dc.b $4, $4, $0, $B, $F8
+	dc.b $C, $0, $0, $D, $0
+Map_d37e_862: 	dc.b $2
+	dc.b $EC, $E, $0, $0, $F0
+	dc.b $4, $5, $0, $C, $F0
+Map_d37e_86D: 	dc.b $3
+	dc.b $F8, $8, $0, $0, $FC
+	dc.b $0, $D, $0, $3, $F4
+	dc.b $10, $8, $0, $B, $F4
+Map_d37e_87D: 	dc.b $3
+	dc.b $F8, $8, $0, $0, $FC
+	dc.b $0, $D, $0, $3, $F4
+	dc.b $10, $8, $0, $B, $F4
+Map_d37e_88D: 	dc.b $3
+	dc.b $F8, $8, $0, $0, $FC
+	dc.b $0, $D, $0, $3, $F4
+	dc.b $10, $8, $0, $B, $F4
+Map_d37e_89D: 	dc.b $3
+	dc.b $F8, $8, $0, $0, $FC
+	dc.b $0, $D, $0, $3, $F4
+	dc.b $10, $8, $0, $B, $F4
+Map_d37e_8AD: 	dc.b $3
+	dc.b $F8, $8, $0, $0, $FC
+	dc.b $0, $D, $0, $3, $F4
+	dc.b $10, $8, $0, $B, $F4
+Map_d37e_8BD: 	dc.b $3
+	dc.b $F8, $8, $0, $0, $FC
+	dc.b $0, $D, $0, $3, $F4
+	dc.b $10, $8, $0, $B, $F4
+Map_d37e_8CD: 	dc.b $3
+	dc.b $EC, $9, $0, $0, $F4
+	dc.b $FC, $C, $0, $6, $F4
+	dc.b $4, $9, $0, $A, $F4
+Map_d37e_8DD: 	dc.b $3
+	dc.b $EC, $C, $0, $0, $E9
+	dc.b $F4, $2, $0, $4, $E9
+	dc.b $F4, $F, $0, $7, $F1
+Map_d37e_8ED: 	dc.b $3
+	dc.b $EC, $C, $0, $0, $EA
+	dc.b $F4, $F, $0, $4, $EA
+	dc.b $F4, $3, $0, $14, $A
+Map_d37e_8FD: 	dc.b $3
+	dc.b $EC, $C, $0, $0, $EA
+	dc.b $F4, $F, $0, $4, $EA
+	dc.b $F4, $3, $0, $14, $A
+Map_d37e_90D: 	dc.b $2
+	dc.b $EC, $8, $0, $0, $F3
+	dc.b $F4, $F, $0, $3, $F3
+Map_d37e_918: 	dc.b $3
+	dc.b $EC, $8, $0, $0, $FB
+	dc.b $F4, $F, $0, $3, $F3
+	dc.b $FC, $2, $0, $13, $13
+Map_d37e_928: 	dc.b $2
+	dc.b $EC, $4, $0, $0, $FC
+	dc.b $F4, $F, $0, $2, $F4
+Map_d37e_933: 	dc.b $3
+	dc.b $EC, $8, $0, $0, $FC
+	dc.b $F4, $F, $0, $3, $F4
+	dc.b $FC, $1, $0, $13, $14
+Map_d37e_943: 	dc.b $3
+	dc.b $E6, $B, $0, $0, $F4
+	dc.b $6, $8, $0, $C, $F4
+	dc.b $E, $5, $0, $F, $F4
+Map_d37e_953: 	dc.b $3
+	dc.b $E6, $B, $0, $0, $F4
+	dc.b $6, $8, $0, $C, $F4
+	dc.b $E, $5, $0, $F, $F4
+	even
