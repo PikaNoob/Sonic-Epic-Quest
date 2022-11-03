@@ -4864,6 +4864,7 @@ Demo_GHZ:	incbin	demodata\i_ghz.bin
 Demo_MZ:	incbin	demodata\i_mz.bin
 Demo_SYZ:	incbin	demodata\i_syz.bin
 Demo_SS:	incbin	demodata\i_ss.bin
+Demo_ABZ:	incbin	demodata\i_abz.bin
 ; ===========================================================================
 
 ; ---------------------------------------------------------------------------
@@ -11042,9 +11043,6 @@ Obj18_NotSYZ:
 		move.b	#3,$28(a0)
 
 Obj18_NotSLZ:
-		cmpi.b	#7,($FFFFFE10).w ; check if level is SYZ
-		;bne.s	Obj18_NotSYZ
-		move.l	#Map_obj18c,4(a0) ; beach	specific code
 		move.b	#$20,$19(a0)
 		move.b	#4,1(a0)
 		move.b	#4,$18(a0)
@@ -11058,7 +11056,7 @@ Obj18_NotSLZ:
 		bne.s	Obj18_SetFrame	; if not, branch
 		addq.b	#1,d1		; use frame #1
 		move.b	#$20,$19(a0)	; set width
-
+		
 Obj18_SetFrame:
 		move.b	d1,$1A(a0)	; set frame to d1
 
