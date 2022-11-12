@@ -26220,7 +26220,7 @@ Sonic_MoveRight:			; XREF: Sonic_Move
 		beq.s	loc_13104	; if orientation was already right, branch
 		bclr	#5,$22(a0)	; clear pushing flag
 		move.b	#1,$1D(a0)
-
+		
 loc_13104:
 		add.w	d5,d0
 		cmp.w	d6,d0
@@ -43764,7 +43764,7 @@ MusicIndex00:
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F, music10		
-                dc.l    music11
+                dc.l    music11, music12
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
 Music02:	include	sound\music02.asm
@@ -43798,6 +43798,8 @@ music0F:	incbin	sound\music0F.bin
 music10:	incbin	sound\music10.bin
 		even
 music11:	incbin	sound\music11.bin
+		even
+music12:	incbin	sound\futuresecretzonemusic.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
