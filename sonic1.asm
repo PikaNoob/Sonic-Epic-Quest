@@ -43729,7 +43729,7 @@ Music92:	incbin	sound\music92.bin
 Music93:	incbin	sound\music93.bin
 		even
 ; Vladikcomper:	Here goes extra music slots to fit 3 different songs per zone
-Music94:	incbin	sound\forsonic90.bin
+Music94:	include	sound\music94.asm
 		even
 Music95:	incbin	sound\music95.bin
 		even	
