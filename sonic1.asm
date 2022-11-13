@@ -33491,8 +33491,8 @@ Obj73_ShipMain:
 	        bhs.s   .SkipTargetRoutine
 	        bsr.w   TargetAnXpos_EveryTimeYouReach_It
  .SkipTargetRoutine:
-		moveq	#3,d0
-		and.b	$22(a0),d0
+		move.b	$22(a0),d0
+		andi.b	#3,d0
 		andi.b	#$FC,1(a0)
 		or.b	d0,1(a0)
 		jmp	DisplaySprite
@@ -33503,21 +33503,33 @@ Obj73_ShipIndex: bra.w loc_18302  ;0
 ; ===========================================================================
 BossDefeatRoutine: movea.w $14(a0),a1
                    move.b  #$8E,(a1)
-                   move.b  #$C,24(a0)
+                   move.b  #$C,$24(a0)
                    clr.l   $10(a0) ; clear both x and y vel
                    rts
 BossExploadingFor3Seconds:
-                ;subq.w	#1,$3C(a0)
-		;bmi.s	BossAdvancedScreenLeave
-		;jmp     (BadnickDefeated).l
+                jsr	DisplaySprite
+                subq.w	#1,$3C(a0)
+		bmi.s	BossAdvancedScreenLeave
+		jmp     (BadnickDefeated).l
  BossAdvancedScreenLeave:
                 addq.b  #$2,$24(a0)
-                bchg    #$0,$22(a0)
-                move.w  #$400,10(a0)
-                rts
+                bset	#0,$22(a0)
+                move.w  #$400,$10(a0)
+
 BossLeaveAfterExploationIsDone:
+                 move.w  8(a0),d0
+                 sub.w   ($FFFFD008).w,d0
+                 bpl.s   @PbjOppisetedirection
+                 neg.w   d0
+   @PbjOppisetedirection:
+                 cmpi.w  #$400,d0
+                 bhs.s   DeleteFallenObj
+  	         move.b	$22(a0),d0
+		 andi.b	#3,d0
+		 andi.b	#$FC,1(a0)
+	 	 or.b	d0,1(a0)
                  jsr SpeedToPos
-                 rts
+                 jmp	DisplaySprite
 
 ObjSpringFallOffBoss:
                 tst.b 1(a0)
