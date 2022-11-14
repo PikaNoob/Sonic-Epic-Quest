@@ -33515,7 +33515,7 @@ BossExploadingFor3Seconds:
                 addq.b  #$2,$24(a0)
                 bset	#0,$22(a0)
                 move.w  #$400,$10(a0)
-
+                addi.w  #$100,($FFFFF72A).w 
 BossLeaveAfterExploationIsDone:
                  move.w  8(a0),d0
                  sub.w   ($FFFFD008).w,d0
@@ -36992,7 +36992,7 @@ Obj3E_Main:				; XREF: Obj3E_Index
 		move.b	#8,$21(a0)
 
 Obj3E_Not02:
-		rts	
+		rts
 ; ===========================================================================
 
 Obj3E_BodyMain:				; XREF: Obj3E_Index
@@ -37014,7 +37014,7 @@ Obj3E_ChkOpened:
 
 Obj3E_DoOpen:
 		move.b	#2,$1A(a0)	; use frame number 2 (destroyed	prison)
-		rts	
+		rts
 ; ===========================================================================
 
 Obj3E_Switched:				; XREF: Obj3E_Index
@@ -37040,7 +37040,7 @@ Obj3E_Switched:				; XREF: Obj3E_Index
 		bset	#1,($FFFFD022).w
 
 locret_1AC60:
-		rts	
+		rts
 ; ===========================================================================
 
 Obj3E_Explosion:			; XREF: Obj3E_Index
