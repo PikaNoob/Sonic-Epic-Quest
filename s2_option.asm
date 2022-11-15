@@ -173,6 +173,8 @@ OptionScreen_Controls:
 	;	or.b	(Ctrl_2_Press).w,d0
 		btst	#button_up,d0			; is up pressed?
 		beq.s	Option_Controls_Down	; if not, branch
+		move.w	#$A1,d0
+		jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		subq.b	#1,d2					; move up 1 selection
 		bcc.s	Option_Controls_Down
 		move.b	#2,d2
@@ -180,6 +182,8 @@ OptionScreen_Controls:
 Option_Controls_Down:
 		btst	#button_down,d0			; is down pressed?
 		beq.s	Option_Controls_Refresh	; if not, branch
+		move.w	#$A1,d0
+		jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		addq.b	#1,d2					; move down 1 selection
 		cmpi.b	#3,d2
 		blo.s	Option_Controls_Refresh
@@ -193,6 +197,8 @@ Option_Controls_Refresh:
 		move.w	(a1),d2
 		btst	#button_left,d0				; is left pressed?
 		beq.s	Option_Controls_Right		; if not, branch
+		move.w	#$A1,d0
+		jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		subq.b	#1,d2						; subtract 1 from sound test
 		bcc.s	Option_Controls_Right
 		move.b	d3,d2
@@ -200,6 +206,8 @@ Option_Controls_Refresh:
 Option_Controls_Right:
 		btst	#button_right,d0			; is right pressed?
 		beq.s	Option_Controls_Button_A	; if not, branch
+		move.w	#$A1,d0
+		jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		addq.b	#1,d2						; add 1 to sound test
 		cmp.b	d3,d2
 		bls.s	Option_Controls_Button_A

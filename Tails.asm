@@ -266,6 +266,7 @@ Obj02_MdJump:				; XREF: Obj02_Modes
 loc_12E5Ct:
 		bsr.w	Tails_JumpAngle
 		bsr.w	Tails_Floor
+		bsr.w   Tails_AirRoll  ; EddyTF: Tails's Air Roll flag :D
 		rts	
 
 Tails_FlyingSwimming:
@@ -434,6 +435,7 @@ Obj02_MdJump2:				; XREF: Obj02_Modes
 loc_12ea6t:
 		bsr.w	Tails_JumpAngle
 		bsr.w	Tails_Floor
+		bsr.w   Tails_AirRoll  ; EddyTF: Tails's Air Roll flag :D
 		rts	
 
 
@@ -1078,6 +1080,28 @@ loc2_1AD8Ct:
 		rts
 		endc
 ; End of subroutine Sonic_Spin_Dash
+
+; ------------------------------------------------------------------------------------------
+; Subroutine to Tails's Air Roll (Original Guide and Code by Inferno) (Ported by EddyTF)
+; ------------------------------------------------------------------------------------------
+
+Tails_AirRoll:
+        move.b    ($FFFFF603).w,d0 ; Move $FFFFF603 to d0
+        andi.b    #$70,d0 ; Has A/B/C been pressed?
+        bne.w    Tails_AirRoll_Checks ; If so, branch.
+        rts ; Return.
+ 
+Tails_AirRoll_Checks:
+        cmpi.b    #2,$1C(a0) ; Is animation 2 active?
+        bne.s   Tails_AirRoll_Set ; If not, branch.
+        btst    #1,$22(a0) ; Is bit 1 in the status bitfield enabled?
+        bne.s   Tails_AirRoll_Set ; If so, branch.
+        rts ; Return.
+		
+Tails_AirRoll_Set:
+        move.b    #2,$1C(a0) ; Set Tails's animation to the rolling animation.
+		
+; Inferno and EddyTF: end of code ;>>
 
 ; ---------------------------------------------------------------------------
 ; Subroutine to	slow Tails walking up a	slope

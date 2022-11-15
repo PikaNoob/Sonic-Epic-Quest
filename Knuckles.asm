@@ -266,6 +266,7 @@ obj03_MdAir:					  ; ...
 loc_31569C:					  ; ...
 		bsr.w	Knuckles_JumpAngle
 		bsr.w	Knuckles_DoLevelCollision
+		bsr.w   Knuckles_AirRoll  ; EddyTF: Knuckles's Air Roll flag :D
 		rts
 ; ---------------------------------------------------------------------------
 
@@ -930,6 +931,7 @@ obj03_MdJump:					  ; ...
 loc_315DE2:					  ; ...
 		bsr.w	Knuckles_JumpAngle
 		bsr.w	Knuckles_DoLevelCollision
+		bsr.w   Knuckles_AirRoll  ; EddyTF: Knuckles's Air Roll flag :D
 		rts
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -1813,6 +1815,28 @@ loc2_1AD8Ck:
 		rts
 		endc
 ; End of subroutine Sonic_Spin_Dash
+
+; ------------------------------------------------------------------------------------------
+; Subroutine to Knuckles's Air Roll (Original Guide and Code by Inferno) (Ported by EddyTF)
+; ------------------------------------------------------------------------------------------
+
+Knuckles_AirRoll:
+        move.b    ($FFFFF603).w,d0 ; Move $FFFFF603 to d0
+        andi.b    #$70,d0 ; Has A/B/C been pressed?
+        bne.w    Knux_AirRoll_Checks ; If so, branch.
+        rts ; Return.
+ 
+Knux_AirRoll_Checks:
+        cmpi.b    #2,$1C(a0) ; Is animation 2 active?
+        bne.s   Knux_AirRoll_Set ; If not, branch.
+        btst    #1,$22(a0) ; Is bit 1 in the status bitfield enabled?
+        bne.s   Knux_AirRoll_Set ; If so, branch.
+        rts ; Return.
+		
+Knux_AirRoll_Set:
+        move.b    #2,$1C(a0) ; Set Knuckles's animation to the rolling animation.
+		
+; Inferno and EddyTF: end of code ;>>
 
 
 ; =============== S U B	R O U T	I N E =======================================

@@ -3580,6 +3580,8 @@ LevSel_UpDown:
 		move.b	(Joypad|Held),d1
 		andi.b	#Up+Down,d1	; is up/down held?
 		beq.s	LevSel_SndTest	; if not, branch
+		move.w	#$CD,d0
+		jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		move.w	($FFFFFF82).w,d0
 		btst	#iUp,d1		; is up	held?
 		beq.s	LevSel_Down	; if not, branch
@@ -17410,7 +17412,7 @@ bruh_CBCD:	dc.b 2
 		even
 
 Map_obj3AK:	dc.w byte_CBEAK-Map_obj3AK
-		dc.w byte_CC13-Map_obj3AK
+        dc.w byte_CC13-Map_obj3AK
 		dc.w byte_CC32-Map_obj3AK
 		dc.w byte_CC51-Map_obj3AK
 		dc.w byte_CC75-Map_obj3AK
@@ -17418,19 +17420,19 @@ Map_obj3AK:	dc.w byte_CBEAK-Map_obj3AK
 		dc.w byte_CB26-Map_obj3AK
 		dc.w byte_CB31-Map_obj3AK
 		dc.w byte_CB3C-Map_obj3AK
-byte_CBEAK:	dc.b $C	;  SONIC HAS | KNUCKLES HAS
-		dc.b $F8, 5, 0, $22, $AA	; K
-		dc.b $F8, 5, 0, $2E, $BA	; N
-		dc.b $F8, 5, 0, $46, $CA	; U
-		dc.b $F8, 5, 0, 8, $DA		; C
-		dc.b $F8, 5, 0, $22, $EA	; K
-		dc.b $F8, 5, 0, $26, $FA	; L
-		dc.b $F8, 5, 0, $10, $A	; E
-		dc.b $F8, 5, 0, $3E, $1A	; S
-		dc.b $F8, 0, 0, $56, $28	; Space
-		dc.b $F8, 5, 0, $1C, $38	; H
-		dc.b $F8, 5, 0, 0, $48		; A
-		dc.b $F8, 5, 0, $3E, $58	; S
+byte_CBEAK:	dc.b $C	;  SONIC HAS | KNUCKLES GOT
+		dc.b $F8, 5, 0, $22, $A0	; K
+		dc.b $F8, 5, 0, $2E, $B0	; N
+		dc.b $F8, 5, 0, $46, $C0	; U
+		dc.b $F8, 5, 0, 8, $D0		; C
+		dc.b $F8, 5, 0, $22, $E0	; K
+		dc.b $F8, 5, 0, $26, $F0	; L
+		dc.b $F8, 5, 0, $10, $0	; E
+		dc.b $F8, 5, 0, $3E, $10	; S
+		dc.b $F8, 0, 0, $56, $20	; Space
+		dc.b $F8, 5, 0, $18, $30	; G
+		dc.b $F8, 5, 0, $32, $40	; O
+		dc.b $F8, 5, 0, $42, $50	; T
 		even		
 Map_obj3AT:	dc.w byte_CBEAT-Map_obj3AT
 		dc.w byte_CC13-Map_obj3AT
@@ -17441,16 +17443,16 @@ Map_obj3AT:	dc.w byte_CBEAT-Map_obj3AT
 		dc.w byte_CB26-Map_obj3AT
 		dc.w byte_CB31-Map_obj3AT
 		dc.w byte_CB3C-Map_obj3AT
-byte_CBEAT:		dc.b 9	;  TAILS HAS
+byte_CBEAT:	dc.b 9	;  SONIC HAS | TAILS GOT
 		dc.b $F8, 5, 0, $42, $B0	; T
 		dc.b $F8, 5, 0, 0, $C0		; A
 		dc.b $F8, 1, 0, $20, $D0	; I
 		dc.b $F8, 5, 0, $26, $D8	; L
 		dc.b $F8, 5, 0, $3E, $E8	; S
 		dc.b $F8, 0, 0, $56, $F8	; Space
-		dc.b $F8, 5, 0, $1C, $8	; H
-		dc.b $F8, 5, 0, 0, $18		; A
-		dc.b $F8, 5, 0, $3E, $28	; S	
+		dc.b $F8, 5, 0, $18, $8	; G
+		dc.b $F8, 5, 0, $32, $18	; O
+		dc.b $F8, 5, 0, $42, $28	; T	
 		even
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - "SONIC HAS PASSED" title card
@@ -17464,8 +17466,28 @@ Map_obj3A:	dc.w byte_CBEA-Map_obj3A
 		dc.w byte_CB26-Map_obj3A
 		dc.w byte_CB31-Map_obj3A
 		dc.w byte_CB3C-Map_obj3A
-byte_CBEA:	incbin "mapbin\sonichaspassed_map_0.bin"
-		even
+; Vladikcomper: Title Cards mappins were converted to binary data to be 
+;		easily edited in S1HS.
+; EddyTF: lol
+byte_CBEA:	dc.b 9	;  SONIC HAS | SONIC GOT
+		dc.b $F8, 5, 0, $3E, $B0	; S
+		dc.b $F8, 5, 0, $32, $C0	; O
+		dc.b $F8, 5, 0, $2E, $D0	; N
+		dc.b $F8, 1, 0, $20, $E0	; I
+		dc.b $F8, 5, 0, 8, $E8		; C
+		dc.b $F8, 0, 0, $56, $F8	; Space
+		dc.b $F8, 5, 0, $18, $8	; G
+		dc.b $F8, 5, 0, $32, $18	; O
+		dc.b $F8, 5, 0, $42, $28	; T
+byte_CC13:	dc.b 7	;  PASSED | THROUGH
+		dc.b $F8, 5, 0, $42, $C2	; T
+		dc.b $F8, 5, 0, $1C, $D2	; H
+		dc.b $F8, 5, 0, $3A, $E2	; R
+		dc.b $F8, 5, 0, $32, $F2	; O
+		dc.b $F8, 5, 0, $46, $2	; U
+		dc.b $F8, 5, 0, $18, $12	; G
+		dc.b $F8, 5, 0, $1C, $22	; H
+        even
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - special stage results screen
@@ -17549,8 +17571,6 @@ byte_CDA8:	dc.b $D			; "YOU GOT THEM ALL"
 		dc.b $F8, 5, 0,	0, $58
 		dc.b $F8, 5, 0,	$26, $68
 		dc.b $F8, 5, 0,	$26, $78
-		even
-byte_CC13:	incbin "mapbin\sonichaspassed_map_1.bin"
 		even		
 byte_CC32:	dc.b 6			; SCORE
 		dc.b $F8, $D, 1, $4A, $B0
@@ -25644,8 +25664,8 @@ Sonic_PanCamera_abs_inertia:
         tst.b    $39(a0)                    ; is sonic charging up a spin dash?
         beq.s    Sonic_PanCamera_skip                    ; if not, branch
         btst    #0,$22(a0)            ; check the direction that sonic is facing
-        bne.s    Sonic_PanCamera_pan_right                ; if he's facing right, pan the camera to the right
-        bra.s    Sonic_PanCamera_pan_left                ; otherwise, pan the camera to the left
+        ;bne.s    Sonic_PanCamera_pan_right                ; if he's facing right, pan the camera to the right
+        ;bra.s    Sonic_PanCamera_pan_left                ; otherwise, pan the camera to the left
 
 Sonic_PanCamera_skip:
         cmpi.w    #$600,d0                ; is sonic's inertia greater than $600
