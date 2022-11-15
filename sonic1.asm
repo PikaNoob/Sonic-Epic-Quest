@@ -2238,7 +2238,7 @@ locret_1A80:
 PalCycle_SYZ:				; XREF: PalCycle
 		subq.w	#1,($FFFFF634).w
 		bpl.s	locret_1AC6
-		move.w	#5,($FFFFF634).w
+		move.w	#8,($FFFFF634).w
 		move.w	($FFFFF632).w,d0
 		addq.w	#1,($FFFFF632).w
 		andi.w	#3,d0
