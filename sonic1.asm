@@ -16803,7 +16803,7 @@ Map_CharactersHas:
 		
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Object 3A - "SONIC GOT THROUGH" title	card
+; Object 3A - "SONIC HAS PASSED" title card
 ; ---------------------------------------------------------------------------
 
 Obj3A:					; XREF: Obj_Index
@@ -17420,19 +17420,19 @@ Map_obj3AK:	dc.w byte_CBEAK-Map_obj3AK
 		dc.w byte_CB26-Map_obj3AK
 		dc.w byte_CB31-Map_obj3AK
 		dc.w byte_CB3C-Map_obj3AK
-byte_CBEAK:	dc.b $C	;  SONIC HAS | KNUCKLES GOT
-		dc.b $F8, 5, 0, $22, $A0	; K
-		dc.b $F8, 5, 0, $2E, $B0	; N
-		dc.b $F8, 5, 0, $46, $C0	; U
-		dc.b $F8, 5, 0, 8, $D0		; C
-		dc.b $F8, 5, 0, $22, $E0	; K
-		dc.b $F8, 5, 0, $26, $F0	; L
-		dc.b $F8, 5, 0, $10, $0	; E
-		dc.b $F8, 5, 0, $3E, $10	; S
-		dc.b $F8, 0, 0, $56, $20	; Space
-		dc.b $F8, 5, 0, $18, $30	; G
-		dc.b $F8, 5, 0, $32, $40	; O
-		dc.b $F8, 5, 0, $42, $50	; T
+byte_CBEAK:	dc.b $C	;  SONIC HAS | KNUCKLES HAS
+		dc.b $F8, 5, 0, $22, $AA	; K
+		dc.b $F8, 5, 0, $2E, $BA	; N
+		dc.b $F8, 5, 0, $46, $CA	; U
+		dc.b $F8, 5, 0, 8, $DA		; C
+		dc.b $F8, 5, 0, $22, $EA	; K
+		dc.b $F8, 5, 0, $26, $FA	; L
+		dc.b $F8, 5, 0, $10, $A	; E
+		dc.b $F8, 5, 0, $3E, $1A	; S
+		dc.b $F8, 0, 0, $56, $28	; Space
+		dc.b $F8, 5, 0, $1C, $38	; H
+		dc.b $F8, 5, 0, 0, $48		; A
+		dc.b $F8, 5, 0, $3E, $58	; S
 		even		
 Map_obj3AT:	dc.w byte_CBEAT-Map_obj3AT
 		dc.w byte_CC13-Map_obj3AT
@@ -17443,16 +17443,16 @@ Map_obj3AT:	dc.w byte_CBEAT-Map_obj3AT
 		dc.w byte_CB26-Map_obj3AT
 		dc.w byte_CB31-Map_obj3AT
 		dc.w byte_CB3C-Map_obj3AT
-byte_CBEAT:	dc.b 9	;  SONIC HAS | TAILS GOT
+byte_CBEAT:	dc.b 9	;  TAILS HAS
 		dc.b $F8, 5, 0, $42, $B0	; T
 		dc.b $F8, 5, 0, 0, $C0		; A
 		dc.b $F8, 1, 0, $20, $D0	; I
 		dc.b $F8, 5, 0, $26, $D8	; L
 		dc.b $F8, 5, 0, $3E, $E8	; S
 		dc.b $F8, 0, 0, $56, $F8	; Space
-		dc.b $F8, 5, 0, $18, $8	; G
-		dc.b $F8, 5, 0, $32, $18	; O
-		dc.b $F8, 5, 0, $42, $28	; T	
+		dc.b $F8, 5, 0, $1C, $8	        ; H
+		dc.b $F8, 5, 0, 0, $18		; A
+		dc.b $F8, 5, 0, $3E, $28	; S	
 		even
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - "SONIC HAS PASSED" title card
@@ -17468,26 +17468,10 @@ Map_obj3A:	dc.w byte_CBEA-Map_obj3A
 		dc.w byte_CB3C-Map_obj3A
 ; Vladikcomper: Title Cards mappins were converted to binary data to be 
 ;		easily edited in S1HS.
-; EddyTF: lol
-byte_CBEA:	dc.b 9	;  SONIC HAS | SONIC GOT
-		dc.b $F8, 5, 0, $3E, $B0	; S
-		dc.b $F8, 5, 0, $32, $C0	; O
-		dc.b $F8, 5, 0, $2E, $D0	; N
-		dc.b $F8, 1, 0, $20, $E0	; I
-		dc.b $F8, 5, 0, 8, $E8		; C
-		dc.b $F8, 0, 0, $56, $F8	; Space
-		dc.b $F8, 5, 0, $18, $8	; G
-		dc.b $F8, 5, 0, $32, $18	; O
-		dc.b $F8, 5, 0, $42, $28	; T
-byte_CC13:	dc.b 7	;  PASSED | THROUGH
-		dc.b $F8, 5, 0, $42, $C2	; T
-		dc.b $F8, 5, 0, $1C, $D2	; H
-		dc.b $F8, 5, 0, $3A, $E2	; R
-		dc.b $F8, 5, 0, $32, $F2	; O
-		dc.b $F8, 5, 0, $46, $2	; U
-		dc.b $F8, 5, 0, $18, $12	; G
-		dc.b $F8, 5, 0, $1C, $22	; H
-        even
+byte_CBEA:	incbin "mapbin\sonichaspassed_map_0.bin"
+		even
+byte_CC13:	incbin "mapbin\sonichaspassed_map_1.bin"
+                even        
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - special stage results screen
