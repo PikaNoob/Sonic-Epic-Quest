@@ -708,11 +708,11 @@ PLC_abz:	dc.w 8
 		dc.w $A460
 		dc.l Nem_VSpring	; vertical spring
 		dc.w $A660
-PLC_ABZ2:	dc.w 1
+PLC_ABZ2:	dc.w 2
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
-		;dc.l Nem_Bridge		; bridge
-		;dc.w $71C0
+		dc.l Nem_Bridge		; bridge
+		dc.w $71C0
 	;	dc.l Nem_SpikePole	; spiked pole
 	;	dc.w $7300
 		dc.l Nem_Ball		; giant	ball

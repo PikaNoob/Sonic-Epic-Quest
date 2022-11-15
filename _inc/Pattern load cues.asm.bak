@@ -285,8 +285,8 @@ PLC_SYZ2:	dc.w 7
 PLC_SBZ:	dc.w 8
 		dc.l Nem_SBZ		; SBZ main patterns
 		dc.w 0
-		dc.l Nem_Stomper	; moving platform and stomper
-		dc.w $5800
+		;dc.l Nem_Stomper	; moving platform and stomper
+		;dc.w $5800
 		dc.l Nem_SbzDoor1	; door
 		dc.w $5D00
 	;	dc.l Nem_Girder		; girder
@@ -711,8 +711,8 @@ PLC_abz:	dc.w 8
 PLC_ABZ2:	dc.w 1
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
-		;dc.l Nem_Bridge		; bridge
-		;dc.w $71C0
+		dc.l Nem_Bridge		; bridge
+		dc.w $71C0
 	;	dc.l Nem_SpikePole	; spiked pole
 	;	dc.w $7300
 		dc.l Nem_Ball		; giant	ball
