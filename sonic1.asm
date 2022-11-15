@@ -3580,8 +3580,8 @@ LevSel_UpDown:
 		move.b	(Joypad|Held),d1
 		andi.b	#Up+Down,d1	; is up/down held?
 		beq.s	LevSel_SndTest	; if not, branch
-		move.w	#$CD,d0
-		jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
+		;move.w	#$CD,d0
+		;jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		move.w	($FFFFFF82).w,d0
 		btst	#iUp,d1		; is up	held?
 		beq.s	LevSel_Down	; if not, branch
