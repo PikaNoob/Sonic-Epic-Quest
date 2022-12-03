@@ -8,8 +8,8 @@ smpsHeaderStartSong = 1
 	smpsHeaderFM        drift_FM1,	$00, $0F
 	smpsHeaderFM        drift_FM2,	$00, $09
 	smpsHeaderFM        drift_FM3,	$00, $0F
-	smpsHeaderFM        drift_FM4,	$00, $0F
 	smpsHeaderFM        drift_FM5,	$00, $0F
+	smpsHeaderFM        drift_FM4,	$00, $0F
 	smpsHeaderPSG       drift_PSG1,	$00, $00, $00, $00
 	smpsHeaderPSG       drift_PSG2,	$00, $00, $00, $00
 	smpsHeaderPSG       drift_PSG3,	$00, $00, $00, fTone_02

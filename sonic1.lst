@@ -62289,8 +62289,8 @@
 00132BA0 0000 000F                  	smpsHeaderFM        drift_FM1,	$00, $0F
 00132BA4 0000 0009                  	smpsHeaderFM        drift_FM2,	$00, $09
 00132BA8 0000 000F                  	smpsHeaderFM        drift_FM3,	$00, $0F
-00132BAC 0000 000F                  	smpsHeaderFM        drift_FM4,	$00, $0F
-00132BB0 0000 000F                  	smpsHeaderFM        drift_FM5,	$00, $0F
+00132BAC 0000 000F                  	smpsHeaderFM        drift_FM5,	$00, $0F
+00132BB0 0000 000F                  	smpsHeaderFM        drift_FM4,	$00, $0F
 00132BB4 0000 0000 0000             	smpsHeaderPSG       drift_PSG1,	$00, $00, $00, $00
 00132BBA 0000 0000 0000             	smpsHeaderPSG       drift_PSG2,	$00, $00, $00, $00
 00132BC0 0000 0000 0002             	smpsHeaderPSG       drift_PSG3,	$00, $00, $00, fTone_02
