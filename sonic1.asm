@@ -43753,7 +43753,7 @@ Music96:	incbin	sound\music96.bin
 		even
 Music97:	include	sound\music97.asm
 		even	
-Music98:	incbin	sound\music98.bin
+Music98:	include	sound\music98.asm
 		even	
 Music99:	incbin	sound\music99.bin
 		even	
