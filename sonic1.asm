@@ -20595,7 +20595,7 @@ Obj40_Action:				; XREF: Obj40_Index
 		move.w	Obj40_Index2(pc,d0.w),d1
 		jsr	Obj40_Index2(pc,d1.w)
 		lea	(Ani_obj40).l,a1
-		bsr.w	AnimateSprite
+		jsr	AnimateSprite
 
 ; ---------------------------------------------------------------------------
 ; Routine to mark an enemy/monitor/ring	as destroyed
@@ -20681,7 +20681,7 @@ Obj40_Pause:				; XREF: Obj40_FixToFloor
 
 Obj40_Animate:				; XREF: Obj40_Index
 		lea	(Ani_obj40).l,a1
-		bsr.w	AnimateSprite
+		jsr  	AnimateSprite
 		bra.w	DisplaySprite
 ; ===========================================================================
 

@@ -2238,7 +2238,7 @@ locret_1A80:
 PalCycle_SYZ:				; XREF: PalCycle
 		subq.w	#1,($FFFFF634).w
 		bpl.s	locret_1AC6
-		move.w	#5,($FFFFF634).w
+		move.w	#8,($FFFFF634).w
 		move.w	($FFFFF632).w,d0
 		addq.w	#1,($FFFFF632).w
 		andi.w	#3,d0
@@ -3580,6 +3580,8 @@ LevSel_UpDown:
 		move.b	(Joypad|Held),d1
 		andi.b	#Up+Down,d1	; is up/down held?
 		beq.s	LevSel_SndTest	; if not, branch
+		;move.w	#$CD,d0
+		;jsr	(PlaySound_Special).l ;	EddyTF: switching sound XD
 		move.w	($FFFFFF82).w,d0
 		btst	#iUp,d1		; is up	held?
 		beq.s	LevSel_Down	; if not, branch
@@ -11055,17 +11057,7 @@ Obj18_NotSLZ:
 		cmpi.b	#$A,d0		; is object type $A (large platform)?
 		bne.s	Obj18_SetFrame	; if not, branch
 		addq.b	#1,d1		; use frame #1
-		;move.b	#$20,$19(a0)	; set width
-		cmpi.b	#7,($FFFFFE10).w ; check if level is SLZ
-		bne.s	Obj18_NotA
-		move.l	#Map_obj18c,4(a0) ; abz	specific code
-		move.b	#$20,$19(a0)
-		
-Obj18_NotA:
-		addq.b	#2,$24(a0)
-		move.w	#$4000,2(a0)
-		move.l	#Map_obj18,4(a0)
-		move.b	#$20,$19(a0)
+		move.b	#$20,$19(a0)	; set width
 		
 Obj18_SetFrame:
 		move.b	d1,$1A(a0)	; set frame to d1
@@ -16811,7 +16803,7 @@ Map_CharactersHas:
 		
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Object 3A - "SONIC GOT THROUGH" title	card
+; Object 3A - "SONIC HAS PASSED" title card
 ; ---------------------------------------------------------------------------
 
 Obj3A:					; XREF: Obj_Index
@@ -17420,7 +17412,7 @@ bruh_CBCD:	dc.b 2
 		even
 
 Map_obj3AK:	dc.w byte_CBEAK-Map_obj3AK
-		dc.w byte_CC13-Map_obj3AK
+        dc.w byte_CC13-Map_obj3AK
 		dc.w byte_CC32-Map_obj3AK
 		dc.w byte_CC51-Map_obj3AK
 		dc.w byte_CC75-Map_obj3AK
@@ -17451,14 +17443,14 @@ Map_obj3AT:	dc.w byte_CBEAT-Map_obj3AT
 		dc.w byte_CB26-Map_obj3AT
 		dc.w byte_CB31-Map_obj3AT
 		dc.w byte_CB3C-Map_obj3AT
-byte_CBEAT:		dc.b 9	;  TAILS HAS
+byte_CBEAT:	dc.b 9	;  TAILS HAS
 		dc.b $F8, 5, 0, $42, $B0	; T
 		dc.b $F8, 5, 0, 0, $C0		; A
 		dc.b $F8, 1, 0, $20, $D0	; I
 		dc.b $F8, 5, 0, $26, $D8	; L
 		dc.b $F8, 5, 0, $3E, $E8	; S
 		dc.b $F8, 0, 0, $56, $F8	; Space
-		dc.b $F8, 5, 0, $1C, $8	; H
+		dc.b $F8, 5, 0, $1C, $8	        ; H
 		dc.b $F8, 5, 0, 0, $18		; A
 		dc.b $F8, 5, 0, $3E, $28	; S	
 		even
@@ -17474,8 +17466,12 @@ Map_obj3A:	dc.w byte_CBEA-Map_obj3A
 		dc.w byte_CB26-Map_obj3A
 		dc.w byte_CB31-Map_obj3A
 		dc.w byte_CB3C-Map_obj3A
+; Vladikcomper: Title Cards mappins were converted to binary data to be 
+;		easily edited in S1HS.
 byte_CBEA:	incbin "mapbin\sonichaspassed_map_0.bin"
 		even
+byte_CC13:	incbin "mapbin\sonichaspassed_map_1.bin"
+                even        
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - special stage results screen
@@ -17559,8 +17555,6 @@ byte_CDA8:	dc.b $D			; "YOU GOT THEM ALL"
 		dc.b $F8, 5, 0,	0, $58
 		dc.b $F8, 5, 0,	$26, $68
 		dc.b $F8, 5, 0,	$26, $78
-		even
-byte_CC13:	incbin "mapbin\sonichaspassed_map_1.bin"
 		even		
 byte_CC32:	dc.b 6			; SCORE
 		dc.b $F8, $D, 1, $4A, $B0
@@ -20601,7 +20595,7 @@ Obj40_Action:				; XREF: Obj40_Index
 		move.w	Obj40_Index2(pc,d0.w),d1
 		jsr	Obj40_Index2(pc,d1.w)
 		lea	(Ani_obj40).l,a1
-		bsr.w	AnimateSprite
+		jsr	AnimateSprite
 
 ; ---------------------------------------------------------------------------
 ; Routine to mark an enemy/monitor/ring	as destroyed
@@ -20687,7 +20681,7 @@ Obj40_Pause:				; XREF: Obj40_FixToFloor
 
 Obj40_Animate:				; XREF: Obj40_Index
 		lea	(Ani_obj40).l,a1
-		bsr.w	AnimateSprite
+		jsr	AnimateSprite
 		bra.w	DisplaySprite
 ; ===========================================================================
 
@@ -25654,8 +25648,8 @@ Sonic_PanCamera_abs_inertia:
         tst.b    $39(a0)                    ; is sonic charging up a spin dash?
         beq.s    Sonic_PanCamera_skip                    ; if not, branch
         btst    #0,$22(a0)            ; check the direction that sonic is facing
-        bne.s    Sonic_PanCamera_pan_right                ; if he's facing right, pan the camera to the right
-        bra.s    Sonic_PanCamera_pan_left                ; otherwise, pan the camera to the left
+        ;bne.s    Sonic_PanCamera_pan_right                ; if he's facing right, pan the camera to the right
+        ;bra.s    Sonic_PanCamera_pan_left                ; otherwise, pan the camera to the left
 
 Sonic_PanCamera_skip:
         cmpi.w    #$600,d0                ; is sonic's inertia greater than $600
@@ -26230,7 +26224,7 @@ Sonic_MoveRight:			; XREF: Sonic_Move
 		beq.s	loc_13104	; if orientation was already right, branch
 		bclr	#5,$22(a0)	; clear pushing flag
 		move.b	#1,$1D(a0)
-
+		
 loc_13104:
 		add.w	d5,d0
 		cmp.w	d6,d0
@@ -33501,8 +33495,8 @@ Obj73_ShipMain:
 	        bhs.s   .SkipTargetRoutine
 	        bsr.w   TargetAnXpos_EveryTimeYouReach_It
  .SkipTargetRoutine:
-		moveq	#3,d0
-		and.b	$22(a0),d0
+		move.b	$22(a0),d0
+		andi.b	#3,d0
 		andi.b	#$FC,1(a0)
 		or.b	d0,1(a0)
 		jmp	DisplaySprite
@@ -33513,21 +33507,33 @@ Obj73_ShipIndex: bra.w loc_18302  ;0
 ; ===========================================================================
 BossDefeatRoutine: movea.w $14(a0),a1
                    move.b  #$8E,(a1)
-                   move.b  #$C,24(a0)
+                   move.b  #$C,$24(a0)
                    clr.l   $10(a0) ; clear both x and y vel
                    rts
 BossExploadingFor3Seconds:
-                ;subq.w	#1,$3C(a0)
-		;bmi.s	BossAdvancedScreenLeave
-		;jmp     (BadnickDefeated).l
+                jsr	DisplaySprite
+                subq.w	#1,$3C(a0)
+		bmi.s	BossAdvancedScreenLeave
+		jmp     (BadnickDefeated).l
  BossAdvancedScreenLeave:
                 addq.b  #$2,$24(a0)
-                bchg    #$0,$22(a0)
-                move.w  #$400,10(a0)
-                rts
+                bset	#0,$22(a0)
+                move.w  #$400,$10(a0)
+                addi.w  #$100,($FFFFF72A).w 
 BossLeaveAfterExploationIsDone:
+                 move.w  8(a0),d0
+                 sub.w   ($FFFFD008).w,d0
+                 bpl.s   @PbjOppisetedirection
+                 neg.w   d0
+   @PbjOppisetedirection:
+                 cmpi.w  #$400,d0
+                 bhs.s   DeleteFallenObj
+  	         move.b	$22(a0),d0
+		 andi.b	#3,d0
+		 andi.b	#$FC,1(a0)
+	 	 or.b	d0,1(a0)
                  jsr SpeedToPos
-                 rts
+                 jmp	DisplaySprite
 
 ObjSpringFallOffBoss:
                 tst.b 1(a0)
@@ -36990,7 +36996,7 @@ Obj3E_Main:				; XREF: Obj3E_Index
 		move.b	#8,$21(a0)
 
 Obj3E_Not02:
-		rts	
+		rts
 ; ===========================================================================
 
 Obj3E_BodyMain:				; XREF: Obj3E_Index
@@ -37012,7 +37018,7 @@ Obj3E_ChkOpened:
 
 Obj3E_DoOpen:
 		move.b	#2,$1A(a0)	; use frame number 2 (destroyed	prison)
-		rts	
+		rts
 ; ===========================================================================
 
 Obj3E_Switched:				; XREF: Obj3E_Index
@@ -37038,7 +37044,7 @@ Obj3E_Switched:				; XREF: Obj3E_Index
 		bset	#1,($FFFFD022).w
 
 locret_1AC60:
-		rts	
+		rts
 ; ===========================================================================
 
 Obj3E_Explosion:			; XREF: Obj3E_Index
@@ -43739,7 +43745,7 @@ Music92:	incbin	sound\music92.bin
 Music93:	incbin	sound\music93.bin
 		even
 ; Vladikcomper:	Here goes extra music slots to fit 3 different songs per zone
-Music94:	incbin	sound\forsonic90.bin
+Music94:	include	sound\music94.asm
 		even
 Music95:	incbin	sound\music95.bin
 		even	
@@ -43774,7 +43780,7 @@ MusicIndex00:
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F, music10		
-                dc.l    music11
+                dc.l    music11, music12
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
 Music02:	include	sound\music02.asm
@@ -43808,6 +43814,8 @@ music0F:	incbin	sound\music0F.bin
 music10:	incbin	sound\music10.bin
 		even
 music11:	incbin	sound\music11.bin
+		even
+music12:	incbin	sound\futuresecretzonemusic.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5

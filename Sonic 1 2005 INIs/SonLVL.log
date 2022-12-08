@@ -1,119 +1,400 @@
 Operating system: Microsoft Windows NT 6.2.9200.0
-Opening INI file "C:\Users\kmacdonald\Documents\Github\S3FBZrestored\skdisasm-master\SonLVL INI Files\SonLVL - S3.ini"...
-Game type is S3K.
-Loading Mushroom Valley Zone Act 1...
-Loading 16x16 blocks from file "../Levels/MHZ/Blocks/Primary.bin", using compression Kosinski...
-Loading 8x8 tiles from file "../Levels/MHZ/Tiles/Primary.bin", using compression KosinskiM...
-Loading 128x128 chunks from file "../Levels/MHZ/Chunks/Primary.bin", using compression Kosinski...
-Loading layout from file "../Levels/MHZ/Layout/1.bin", using compression Uncompressed...
-Loading 16x16 blocks from file "../Levels/MHZ/Blocks/Secondary.bin", using compression Kosinski...
-Loading 8x8 tiles from file "../Levels/MHZ/Tiles/Secondary.bin", using compression KosinskiM...
-Loading 128x128 chunks from file "../Levels/MHZ/Chunks/Secondary.bin", using compression Kosinski...
-Loading palette file "../General/Sprites/Sonic/Palettes/SonicAndTails.bin"...
-Source: 0 Destination: 0 Length: 16
-Loading palette file "../Levels/MHZ/Palettes/1.bin"...
-Source: 0 Destination: 16 Length: 48
-Loading extra color file "../General/Sprites/Knuckles/Palettes/Main.bin"...
-Source: 0 Destination: 0 Length: 16
-Loading extra color file "../General/Sprites/Knuckles/Cutscene/Pal.bin"...
-Source: 0 Destination: 48 Length: 16
-Loading object definition file "Common/Main.ini".
-Loading object definition file "Common/1P.ini".
-Loading object definition file "MHZ/Main.ini".
-Loading object definition file "MHZ/1.ini".
-Loading ObjectDefinition type S3KObjectDefinitions.Common.PathSwap from "Common\PathSwap.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.PathSwap.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.InvisibleBlock from "Common\InvisibleBlock.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.InvisibleBlock.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.InvisibleHurtBlockHorizontal from "Common\InvisibleBlock.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.InvisibleHurtBlockHorizontal.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.InvisibleHurtBlockVertical from "Common\InvisibleBlock.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.InvisibleHurtBlockVertical.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.Monitor from "Common\Monitor.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.Monitor.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.DiagonalSpring from "Common\Spring.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.DiagonalSpring.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.MHZ.TwistedVine from "MHZ\TwistedVine.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.MHZ.TwistedVine.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.MHZ.PulleyLift from "MHZ\PulleyLift.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.MHZ.PulleyLift.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.MHZ.BreakableWall from "Common\BreakableWall.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.MHZ.BreakableWall.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.Spikes from "Common\Spikes.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.Spikes.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.Updraft from "Common\Updraft.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.Updraft.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.MHZ.StillSprite from "Common\StillSprite.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.MHZ.StillSprite.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.HiddenMonitor from "Common\Monitor.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.HiddenMonitor.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.MHZ.CutsceneButton from "MHZ\CutsceneButton.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.MHZ.CutsceneButton.dll"...
-Loading ObjectDefinition type S3KObjectDefinitions.Common.CutsceneKnuckles from "Common\CutsceneKnuckles.cs"...
-Loading type from cached assembly "dllcache\S3KObjectDefinitions.Common.CutsceneKnuckles.dll"...
-Loading objects from file "../Levels/MHZ/Object Pos/1.bin", using compression Uncompressed...
-Loading rings from file "../Levels/MHZ/Ring Pos/1.bin", using compression Uncompressed...
-Loading start position "Sonic Start" from file "../Levels/MHZ/Start Location/1.bin"...
-Error loading start position definition Sonic Start:
-System.ArgumentException: Source array was not long enough. Check srcIndex and length, and the array's lower bounds.
-   at System.Array.Copy(Array sourceArray, Int32 sourceIndex, Array destinationArray, Int32 destinationIndex, Int32 length, Boolean reliable)
-   at SonicRetro.SonLVL.API.LevelData.ProcessDPLC(Byte[] artfile, DPLCFrame dplc) in E:\Programs\SonLVL\SonLVLAPI\LevelData.cs:line 2136
-   at SonicRetro.SonLVL.API.LevelData.MapFrameToBmp(Byte[] art, MappingsFrame map, DPLCFrame dplc, Int32 startpal, Boolean priority) in E:\Programs\SonLVL\SonLVLAPI\LevelData.cs:line 2149
-   at SonicRetro.SonLVL.API.ObjectHelper.MapDPLCToBmp(Byte[] artfile, Byte[] mapfile, EngineVersion mapversion, Byte[] dplc, EngineVersion dplcversion, Int32 frame, Int32 startpal, Boolean priority) in E:\Programs\SonLVL\SonLVLAPI\ObjectHelper.cs:line 47
-   at SonicRetro.SonLVL.API.ObjectHelper.MapASMDPLCToBmp(Byte[] artfile, String mapfileloc, EngineVersion mapversion, String dplcloc, EngineVersion dplcversion, Int32 frame, Int32 startpal, Boolean priority) in E:\Programs\SonLVL\SonLVLAPI\ObjectHelper.cs:line 81
-   at SonicRetro.SonLVL.API.StartPositionDefinition..ctor(ObjectData data, String name) in E:\Programs\SonLVL\SonLVLAPI\ObjectDefinition.cs:line 1257
-Loading start position "Knuckles Start" from file "../Levels/MHZ/Start Location/Knuckles/1.bin"...
-Drawing block bitmaps...
-Drawing chunk bitmaps...
-Level loaded in 0.7495398 second(s).
-Load completed.
-Opening INI file "C:\Users\kmacdonald\Documents\Github\Sonic-Epic-Quest\Sonic 1 2005 INIs\SonLVL.ini"...
+Opening INI file "C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\Sonic 1 2005 INIs\SonLVL.ini"...
 Game type is S1.
 Loading the beach 1...
-Loading 8x8 tiles from file "../artnem/8x8abz.bin", using compression Nemesis...
 Loading 16x16 blocks from file "../map16/abz.bin", using compression Enigma...
-Loading 256x256 chunks from file "../map256/abz.bin", using compression Kosinski...
-Loading FG layout from file "../levels/abz1.bin", using compression Uncompressed...
+Loading 8x8 tiles from file "../artnem/8x8abz.bin", using compression Nemesis...
 Loading palette file "../pallet/sonic.bin"...
 Source: 0 Destination: 0 Length: 16
-Loading BG layout from file "../levels/abzbg.bin", using compression Uncompressed...
-Loading FG layout from file "../levels/abz2.bin", using compression Uncompressed...
+Loading 256x256 chunks from file "../map256/abz.bin", using compression Kosinski...
+Loading FG layout from file "../levels/abz1.bin", using compression Uncompressed...
 Loading palette file "../pallet/abz.bin"...
 Source: 0 Destination: 16 Length: 48
+Loading BG layout from file "../levels/abzbg.bin", using compression Uncompressed...
+Loading FG layout from file "../levels/abz2.bin", using compression Uncompressed...
 Loading FG layout from file "../levels/abz3.bin", using compression Uncompressed...
 Loading object definition file "obj.ini".
 Loading object definition file "objGHZ.ini".
+Loading ObjectDefinition type S1ObjectDefinitions.GHZ.SpikedPole from "GHZ\SpikedPole.cs"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.SpikedPole.dll"...
 Loading ObjectDefinition type S1ObjectDefinitions.Common.Ring from "Common\Ring.cs"...
 Loading type from cached assembly "dllcache\S1ObjectDefinitions.Common.Ring.dll"...
 Loading ObjectDefinition type S1ObjectDefinitions.GHZ.Bridge from "GHZ\Bridge.cs"...
-Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.Bridge.dll"...
+Loading ObjectDefinition type S1ObjectDefinitions.Common.InvisibleBlock from "Common\InvisibleBlock.cs"...
 Loading ObjectDefinition type S1ObjectDefinitions.GHZ.SwingingPlatform from "GHZ\SwingingPlatform.cs"...
 Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.SwingingPlatform.dll"...
-Loading ObjectDefinition type S1ObjectDefinitions.GHZ.SpikedPole from "GHZ\SpikedPole.cs"...
-Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.SpikedPole.dll"...
-Loading ObjectDefinition type S1ObjectDefinitions.Common.InvisibleBlock from "Common\InvisibleBlock.cs"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.Bridge.dll"...
 Loading type from cached assembly "dllcache\S1ObjectDefinitions.Common.InvisibleBlock.dll"...
-Loading start position "Level Start" from file "../startpos/abz1.bin"...
 Loading objects from file "../objpos/abz1.bin", using compression Uncompressed...
+Loading start position "Level Start" from file "../startpos/abz1.bin"...
 Drawing block bitmaps...
 Drawing chunk bitmaps...
-Level loaded in 0.2005615 second(s).
+Level loaded in 0,5499684 second(s).
 Load completed.
-System.ArgumentOutOfRangeException: Value of '1143' is not valid for 'Value'. 'Value' should be between 'minimum' and 'maximum'.
-Parameter name: Value
-   at System.Windows.Forms.ScrollBar.set_Value(Int32 value)
-   at SonicRetro.SonLVL.API.TileList.ScrollToSelected() in E:\Programs\SonLVL\SonLVLAPI\TileList.cs:line 358
-   at SonicRetro.SonLVL.API.TileList.TileList_Resize(Object sender, EventArgs e) in E:\Programs\SonLVL\SonLVLAPI\TileList.cs:line 107
-   at System.Windows.Forms.Control.OnResize(EventArgs e)
-   at System.Windows.Forms.UserControl.OnResize(EventArgs e)
-   at System.Windows.Forms.Control.OnSizeChanged(EventArgs e)
-   at System.Windows.Forms.Control.UpdateBounds(Int32 x, Int32 y, Int32 width, Int32 height, Int32 clientWidth, Int32 clientHeight)
-   at System.Windows.Forms.Control.UpdateBounds()
-   at System.Windows.Forms.Control.WmWindowPosChanged(Message& m)
-   at System.Windows.Forms.Control.WndProc(Message& m)
-   at System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   at System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   at System.Windows.Forms.UserControl.WndProc(Message& m)
-   at System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   at System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   at System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 7 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 8 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 9 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 10 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 11 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 12 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 13 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 10 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.API.TileList.TileList_MouseDown(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 210
+   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
+   bij System.Windows.Forms.Control.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.UserControl.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.Control.WmMouseDown(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
+   bij System.Windows.Forms.UserControl.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 7 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.API.TileList.TileList_MouseDown(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 210
+   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
+   bij System.Windows.Forms.Control.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.UserControl.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.Control.WmMouseDown(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
+   bij System.Windows.Forms.UserControl.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+Saving the beach 1...
+Loading Clock Work Zone Act 2...
+Loading palette file "../pallet/sonic.bin"...
+Source: 0 Destination: 0 Length: 16
+Loading 256x256 chunks from file "../map256/sbz.bin", using compression Kosinski...
+Loading palette file "../pallet/sbz_act2.bin"...
+Source: 0 Destination: 16 Length: 48
+Loading 16x16 blocks from file "../map16/sbz.bin", using compression Enigma...
+Loading FG layout from file "../levels/sbz2.bin", using compression Uncompressed...
+Loading 8x8 tiles from file "../artnem/8x8sbz.bin", using compression Nemesis...
+Loading BG layout from file "../levels/sbz2bg.bin", using compression Uncompressed...
+Loading FG layout from file "../levels/sbz1.bin", using compression Uncompressed...
+Loading BG layout from file "../levels/sbz1bg.bin", using compression Uncompressed...
+Loading object definition file "obj.ini".
+Loading object definition file "objSBZ.ini".
+Loading ObjectDefinition type S1ObjectDefinitions.Common.Ring from "Common\Ring.cs"...
+Loading ObjectDefinition type S1ObjectDefinitions.Common.InvisibleBlock from "Common\InvisibleBlock.cs"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.Common.InvisibleBlock.dll"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.Common.Ring.dll"...
+Loading ObjectDefinition type S1ObjectDefinitions.SBZ.SwingingSpikeball from "SBZ\SwingingSpikeball.cs"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.SBZ.SwingingSpikeball.dll"...
+Unable to read file "../artnem/SBZ Collapsing Floor.bin" with compression Nemesis:
+Unable to read file "../artnem/SBZ Small Vertical Door.bin" with compression Nemesis:
+Error loading object definition Collapsing Floor:
+System.IO.FileNotFoundException: Kan bestand C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Collapsing Floor.bin niet vinden.
+Bestandsnaam: C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Collapsing Floor.bin
+   bij System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   bij System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   bij System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   bij SonicRetro.KensSharp.Nemesis.Decompress(String sourceFilePath)
+   bij SonicRetro.SonLVL.API.Compression.Decompress(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\Compression.cs:regel 51
+   bij SonicRetro.SonLVL.API.LevelData.ReadFile(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\LevelData.cs:regel 1623
+   bij SonicRetro.SonLVL.API.DefaultObjectDefinition.Init(ObjectData data) in C:\Programs\SonLVL\SonLVLAPI\ObjectDefinition.cs:regel 509
+Error loading object definition One-Way Barrier:
+System.IO.FileNotFoundException: Kan bestand C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Small Vertical Door.bin niet vinden.
+Bestandsnaam: C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Small Vertical Door.bin
+   bij System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   bij System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   bij System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   bij SonicRetro.KensSharp.Nemesis.Decompress(String sourceFilePath)
+   bij SonicRetro.SonLVL.API.Compression.Decompress(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\Compression.cs:regel 51
+   bij SonicRetro.SonLVL.API.LevelData.ReadFile(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\LevelData.cs:regel 1623
+   bij SonicRetro.SonLVL.API.DefaultObjectDefinition.Init(ObjectData data) in C:\Programs\SonLVL\SonLVLAPI\ObjectDefinition.cs:regel 509
+Loading ObjectDefinition type S1ObjectDefinitions.SBZ.Flamethrower from "SBZ\Flamethrower.cs"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.SBZ.Flamethrower.dll"...
+Unable to read file "../artnem/SBZ Vanishing Block.bin" with compression Nemesis:
+Error loading object definition Vanishing Platform:
+System.IO.FileNotFoundException: Kan bestand C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Vanishing Block.bin niet vinden.
+Bestandsnaam: C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Vanishing Block.bin
+   bij System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   bij System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   bij System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   bij SonicRetro.KensSharp.Nemesis.Decompress(String sourceFilePath)
+   bij SonicRetro.SonLVL.API.Compression.Decompress(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\Compression.cs:regel 51
+   bij SonicRetro.SonLVL.API.LevelData.ReadFile(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\LevelData.cs:regel 1623
+   bij SonicRetro.SonLVL.API.DefaultObjectDefinition.Init(ObjectData data) in C:\Programs\SonLVL\SonLVLAPI\ObjectDefinition.cs:regel 509
+Unable to read file "../artnem/SBZ Electrocuter.bin" with compression Nemesis:
+Error loading object definition Electrocuter:
+System.IO.FileNotFoundException: Kan bestand C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Electrocuter.bin niet vinden.
+Bestandsnaam: C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Electrocuter.bin
+   bij System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   bij System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   bij System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   bij SonicRetro.KensSharp.Nemesis.Decompress(String sourceFilePath)
+   bij SonicRetro.SonLVL.API.Compression.Decompress(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\Compression.cs:regel 51
+   bij SonicRetro.SonLVL.API.LevelData.ReadFile(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\LevelData.cs:regel 1623
+   bij SonicRetro.SonLVL.API.DefaultObjectDefinition.Init(ObjectData data) in C:\Programs\SonLVL\SonLVLAPI\ObjectDefinition.cs:regel 509
+Unable to read file "../artnem/SBZ Crushing Girder.bin" with compression Nemesis:
+Error loading object definition Girder Block:
+System.IO.FileNotFoundException: Kan bestand C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Crushing Girder.bin niet vinden.
+Bestandsnaam: C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\artnem\SBZ Crushing Girder.bin
+   bij System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   bij System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   bij System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   bij SonicRetro.KensSharp.Nemesis.Decompress(String sourceFilePath)
+   bij SonicRetro.SonLVL.API.Compression.Decompress(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\Compression.cs:regel 51
+   bij SonicRetro.SonLVL.API.LevelData.ReadFile(String file, CompressionType cmp) in C:\Programs\SonLVL\SonLVLAPI\LevelData.cs:regel 1623
+   bij SonicRetro.SonLVL.API.DefaultObjectDefinition.Init(ObjectData data) in C:\Programs\SonLVL\SonLVLAPI\ObjectDefinition.cs:regel 509
+Loading start position "Level Start" from file "../startpos/sbz2.bin"...
+Loading objects from file "../objpos/sbz2.bin", using compression Uncompressed...
+Loading start position "Credits Demo" from file "../startpos/sbz2 (Credits demo).bin"...
+Drawing block bitmaps...
+Drawing chunk bitmaps...
+Level loaded in 0,3621048 second(s).
+Load completed.
+System.ArgumentOutOfRangeException: De waarde van 69 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.GUI.MainForm.InsertChunk() in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 4654
+   bij SonicRetro.SonLVL.GUI.MainForm.insertAfterToolStripMenuItem_Click(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 5093
+   bij System.Windows.Forms.ToolStripItem.RaiseEvent(Object key, EventArgs e)
+   bij System.Windows.Forms.ToolStripMenuItem.OnClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   bij System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   bij System.Windows.Forms.ToolStripItem.FireEventInteractive(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStripItem.FireEvent(EventArgs e, ToolStripItemEventType met)
+   bij System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStrip.WndProc(Message& m)
+   bij System.Windows.Forms.ToolStripDropDown.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 69 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.API.TileList.TileList_MouseDown(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 210
+   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
+   bij System.Windows.Forms.Control.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.UserControl.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.Control.WmMouseDown(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
+   bij System.Windows.Forms.UserControl.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 69 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.API.TileList.TileList_MouseDown(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 210
+   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
+   bij System.Windows.Forms.Control.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.UserControl.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.Control.WmMouseDown(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
+   bij System.Windows.Forms.UserControl.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+System.ArgumentOutOfRangeException: De waarde van 69 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+Parameternaam: Value
+   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
+   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
+   bij System.EventHandler.Invoke(Object sender, EventArgs e)
+   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
+   bij SonicRetro.SonLVL.API.TileList.TileList_MouseDown(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 210
+   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
+   bij System.Windows.Forms.Control.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.UserControl.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.Control.WmMouseDown(Message& m, MouseButtons button, Int32 clicks)
+   bij System.Windows.Forms.Control.WndProc(Message& m)
+   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
+   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
+   bij System.Windows.Forms.UserControl.WndProc(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
+   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
+   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
