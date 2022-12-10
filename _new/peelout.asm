@@ -35,8 +35,8 @@ SCDPeelout_Launch:
 		btst	#0,d0
 		bne.w	SCDPeelout_Charge
 		bclr	#1,$39(a0)	; stop Dashing
-		cmpi.b	#$1E,$3A(a0)	; have we been charging long enough?
-		bne.s	SCDPeelout_Stop_Sound
+		;cmpi.b	#$1E,$3A(a0)	; have we been charging long enough?
+		;bne.s	SCDPeelout_Stop_Sound
 		move.b	#0,$1C(a0)	; launches here (peelout sprites)
 		move.w	#1,$10(a0)	; force X speed to nonzero for camera lag's benefit
 		move.w	$14(a0),d0
