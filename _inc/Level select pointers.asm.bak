@@ -21,6 +21,10 @@
 		dc.w	$0101	; LZ 2
 		dc.w	$0102	; LZ 3
 
+		dc.w	$0700	; LZ 3
+		dc.w	$0701	; LZ 3
+		dc.w	$0702	; LZ 3
+		
 		dc.w	$0300	; SLZ 1
 		dc.w	$0301	; SLZ 2
 		dc.w	$0302	; SLZ 3
@@ -33,5 +37,4 @@
 
 		dc.w	$0900	; Special Stage
 		dc.w	$8000	; Sound select
-		dc.w	$0701	; LZ 3
                

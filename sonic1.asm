@@ -3351,7 +3351,7 @@ LevelSelect:
 		tst.l	($FFFFF680).w
 		bne.s	LevelSelect
 		move.w	($FFFFFF82).w,d0
-		cmpi.w	#$14,d0		; have you selected item $14 (sound test)?
+		cmpi.w	#$17,d0		; have you selected item $14 (sound test)?
 		bne.s	LevSelLevCheckStart; if not, go to	Level/SS subroutine
 		cmpi.b	#$80,($FFFFF605).w ; is	Start pressed?
 		beq.s	LevSelStartPress	; if true, branch
@@ -3593,7 +3593,7 @@ LevSel_Down:
 		btst	#iDown,d1	; is down held?
 		beq.s	LevSel_Refresh	; if not, branch
 		addq.w	#1,d0		; move down 1 selection
-		cmpi.w	#$16,d0
+		cmpi.w	#$18,d0
 		bcs.s	LevSel_Refresh
 		moveq	#0,d0		; if selection moves above $14,	jump to	selection 0
 	    nop
@@ -3605,7 +3605,7 @@ LevSel_Refresh:
 ; ===========================================================================
 
 LevSel_SndTest:				; XREF: LevSelControls
-		cmpi.w	#$14,($FFFFFF82).w ; is	item $14 selected?
+		cmpi.w	#$17,($FFFFFF82).w ; is	item $14 selected?
 		bne.s	LevSel_NoMove	; if not, branch
 		move.b	(Joypad|Press),d1
 		andi.b	#$4C,d1		; is left/right/A pressed?
@@ -3651,7 +3651,7 @@ LevSelTextLoad:				; XREF: TitleScreen
 		lea	($C00000).l,a6
 		vram	$E210,d4	; screen position (text)
 		move.w	#$E680,d3	; VRAM setting
-		moveq	#$15,d1		; number of lines of text
+		moveq	#$17,d1		; number of lines of text
 
 loc_34FE:
 		move.l	d4,4(a6)
@@ -3675,12 +3675,12 @@ loc_34FE:
 		move.l	d4,4(a6)
 		bsr.w	LevSel_ChgLine
 		move.w	#$E680,d3
-		cmpi.w	#$14,($FFFFFF82).w
+		cmpi.w	#$17,($FFFFFF82).w
 		bne.s	loc_3550
 		move.w	#$C680,d3
 
 loc_3550:
-		vram	$EC30		 ; screen position (sound test)
+		vram	$ED40	      ; screen position (sound test)
 		move.w	($FFFFFF84).w,d0
 		move.b	d0,d2
 		lsr.b	#4,d0
@@ -3751,6 +3751,9 @@ LevelMenuText:
         dc.b    "LABYRINTH ZONE   STAGE 1"
         dc.b    "                 STAGE 2"
         dc.b    "                 STAGE 3"
+        dc.b    "THE BEACH ZONE   STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
         dc.b    "STAR LIGHT ZONE  STAGE 1"
         dc.b    "                 STAGE 2"
         dc.b    "                 STAGE 3"
@@ -3760,7 +3763,6 @@ LevelMenuText:
         dc.b    "FINAL ZONE              "       
         dc.b    "SPECIAL STAGE           "     
         dc.b    "SECRET MUSIC            "   	
-        dc.b    "THE BEACH ZONE   STAGE 1"
         even
 ; ---------------------------------------------------------------------------
 ; Music	playlist
