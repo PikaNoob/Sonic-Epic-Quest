@@ -31,6 +31,7 @@
 
 		dc.w	$0502	; Final Zone (actually SBZ 3)
 
-		dc.w	$0700	; Special Stage
+		dc.w	$0900	; Special Stage
 		dc.w	$8000	; Sound select
+		dc.w	$0700	; LZ 3
                

@@ -3409,7 +3409,7 @@ LevSel_Level_SS:			; XREF: LevelSelect
 		add.w	d0,d0
 		move.w	LSelectPointers(pc,d0.w),d0 ; load level number
 		bmi.w	LevelSelect
-		cmpi.w	#$700,d0	; check	if level is 0700 (Special Stage)
+		cmpi.w	#$900,d0	; check	if level is 0700 (Special Stage)
 		bne.s	LevSel_Level	; if not, branch
 		move.b	#$10,($FFFFF600).w ; set screen	mode to	$10 (Special Stage)
 		clr.w	($FFFFFE10).w	; clear	level
@@ -3587,15 +3587,16 @@ LevSel_UpDown:
 		beq.s	LevSel_Down	; if not, branch
 		subq.w	#1,d0		; move up 1 selection
 		bcc.s	LevSel_Down
-		moveq	#$14,d0		; if selection moves below 0, jump to selection	$14
+		moveq	#$15,d0		; if selection moves below 0, jump to selection	$14
 
 LevSel_Down:
 		btst	#iDown,d1	; is down held?
 		beq.s	LevSel_Refresh	; if not, branch
 		addq.w	#1,d0		; move down 1 selection
-		cmpi.w	#$15,d0
+		cmpi.w	#$16,d0
 		bcs.s	LevSel_Refresh
 		moveq	#0,d0		; if selection moves above $14,	jump to	selection 0
+	    nop
 
 LevSel_Refresh:
 		move.w	d0,($FFFFFF82).w ; set new selection
@@ -3650,7 +3651,7 @@ LevSelTextLoad:				; XREF: TitleScreen
 		lea	($C00000).l,a6
 		vram	$E210,d4	; screen position (text)
 		move.w	#$E680,d3	; VRAM setting
-		moveq	#$14,d1		; number of lines of text
+		moveq	#$15,d1		; number of lines of text
 
 loc_34FE:
 		move.l	d4,4(a6)
@@ -3697,7 +3698,7 @@ LevSel_ChgSnd:				; XREF: LevSelTextLoad
 		andi.w	#$F,d0
 		cmpi.b	#$A,d0
 		bcs.s	loc_3580
-		addi.b	#7,d0
+		addi.b	#4,d0
 
 loc_3580:
 		add.w	d3,d0
@@ -3718,22 +3719,49 @@ loc_3588:
 		bpl.s	loc_3598	; if char is less than $80, branch
 		move.w	#0,(a6)		; display space
 		dbf	d2,loc_3588
-		rts	
+		rts
 ; ===========================================================================
 
 loc_3598:				; XREF: LevSel_ChgLine
-		add.w	d3,d0
-		move.w	d0,(a6)		; display char
-		dbf	d2,loc_3588
-		rts	
+                    cmp.w   #$40, d0    ; Check for $40 (End of ASCII number area)
+                    blt.s       @notText    ; If this is not an ASCII text character, branch
+                    sub.w   #$3,d0      ; Subtract an extra 3 (Compensate for missing characters in the font)
+    @notText:
+                    sub.w   #$30,d0     ; Subtract #$33 (Convert to S2 font from ASCII)
+                    add.w   d3,d0       ; combine char with VRAM setting
+                    move.w  d0,(a6)     ; send to VRAM
+                    dbf     d2,Loc_3588   
+                    rts
 ; End of function LevSel_ChgLine
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Level	select menu text
 ; ---------------------------------------------------------------------------
-LevelMenuText:	incbin	misc\menutext.bin
-		even
+LevelMenuText:
+        dc.b    "GREEN HILL ZONE  STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
+        dc.b    "FOREST ZONE      STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
+        dc.b    "SPARKLING ZONE   STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
+        dc.b    "LABYRINTH ZONE   STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
+        dc.b    "STAR LIGHT ZONE  STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
+        dc.b    "CLOCK WORK ZONE  STAGE 1"
+        dc.b    "                 STAGE 2"
+        dc.b    "                 STAGE 3"
+        dc.b    "FINAL ZONE              "       
+        dc.b    "SPECIAL STAGE           "     
+        dc.b    "SECRET MUSIC            "   	
+        dc.b    "THE BEACH ZONE   STAGE 1"
+        even
 ; ---------------------------------------------------------------------------
 ; Music	playlist
 ; ---------------------------------------------------------------------------
@@ -6818,7 +6846,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $2EC0, $0000, $0620, $0060 ; Act 4 (Unused)
                ; SBZ
                dc.w $0004, $0000, $21C0, $0000, $0720, $0060 ; Act 1
-               dc.w $0004, $0000, $1E40, $FF00, $0800, $0060 ; Act 2
+               dc.w $0004, $0000, $2E40, $FF00, $0800, $0060 ; Act 2
                dc.w $0004, $2080, $2460, $0510, $0510, $0060 ; Act 3 (Final Zone)
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Scrap Brain Act 3)
                ; Ending
@@ -9973,7 +10001,7 @@ off_7252:	dc.w Resize_SBZ2main-off_7252
 
 Resize_SBZ2main:
 		move.w	#$800,($FFFFF726).w
-		cmpi.w	#$1800,($FFFFF700).w
+		cmpi.w	#$1E00,($FFFFF700).w
 		bcs.s	locret_727A
 		move.w	#$510,($FFFFF726).w
 		cmpi.w	#$1E00,($FFFFF700).w
@@ -9985,6 +10013,8 @@ locret_727A:
 ; ===========================================================================
 
 Resize_SBZ2boss:
+		move.b	#$E0,d0
+		bsr.w	PlaySound_Special ; fade out music
 		cmpi.w	#$1EB0,($FFFFF700).w
 		bcs.s	locret_7298
 		bsr.w	SingleObjLoad
@@ -10009,6 +10039,8 @@ Resize_SBZ2boss2:
 
 loc_72B0:
 		move.b	#1,($FFFFF7AA).w ; lock	screen
+		move.w	#$0A,d0
+		jmp	(PlaySound).l	; play extra life music
 
 loc_72B6:
 		bra.s	loc_72C2
