@@ -3680,7 +3680,7 @@ loc_34FE:
 		move.w	#$C680,d3
 
 loc_3550:
-		vram	$ED40	      ; screen position (sound test)
+		move.l  #$6DB00003, (VDP_control_port)	      ; screen position (sound test)
 		move.w	($FFFFFF84).w,d0
 		move.b	d0,d2
 		lsr.b	#4,d0
