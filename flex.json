@@ -1,8 +1,33 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "3665642f-4825-41e3-8ace-67261518343b",
+    "node": "67336384-6009-4e7a-9f93-a8654c6168be",
     "objects": [
+        {
+            "uuid": "b8f2737f-e80b-4503-a60d-4f677757a92e",
+            "format": "Sonic 1.js",
+            "name": "wall beach",
+            "palettes": [
+                {
+                    "path": "pallet\\abz.bin",
+                    "length": 3
+                }
+            ],
+            "art": {
+                "path": "",
+                "compression": "Uncompressed",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\obj442.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
         {
             "uuid": "b40183c6-deed-4d85-9843-d8def3834c82",
             "format": "Sonic 1.js",
@@ -34,7 +59,11 @@
             "name": "beach platform",
             "palettes": [
                 {
-                    "path": "",
+                    "path": "pallet\\sonic.bin",
+                    "length": 1
+                },
+                {
+                    "path": "pallet\\abz.bin",
                     "length": 3
                 }
             ],

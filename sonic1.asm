@@ -11072,12 +11072,18 @@ Obj18_Main:				; XREF: Obj18_Index
 
 Obj18_NotSYZ:
 		cmpi.b	#3,($FFFFFE10).w ; check if level is SLZ
-		bne.s	Obj18_NotSLZ
+		bne.s	Obj18_NotSLZ1
 		move.l	#Map_obj18b,4(a0) ; SLZ	specific code
 		move.b	#$20,$19(a0)
 		move.w	#$4000,2(a0)
 		move.b	#3,$28(a0)
 
+Obj18_NotSLZ1:
+		cmpi.b	#7,($FFFFFE10).w ; check if level is SLZ
+		bne.s	Obj18_NotSLZ
+		move.l	#Map_obj18c,4(a0) ; SLZ	specific code
+		move.b	#$20,$19(a0)
+		
 Obj18_NotSLZ:
 		move.b	#$20,$19(a0)
 		move.b	#4,1(a0)
