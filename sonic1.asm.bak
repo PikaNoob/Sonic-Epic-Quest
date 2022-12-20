@@ -3680,7 +3680,7 @@ loc_34FE:
 		move.w	#$C680,d3
 
 loc_3550:
-		vram	$ED40	      ; screen position (sound test)
+		move.l  #$6DB00003, (VDP_control_port)	      ; screen position (sound test)
 		move.w	($FFFFFF84).w,d0
 		move.b	d0,d2
 		lsr.b	#4,d0
@@ -11079,10 +11079,6 @@ Obj18_NotSYZ:
 		move.b	#3,$28(a0)
 
 Obj18_NotSLZ1:
-		addq.b	#2,$24(a0)
-		move.w	#$4000,2(a0)
-		move.l	#Map_obj18,4(a0)
-		move.b	#$20,$19(a0)
 		cmpi.b	#7,($FFFFFE10).w ; check if level is SLZ
 		bne.s	Obj18_NotSLZ
 		move.l	#Map_obj18c,4(a0) ; SLZ	specific code
