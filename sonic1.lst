@@ -4761,23 +4761,23 @@
 00002DF0                            ; This file stores level order in level select menu
 00002DF0                            ; The format of each item is: ZZAA, where ZZ is zone and AA is act number.
 00002DF0                            ; ===========================================================================
-00002DF0                            
+00002DF0                            
 00002DF0 0000                       		dc.w	$0000	; GHZ 1
 00002DF2 0001                       		dc.w	$0001	; GHZ 2
 00002DF4 0002                       		dc.w	$0002	; GHZ 3
-00002DF6                            
+00002DF6                            
 00002DF6 0200                       		dc.w	$0200	; MZ 1
 00002DF8 0201                       		dc.w	$0201	; MZ 2
 00002DFA 0202                       		dc.w	$0202	; MZ 3
-00002DFC                            
+00002DFC                            
 00002DFC 0400                       		dc.w	$0400	; SYZ 1
 00002DFE 0401                       		dc.w	$0401	; SYZ 2
 00002E00 0402                       		dc.w	$0402	; SYZ 3
-00002E02                            
+00002E02                            
 00002E02 0100                       		dc.w	$0100	; LZ 1
 00002E04 0101                       		dc.w	$0101	; LZ 2
 00002E06 0102                       		dc.w	$0102	; LZ 3
-00002E08                            
+00002E08                            
 00002E08 0700                       		dc.w	$0700	; LZ 3
 00002E0A 0701                       		dc.w	$0701	; LZ 3
 00002E0C 0702                       		dc.w	$0702	; LZ 3
@@ -4785,13 +4785,13 @@
 00002E0E 0300                       		dc.w	$0300	; SLZ 1
 00002E10 0301                       		dc.w	$0301	; SLZ 2
 00002E12 0302                       		dc.w	$0302	; SLZ 3
-00002E14                            
+00002E14                            
 00002E14 0500                       		dc.w	$0500	; SBZ 1
 00002E16 0501                       		dc.w	$0501	; SBZ 2
 00002E18 0103                       		dc.w	$0103	; SBZ 3 (actually LZ 4)
-00002E1A                            
+00002E1A                            
 00002E1A 0502                       		dc.w	$0502	; Final Zone (actually SBZ 3)
-00002E1C                            
+00002E1C                            
 00002E1C 0900                       		dc.w	$0900	; Special Stage
 00002E1E 8000                       		dc.w	$8000	; Sound select
 00002E20                                           
@@ -9420,44 +9420,44 @@
 0000675E                            ; ---------------------------------------------------------------------------
 0000675E                            ; Sonic start location array
 0000675E                            ; ---------------------------------------------------------------------------
-0000675E                            
+0000675E                            
 0000675E                            		incbin	"startpos/ghz1.bin"
 00006762                            		incbin	"startpos/ghz2.bin"
 00006766                            		incbin	"startpos/ghz3.bin"
 0000676A 0080 00A8                  		dc.w	$80,$A8
-0000676E                            
+0000676E                            
 0000676E                            		incbin	"startpos/lz1.bin"
 00006772                            		incbin	"startpos/lz2.bin"
 00006776                            		incbin	"startpos/lz3.bin"
 0000677A                            		incbin	"startpos/sbz3.bin"
-0000677E                            
+0000677E                            
 0000677E                            		incbin	"startpos/mz1.bin"
 00006782                            		incbin	"startpos/mz2.bin"
 00006786                            		incbin	"startpos/mz3.bin"
 0000678A 0080 00A8                  		dc.w	$80,$A8
-0000678E                            
+0000678E                            
 0000678E                            		incbin	"startpos/slz1.bin"
 00006792                            		incbin	"startpos/slz2.bin"
 00006796                            		incbin	"startpos/slz3.bin"
 0000679A 0080 00A8                  		dc.w	$80,$A8
-0000679E                            
+0000679E                            
 0000679E                            		incbin	"startpos/syz1.bin"
 000067A2                            		incbin	"startpos/syz2.bin"
 000067A6                            		incbin	"startpos/syz3.bin"
 000067AA 0080 00A8                  		dc.w	$80,$A8
-000067AE                            
+000067AE                            
 000067AE                            		incbin	"startpos/sbz1.bin"
 000067B2                            		incbin	"startpos/sbz2.bin"
 000067B6                            		incbin	"startpos/fz.bin"
 000067BA 0080 00A8                  		dc.w	$80,$A8
-000067BE                            
+000067BE                            
 000067BE                            		;zonewarning StartLocArray,$10
-000067BE                            
+000067BE                            
 000067BE                            		incbin	"startpos\end1.bin"
 000067C2                            		incbin	"startpos\end2.bin"
 000067C6 0080 00A8                  		dc.w	$80,$A8
 000067CA 0080 00A8                  		dc.w	$80,$A8
-000067CE                            
+000067CE                            
 000067CE                            		incbin	"startpos\abz1.bin"
 000067D2                            		incbin	"startpos\abz2.bin"
 000067D6                            		incbin	"startpos\abz3.bin"
@@ -58385,7 +58385,7 @@
 00082E54                            	include "_inc\TailsTail.asm"	
 00082E54                            ; --------------------------------------------------------------------------------
 00082E54                            ; Dynamic Pattern Loading Cues - output from SonMapEd - Sonic 1 format; --------------------------------------------------------------------------------
-00082E54                            
+00082E54                            
 00082E54                            SME_IfYBI:	
 00082E54 0000 0000                  		dc.w SME_IfYBI_40-SME_IfYBI, SME_IfYBI_41-SME_IfYBI	
 00082E58 0000 0000                  		dc.w SME_IfYBI_44-SME_IfYBI, SME_IfYBI_47-SME_IfYBI	
