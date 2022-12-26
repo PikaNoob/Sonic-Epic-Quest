@@ -41759,6 +41759,8 @@ sub_71DC6:				; XREF: sub_71CCA; sub_72850
 		addq.w	#4,sp
 		btst	#3,(a5)
 		beq.s	locret_71E16
+        btst    #1,(a5)     ; Is note playing?
+        bne.s    locret_71E16   ; no - return		
 		tst.b	$18(a5)
 		beq.s	loc_71DDA
 		subq.b	#1,$18(a5)
@@ -41798,11 +41800,14 @@ locret_71E16:
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 
-sub_71E18:				; XREF: sub_71CCA
-		btst	#1,(a5)
-		bne.s	locret_71E48
-		move.w	$10(a5),d6
-		beq.s	loc_71E4A
+sub_71E18:              ; XREF: sub_71CCA
+        btst    #1,(a5)     ; check for resting flag
+        bne.s   locret_71E48    ; branch if is
+        move.w  $10(a5),d6  ; get frequency to d6
+        beq.s   loc_71E4A   ; if 0, then set rest flag
+        btst    #3,(a5)     ; check if modulation is active
+        beq.s   loc_71E24   ; if not, branch
+        add.w   $1C(a5),d6  ; add modulation frequency to d6
 
 loc_71E24:				; XREF: sub_71CCA
 		move.b	$1E(a5),d0
@@ -42115,14 +42120,14 @@ loc_72068:
 		moveq	#0,d1
 		movea.l	a4,a3
 		addq.w	#6,a4
+		move.b	4(a3),d4
+		moveq	#$30,d6
+		move.b	#1,d5		
 		moveq	#0,d7
 		move.b	2(a3),d7
 		beq.w	loc_72114
 		subq.b	#1,d7
 		move.b	#-$40,d1
-		move.b	4(a3),d4
-		moveq	#$30,d6
-		move.b	#1,d5
 		lea	$40(a6),a1
 		lea	byte_721BA(pc),a2
 
@@ -42682,6 +42687,8 @@ loc_72542:
 ; ===========================================================================
 
 loc_72558:
+		tst.b	$B(a5)
+		bne.s	loc_72560
 		move.b	9(a5),d6
 		jsr	sub_7296A(pc)
 
@@ -42867,9 +42874,6 @@ loc_726B4:
 		bpl.s	loc_726CC
 		subq.b	#1,9(a5)
 		move.b	9(a5),d6
-		cmpi.b	#$10,d6
-		bcs.s	loc_726C8
-		moveq	#$F,d6
 
 loc_726C8:
 		jsr	sub_7296A(pc)
@@ -42883,7 +42887,16 @@ loc_726CC:
 loc_726D6:
 		bclr	#2,$40(a6)
 		clr.b	$24(a6)
-		rts	
+
+		tst.b	$40(a6)					; is the DAC channel running?
+		bpl.s	Resume_NoDAC				; if not, branch
+
+		moveq	#$FFFFFFB6,d0				; prepare FM channel 3/6 L/R/AMS/FMS address
+		move.b	$4A(a6),d1				; load DAC channel's L/R/AMS/FMS value
+		jmp	sub_72764(pc)				; write to FM 6
+
+Resume_NoDAC:
+		rts
 ; End of function sub_7267C
 
 ; ===========================================================================
@@ -43084,9 +43097,12 @@ loc_728CA:
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 
-sub_728DC:				; XREF: sub_72850
-		move.w	$10(a5),d6
-		bmi.s	loc_72920
+sub_728DC:              ; XREF: sub_72850
+        move.w  $10(a5),d6  ; get frequency to d6
+        bmi.s   loc_72920   ; if -1, set rest flag
+        btst    #3,(a5)     ; check if modulation is active
+        beq.s   sub_728E2   ; if not, branch
+        add.w   $1C(a5),d6  ; add modulation frequency to d6
 ; End of function sub_728DC
 
 
@@ -43141,6 +43157,8 @@ loc_7292E:				; XREF: sub_72850
 		subq.w	#1,d0
 		lsl.w	#2,d0
 		movea.l	(a0,d0.w),a0
+
+loc_7292E_Loop:			
 		move.b	$C(a5),d0
 		move.b	(a0,d0.w),d0
 		addq.b	#1,$C(a5)
@@ -43151,9 +43169,6 @@ loc_7292E:				; XREF: sub_72850
 
 loc_72960:
 		add.w	d0,d6
-		cmpi.b	#$10,d6
-		bcs.s	sub_7296A
-		moveq	#$F,d6
 ; End of function sub_72926
 
 
@@ -43169,6 +43184,10 @@ sub_7296A:				; XREF: sub_72504; sub_7267C; sub_72926
 		bne.s	loc_7298C
 
 loc_7297C:
+        cmpi.b  #$10, d6    ; Is volume $10 or higher?
+        blo.s   L_psgsendvol    ; Branch if not
+        moveq   #$F, d6     ; Limit to silence and fall through
+L_psgsendvol:
 		or.b	1(a5),d6
 		addi.b	#$10,d6
 		move.b	d6,($C00011).l
@@ -43188,8 +43207,8 @@ loc_7298C:
 ; ===========================================================================
 
 loc_7299A:				; XREF: sub_72926
-		subq.b	#1,$C(a5)
-		rts	
+		subq.b	#2,$C(a5)
+		bra.s	loc_7292E_Loop
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
@@ -43340,14 +43359,19 @@ loc_72B14:				; XREF: loc_72A64
 loc_72B1E:
 		move.l	(a1)+,(a0)+
 		dbf	d0,loc_72B1E
-
+        move.b  #$2B, d0    ; Register: DAC mode (bit 7 = enable)
+        moveq   #$00, d1    ; Value: DAC mode disable
+        jsr sub_7272E(pc)    ; Write to YM2612 Port 0 
 		bset	#2,$40(a6)
-		movea.l	a5,a3
+		movea.l	a5,a3		
 		move.b	#$28,d6
 		sub.b	$26(a6),d6
 		moveq	#5,d7
 		lea	$70(a6),a5
-
+        cmpi.b  #$E0, 1(a5) ; is this the Noise Channel?
+        bne.s   loc_72B3A  ; no - skip
+        move.b  $1F(a5), ($C00011).l    ; restore Noise setting
+		
 loc_72B3A:
 		btst	#7,(a5)
 		beq.s	loc_72B5C
@@ -43377,6 +43401,14 @@ loc_72B78:
 		adda.w	#$30,a5
 		dbf	d7,loc_72B66
 		movea.l	a3,a5
+		tst.b	$40(a6)			; is the DAC channel running?
+		bmi.s	Restore_NoFM6		; if it is, branch
+
+		moveq	#$2B,d0			; DAC enable/disable register
+		moveq	#0,d1			; Disable DAC
+		jsr	sub_7272E(pc)
+
+Restore_NoFM6:		
 		move.b	#$80,$24(a6)
 		move.b	#$28,$26(a6)
 		clr.b	$27(a6)
@@ -43541,7 +43573,7 @@ sub_72CB4:				; XREF: sub_72504; sub_7267C; loc_72BA4
 		movea.l	$18(a6),a1
 		tst.b	$E(a6)
 		beq.s	loc_72CD8
-		movea.l	$20(a6),a1
+		movea.l	$20(a5),a1
 		tst.b	$E(a6)
 		bmi.s	loc_72CD8
 		movea.l	$20(a5),a1
