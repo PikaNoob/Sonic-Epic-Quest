@@ -10115,7 +10115,77 @@ Resize_FZend2:
 ; ---------------------------------------------------------------------------
 
 Resize_ABZ:				; XREF: Resize_Index
-		rts	
+		moveq	#0,d0
+		move.b	($FFFFFE11).w,d0
+		add.w	d0,d0
+		move.w	Resize_ABZx(pc,d0.w),d0
+		jmp	Resize_ABZx(pc,d0.w)
+; ===========================================================================
+Resize_ABZx:	dc.w Resize_ABZ1-Resize_ABZx
+		dc.w Resize_ABZ2-Resize_ABZx
+		dc.w Resize_ABZ3-Resize_ABZx
+; ===========================================================================
+Resize_ABZ1:
+		rts
+; ===========================================================================
+Resize_ABZ2:
+		rts
+; ===========================================================================
+Resize_ABZ3:
+		moveq	#0,d0
+		move.b	($FFFFF742).w,d0
+		move.w	off_6E4A2(pc,d0.w),d0
+		jmp	off_6E4A2(pc,d0.w)
+; ===========================================================================
+off_6E4A2:	dc.w Resize_ABZ3main-off_6E4A2
+		dc.w Resize_ABZ3boss-off_6E4A2
+		dc.w Resize_ABZ3end-off_6E4A2
+; ===========================================================================
+
+Resize_ABZ3main:
+		cmpi.w	#$2500,($FFFFF700).w
+		bcc.s	loc_6E982
+
+locret_6E962:
+		rts
+		
+loc_6E982:
+		move.w	#$300,($FFFFF726).w
+		addq.b	#2,($FFFFF742).w
+		rts
+		
+Resize_ABZ3boss:
+		cmpi.w	#$960,($FFFFF700).w
+		bcc.s	loc_6EB02
+		subq.b	#2,($FFFFF742).w
+
+loc_6EB02:
+		cmpi.w	#$2960,($FFFFF700).w
+		bcs.s	locret_6EE82
+		bsr.w	SingleObjLoad
+		bne.s	loc_6ED02
+		move.b	#$3D,0(a1)	; load GHZ boss	object
+		move.w	#$2A69,8(a1)	; X-position
+		move.w	#$280,$C(a1)	; Y-position
+
+loc_6ED02:
+		move.w	#$0E,d0
+		jsr	PlaySound	; play boss music
+		move.b	#1,($FFFFF7AA).w ; lock	screen
+		addq.b	#2,($FFFFF742).w
+		moveq	#$11,d0
+		jsr	LoadPLC		; load boss patterns
+		moveq	#$29,d0
+		jmp	LoadPLC		; load boss patterns
+; ===========================================================================
+
+locret_6EE82:
+		rts
+; ===========================================================================
+
+Resize_ABZ3end:
+		move.w	($FFFFF700).w,($FFFFF728).w
+		rts
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Ending sequence dynamic screen resizing (empty)
