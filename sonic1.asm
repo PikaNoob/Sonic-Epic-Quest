@@ -43792,7 +43792,7 @@ Music86:	incbin	sound\SB-Blue_Marine.bin
 		even
 Music87:	incbin	sound\music87.bin
 		even
-Music88:	incbin	sound\music88.bin
+Music88:	include	sound\music88.asm
 		even
 Music89:	incbin	sound\music89.bin
 		even
