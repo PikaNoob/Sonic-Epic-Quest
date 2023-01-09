@@ -2713,82 +2713,120 @@ word_1A6A:     	 dc.w $EC0, $EA0, $E80, $E60, $E40, $E20, $E00, $C00, $A00
 Pal_Sega1:	incbin	pallet\sega1.bin
 Pal_Sega2:	incbin	pallet\sega2.bin
 
-; ===========================================================================
+; ---------------------------------------------------------------------------
 ; Subroutines to load pallets
-; ===========================================================================
-; Input:	d0 - pallete index
 ; ---------------------------------------------------------------------------
 
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
+
 PalLoad1:
-		lea	(PalPointers).l,a1
-		lsl.w	#3,d0		; multiple pallete index by 8
-		adda.w	d0,a1
-		movea.l	(a1)+,a2	; load pallete offset in ROM
-		movea.w	(a1)+,a3	; load RAM destination
-		adda.w	#$80,a3
-		move.w	(a1)+,d7	; load pallete lenght
+		move.b ($FFFFFE11),d1
+		lea (PalPointers).l,a1
+		cmp.b #0,d1
+		beq.w PalLoad1_Continue
+		lea (PalPointers2).l,a1
+		cmp.b #1,d1
+		beq.w PalLoad1_Continue
+		lea (PalPointers3).l,a1
 
-@WritePallete:	move.l	(a2)+,(a3)+	; move pallete from ROM to RAM
-		dbf	d7,@WritePallete ; repeat for the lenght of the pallete
-		rts	
-; End of function PalLoad1
+PalLoad1_Continue:
+		lsl.w #3,d0
+		adda.w d0,a1
+		movea.l (a1)+,a2
+		movea.w (a1)+,a3
+		adda.w #$80,a3
+		move.w (a1)+,d7
+
+loc_2110:
+		move.l (a2)+,(a3)+
+		dbf d7,loc_2110
+		rts
+ ; End of function PalLoad1
 
 
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 PalLoad2:
-		lea	(PalPointers).l,a1
-		lsl.w	#3,d0		; multiple pallete index by 8
-		adda.w	d0,a1
-		movea.l	(a1)+,a2	; load pallete offset in ROM
-		movea.w	(a1)+,a3	; load RAM destination
-		move.w	(a1)+,d7	; load pallete lenght
+		move.b ($FFFFFE11),d1
+		lea (PalPointers).l,a1
+		cmp.b #0,d1
+		beq.w PalLoad2_Continue
+		lea (PalPointers2).l,a1
+		cmp.b #1,d1
+		beq.w PalLoad2_Continue
+		lea (PalPointers3).l,a1
 
-@WritePallete:	move.l	(a2)+,(a3)+	; move pallete from ROM to RAM
-		dbf	d7,@WritePallete ; repeat for the lenght of the pallete
-		rts	
+
+PalLoad2_Continue:
+		lsl.w #3,d0
+		adda.w d0,a1
+		movea.l (a1)+,a2
+		movea.w (a1)+,a3
+		move.w (a1)+,d7
+
+loc_2128:
+		move.l (a2)+,(a3)+
+		dbf d7,loc_2128
+		rts
 ; End of function PalLoad2
+
 
 ; ---------------------------------------------------------------------------
 ; Underwater pallet loading subroutine
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 PalLoad3_Water:
-		lea	(PalPointers).l,a1
-		lsl.w	#3,d0		; multiple pallete index by 8
-		adda.w	d0,a1
-		movea.l	(a1)+,a2	; load pallete offset in ROM
-		movea.w	(a1)+,a3	; load RAM destination
-		suba.w	#$80,a3
-		move.w	(a1)+,d7	; load pallete lenght
+		move.b ($FFFFFE11),d1
+		lea (PalPointers).l,a1
+		cmp.b #0,d1
+		beq.w PalLoad3_Continue
+		lea (PalPointers2).l,a1
+		cmp.b #1,d1
+		beq.w PalLoad3_Continue
+		lea (PalPointers3).l,a1
 
-@WritePallete:	move.l	(a2)+,(a3)+	; move pallete from ROM to RAM
-		dbf	d7,@WritePallete ; repeat for the lenght of the pallete
-		rts	
+PalLoad3_Continue:
+		lsl.w #3,d0
+		adda.w d0,a1
+		movea.l (a1)+,a2
+		movea.w (a1)+,a3
+		suba.w #$80,a3
+		move.w (a1)+,d7
+
+loc_2144:
+		move.l (a2)+,(a3)+
+		dbf d7,loc_2144
+		rts
 ; End of function PalLoad3_Water
 
 
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 
 PalLoad4_Water:
-		lea	(PalPointers).l,a1
-		lsl.w	#3,d0		; multiple pallete index by 8
-		adda.w	d0,a1
-		movea.l	(a1)+,a2	; load pallete offset in ROM
-		movea.w	(a1)+,a3	; load RAM destination
-		suba.w	#$100,a3
-		move.w	(a1)+,d7	; load pallete lenght
+		move.b ($FFFFFE11),d1
+		lea (PalPointers).l,a1
+		cmp.b #0,d1
+		beq.w PalLoad4_Continue
+		lea (PalPointers2).l,a1
+		cmp.b #1,d1
+		beq.w PalLoad4_Continue
+		lea (PalPointers3).l,a1
 
-@WritePallete:	move.l	(a2)+,(a3)+	; move pallete from ROM to RAM
-		dbf	d7,@WritePallete ; repeat for the lenght of the pallete
-		rts	
-; End of function PalLoad4_Water
-
+PalLoad4_Continue:
+		lsl.w #3,d0
+		adda.w d0,a1
+		movea.l (a1)+,a2
+		movea.w (a1)+,a3
+		suba.w #$100,a3
+		move.w (a1)+,d7
+loc_2160:
+		move.l (a2)+,(a3)+
+		dbf d7,loc_2160
+		rts
+ ; End of function PalLoad4_Water
 
 ; Subroutine to	delay the program by ($FFFFF62A) frames
 ; ---------------------------------------------------------------------------
@@ -10160,7 +10198,7 @@ Resize_ABZ3boss:
 		subq.b	#2,($FFFFF742).w
 
 loc_6EB02:
-		cmpi.w	#$286C,($FFFFF700).w
+		cmpi.w	#$2960,($FFFFF700).w
 		bcs.s	locret_6EE82
 		bsr.w	SingleObjLoad
 		bne.s	loc_6ED02
@@ -43862,7 +43900,7 @@ Music86:	incbin	sound\SB-Blue_Marine.bin
 		even
 Music87:	incbin	sound\music87.bin
 		even
-Music88:	incbin	sound\music88.bin
+Music88:	include	sound\music88.asm
 		even
 Music89:	incbin	sound\music89.bin
 		even
@@ -44131,6 +44169,10 @@ Map_obj87tails:
 ; ---------------------------------------------------------------------------
 PalPointers:
 	include "_inc\Pallet pointers.asm"
+PalPointers2:
+		include "_inc\Pallet pointers2.asm"
+PalPointers3:
+		include "_inc\Pallet pointers3.asm"
 
 ; ---------------------------------------------------------------------------
 ; Pallet data
@@ -44161,6 +44203,8 @@ Pal_SpeResult:	incbin	pallet\ssresult.bin	; special stage results screen pallets
 Pal_SpeContinue:incbin	pallet\sscontin.bin	; special stage results screen continue pallet
 Pal_Ending:	incbin	pallet\ending.bin	; ending sequence pallets
 Pal_ABZ:	incbin	pallet\abz.bin
+Pal_ABZ2:	incbin	pallet\abz.bin
+Pal_ABZ3:	incbin	pallet\abz.bin
 Pal_Knux:	incbin	pallet\knuckles.bin
 Pal_SpecialKnux:	incbin	pallet\specialknuckles.bin	; special stage pallets
 Pal_EndingKnux:	incbin	pallet\EndingKnuckles.bin	; ending sequence pallets
