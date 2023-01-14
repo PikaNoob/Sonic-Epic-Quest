@@ -32409,17 +32409,11 @@ Obj3D_ShipStart:			; XREF: Obj3D_ShipIndex
 		move.w	#0,$12(a0)	; stop ship
 		addq.b	#2,$25(a0)	; goto next routine
 		rts
-Obj3DSubtractXcordnatesToFrames:
-		  move.w   8(a0),d0
-		  subi.w   #$2972,d0
-		  bmi.w    .returnDeezNuts
-		  move.w	d0,($FFFFFE20).w ; add  to rings
-		ori.b	#1,($FFFFFE1D).w ; update the rings counter
-		rts
+
 
 StartFollowingSonic:
                 bsr.w   Obj3D_ShipProcess
-                bsr.s   Obj3DSubtractXcordnatesToFrames
+            ;    bsr.s   Obj3DSubtractXcordnatesToFrames
 		jsr  ObjsTargetSonic
 		neg.w   d2
 		asl.w   #$3,d2

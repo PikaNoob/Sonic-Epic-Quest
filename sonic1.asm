@@ -40926,6 +40926,11 @@ Nem_SbzDoor2:	incbin	artnem\sbzhdoor.bin	; SBZ large horizontal door
 Nem_Girder:	incbin	artnem\sbzgirde.bin	; SBZ crushing girder
 		even
 ; ---------------------------------------------------------------------------
+; Compressed graphics - ABZ stuff
+; ---------------------------------------------------------------------------
+Nem_Bridge2:	incbin	artnem\abzbridg.bin	; GHZ bridge
+		even
+; ---------------------------------------------------------------------------
 ; Compressed graphics - enemies
 ; ---------------------------------------------------------------------------
 Nem_BallHog:	incbin	artnem\ballhog.bin	; ball hog

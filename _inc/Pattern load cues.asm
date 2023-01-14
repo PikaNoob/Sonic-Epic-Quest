@@ -698,8 +698,8 @@ PLC_abz:	dc.w 8
 		dc.w $8880
 		dc.l Nem_Chopper	; chopper enemy
 		dc.w $8F60
-		dc.l Nem_Newtron	; newtron enemy
-		dc.w $9360
+		dc.l Nem_Burrobot	; burrobot enemy
+		dc.w $94C0
 		dc.l Nem_Motobug	; motobug enemy
 		dc.w $9E00
 		dc.l Nem_Spikes		; spikes
@@ -711,7 +711,7 @@ PLC_abz:	dc.w 8
 PLC_ABZ2:	dc.w 2
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
-		dc.l Nem_Bridge		; bridge
+		dc.l Nem_Bridge2		; bridge
 		dc.w $71C0
 	;	dc.l Nem_SpikePole	; spiked pole
 	;	dc.w $7300

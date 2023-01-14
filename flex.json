@@ -1,8 +1,28 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "67336384-6009-4e7a-9f93-a8654c6168be",
+    "node": "3671ef30-b145-4b95-8301-0ec2edfd8a9f",
     "objects": [
+        {
+            "uuid": "3671ef30-b145-4b95-8301-0ec2edfd8a9f",
+            "format": "Sonic 1.js",
+            "name": "bridge beach",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\abzbridg.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            }
+        },
         {
             "uuid": "b8f2737f-e80b-4503-a60d-4f677757a92e",
             "format": "Sonic 1.js",
