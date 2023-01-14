@@ -44203,8 +44203,8 @@ Pal_SpeResult:	incbin	pallet\ssresult.bin	; special stage results screen pallets
 Pal_SpeContinue:incbin	pallet\sscontin.bin	; special stage results screen continue pallet
 Pal_Ending:	incbin	pallet\ending.bin	; ending sequence pallets
 Pal_ABZ:	incbin	pallet\abz.bin
-Pal_ABZ2:	incbin	pallet\abz.bin
-Pal_ABZ3:	incbin	pallet\abz.bin
+Pal_ABZ2:	incbin	pallet\abz2.bin
+Pal_ABZ3:	incbin	pallet\abz3.bin
 Pal_Knux:	incbin	pallet\knuckles.bin
 Pal_SpecialKnux:	incbin	pallet\specialknuckles.bin	; special stage pallets
 Pal_EndingKnux:	incbin	pallet\EndingKnuckles.bin	; ending sequence pallets
