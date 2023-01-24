@@ -2163,27 +2163,13 @@ loc_19F0:
 		andi.w	#3,d0
 		add.w	d1,d0
 		cmpi.w	#3,d0
-		bcs.s	loc_1A0A
+	;	bcs.s	loc_1A0A
 		move.w	d0,d1
 		moveq	#0,d0
 		tst.w	d1
-		bpl.s	loc_1A0A
+	;	bpl.s	loc_1A0A
 		moveq	#2,d0
 
-loc_1A0A:
-		move.w	d0,($FFFFF650).w
-		add.w	d0,d0
-		move.w	d0,d1
-		add.w	d0,d0
-		add.w	d1,d0
-		lea	(Pal_LZCyc2).l,a0
-		lea	($FFFFFB76).w,a1
-		move.l	(a0,d0.w),(a1)+
-		move.w	4(a0,d0.w),(a1)
-;		lea	(Pal_LZCyc3).l,a0
-;		lea	($FFFFFAF6).w,a1
-;		move.l	(a0,d0.w),(a1)+
-;		move.w	4(a0,d0.w),(a1)
 
 locret_1A3A:
 		rts	
