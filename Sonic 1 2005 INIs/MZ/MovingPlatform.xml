@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ObjDef xmlns="http://www.sonicretro.org" Name="Grass Platform" Image="img1">
+<ObjDef xmlns="http://www.sonicretro.org" Name="Grass Platform" Image="img3">
   <Images>
     <ImageFromMappings id="img1">
       <ArtFile filename="LevelArt"/>
@@ -11,7 +11,7 @@
     </ImageFromMappings>
     <ImageFromMappings id="img3">
       <ArtFile filename="LevelArt"/>
-      <MapFile type="ASM" filename="../_maps/obj2F.asm" frame="2" startpal="2"/>
+      <MapFile type="ASM" filename="../_maps/obj2F.asm" frame="2" startpal="3"/>
     </ImageFromMappings>
   </Images>
   <Subtypes>
