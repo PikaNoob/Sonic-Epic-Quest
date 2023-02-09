@@ -9580,7 +9580,7 @@ Resize_GHZ3main:
 		move.w	#$4C0,($FFFFF72E).w
 
 loc_6E8E:
-		cmpi.w	#$2500,($FFFFF700).w
+		cmpi.w	#$1900,($FFFFF700).w
 		bcc.s	loc_6E98
 
 locret_6E96:

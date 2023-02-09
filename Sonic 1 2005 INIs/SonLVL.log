@@ -1,37 +1,40 @@
 Operating system: Microsoft Windows NT 6.2.9200.0
-Opening INI file "C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\Sonic 1 2005 INIs\SonLVLforestzoneonly.ini"...
+Opening INI file "C:\Users\marce\OneDrive\Documenten\GitHub\Sonic-Epic-Quest\Sonic 1 2005 INIs\SonLVL.ini"...
 Game type is S1.
-Loading forest Zone Act 2...
+Loading Green Hill Zone Act 1...
+Loading 16x16 blocks from file "../map16/ghz.bin", using compression Enigma...
+Loading 8x8 tiles from file "../artnem/8x8ghz.bin", using compression Nemesis...
 Loading palette file "../pallet/sonic.bin"...
 Source: 0 Destination: 0 Length: 16
-Loading 8x8 tiles from file "../artnem/8x8mz.bin", using compression Nemesis...
-Loading 16x16 blocks from file "../map16/mz.bin", using compression Enigma...
-Loading 256x256 chunks from file "../map256/mz.bin", using compression Kosinski...
-Loading palette file "../pallet/mz.bin"...
+Loading 256x256 chunks from file "../map256/ghz.bin", using compression Kosinski...
+Loading palette file "../pallet/ghz.bin"...
 Source: 0 Destination: 16 Length: 48
-Loading FG layout from file "../levels/mz2.bin", using compression Uncompressed...
-Loading BG layout from file "../levels/mz2bg.bin", using compression Uncompressed...
-Loading FG layout from file "../levels/mz1.bin", using compression Uncompressed...
-Loading BG layout from file "../levels/mz1bg.bin", using compression Uncompressed...
-Loading FG layout from file "../levels/mz3.bin", using compression Uncompressed...
-Loading BG layout from file "../levels/mz3bg.bin", using compression Uncompressed...
+Loading FG layout from file "../levels/ghz1.bin", using compression Uncompressed...
+Loading BG layout from file "../levels/ghzbg.bin", using compression Uncompressed...
+Loading FG layout from file "../levels/ghz2.bin", using compression Uncompressed...
+Loading FG layout from file "../levels/ghz3.bin", using compression Uncompressed...
+Loading FG layout from file "../levels/ending.bin", using compression Uncompressed...
 Loading object definition file "obj.ini".
-Loading object definition file "objMZ.ini".
-Loading ObjectDefinition type S1ObjectDefinitions.GHZ.SwingingPlatform from "GHZ\SwingingPlatform.cs"...
+Loading object definition file "objGHZ.ini".
+Loading ObjectDefinition type S1ObjectDefinitions.GHZ.SpikedPole from "GHZ\SpikedPole.cs"...
 Loading ObjectDefinition type S1ObjectDefinitions.Common.InvisibleBlock from "Common\InvisibleBlock.cs"...
-Loading ObjectDefinition type S1ObjectDefinitions.Common.Ring from "Common\Ring.cs"...
-Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.SwingingPlatform.dll"...
+Loading ObjectDefinition type S1ObjectDefinitions.GHZ.Bridge from "GHZ\Bridge.cs"...
+Loading ObjectDefinition type S1ObjectDefinitions.GHZ.SwingingPlatform from "GHZ\SwingingPlatform.cs"...
 Loading type from cached assembly "dllcache\S1ObjectDefinitions.Common.InvisibleBlock.dll"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.SpikedPole.dll"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.Bridge.dll"...
+Loading type from cached assembly "dllcache\S1ObjectDefinitions.GHZ.SwingingPlatform.dll"...
+Loading ObjectDefinition type S1ObjectDefinitions.Common.Ring from "Common\Ring.cs"...
 Loading type from cached assembly "dllcache\S1ObjectDefinitions.Common.Ring.dll"...
-Loading ObjectDefinition type S1ObjectDefinitions.MZ.SidewaysStomper from "MZ\SidewaysStomper.cs"...
-Loading type from cached assembly "dllcache\S1ObjectDefinitions.MZ.SidewaysStomper.dll"...
-Loading objects from file "../objpos/mz2.bin", using compression Uncompressed...
-Loading start position "Level Start" from file "../startpos/mz2.bin"...
+Loading objects from file "../objpos/ghz1.bin", using compression Uncompressed...
+Loading start position "Level Start" from file "../startpos/ghz1.bin"...
+Loading start position "Credits Demo 1" from file "../startpos/ghz1 (Credits demo 1).bin"...
+Loading start position "Credits Demo 2" from file "../startpos/ghz1 (Credits demo 2).bin"...
 Drawing block bitmaps...
 Drawing chunk bitmaps...
-Level loaded in 0,3276685 second(s).
+Level loaded in 0,2847573 second(s).
 Load completed.
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+System.ArgumentOutOfRangeException: De waarde van 79 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
 Parameternaam: Value
    bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
    bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
@@ -55,28 +58,7 @@ Parameternaam: Value
    bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
    bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
    bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-Saving forest Zone Act 2...
-Saving forest Zone Act 2...
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
-Parameternaam: Value
-   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
-   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
-   bij System.EventHandler.Invoke(Object sender, EventArgs e)
-   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.API.TileList.TileList_KeyDown(Object sender, KeyEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 250
-   bij System.Windows.Forms.KeyEventHandler.Invoke(Object sender, KeyEventArgs e)
-   bij System.Windows.Forms.Control.OnKeyDown(KeyEventArgs e)
-   bij System.Windows.Forms.Control.ProcessKeyEventArgs(Message& m)
-   bij System.Windows.Forms.Control.ProcessKeyMessage(Message& m)
-   bij System.Windows.Forms.Control.WmKeyChar(Message& m)
-   bij System.Windows.Forms.Control.WndProc(Message& m)
-   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   bij System.Windows.Forms.UserControl.WndProc(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+System.ArgumentOutOfRangeException: De waarde van 79 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
 Parameternaam: Value
    bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
    bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
@@ -94,107 +76,7 @@ Parameternaam: Value
    bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
    bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
    bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
-Parameternaam: Value
-   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
-   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
-   bij System.EventHandler.Invoke(Object sender, EventArgs e)
-   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.GUI.MainForm.foregroundPanel_MouseUp(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 2879
-   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
-   bij SonicRetro.SonLVL.ScrollingPanel.panel_MouseUp(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVL\ScrollingPanel.cs:regel 149
-   bij System.Windows.Forms.Control.OnMouseUp(MouseEventArgs e)
-   bij System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
-   bij System.Windows.Forms.Control.WndProc(Message& m)
-   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   bij System.Windows.Forms.UserControl.WndProc(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-Saving forest Zone Act 2...
-Saving forest Zone Act 2...
-Saving forest Zone Act 2...
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
-Parameternaam: Value
-   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
-   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
-   bij System.EventHandler.Invoke(Object sender, EventArgs e)
-   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.API.TileList.TileList_KeyDown(Object sender, KeyEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 250
-   bij System.Windows.Forms.KeyEventHandler.Invoke(Object sender, KeyEventArgs e)
-   bij System.Windows.Forms.Control.OnKeyDown(KeyEventArgs e)
-   bij System.Windows.Forms.Control.ProcessKeyEventArgs(Message& m)
-   bij System.Windows.Forms.Control.ProcessKeyMessage(Message& m)
-   bij System.Windows.Forms.Control.WmKeyChar(Message& m)
-   bij System.Windows.Forms.Control.WndProc(Message& m)
-   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   bij System.Windows.Forms.UserControl.WndProc(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-Saving forest Zone Act 2...
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
-Parameternaam: Value
-   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
-   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
-   bij System.EventHandler.Invoke(Object sender, EventArgs e)
-   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.API.TileList.TileList_KeyDown(Object sender, KeyEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 250
-   bij System.Windows.Forms.KeyEventHandler.Invoke(Object sender, KeyEventArgs e)
-   bij System.Windows.Forms.Control.OnKeyDown(KeyEventArgs e)
-   bij System.Windows.Forms.Control.ProcessKeyEventArgs(Message& m)
-   bij System.Windows.Forms.Control.ProcessKeyMessage(Message& m)
-   bij System.Windows.Forms.Control.WmKeyChar(Message& m)
-   bij System.Windows.Forms.Control.WndProc(Message& m)
-   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   bij System.Windows.Forms.UserControl.WndProc(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
-Parameternaam: Value
-   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
-   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
-   bij System.EventHandler.Invoke(Object sender, EventArgs e)
-   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.API.TileList.TileList_KeyDown(Object sender, KeyEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 250
-   bij System.Windows.Forms.KeyEventHandler.Invoke(Object sender, KeyEventArgs e)
-   bij System.Windows.Forms.Control.OnKeyDown(KeyEventArgs e)
-   bij System.Windows.Forms.Control.ProcessKeyEventArgs(Message& m)
-   bij System.Windows.Forms.Control.ProcessKeyMessage(Message& m)
-   bij System.Windows.Forms.Control.WmKeyChar(Message& m)
-   bij System.Windows.Forms.Control.WndProc(Message& m)
-   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   bij System.Windows.Forms.UserControl.WndProc(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
-Parameternaam: Value
-   bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
-   bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
-   bij System.EventHandler.Invoke(Object sender, EventArgs e)
-   bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.API.TileList.TileList_KeyDown(Object sender, KeyEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 250
-   bij System.Windows.Forms.KeyEventHandler.Invoke(Object sender, KeyEventArgs e)
-   bij System.Windows.Forms.Control.OnKeyDown(KeyEventArgs e)
-   bij System.Windows.Forms.Control.ProcessKeyEventArgs(Message& m)
-   bij System.Windows.Forms.Control.ProcessKeyMessage(Message& m)
-   bij System.Windows.Forms.Control.WmKeyChar(Message& m)
-   bij System.Windows.Forms.Control.WndProc(Message& m)
-   bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
-   bij System.Windows.Forms.ContainerControl.WndProc(Message& m)
-   bij System.Windows.Forms.UserControl.WndProc(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
-   bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
-   bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-Saving forest Zone Act 2...
-Saving forest Zone Act 2...
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+System.ArgumentOutOfRangeException: De waarde van 79 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
 Parameternaam: Value
    bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
    bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
@@ -212,18 +94,17 @@ Parameternaam: Value
    bij System.Windows.Forms.Control.ControlNativeWindow.OnMessage(Message& m)
    bij System.Windows.Forms.Control.ControlNativeWindow.WndProc(Message& m)
    bij System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
-System.ArgumentOutOfRangeException: De waarde van 82 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
+System.ArgumentOutOfRangeException: De waarde van 79 is niet geldig voor Value. Value moet tussen 'Minimum' en 'Maximum' liggen.
 Parameternaam: Value
    bij System.Windows.Forms.NumericUpDown.set_Value(Decimal value)
    bij SonicRetro.SonLVL.GUI.MainForm.ChunkSelector_SelectedIndexChanged(Object sender, EventArgs e) in C:\Programs\SonLVL\SonLVL\MainForm.cs:regel 3026
    bij System.EventHandler.Invoke(Object sender, EventArgs e)
    bij SonicRetro.SonLVL.API.TileList.set_SelectedIndex(Int32 value) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 24
-   bij SonicRetro.SonLVL.API.TileList.TileList_KeyDown(Object sender, KeyEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 250
-   bij System.Windows.Forms.KeyEventHandler.Invoke(Object sender, KeyEventArgs e)
-   bij System.Windows.Forms.Control.OnKeyDown(KeyEventArgs e)
-   bij System.Windows.Forms.Control.ProcessKeyEventArgs(Message& m)
-   bij System.Windows.Forms.Control.ProcessKeyMessage(Message& m)
-   bij System.Windows.Forms.Control.WmKeyChar(Message& m)
+   bij SonicRetro.SonLVL.API.TileList.TileList_MouseDown(Object sender, MouseEventArgs e) in C:\Programs\SonLVL\SonLVLAPI\TileList.cs:regel 210
+   bij System.Windows.Forms.MouseEventHandler.Invoke(Object sender, MouseEventArgs e)
+   bij System.Windows.Forms.Control.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.UserControl.OnMouseDown(MouseEventArgs e)
+   bij System.Windows.Forms.Control.WmMouseDown(Message& m, MouseButtons button, Int32 clicks)
    bij System.Windows.Forms.Control.WndProc(Message& m)
    bij System.Windows.Forms.ScrollableControl.WndProc(Message& m)
    bij System.Windows.Forms.ContainerControl.WndProc(Message& m)

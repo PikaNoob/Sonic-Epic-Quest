@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "105c3739-a64e-49c7-b549-8c1ccb3c1328",
+    "node": "0c6143e7-7f47-4878-9e8c-767200f3509b",
     "objects": [
         {
             "name": "misc",
@@ -60,7 +60,8 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false
+            "expanded": false,
+            "uuid": "c3818625-7dc3-4674-b561-67d65b836307"
         },
         {
             "name": "badniks and bosses",
@@ -226,7 +227,8 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false
+            "expanded": false,
+            "uuid": "8186257d-c386-44f5-a167-d65b836307d3"
         },
         {
             "name": "stage objects",
@@ -262,7 +264,8 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true
+                    "expanded": true,
+                    "uuid": "257dc386-74f5-4167-965b-836307d3b494"
                 },
                 {
                     "name": "GHZ",
@@ -295,7 +298,8 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true
+                    "expanded": true,
+                    "uuid": "7dc38674-f561-47d6-9b83-6307d3b49430"
                 },
                 {
                     "name": "MZ",
@@ -354,7 +358,8 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true
+                    "expanded": true,
+                    "uuid": "c38674f5-6167-465b-8363-07d3b49430d9"
                 },
                 {
                     "name": "LZ",
@@ -410,7 +415,8 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false
+                    "expanded": false,
+                    "uuid": "8674f561-67d6-4b83-a307-d3b49430d961"
                 },
                 {
                     "name": "BZ",
@@ -493,11 +499,13 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true
+                    "expanded": true,
+                    "uuid": "74f56167-d65b-4363-87d3-b49430d96152"
                 }
             ],
             "isDirectory": true,
-            "expanded": true
+            "expanded": true,
+            "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {
             "name": "players",

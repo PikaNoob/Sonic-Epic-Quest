@@ -2187,7 +2187,7 @@ PalCycle_MZ:				; XREF: PalCycle
                 rts 
 
 Pal_WzCyc: ; loc_2324: ; $02 - Wood Rotating Palette 
-                dc.w    $0348, $046A, $048C, $06CE, $0348, $046A, $048C, $06CE
+                dc.w    $0248, $046A, $048C, $06CE, $0248, $046A, $048C, $06CE
 				
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
@@ -5007,7 +5007,7 @@ SS_ClrNemRam_Continue2:
 		move.b	#9,($FFFFD000).w ; load	special	stage Sonic object
 		bsr.w	PalCycle_SS
 		clr.w	($FFFFF780).w	; set stage angle to "upright"
-		move.w	#$40,($FFFFF782).w ; set stage rotation	speed
+		move.w	#$FFF,($FFFFF782).w ; set stage rotation	speed
 		move.w	#$95,d0
 		bsr.w	PlaySound	; play special stage BG	music
 		move.w	#0,($FFFFF790).w
@@ -7226,6 +7226,7 @@ Deform_GHZ_2:				; XREF: Deform_GHZ
 		move.w	#$27,d1
 		sub.w	d4,d1
 		bcs.s	Deform_GHZ_4
+												asr.w	#5,d0
 
 Deform_GHZ_3:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
@@ -7251,11 +7252,28 @@ Deform_GHZ_6:				; XREF: Deform_GHZ
 		move.w	#$2F,d1	; '/'
 		move.w	($FFFFF718).w,d0
 		neg.w	d0
+														asr.w	#3,d0
+
+Deform_GHZ_73:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_GHZ_73
+		move.w	#$b,d1	; '''
+		move.w	($FFFFF718).w,d0
+		neg.w	d0
+														asr.w	#2,d0
+
+Deform_GHZ_72:				; XREF: Deform_GHZ
+		move.l	d0,(a1)+
+		dbf	d1,Deform_GHZ_72
+		move.w	#$b,d1	; '''
+		move.w	($FFFFF718).w,d0
+		neg.w	d0
+												asr.w	#1,d0
 
 Deform_GHZ_7:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_GHZ_7
-		move.w	#$27,d1	; '''
+		move.w	#$10,d1	; '''
 		move.w	($FFFFF710).w,d0
 		neg.w	d0
 
@@ -7272,7 +7290,7 @@ Deform_GHZ_8:				; XREF: Deform_GHZ
 		asl.l	#8,d2
 		moveq	#0,d3
 		move.w	d0,d3
-		move.w	#$47,d1	; 'G'
+		move.w	#$57,d1	; 'G'
 		add.w	d4,d1
 
 Deform_GHZ_9:				; XREF: Deform_GHZ
@@ -9562,7 +9580,7 @@ Resize_GHZ3main:
 		move.w	#$4C0,($FFFFF72E).w
 
 loc_6E8E:
-		cmpi.w	#$2500,($FFFFF700).w
+		cmpi.w	#$1900,($FFFFF700).w
 		bcc.s	loc_6E98
 
 locret_6E96:
