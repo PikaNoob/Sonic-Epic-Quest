@@ -235,8 +235,7 @@ loc_12E0Ek:
 ; =============== S U B	R O U T	I N E =======================================
 
 
-obj03_MdNormal:
-	    bsr.w	Sonic_Peelout				  ; ...
+obj03_MdNormal:	   			  ; ...
 		bsr.w	Knuckles_Spindash
 		bsr.w	Knuckles_Jump
 		bsr.w	Knuckles_SlopeResist

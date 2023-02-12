@@ -236,7 +236,6 @@ loc_12e0et:
 
 Obj02_MdNormal:				; XREF: Obj02_Modes
         if _SPINDASH_
-		bsr.w	Sonic_Peelout
 		bsr.w	Tails_SpinDash
 	endc
 		bsr.w	Tails_Jump
