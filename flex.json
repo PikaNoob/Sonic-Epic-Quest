@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "0c6143e7-7f47-4878-9e8c-767200f3509b",
+    "node": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
     "objects": [
         {
             "name": "misc",
@@ -112,35 +112,6 @@
                     "expanded": true
                 },
                 {
-                    "uuid": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
-                    "format": "Sonic 1.js",
-                    "name": "egg",
-                    "palettes": [
-                        {
-                            "path": "pallet\\sonic.bin",
-                            "length": 1
-                        },
-                        {
-                            "path": "pallet\\ghz.bin",
-                            "length": 1
-                        }
-                    ],
-                    "art": {
-                        "path": "artnem\\bossmain.bin",
-                        "compression": "Nemesis",
-                        "offset": 0
-                    },
-                    "mappings": {
-                        "path": "_maps\\Eggman.asm",
-                        "label": ""
-                    },
-                    "dplcs": {
-                        "enabled": false,
-                        "path": "",
-                        "label": ""
-                    }
-                },
-                {
                     "uuid": "bb121775-0295-45dd-a923-f86715a1196f",
                     "format": "Sonic 1.js",
                     "name": "jaw",
@@ -170,7 +141,36 @@
                     }
                 },
                 {
+                    "uuid": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
+                    "format": "Sonic 1.js",
                     "name": "eggman normal",
+                    "palettes": [
+                        {
+                            "path": "pallet\\sonic.bin",
+                            "length": 1
+                        },
+                        {
+                            "path": "pallet\\ghz.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "artnem\\bossmain.bin",
+                        "compression": "Nemesis",
+                        "offset": 0
+                    },
+                    "mappings": {
+                        "path": "_maps\\Eggman.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    }
+                },
+                {
+                    "name": "eggman items",
                     "palettes": [
                         {
                             "path": "",
@@ -227,7 +227,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "8186257d-c386-44f5-a167-d65b836307d3"
         },
         {
@@ -264,7 +264,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "uuid": "257dc386-74f5-4167-965b-836307d3b494"
                 },
                 {
@@ -295,10 +295,35 @@
                                 "label": ""
                             },
                             "expanded": true
+                        },
+                        {
+                            "format": "Sonic 1.js",
+                            "name": "collapsing platform",
+                            "palettes": [
+                                {
+                                    "path": "",
+                                    "length": 3
+                                }
+                            ],
+                            "art": {
+                                "path": "artnem\\8x8ghz.bin",
+                                "compression": "Nemesis",
+                                "offset": 0
+                            },
+                            "mappings": {
+                                "path": "_maps\\obj1A.asm",
+                                "label": ""
+                            },
+                            "dplcs": {
+                                "enabled": false,
+                                "path": "",
+                                "label": ""
+                            },
+                            "uuid": "3aedd014-f8be-4cd0-923d-963565a48f65"
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "uuid": "7dc38674-f561-47d6-9b83-6307d3b49430"
                 },
                 {
@@ -358,7 +383,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "uuid": "c38674f5-6167-465b-8363-07d3b49430d9"
                 },
                 {
@@ -499,12 +524,12 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "uuid": "74f56167-d65b-4363-87d3-b49430d96152"
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {
