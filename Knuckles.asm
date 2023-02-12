@@ -235,7 +235,8 @@ loc_12E0Ek:
 ; =============== S U B	R O U T	I N E =======================================
 
 
-obj03_MdNormal:					  ; ...
+obj03_MdNormal:
+	    bsr.w	Sonic_Peelout				  ; ...
 		bsr.w	Knuckles_Spindash
 		bsr.w	Knuckles_Jump
 		bsr.w	Knuckles_SlopeResist
@@ -266,7 +267,7 @@ obj03_MdAir:					  ; ...
 loc_31569C:					  ; ...
 		bsr.w	Knuckles_JumpAngle
 		bsr.w	Knuckles_DoLevelCollision
-		bsr.w   Knuckles_AirRoll  ; EddyTF: Knuckles's Air Roll flag :D
+		bsr.w   Knuckles_AirRoll
 		rts
 ; ---------------------------------------------------------------------------
 
@@ -931,7 +932,6 @@ obj03_MdJump:					  ; ...
 loc_315DE2:					  ; ...
 		bsr.w	Knuckles_JumpAngle
 		bsr.w	Knuckles_DoLevelCollision
-		bsr.w   Knuckles_AirRoll  ; EddyTF: Knuckles's Air Roll flag :D
 		rts
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -1816,27 +1816,28 @@ loc2_1AD8Ck:
 		endc
 ; End of subroutine Sonic_Spin_Dash
 
-; ------------------------------------------------------------------------------------------
-; Subroutine to Knuckles's Air Roll (Original Guide and Code by Inferno) (Ported by EddyTF)
-; ------------------------------------------------------------------------------------------
+; ---------------------------------------------------------------------------
+; Subroutine to make Knuckles perform the air roll/flying spin attack
+; ---------------------------------------------------------------------------
+ 
+; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 Knuckles_AirRoll:
-        move.b    ($FFFFF603).w,d0 ; Move $FFFFF603 to d0
-        andi.b    #$70,d0 ; Has A/B/C been pressed?
-        bne.w    Knux_AirRoll_Checks ; If so, branch.
-        rts ; Return.
- 
-Knux_AirRoll_Checks:
-        cmpi.b    #2,$1C(a0) ; Is animation 2 active?
-        bne.s   Knux_AirRoll_Set ; If not, branch.
-        btst    #1,$22(a0) ; Is bit 1 in the status bitfield enabled?
-        bne.s   Knux_AirRoll_Set ; If so, branch.
-        rts ; Return.
+        cmpi.b  #2,$1C(a0)      ; are we already in rolling animation
+        beq.s   KAirRoll_Return   ; if yes, return
 		
-Knux_AirRoll_Set:
-        move.b    #2,$1C(a0) ; Set Knuckles's animation to the rolling animation.
+KAirRoll_CheckBtn:
+        move.b ($FFFFF603).w,d0 ; Move $FFFFF603 to d0
+        andi.b #$70,d0 ; Has A/B/C been pressed?
+        beq.s  KAirRoll_Return
+		move.b #2,$1C(a0) ; Set Knux's animation to rolling.
+        move.w    #$A9,d0
+        jsr    (PlaySound_Special).l ;    play Knux rolling sound
 		
-; Inferno and EddyTF: end of code ;>>
+KAirRoll_Return:
+        rts
+		
+; End of subroutine Knuckles_AirRoll
 
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -2490,6 +2491,8 @@ loc_316E4A:					  ; ...
         lea     ($FFFFD040).w,a1
         move.b  #6,$24(a1)
 		clr.b   ($FFFFFE1E).w   ; stop time counter
+		move.w	#$E0,d0
+		jsr	(PlaySound).l	; EddyTF: fade out music :P
 		bsr.w	obj03_CheckGameOver
 		jsr	ObjectFall
 		bsr.w	Knuckles_RecordPositions

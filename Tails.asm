@@ -236,6 +236,7 @@ loc_12e0et:
 
 Obj02_MdNormal:				; XREF: Obj02_Modes
         if _SPINDASH_
+		bsr.w	Sonic_Peelout
 		bsr.w	Tails_SpinDash
 	endc
 		bsr.w	Tails_Jump
@@ -266,7 +267,7 @@ Obj02_MdJump:				; XREF: Obj02_Modes
 loc_12E5Ct:
 		bsr.w	Tails_JumpAngle
 		bsr.w	Tails_Floor
-		bsr.w   Tails_AirRoll  ; EddyTF: Tails's Air Roll flag :D
+		bsr.w   Tails_AirRoll
 		rts	
 
 Tails_FlyingSwimming:
@@ -435,7 +436,6 @@ Obj02_MdJump2:				; XREF: Obj02_Modes
 loc_12ea6t:
 		bsr.w	Tails_JumpAngle
 		bsr.w	Tails_Floor
-		bsr.w   Tails_AirRoll  ; EddyTF: Tails's Air Roll flag :D
 		rts	
 
 
@@ -1081,27 +1081,28 @@ loc2_1AD8Ct:
 		endc
 ; End of subroutine Sonic_Spin_Dash
 
-; ------------------------------------------------------------------------------------------
-; Subroutine to Tails's Air Roll (Original Guide and Code by Inferno) (Ported by EddyTF)
-; ------------------------------------------------------------------------------------------
+; ---------------------------------------------------------------------------
+; Subroutine to make Tails perform the air roll/flying spin attack
+; ---------------------------------------------------------------------------
+ 
+; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 Tails_AirRoll:
-        move.b    ($FFFFF603).w,d0 ; Move $FFFFF603 to d0
-        andi.b    #$70,d0 ; Has A/B/C been pressed?
-        bne.w    Tails_AirRoll_Checks ; If so, branch.
-        rts ; Return.
- 
-Tails_AirRoll_Checks:
-        cmpi.b    #2,$1C(a0) ; Is animation 2 active?
-        bne.s   Tails_AirRoll_Set ; If not, branch.
-        btst    #1,$22(a0) ; Is bit 1 in the status bitfield enabled?
-        bne.s   Tails_AirRoll_Set ; If so, branch.
-        rts ; Return.
+        cmpi.b  #2,$1C(a0)      ; are we already in rolling animation
+        beq.s   TAirRoll_Return   ; if yes, return
 		
-Tails_AirRoll_Set:
-        move.b    #2,$1C(a0) ; Set Tails's animation to the rolling animation.
+TAirRoll_CheckBtn:
+        move.b ($FFFFF603).w,d0 ; Move $FFFFF603 to d0
+        andi.b #$70,d0 ; Has A/B/C been pressed?
+        beq.s  TAirRoll_Return
+		move.b #2,$1C(a0) ; Set Tails's animation to rolling.
+        move.w    #$A9,d0
+        jsr    (PlaySound_Special).l ;    play Tails rolling sound
 		
-; Inferno and EddyTF: end of code ;>>
+TAirRoll_Return:
+        rts
+		
+; End of subroutine Tails_AirRoll
 
 ; ---------------------------------------------------------------------------
 ; Subroutine to	slow Tails walking up a	slope
@@ -1540,6 +1541,8 @@ Obj02_Death:				; XREF: Obj02_Index
         lea     ($FFFFD040).w,a1
         move.b  #6,$24(a1)
 		clr.b   ($FFFFFE1E).w   ; stop time counter
+		move.w	#$E0,d0
+		jsr	(PlaySound).l	; EddyTF: fade out music :P
 		bsr.w	Tails_GameOver
 		jsr	ObjectFall
 		bsr.w	Tails_RecordPos
