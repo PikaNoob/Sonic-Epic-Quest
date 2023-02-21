@@ -1,7 +1,7 @@
-Map_2ea2:
-Map_2ea2_0: 	dc.w Map_2ea2_4-Map_2ea2
-Map_2ea2_2: 	dc.w Map_2ea2_5F-Map_2ea2
-Map_2ea2_4: 	dc.b $12
+Map_6398:
+Map_6398_0: 	dc.w Map_6398_4-Map_6398
+Map_6398_2: 	dc.w Map_6398_69-Map_6398
+Map_6398_4: 	dc.b $14
 	dc.b $F0, $C, $0, $4, $E1
 	dc.b $F0, $C, $0, $4, $0
 	dc.b $FB, $8, $60, $3F, $E1
@@ -18,9 +18,11 @@ Map_2ea2_4: 	dc.b $12
 	dc.b $3, $0, $21, $5A, $9
 	dc.b $3, $0, $21, $5A, $11
 	dc.b $3, $0, $21, $5A, $18
-	dc.b $B, $C, $0, $5B, $E1
-	dc.b $B, $C, $0, $5F, $0
-Map_2ea2_5F: 	dc.b $A
+	dc.b $B, $C, $0, $5B, $E8
+	dc.b $B, $0, $11, $61, $18
+	dc.b $B, $4, $0, $5A, $8
+	dc.b $B, $0, $19, $61, $E1
+Map_6398_69: 	dc.b $A
 	dc.b $F4, $F, $0, $C5, $E0
 	dc.b $4, $F, $0, $D5, $E0
 	dc.b $24, $F, $0, $D5, $E0
