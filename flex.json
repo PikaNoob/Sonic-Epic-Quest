@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "6fe323e2-661c-4f9f-b84a-9cebe49894a2",
+    "node": "3665642f-4825-41e3-8ace-67261518343b",
     "objects": [
         {
             "name": "misc",
@@ -671,7 +671,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "12823f1c-c6b0-4b35-8b4a-349f9e98c8b3"
         }
     ]
