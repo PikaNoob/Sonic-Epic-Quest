@@ -2490,8 +2490,6 @@ loc_316E4A:					  ; ...
         lea     ($FFFFD040).w,a1
         move.b  #6,$24(a1)
 		clr.b   ($FFFFFE1E).w   ; stop time counter
-		move.w	#$E0,d0
-		jsr	(PlaySound).l	; EddyTF: fade out music :P
 		bsr.w	obj03_CheckGameOver
 		jsr	ObjectFall
 		bsr.w	Knuckles_RecordPositions
