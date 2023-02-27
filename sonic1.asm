@@ -8035,32 +8035,14 @@ loc_6610:
         bra.s    SH_AheadOfMid
 
 ScrollHoriz2Original:				; XREF: ScrollHoriz
-		move.w	($FFFFC904).w,d1
-		beq.s	@cont1
-		sub.w	#$100,d1
-		move.w	d1,($FFFFC904).w
-		moveq	#0,d1
-		move.b	($FFFFC904).w,d1
-		lsl.b	#2,d1
-		addq.b	#4,d1
-		move.w	($FFFFF7A8).w,d0
-		sub.b	d1,d0
-		lea	($FFFFCB00).w,a1
-		move.w	(a1,d0.w),d0
-		and.w	#$3FFF,d0
-		bra.s	@cont2
-		
-@cont1:
 		move.w	($FFFFD008).w,d0
-		
-@cont2:
 		sub.w	($FFFFF700).w,d0
 		subi.w	#$90,d0
-		bcs.s	loc_65F6Original
+		bmi.s	loc_65F6Original				; cs to mi (for negative)
 		subi.w	#$10,d0
-		bcc.s	loc_65CCOriginal
+		bpl.s	loc_65CCOriginal				; cc to pl (for negative)
 		clr.w	($FFFFF73A).w
-		rts	
+		rts
 ; ===========================================================================
 
 loc_65CCOriginal:
