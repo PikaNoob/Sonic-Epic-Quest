@@ -44,6 +44,7 @@
 	dc.w PLC_SpeStResultKnuckles-ArtLoadCues	; 40
 	dc.w PLCExtraGhzBoss-ArtLoadCues             ;$29 
 	dc.w PLC_ABZ-ArtLoadCues, PLC_ABZ2-ArtLoadCues, PLC_ABZAnimals-ArtLoadCues ; what are the values lol
+	dc.w PLC_Main2Knuckles-ArtLoadCues  ; 42
 
 PLCExtraGhzBoss:dc.w 0
                 dc.l NemBossExtraArt
@@ -624,6 +625,8 @@ PLC_MainTails:	dc.w 4
 		dc.w $F640
 		dc.l Nem_Points		; points from enemy
 		dc.w $F2E0
+		dc.l Nem_MonitorsT	; monitors
+		dc.w $D000
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - act 1/2 signpost
 ; ---------------------------------------------------------------------------
@@ -711,7 +714,7 @@ PLC_abz:	dc.w 8
 PLC_ABZ2:	dc.w 2
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
-		dc.l Nem_Bridge		; bridge
+		dc.l Nem_Bridge2		; bridge
 		dc.w $71C0
 	;	dc.l Nem_SpikePole	; spiked pole
 	;	dc.w $7300

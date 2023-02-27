@@ -1,11 +1,36 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "3665642f-4825-41e3-8ace-67261518343b",
+    "node": "eb06f60e-fe4f-4126-8308-5539125dc32d",
     "objects": [
         {
             "name": "misc",
             "children": [
+                {
+                    "format": "Sonic 1.js",
+                    "name": "tails monitor",
+                    "palettes": [
+                        {
+                            "path": "pallet\\knuckles.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "artnem\\monitors.bin",
+                        "compression": "Nemesis",
+                        "offset": 0
+                    },
+                    "mappings": {
+                        "path": "",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "uuid": "eb06f60e-fe4f-4126-8308-5539125dc32d"
+                },
                 {
                     "uuid": "823f1cc6-b04b-450b-8a34-9f9e98c8b3da",
                     "format": "Sonic 1.js",
@@ -60,7 +85,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "c3818625-7dc3-4674-b561-67d65b836307"
         },
         {
@@ -227,7 +252,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "8186257d-c386-44f5-a167-d65b836307d3"
         },
         {
@@ -671,7 +696,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "12823f1c-c6b0-4b35-8b4a-349f9e98c8b3"
         }
     ]

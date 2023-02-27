@@ -624,6 +624,8 @@ PLC_MainTails:	dc.w 4
 		dc.w $F640
 		dc.l Nem_Points		; points from enemy
 		dc.w $F2E0
+		dc.l Nem_MonitorsT	; monitors
+		dc.w $D000
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - act 1/2 signpost
 ; ---------------------------------------------------------------------------

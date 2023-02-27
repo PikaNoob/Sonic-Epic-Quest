@@ -1474,7 +1474,19 @@ LoadPalettesCharacterLZ:
 		dc.b	30	; Tails
 		dc.b	31	; Knuckles
         even
-		
+
+LoadPLC_monitor:
+		moveq	#0,d0
+		move.b	($FFFFFF8B).w,d0
+		move.b	LoadPLC_Charactersmonitor(pc,d0.w),d0
+		rts
+
+LoadPLC_Charactersmonitor:
+		dc.b	1	; Sonic
+		dc.b	36	; Tails
+		dc.b	33	; Knuckles
+        even
+        align $20		
 ; ---------------------------------------------------------------------------
 ; Subroutine to load the art for the animals for the current zone
 ; ---------------------------------------------------------------------------
@@ -8072,11 +8084,11 @@ loc_65E4Original:
 ; ===========================================================================
 
 loc_65F6Original:				; XREF: ScrollHoriz2
-		cmpi.w	#-$10,d0
-		bgt.s	@cont
-		move.w	#-$10,d0	
-		
-@cont:
+		cmpi.w	#$FFF0,d0				; has the screen moved more than 10 pixels left?
+		bcc.s	Left_NoMax				; if not, branch
+		move.w	#$FFF0,d0				; set the maximum move distance to 10 pixels left
+
+Left_NoMax:
 		add.w	($FFFFF700).w,d0
 		cmp.w	($FFFFF728).w,d0
 		bgt.s	loc_65E4Original
@@ -41006,7 +41018,11 @@ Nem_SignPostKnuckles:	incbin	artnem\signpostknuckles.bin	; end of level signpost
 Nem_TailsLife:	incbin	artnem\lifeicontails.bin	; life counter icon
 		even		
 Nem_SignPostTails:	incbin	artnem\SignpostTails.bin	; end of level signpost
-		even				
+		even	
+Nem_MonitorsT:	incbin	artnem\monitorsT.bin	; monitorstails
+		even	
+Nem_MonitorsK:	incbin	artnem\monitorsK.bin	; monitorstails
+		even			
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - continue screen
 ; ---------------------------------------------------------------------------

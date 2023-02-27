@@ -1474,7 +1474,19 @@ LoadPalettesCharacterLZ:
 		dc.b	30	; Tails
 		dc.b	31	; Knuckles
         even
-		
+
+LoadPLC_monitor:
+		moveq	#0,d0
+		move.b	($FFFFFF8B).w,d0
+		move.b	LoadPLC_Charactersmonitor(pc,d0.w),d0
+		rts
+
+LoadPLC_Charactersmonitor:
+		dc.b	1	; Sonic
+		dc.b	36	; Tails
+		dc.b	33	; Knuckles
+        even
+        align $20		
 ; ---------------------------------------------------------------------------
 ; Subroutine to load the art for the animals for the current zone
 ; ---------------------------------------------------------------------------
@@ -6857,7 +6869,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Unused)
                ; MZ
                dc.w $0004, $0000, $2D00, $0000, $0300, $0060 ; Act 1
-               dc.w $0004, $0000, $27BF, $0000, $0520, $0060 ; Act 2
+               dc.w $0004, $0000, $28BF, $0000, $0520, $0060 ; Act 2
                dc.w $0004, $0000, $2800, $0000, $0720, $0060 ; Act 3
                dc.w $0004, $0000, $16BF, $0000, $0720, $0060 ; Act 4 (Unused)
                ; SLZ
@@ -8072,16 +8084,16 @@ loc_65E4Original:
 ; ===========================================================================
 
 loc_65F6Original:				; XREF: ScrollHoriz2
-		cmpi.w	#-$10,d0
-		bgt.s	@cont
-		move.w	#-$10,d0	
-		
-@cont:
+		cmpi.w	#$FFF0,d0				; has the screen moved more than 10 pixels left?
+		bcc.s	Left_NoMax				; if not, branch
+		move.w	#$FFF0,d0				; set the maximum move distance to 10 pixels left
+
+Left_NoMax:
 		add.w	($FFFFF700).w,d0
 		cmp.w	($FFFFF728).w,d0
-		bgt.s	loc_65E4Original
+		bgt.s	loc_65E4
 		move.w	($FFFFF728).w,d0
-		bra.s	loc_65E4Original
+		bra.s	loc_65E4
 ; End of function ScrollHoriz2
 
 ; ---------------------------------------------------------------------------
@@ -25796,9 +25808,9 @@ Sonic_PanCamera_abs_inertia:
 ; These lines aren't part of the original routine; I added them myself.
 ; If you've ported the Spin Dash, uncomment the following lines of code
 ; to allow the camera to pan ahead while charging the Spin Dash:
-        tst.b    $39(a0)                    ; is sonic charging up a spin dash?
-        beq.s    Sonic_PanCamera_skip                    ; if not, branch
-        btst    #0,$22(a0)            ; check the direction that sonic is facing
+        ;tst.b    $39(a0)                    ; is sonic charging up a spin dash?
+        ;beq.s    Sonic_PanCamera_skip                    ; if not, branch
+        ;btst    #0,$22(a0)            ; check the direction that sonic is facing
         ;bne.s    Sonic_PanCamera_pan_right                ; if he's facing right, pan the camera to the right
         ;bra.s    Sonic_PanCamera_pan_left                ; otherwise, pan the camera to the left
 
@@ -27482,8 +27494,6 @@ Obj01_Death:				; XREF: Obj01_Index
         lea     ($FFFFD040).w,a1
         move.b  #6,$24(a1)
 		clr.b   ($FFFFFE1E).w   ; stop time counter
-		move.w	#$E0,d0
-		jsr	(PlaySound).l	; EddyTF: fade out music :P
 		bsr.w	GameOver
 		jsr	ObjectFall
 		bsr.w	Sonic_RecordPos
@@ -41008,7 +41018,11 @@ Nem_SignPostKnuckles:	incbin	artnem\signpostknuckles.bin	; end of level signpost
 Nem_TailsLife:	incbin	artnem\lifeicontails.bin	; life counter icon
 		even		
 Nem_SignPostTails:	incbin	artnem\SignpostTails.bin	; end of level signpost
-		even				
+		even	
+Nem_MonitorsT:	incbin	artnem\monitorsT.bin	; monitorstails
+		even	
+Nem_MonitorsK:	incbin	artnem\monitorsK.bin	; monitorstails
+		even			
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - continue screen
 ; ---------------------------------------------------------------------------
