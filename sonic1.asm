@@ -3107,13 +3107,14 @@ sega_GotoTitle2:
 ; ---------------------------------------------------------------------------
 
 TitleScreen:				; XREF: GameModeArray
-		move.b	#$E4,d0
-		bsr.w	PlaySound_Special ; stop music
+		move.b	#$CA,d0
+		bsr.w	PlaySound ; stop music
 		bsr.w	ClearPLC
-		bsr.w	Pal_FadeFrom	; fade from black
-		move	#$2700,sr
-		bsr.w	SoundDriverLoad
+		bsr.w	Pal_makeflash	; fade from black
+		;move	#$2700,sr
+		;bsr.w	SoundDriverLoad
 		lea	($C00004).l,a6
+		
 		
 		; setup VPD registers
 		move.w	#$8004,(a6)	; $00
@@ -3127,36 +3128,8 @@ TitleScreen:				; XREF: GameModeArray
 		clr.b	($FFFFF64E).w
 		bsr.w	ClearScreen
 
-                move.b	#$CE,d0		; play ring sound (because we are epic lol)
-		bsr.w	PlaySound_Special
+              
 
-		; clear Object RAM
-		lea	($FFFFD000).w,a1 ; load object RAM
-		moveq	#0,d0
-		move.w	#$7FF,d1
-@ClrObjRam:	move.l	d0,(a1)+
-		dbf	d1,@ClrObjRam	; fill object RAM ($D000-$EFFF) with $0
-
-		; load hidden credits patterns into VRAM
-		vram	$0000
-		lea	(Nem_JapNames).l,a0	; load Japanese credits patterns
-		bsr.w	NemDec
-
-		; load alphabet patterns into VRAM
-		vram	$14C0
-		lea	(Nem_CreditText).l,a0	; load alphabet patterns
-		bsr.w	NemDec
-
-		; load hidden Japanese credits mappings
-		lea	($FF0000).l,a1		; load destination
-		lea	(Eni_JapNames).l,a0	; load mappings for Japanese credits
-		move.w	#0,d0
-		bsr.w	EniDec
-		lea	($FF0000).l,a1
-		vram	$C000,d0
-		moveq	#$27,d1	; cols
-		moveq	#$1B,d2	; rows
-		bsr.w	ShowVDPGraphics
 		
 		; fill pallete with black
 		lea	($FFFFFB80).w,a1 ; load pallete RAM
@@ -3167,12 +3140,9 @@ TitleScreen:				; XREF: GameModeArray
 
 		moveq	#3,d0		; load Sonic's pallet
 		bsr.w	PalLoad1
-		move.b	#$8A,($FFFFD080).w ; load "SONIC TEAM PRESENTS"	object
-		jsr	ObjectsLoad	; run objects code
-		jsr	BuildSprites	; show sprites
-		bsr.w	Pal_FadeTo
+		
 
-		move	#$2700,sr	; disable interrupts
+		
 
 		; load title screen patterns
 		vram	$4000
@@ -3343,7 +3313,7 @@ Title_CountC:
 
 loc_3230:
 		tst.w	($FFFFF614).w
-		beq.w	Demo
+		beq.w	SegaScreen
 		andi.b	#Start,(Joypad|Press)	; check if Start is pressed
 		beq.w	loc_317C		; if not, branch
 
@@ -4671,7 +4641,7 @@ MoveDemo_On:				; XREF: MoveSonicInDemo
 		bpl.s	loc_4022	; if Start is not pressed, branch
 		tst.w	($FFFFFFF0).w	; is it demos in Ending sequence?
 		bmi.s	loc_4022	; if yes, branch
-		move.b	#4,($FFFFF600).w ; set game mode to Title Screen
+		move.b	#0,($FFFFF600).w ; set game mode to Title Screen
 
 loc_4022:
 		lea	(Demo_Index).l,a1
