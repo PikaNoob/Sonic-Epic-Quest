@@ -3128,7 +3128,22 @@ TitleScreen:				; XREF: GameModeArray
 		clr.b	($FFFFF64E).w
 		bsr.w	ClearScreen
 
-              
+ 		; clear Object RAM
+		lea	($FFFFD000).w,a1 ; load object RAM
+		moveq	#0,d0
+		move.w	#$7FF,d1
+@ClrObjRam:	move.l	d0,(a1)+
+		dbf	d1,@ClrObjRam	; fill object RAM ($D000-$EFFF) with $0
+
+		; load hidden credits patterns into VRAM
+		vram	$0000
+		lea	(Nem_JapNames).l,a0	; load Japanese credits patterns
+		bsr.w	NemDec
+
+		; load alphabet patterns into VRAM
+		vram	$14C0
+		lea	(Nem_CreditText).l,a0	; load alphabet patterns
+		bsr.w	NemDec             
 
 		
 		; fill pallete with black
