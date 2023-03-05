@@ -19,7 +19,7 @@
 	dc.l Pal_LZ
 	dc.w $FB20
 	dc.w $17
-	dc.l Pal_MZ
+	dc.l Pal_MZ2
 	dc.w $FB20
 	dc.w $17
 	dc.l Pal_SLZ

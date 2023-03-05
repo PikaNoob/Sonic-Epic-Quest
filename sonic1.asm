@@ -7647,28 +7647,70 @@ Deform_MZ_Act2:
 		move.w	#$200,d0
 		move.w	($FFFFF704).w,d1
 		subi.w	#$1C8,d1
-		bcs.s	loc_6402A
+		bcs.s	loc_64022
 		move.w	d1,d2
 		add.w	d1,d1
-		add.w	d2,d1
-		asr.w	#2,d1
-		add.w	d1,d0
 
-loc_6402A:
+loc_64022:
 		move.w	d0,($FFFFF714).w
 		bsr.w	ScrollBlock3
 		move.w	($FFFFF70C).w,($FFFFF618).w
-		lea	($FFFFCC00).w,a1
-		move.w	#$DF,d1
-		move.w	($FFFFF700).w,d0
-		neg.w	d0
-		swap	d0
-		move.w	($FFFFF708).w,d0
-		neg.w	d0
+		lea	($FFFFCC00).w,a1	; load beginning address of horizontal scroll buffer to a1
 
-loc_6426:
-		move.l	d0,(a1)+
-		dbf	d1,loc_6426
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#2,d0			; divide by 4 (Slow down the scroll position)
+		move.w	#89-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+fz_DeformLoop_1:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,fz_DeformLoop_1	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#4,d0			; divide by 16 (Slow down the scroll position)
+		move.w	#88-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+fz_DeformLoop_2:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,fz_DeformLoop_2	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#3,d0			; divide by 8 (Slow down the scroll position)
+		move.w	#13-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+fz_DeformLoop_3:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,fz_DeformLoop_3	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#2,d0			; divide by 4 (Slow down the scroll position)
+		move.w	#18-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+fz_DeformLoop_4:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,fz_DeformLoop_4	; repeat d1 number of scanlines
+
+		move.w	($FFFFF700).w,d0	; load FG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		swap	d0			; send to the left side of d0
+		move.w	($FFFFF708).w,d0	; load BG screen's X position
+		neg.w	d0			; negate (positive to negative)
+		asr.w	#1,d0			; divide by 2 (Slow down the scroll position)
+		move.w	#20-1,d1		; set number of scan lines to dump (minus 1 for dbf)
+fz_DeformLoop_5:
+		move.l	d0,(a1)+		; dump both the FG and BG scanline position to buffer
+		dbf	d1,fz_DeformLoop_5	; repeat d1 number of scanlines
 		rts	
 ; ===========================================================================
 
@@ -44209,6 +44251,7 @@ Pal_GHZ:	incbin	pallet\ghz.bin
 Pal_LZ:		incbin	pallet\lz.bin
 Pal_LZWater:	incbin	pallet\lz_uw.bin	; LZ underwater pallets
 Pal_MZ:		incbin	pallet\mz.bin
+Pal_MZ2:		incbin	pallet\mz2.bin
 Pal_SLZ:	incbin	pallet\slz.bin
 Pal_SYZ:	incbin	pallet\syz.bin
 Pal_SBZ1:	incbin	pallet\sbz_act1.bin	; SBZ act 1 pallets
