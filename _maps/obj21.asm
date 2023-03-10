@@ -1,9 +1,9 @@
-Map_15e4:
-Map_15e4_0: 	dc.w Map_15e4_8-Map_15e4
-Map_15e4_2: 	dc.w Map_15e4_3B-Map_15e4
-Map_15e4_4: 	dc.w Map_15e4_64-Map_15e4
-Map_15e4_6: 	dc.w Map_15e4_92-Map_15e4
-Map_15e4_8: 	dc.b $A
+Map_4cac:
+Map_4cac_0: 	dc.w Map_4cac_8-Map_4cac
+Map_4cac_2: 	dc.w Map_4cac_3B-Map_4cac
+Map_4cac_4: 	dc.w Map_4cac_64-Map_4cac
+Map_4cac_6: 	dc.w Map_4cac_92-Map_4cac
+Map_4cac_8: 	dc.b $A
 	dc.b $80, $D, $80, $0, $0
 	dc.b $80, $D, $80, $18, $21
 	dc.b $80, $D, $80, $20, $40
@@ -14,7 +14,7 @@ Map_15e4_8: 	dc.b $A
 	dc.b $A0, $9, $80, $30, $30
 	dc.b $40, $5, $81, $A, $0
 	dc.b $40, $D, $81, $E, $10
-Map_15e4_3B: 	dc.b $8
+Map_4cac_3B: 	dc.b $8
 	dc.b $80, $D, $80, $0, $0
 	dc.b $80, $D, $80, $18, $21
 	dc.b $80, $D, $80, $20, $40
@@ -23,7 +23,7 @@ Map_15e4_3B: 	dc.b $8
 	dc.b $A0, $9, $80, $30, $30
 	dc.b $40, $5, $81, $A, $0
 	dc.b $40, $D, $81, $E, $10
-Map_15e4_64: 	dc.b $9
+Map_4cac_64: 	dc.b $9
 	dc.b $80, $D, $80, $0, $0
 	dc.b $80, $D, $80, $18, $21
 	dc.b $80, $D, $80, $20, $40
@@ -33,7 +33,7 @@ Map_15e4_64: 	dc.b $9
 	dc.b $A0, $9, $80, $30, $30
 	dc.b $40, $5, $81, $A, $0
 	dc.b $40, $D, $81, $E, $10
-Map_15e4_92: 	dc.b $7
+Map_4cac_92: 	dc.b $7
 	dc.b $80, $D, $80, $0, $0
 	dc.b $80, $D, $80, $18, $21
 	dc.b $80, $D, $80, $20, $40
