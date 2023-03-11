@@ -21,6 +21,8 @@
 	   include	"macro.asm"	; S1HS macros    
            include "sound/_smps2asm_inc.asm"
 
+v_palmuscounter = $FFFFF601 ; counts up to 5 then runs UpdateMusic twice
+
 StartOfRom:
 Vectors:	dc.l $FFFE00, EntryPoint, BusError, AddressError
 		dc.l IllegalInstr, ZeroDivide, ChkInstr, TrapvInstr
@@ -17085,8 +17087,8 @@ loc_C61A:				; XREF: Obj3A_ChkPos
 		cmpi.b	#4,$1A(a0)
 		bne.s	loc_C5FE
 		addq.b	#2,$24(a0)
-		move.w	#180,$1E(a0)	; set time delay to 3 seconds
-
+		move.w	#100,$1E(a0)	; set time delay to 3 seconds
+		
 Obj3A_Wait:				; XREF: Obj3A_Index
 		subq.w	#1,$1E(a0)	; subtract 1 from time delay
 		bne.s	Obj3A_Display
@@ -41695,12 +41697,21 @@ loc_71C38:
 		jsr	sub_72850(pc)
 
 loc_71C44:
-                move.b    ($A04000).l,d2
-                btst    #7,d2
-                bne.s    loc_71C44
-                move.b    #$2A,($A04000).l
-		move.w	#0,($A11100).l	; start	the Z80
-		rts	
+        move.b    ($A04000).l,d2
+        btst    #7,d2
+        bne.s    loc_71C44
+        move.b    #$2A,($A04000).l
+	    move.w #0,($A11100).l ; start the Z80
+        btst #6,($FFFFFFF8).w ; is Megadrive PAL?
+	    beq.s @end ; if not, branch
+	    cmpi.b #$5,(v_palmuscounter).w ; 5th frame?
+	    bne.s @end ; if not, branch
+	    move.b #$0,(v_palmuscounter).w ; reset counter
+	    bra.w UpdateMusic ; run sound driver again
+
+@end:
+	   addq.b #$1,(v_palmuscounter).w ; add 1 to frame count
+	   rts	
 ; End of function UpdateMusic
 
 
