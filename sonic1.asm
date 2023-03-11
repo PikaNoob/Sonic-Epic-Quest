@@ -44029,7 +44029,7 @@ Music0A:	incbin	sound\music0B.bin
 		even
 music0B:	incbin	sound\chant.bin 
 		even
-music0C:	incbin	sound\music0C.bin
+music0C:	include	sound\music0C.asm
 		even
 music0D:	incbin	sound\gogle.bin
 		even

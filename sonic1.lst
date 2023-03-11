@@ -63863,1029 +63863,1143 @@
 0014995A                            		even
 0014995A                            music0B:	incbin	sound\chant.bin 
 0014A80E 00                         		even
-0014A80E                            music0C:	incbin	sound\music0C.bin
-0014AA30 00                         		even
-0014AA30                            music0D:	incbin	sound\gogle.bin
-0014ADB6                            		even
-0014ADB6                            music0E:	incbin	sound\music0E.bin
-0014AF72                            		even
-0014AF72                            music0F:	incbin	sound\music0F.bin
-0014B6A2 00                         		even
-0014B6A2                            music10:	incbin	sound\music10.bin
-0014D00A                            		even
-0014D00A                            music11:	incbin	sound\music11.bin
-0014E2D0 00                         		even
-0014E2D0                            music12:	incbin	sound\futuresecretzonemusic.bin
-0014FA22 00                         		even
-0014FA22                            MusicIndexFF:
-0014FA22 0000 0000                  		dc.l	MusicE5; Music for slot $E5
-0014FA26                            
-0014FA26                            MusicE5:	incbin	sound\musicE5.bin
-00151182 00                         		even
-00151182                            ; ---------------------------------------------------------------------------
-00151182                            ; Sound	effect pointers
-00151182                            ; ---------------------------------------------------------------------------
-00151182 0000 0000 0000 0000 0000+  SoundIndex:	dc.l SoundA0, SoundA1, SoundA2
-0015118E 0000 0000 0000 0000 0000+  		dc.l SoundA3, SoundA4, SoundA5
-0015119A 0000 0000 0000 0000 0000+  		dc.l SoundA6, SoundA7, SoundA8
-001511A6 0000 0000 0000 0000 0000+  		dc.l SoundA9, SoundAA, SoundAB
-001511B2 0000 0000 0000 0000 0000+  		dc.l SoundAC, SoundAD, SoundAE
-001511BE 0000 0000 0000 0000 0000+  		dc.l SoundAF, SoundB0, SoundB1
-001511CA 0000 0000 0000 0000 0000+  		dc.l SoundB2, SoundB3, SoundB4
-001511D6 0000 0000 0000 0000 0000+  		dc.l SoundB5, SoundB6, SoundB7
-001511E2 0000 0000 0000 0000 0000+  		dc.l SoundB8, SoundB9, SoundBA
-001511EE 0000 0000 0000 0000 0000+  		dc.l SoundBB, SoundBC, SoundBD
-001511FA 0000 0000 0000 0000 0000+  		dc.l SoundBE, SoundBF, SoundC0
-00151206 0000 0000 0000 0000 0000+  		dc.l SoundC1, SoundC2, SoundC3
-00151212 0000 0000 0000 0000 0000+  		dc.l SoundC4, SoundC5, SoundC6
-0015121E 0000 0000 0000 0000 0000+  		dc.l SoundC7, SoundC8, SoundC9
-0015122A 0000 0000 0000 0000 0000+  		dc.l SoundCA, SoundCB, SoundCC
-00151236 0000 0000 0000 0000 0000+  		dc.l SoundCD, SoundCE, SoundCF
-00151242 0000 0000 0000 0000 0000+  		dc.l SoundD1, SoundD2, SoundD3
-0015124E 0000 0000 0000 0000 0000+                  dc.l SoundD4, SoundD5, SoundD6
-0015125A 0000 0000 0000 0000 0000+                  dc.l SoundD7, SoundD8, SoundD9
-00151266 0000 0000 0000 0000        				dc.l SoundDA, SoundDB
-0015126E 0000 0000                  SoundD0Index:	dc.l SoundD0
-00151272                            SoundA0:	incbin	sound\soundA0.bin
-00151288                            		even
-00151288                            SoundA1:	incbin	sound\soundA1.bin
-001512B2                            		even
-001512B2                            SoundA2:	incbin	sound\soundA2.bin
-001512D2                            		even
-001512D2                            SoundA3:	incbin	sound\soundA3.bin
-00151304                            		even
-00151304                            SoundA4:	incbin	sound\soundA4.bin
-0015133A                            		even
-0015133A                            SoundA5:	incbin	sound\soundA5.bin
-00151376                            		even
-00151376                            SoundA6:	incbin	sound\soundA6.bin
-001513A6                            		even
-001513A6                            SoundA7:	incbin	sound\soundA7.bin
-001513D6                            		even
-001513D6                            SoundA8:	incbin	sound\soundA8.bin
-0015140A                            		even
-0015140A                            SoundA9:	incbin	sound\soundA9.bin
-0015141C                            		even
-0015141C                            SoundAA:	incbin	sound\soundAA.bin
-0015145E                            		even
-0015145E                            SoundAB:	incbin	sound\soundAB.bin
-0015147E                            		even
-0015147E                            SoundAC:	incbin	sound\soundAC.bin
-001514B2                            		even
-001514B2                            SoundAD:	incbin	sound\soundAD.bin
-001514E8                            		even
-001514E8                            SoundAE:	incbin	sound\soundAE.bin
-00151532                            		even
-00151532                            SoundAF:	incbin	sound\soundAF.bin
-00151560                            		even
-00151560                            SoundB0:	incbin	sound\soundB0.bin
-00151592                            		even
-00151592                            SoundB1:	incbin	sound\soundB1.bin
-001515BE                            		even
-001515BE                            SoundB2:	incbin	sound\soundB2.bin
-0015160E                            		even
-0015160E                            SoundB3:	incbin	sound\soundB3.bin
-00151658                            		even
-00151658                            SoundB4:	incbin	sound\soundB4.bin
-001516B4                            		even
-001516B4                            SoundB5:	incbin	sound\soundB5.bin
-001516E2                            		even
-001516E2                            SoundB6:	incbin	sound\soundB6.bin
-00151700                            		even
-00151700                            SoundB7:	incbin	sound\soundB7.bin
-0015173C                            		even
-0015173C                            SoundB8:	incbin	sound\Tailsfly.bin
-00151766                            		even
-00151766                            SoundB9:	incbin	sound\soundB9.bin
+0014A80E                            music0C:	include	sound\music0C.asm
+0014A80E                            music0C_Header:
+0014A80E =00000001                  smpsHeaderStartSong = 1
+0014A80E 0000                       	smpsHeaderVoice     music0C_Voices
+0014A810 0603                       	smpsHeaderChan      $06, $03
+0014A812 0100                       	smpsHeaderTempo     $01, $00
+0014A814                            
+0014A818 0000 0318                  	smpsHeaderFM        music0C_FM1,	$03, $18
+0014A81C 0000 030F                  	smpsHeaderFM        music0C_FM2,	$03, $0F
+0014A820 0000 0318                  	smpsHeaderFM        music0C_FM3,	$03, $18
+0014A824 0000 0318                  	smpsHeaderFM        music0C_FM4,	$03, $18
+0014A828 0000 0326                  	smpsHeaderFM        music0C_FM5,	$03, $26
+0014A82C 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG1,	$EB, $07, $00, fTone_07
+0014A832 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG2,	$EB, $07, $00, fTone_07
+0014A838 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG3,	$EB, $07, $00, fTone_07
+0014A83E                            
+0014A83E                            ; FM1 Data
+0014A83E                            music0C_FM1:
+0014A83E                            	;dc.b	nRst, $00
+0014A840 A906 A980 A980 A980 A780+  	dc.b	nE3, $06, nE3, nRst, nE3, nRst, nE3, nRst, nD3, nRst, nD3, nRst
+0014A84C 80A7 8080 A9E7 A948        	dc.b	nRst, nD3, nRst, nRst, nE3, smpsNoAttack, nE3, $48
+0014A854 F2                         	smpsStop
+0014A855                            
+0014A855                            ; FM2 Data
+0014A855                            music0C_FM2:
+0014A857 9E0C 0606 AA9E 9E9D 0C9B+  	dc.b	nF2, $0C, $06, $06, nF3, nF2, nF2, nE2, $0C, nD2, $06, nE2
+0014A863 9DA9 9D95 A2E7 A248        	dc.b	nE2, nE3, nE2, nAb1, nA2, smpsNoAttack, nA2, $48
+0014A86B F2                         	smpsStop
+0014A86C                            
+0014A86C                            ; FM3 Data
+0014A86C                            music0C_FM3:
+0014A86C E080                       	smpsPan             panLeft, $00
+0014A870 A506 A580 A580 A580 A480+  	dc.b	nC3, $06, nC3, nRst, nC3, nRst, nC3, nRst, nB2, nRst, nB2, nRst
+0014A87C 80A4 8080 A6E7 A648        	dc.b	nRst, nB2, nRst, nRst, nCs3, smpsNoAttack, nCs3, $48
+0014A884 F2                         	smpsStop
+0014A885                            
+0014A885                            ; FM4 Data
+0014A885                            music0C_FM4:
+0014A885 E040                       	smpsPan             panRight, $00
+0014A889 A206 A280 A280 A280 A080+  	dc.b	nA2, $06, nA2, nRst, nA2, nRst, nA2, nRst, nG2, nRst, nG2, nRst
+0014A895 80A0 8080 A2E7 A248        	dc.b	nRst, nG2, nRst, nRst, nA2, smpsNoAttack, nA2, $48
+0014A89D F2                         	smpsStop
+0014A89E                            
+0014A89E                            ; FM5 Data
+0014A89E                            music0C_FM5:
+0014A8A0 E104                       	smpsAlterNote       $04
+0014A8A2 8006 A906 A980 A980 A980+  	dc.b	nRst, $06, nE3, $06, nE3, nRst, nE3, nRst, nE3, nRst, nD3, nRst
+0014A8AE A780 80A7 8080 A9E7 A942   	dc.b	nD3, nRst, nRst, nD3, nRst, nRst, nE3, smpsNoAttack, nE3, $42
+0014A8B8 F2                         	smpsStop
+0014A8B9                            
+0014A8B9                            ; PSG1 Data
+0014A8B9                            music0C_PSG1:
+0014A8B9 E101                       	smpsAlterNote       $01
+0014A8BB A906 A980 A980 A980 A780+  	dc.b	nE3, $06, nE3, nRst, nE3, nRst, nE3, nRst, nD3, nRst, nD3, nRst
+0014A8C7 80A7 8080 A9E7 A948        	dc.b	nRst, nD3, nRst, nRst, nE3, smpsNoAttack, nE3, $48
+0014A8CF F2                         	smpsStop
+0014A8D0                            
+0014A8D0                            ; PSG2 Data
+0014A8D0                            music0C_PSG2:
+0014A8D0 E101                       	smpsAlterNote       $01
+0014A8D2 A506 A580 A580 A580 A480+  	dc.b	nC3, $06, nC3, nRst, nC3, nRst, nC3, nRst, nB2, nRst, nB2, nRst
+0014A8DE 80A4 8080 A6E7 A648        	dc.b	nRst, nB2, nRst, nRst, nCs3, smpsNoAttack, nCs3, $48
+0014A8E6 F2                         	smpsStop
+0014A8E7                            
+0014A8E7                            ; PSG3 Data
+0014A8E7                            music0C_PSG3:
+0014A8E7 E102                       	smpsAlterNote       $02
+0014A8E9 A206 A280 A280 A280 A080+  	dc.b	nA2, $06, nA2, nRst, nA2, nRst, nA2, nRst, nG2, nRst, nG2, nRst
+0014A8F5 80A0 8080 A2E7 A248        	dc.b	nRst, nG2, nRst, nRst, nA2, smpsNoAttack, nA2, $48
+0014A8FD F2                         	smpsStop
+0014A8FE                            
+0014A8FE                            ; DAC Data
+0014A8FE                            music0C_DAC:
+0014A8FE 8206 8181 8188 8181 8282+  	dc.b	dSnare, $06, dKick, dKick, dKick, dHiTimpani, dKick, dKick, dSnare, dSnare, dHiTimpani, dKick
+0014A90A 8188 8A03 038B 0685        	dc.b	dKick, dHiTimpani, dLowTimpani, $03, $03, dVLowTimpani, $06, $85
+0014A912 F2                         	smpsStop
+0014A913                            
+0014A913                            music0C_Voices:
+0014A913                            ;	Voice $00
+0014A913                            ;	$3C
+0014A913                            ;	$74, $74, $32, $32, 	$1F, $1F, $1F, $1F, 	$00, $0F, $00, $0F
+0014A913                            ;	$00, $03, $00, $03, 	$00, $29, $00, $29, 	$19, $00, $18, $00
+0014A913                            	smpsVcAlgorithm     $04
+0014A913                            	smpsVcFeedback      $07
+0014A913                            	smpsVcUnusedBits    $00
+0014A913                            	smpsVcDetune        $03, $03, $07, $07
+0014A913                            	smpsVcCoarseFreq    $02, $02, $04, $04
+0014A913                            	smpsVcRateScale     $00, $00, $00, $00
+0014A913                            	smpsVcAttackRate    $1F, $1F, $1F, $1F
+0014A913                            	smpsVcAmpMod        $00, $00, $00, $00
+0014A913                            	smpsVcDecayRate1    $0F, $00, $0F, $00
+0014A913                            	smpsVcDecayRate2    $03, $00, $03, $00
+0014A913                            	smpsVcDecayLevel    $02, $00, $02, $00
+0014A913                            	smpsVcReleaseRate   $09, $00, $09, $00
+0014A913 3C74 7432 321F 1F1F 1F00+  	smpsVcTotalLevel    $00, $18, $00, $19
+0014A92C                            
+0014A92C                            ;	Voice $01
+0014A92C                            ;	$02
+0014A92C                            ;	$00, $0C, $01, $01, 	$1F, $1F, $1F, $1F, 	$00, $0D, $0D, $0D
+0014A92C                            ;	$00, $0A, $0A, $08, 	$10, $0A, $0A, $2F, 	$22, $1A, $33, $00
+0014A92C                            	smpsVcAlgorithm     $02
+0014A92C                            	smpsVcFeedback      $00
+0014A92C                            	smpsVcUnusedBits    $00
+0014A92C                            	smpsVcDetune        $00, $00, $00, $00
+0014A92C                            	smpsVcCoarseFreq    $01, $01, $0C, $00
+0014A92C                            	smpsVcRateScale     $00, $00, $00, $00
+0014A92C                            	smpsVcAttackRate    $1F, $1F, $1F, $1F
+0014A92C                            	smpsVcAmpMod        $00, $00, $00, $00
+0014A92C                            	smpsVcDecayRate1    $0D, $0D, $0D, $00
+0014A92C                            	smpsVcDecayRate2    $08, $0A, $0A, $00
+0014A92C                            	smpsVcDecayLevel    $02, $00, $00, $01
+0014A92C                            	smpsVcReleaseRate   $0F, $0A, $0A, $00
+0014A92C 0200 0C01 011F 1F1F 1F00+  	smpsVcTotalLevel    $00, $33, $1A, $22
+0014A945                            
+0014A945                            
+0014A946 00                         		even
+0014A946                            music0D:	incbin	sound\gogle.bin
+0014ACCC                            		even
+0014ACCC                            music0E:	incbin	sound\music0E.bin
+0014AE88                            		even
+0014AE88                            music0F:	incbin	sound\music0F.bin
+0014B5B8 00                         		even
+0014B5B8                            music10:	incbin	sound\music10.bin
+0014CF20                            		even
+0014CF20                            music11:	incbin	sound\music11.bin
+0014E1E6 00                         		even
+0014E1E6                            music12:	incbin	sound\futuresecretzonemusic.bin
+0014F938 00                         		even
+0014F938                            MusicIndexFF:
+0014F938 0000 0000                  		dc.l	MusicE5; Music for slot $E5
+0014F93C                            
+0014F93C                            MusicE5:	incbin	sound\musicE5.bin
+00151098 00                         		even
+00151098                            ; ---------------------------------------------------------------------------
+00151098                            ; Sound	effect pointers
+00151098                            ; ---------------------------------------------------------------------------
+00151098 0000 0000 0000 0000 0000+  SoundIndex:	dc.l SoundA0, SoundA1, SoundA2
+001510A4 0000 0000 0000 0000 0000+  		dc.l SoundA3, SoundA4, SoundA5
+001510B0 0000 0000 0000 0000 0000+  		dc.l SoundA6, SoundA7, SoundA8
+001510BC 0000 0000 0000 0000 0000+  		dc.l SoundA9, SoundAA, SoundAB
+001510C8 0000 0000 0000 0000 0000+  		dc.l SoundAC, SoundAD, SoundAE
+001510D4 0000 0000 0000 0000 0000+  		dc.l SoundAF, SoundB0, SoundB1
+001510E0 0000 0000 0000 0000 0000+  		dc.l SoundB2, SoundB3, SoundB4
+001510EC 0000 0000 0000 0000 0000+  		dc.l SoundB5, SoundB6, SoundB7
+001510F8 0000 0000 0000 0000 0000+  		dc.l SoundB8, SoundB9, SoundBA
+00151104 0000 0000 0000 0000 0000+  		dc.l SoundBB, SoundBC, SoundBD
+00151110 0000 0000 0000 0000 0000+  		dc.l SoundBE, SoundBF, SoundC0
+0015111C 0000 0000 0000 0000 0000+  		dc.l SoundC1, SoundC2, SoundC3
+00151128 0000 0000 0000 0000 0000+  		dc.l SoundC4, SoundC5, SoundC6
+00151134 0000 0000 0000 0000 0000+  		dc.l SoundC7, SoundC8, SoundC9
+00151140 0000 0000 0000 0000 0000+  		dc.l SoundCA, SoundCB, SoundCC
+0015114C 0000 0000 0000 0000 0000+  		dc.l SoundCD, SoundCE, SoundCF
+00151158 0000 0000 0000 0000 0000+  		dc.l SoundD1, SoundD2, SoundD3
+00151164 0000 0000 0000 0000 0000+                  dc.l SoundD4, SoundD5, SoundD6
+00151170 0000 0000 0000 0000 0000+                  dc.l SoundD7, SoundD8, SoundD9
+0015117C 0000 0000 0000 0000        				dc.l SoundDA, SoundDB
+00151184 0000 0000                  SoundD0Index:	dc.l SoundD0
+00151188                            SoundA0:	incbin	sound\soundA0.bin
+0015119E                            		even
+0015119E                            SoundA1:	incbin	sound\soundA1.bin
+001511C8                            		even
+001511C8                            SoundA2:	incbin	sound\soundA2.bin
+001511E8                            		even
+001511E8                            SoundA3:	incbin	sound\soundA3.bin
+0015121A                            		even
+0015121A                            SoundA4:	incbin	sound\soundA4.bin
+00151250                            		even
+00151250                            SoundA5:	incbin	sound\soundA5.bin
+0015128C                            		even
+0015128C                            SoundA6:	incbin	sound\soundA6.bin
+001512BC                            		even
+001512BC                            SoundA7:	incbin	sound\soundA7.bin
+001512EC                            		even
+001512EC                            SoundA8:	incbin	sound\soundA8.bin
+00151320                            		even
+00151320                            SoundA9:	incbin	sound\soundA9.bin
+00151332                            		even
+00151332                            SoundAA:	incbin	sound\soundAA.bin
+00151374                            		even
+00151374                            SoundAB:	incbin	sound\soundAB.bin
+00151394                            		even
+00151394                            SoundAC:	incbin	sound\soundAC.bin
+001513C8                            		even
+001513C8                            SoundAD:	incbin	sound\soundAD.bin
+001513FE                            		even
+001513FE                            SoundAE:	incbin	sound\soundAE.bin
+00151448                            		even
+00151448                            SoundAF:	incbin	sound\soundAF.bin
+00151476                            		even
+00151476                            SoundB0:	incbin	sound\soundB0.bin
+001514A8                            		even
+001514A8                            SoundB1:	incbin	sound\soundB1.bin
+001514D4                            		even
+001514D4                            SoundB2:	incbin	sound\soundB2.bin
+00151524                            		even
+00151524                            SoundB3:	incbin	sound\soundB3.bin
+0015156E                            		even
+0015156E                            SoundB4:	incbin	sound\soundB4.bin
+001515CA                            		even
+001515CA                            SoundB5:	incbin	sound\soundB5.bin
+001515F8                            		even
+001515F8                            SoundB6:	incbin	sound\soundB6.bin
+00151616                            		even
+00151616                            SoundB7:	incbin	sound\soundB7.bin
+00151652                            		even
+00151652                            SoundB8:	incbin	sound\Tailsfly.bin
+0015167C                            		even
+0015167C                            SoundB9:	incbin	sound\soundB9.bin
+001516E0                            		even
+001516E0                            SoundBA:	incbin	sound\soundBA.bin
+00151708                            		even
+00151708                            SoundBB:	incbin	sound\soundBB.bin
+00151734                            		even
+00151734                            SoundBC:	incbin	sound\soundBC.bin
+00151776                            		even
+00151776                            SoundBD:	incbin	sound\soundBD.bin
 001517CA                            		even
-001517CA                            SoundBA:	incbin	sound\soundBA.bin
-001517F2                            		even
-001517F2                            SoundBB:	incbin	sound\soundBB.bin
-0015181E                            		even
-0015181E                            SoundBC:	incbin	sound\soundBC.bin
-00151860                            		even
-00151860                            SoundBD:	incbin	sound\soundBD.bin
-001518B4                            		even
-001518B4                            SoundBE:	incbin	sound\soundBE.bin
-001518EE                            		even
-001518EE                            SoundBF:	incbin	sound\soundBF.bin
-00151960                            		even
-00151960                            SoundC0:	incbin	sound\soundC0.bin
-0015198E                            		even
-0015198E                            SoundC1:	incbin	sound\soundC1.bin
-001519C8                            		even
-001519C8                            SoundC2:	incbin	sound\soundC2.bin
-001519F2                            		even
-001519F2                            SoundC3:	incbin	sound\soundC3.bin
-00151A6C                            		even
-00151A6C                            SoundC4:	incbin	sound\soundC4.bin
+001517CA                            SoundBE:	incbin	sound\soundBE.bin
+00151804                            		even
+00151804                            SoundBF:	incbin	sound\soundBF.bin
+00151876                            		even
+00151876                            SoundC0:	incbin	sound\soundC0.bin
+001518A4                            		even
+001518A4                            SoundC1:	incbin	sound\soundC1.bin
+001518DE                            		even
+001518DE                            SoundC2:	incbin	sound\soundC2.bin
+00151908                            		even
+00151908                            SoundC3:	incbin	sound\soundC3.bin
+00151982                            		even
+00151982                            SoundC4:	incbin	sound\soundC4.bin
+001519AA                            		even
+001519AA                            SoundC5:	incbin	sound\soundC5.bin
+00151A12                            		even
+00151A12                            SoundC6:	incbin	sound\soundC6.bin
+00151A54                            		even
+00151A54                            SoundC7:	incbin	sound\soundC7.bin
+00151A82                            		even
+00151A82                            SoundC8:	incbin	sound\soundC8.bin
 00151A94                            		even
-00151A94                            SoundC5:	incbin	sound\soundC5.bin
-00151AFC                            		even
-00151AFC                            SoundC6:	incbin	sound\soundC6.bin
-00151B3E                            		even
-00151B3E                            SoundC7:	incbin	sound\soundC7.bin
-00151B6C                            		even
-00151B6C                            SoundC8:	incbin	sound\soundC8.bin
-00151B7E                            		even
-00151B7E                            SoundC9:	incbin	sound\soundC9.bin
-00151BAC                            		even
-00151BAC                            SoundCA:	incbin	sound\soundCA.bin
-00151BDA                            		even
-00151BDA                            SoundCB:	incbin	sound\soundCB.bin
-00151C26                            		even
-00151C26                            SoundCC:	include	sound\soundCC.asm
-00151C26                            Sound_B1_Header:
-00151C26 =00000003                  smpsHeaderStartSong = 3
-00151C26 0000                       	smpsHeaderVoice     Sound_B1_Voices
-00151C28 01                         	smpsHeaderTempoSFX  $01
-00151C29 01                         	smpsHeaderChanSFX   $01
-00151C2A                            
-00151C30                            
-00151C30                            ; FM5 Data
-00151C30                            Sound_B1_FM5:
-00151C32 8001                       	dc.b	nRst, $01
-00151C34 F003 015D 0F               	smpsModSet          $03, $01, $5D, $0F
-00151C39 B00A                       	dc.b	nB3, $0A
-00151C3B F4                         	smpsModOff
-00151C3E                            
-00151C3E                            Sound_B1_Loop00:
-00151C3E BD02                       	dc.b	nC5, $02
-00151C42 E7                         	dc.b	smpsNoAttack
-00151C43 F700 19FF F7               	smpsLoop            $00, $19, Sound_B1_Loop00
-00151C48 F2                         	smpsStop
-00151C49                            
-00151C49                            Sound_B1_Voices:
-00151C49                            ;	Voice $00
-00151C49                            ;	$20
-00151C49                            ;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
-00151C49                            ;	$07, $06, $06, $08, 	$2F, $1F, $1F, $FF, 	$16, $30, $13, $80
-00151C49                            	smpsVcAlgorithm     $00
-00151C49                            	smpsVcFeedback      $04
-00151C49                            	smpsVcUnusedBits    $00
-00151C49                            	smpsVcDetune        $03, $03, $03, $03
-00151C49                            	smpsVcCoarseFreq    $01, $00, $05, $06
-00151C49                            	smpsVcRateScale     $02, $02, $03, $03
-00151C49                            	smpsVcAttackRate    $1F, $1F, $1F, $1F
-00151C49                            	smpsVcAmpMod        $00, $00, $00, $00
-00151C49                            	smpsVcDecayRate1    $06, $09, $06, $07
-00151C49                            	smpsVcDecayRate2    $08, $06, $06, $07
-00151C49                            	smpsVcDecayLevel    $0F, $01, $01, $02
-00151C49                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-00151C49 2036 3530 31DF DF9F 9F07+  	smpsVcTotalLevel    $00, $13, $30, $16
-00151C62                            
-00151C62                            ;	Voice $01
-00151C62                            ;	$20
-00151C62                            ;	$31, $33, $30, $31, 	$9F, $9F, $9F, $9F, 	$07, $06, $09, $06
-00151C62                            ;	$07, $06, $06, $08, 	$2F, $1F, $1F, $FF, 	$19, $23, $11, $80
-00151C62                            	smpsVcAlgorithm     $00
-00151C62                            	smpsVcFeedback      $04
-00151C62                            	smpsVcUnusedBits    $00
-00151C62                            	smpsVcDetune        $03, $03, $03, $03
-00151C62                            	smpsVcCoarseFreq    $01, $00, $03, $01
-00151C62                            	smpsVcRateScale     $02, $02, $02, $02
-00151C62                            	smpsVcAttackRate    $1F, $1F, $1F, $1F
-00151C62                            	smpsVcAmpMod        $00, $00, $00, $00
-00151C62                            	smpsVcDecayRate1    $06, $09, $06, $07
-00151C62                            	smpsVcDecayRate2    $08, $06, $06, $07
-00151C62                            	smpsVcDecayLevel    $0F, $01, $01, $02
-00151C62                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-00151C62 2031 3330 319F 9F9F 9F07+  	smpsVcTotalLevel    $00, $11, $23, $19
-00151C7B                            
-00151C7B                            
-00151C7C 00                         		even
-00151C7C                            SoundCD:	incbin	sound\soundCD.bin
-00151C8A                            		even
-00151C8A                            SoundCE:	incbin	sound\soundCE.bin
-00151CB8                            		even
-00151CB8                            SoundCF:	incbin	sound\soundCF.bin
-00151CF0                            		even
-00151CF0                            SoundD0:	incbin	sound\soundD0.bin
-00151D2A                            		even
-00151D2A                            SoundD1:	incbin	sound\soundD1.bin
-00151D66                            		even
-00151D66                            SoundD2:	incbin	sound\soundD2.bin
-00151D7E                            		even		
-00151D7E                            SoundD3:	incbin	sound\TailsTired.bin
-00151DE0 00                         		even
-00151DE0                            SoundD4:	incbin	sound\Peelout_Release.bin
-00151E78                            		even	
-00151E78                            SoundD5:	incbin	sound\PeeloutStop.bin
-00151E84                            		even	
-00151E84                            SoundD6:	incbin	sound\PeeloutCharge.bin
-00151EBE 00                         		even	
-00151EBE                            SoundD7:	incbin	sound\Grab.bin
-00151EE6                            		even
-00151EE6                            SoundD8:	include	sound\soundD8.asm
-00151EE6                            SndBE_Roll_Header:
-00151EE6 =00000001                  smpsHeaderStartSong = 1
-00151EE6 0000                       	smpsHeaderVoice     SndBE_Roll_Voices
-00151EE8 01                         	smpsHeaderTempoSFX  $01
-00151EE9 01                         	smpsHeaderChanSFX   $01
-00151EEA                            
-00151EF0                            
-00151EF0                            ; FM4 Data
-00151EF0                            SndBE_Roll_FM4:
-00151EF2 8002                       	dc.b	nRst, $02
-00151EF4 F003 0109 FF               	smpsModSet          $03, $01, $09, $FF
-00151EF9 CA25                       	dc.b	nCs6, $25
-00151EFB F4                         	smpsModOff
-00151EFC                            
-00151EFC                            SndBE_Roll_Loop00:
-00151EFC E7                         	dc.b	smpsNoAttack
-00151EFD E601                       	smpsAlterVol        $01
-00151EFF D002                       	dc.b	nG6, $02
-00151F01 F700 2AFF F7               	smpsLoop            $00, $2A, SndBE_Roll_Loop00
-00151F06 F2                         	smpsStop
-00151F07                            
-00151F07                            SndBE_Roll_Voices:
-00151F07                            ;	Voice $00
-00151F07                            ;	$3C
-00151F07                            ;	$00, $44, $02, $02, 	$1F, $1F, $1F, $15, 	$00, $1F, $00, $00
-00151F07                            ;	$00, $00, $00, $00, 	$0F, $0F, $0F, $0F, 	$0D, $00, $28, $00
-00151F07                            	smpsVcAlgorithm     $04
-00151F07                            	smpsVcFeedback      $07
-00151F07                            	smpsVcUnusedBits    $00
-00151F07                            	smpsVcDetune        $00, $00, $04, $00
-00151F07                            	smpsVcCoarseFreq    $02, $02, $04, $00
-00151F07                            	smpsVcRateScale     $00, $00, $00, $00
-00151F07                            	smpsVcAttackRate    $15, $1F, $1F, $1F
-00151F07                            	smpsVcAmpMod        $00, $00, $00, $00
-00151F07                            	smpsVcDecayRate1    $00, $00, $1F, $00
-00151F07                            	smpsVcDecayRate2    $01, $00, $00, $00
-00151F07                            	smpsVcDecayLevel    $00, $00, $00, $00
-00151F07                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-00151F07 3C00 4402 021F 1F1F 1500+  	smpsVcTotalLevel    $00, $28, $00, $0D
-00151F20                            
-00151F20                            
-00151F20                            		even		
-00151F20                            SoundD9:	incbin	sound\1E.bin
-00151F4E                            		even					
-00151F4E                            SoundDA:	incbin	sound\Slide.bin
-00151F66                            		even	
-00151F66                            SoundDB:	incbin	sound\Land.bin
-00151F90                            		even						
-00151F90                            SegaPCM:	incbin	sound\segapcm.bin
-0015A3EE                            		even
-0015A3EE                            Art_Dust	incbin	artunc\spindust.bin
-0015BD2E                            		even
-0015BD2E                            Art_Sonic_Miles:	incbin	artunc\soncmils.bin	; level select s2 background
-0015C22E                            		even
-0015C22E                            ; ===========================================================================
-0015C22E                               
-0015C22E                            Nem_Points:	incbin	artnem\points.bin	; points from destroyed enemy or object
-0015C2E0 00                         		even	 	
-0015C2E0                            Map_obj87Knuckles:	
-0015C2E0                                include "_maps\obj87knuckles.asm"	
-0015C2E0                            ; --------------------------------------------------------------------------------
-0015C2E0                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
-0015C2E0                            ; --------------------------------------------------------------------------------
-0015C2E0                            
-0015C2E0                            SME_JvcIx:	
-0015C2E0 0000 0000                  		dc.w SME_JvcIx_10-SME_JvcIx, SME_JvcIx_1B-SME_JvcIx	
-0015C2E4 0000 0000                  		dc.w SME_JvcIx_2B-SME_JvcIx, SME_JvcIx_4A-SME_JvcIx	
-0015C2E8 0000 0000                  		dc.w SME_JvcIx_5A-SME_JvcIx, SME_JvcIx_6A-SME_JvcIx	
-0015C2EC 0000 0000                  		dc.w SME_JvcIx_75-SME_JvcIx, SME_JvcIx_80-SME_JvcIx	
-0015C2F0 02                         SME_JvcIx_10:	dc.b 2	
-0015C2F1 EC0B 0000 F8               		dc.b $EC, $B, 0, 0, $F8	
-0015C2F6 0C0C 000C F0               		dc.b $C, $C, 0, $C, $F0	
-0015C2FB 03                         SME_JvcIx_1B:	dc.b 3	
-0015C2FC FC0D 0010 F0               		dc.b $FC, $D, 0, $10, $F0	
-0015C301 EC0B 0000 F8               		dc.b $EC, $B, 0, 0, $F8	
-0015C306 0C0C 000C F0               		dc.b $C, $C, 0, $C, $F0	
-0015C30B 06                         SME_JvcIx_2B:	dc.b 6	
-0015C30C EC09 0018 F9               		dc.b $EC, 9, 0, $18, $F9	
-0015C311 FC0E 001E F1               		dc.b $FC, $E, 0, $1E, $F1	
-0015C316 EC01 003C F1               		dc.b $EC, 1, 0, $3C, $F1	
-0015C31B F403 003E 11               		dc.b $F4, 3, 0, $3E, $11	
-0015C320 EC00 0042 11               		dc.b $EC, 0, 0, $42, $11	
-0015C325 FC01 0043 19               		dc.b $FC, 1, 0, $43, $19	
-0015C32A 03                         SME_JvcIx_4A:	dc.b 3	
-0015C32B EC09 002A FB               		dc.b $EC, 9, 0, $2A, $FB	
-0015C330 FC0E 0030 F3               		dc.b $FC, $E, 0, $30, $F3	
-0015C335 EC01 0045 F3               		dc.b $EC, 1, 0, $45, $F3	
-0015C33A 03                         SME_JvcIx_5A:	dc.b 3	
-0015C33B EC09 082A F4               		dc.b $EC, 9, 8, $2A, $F4	
-0015C340 FC0E 0830 F4               		dc.b $FC, $E, 8, $30, $F4	
-0015C345 EC01 0845 0C               		dc.b $EC, 1, 8, $45, $C	
-0015C34A 02                         SME_JvcIx_6A:	dc.b 2	
-0015C34B F40F 0096 F1               		dc.b $F4, $F, 0, $96, $F1	
-0015C350 EC0C 00A6 F1               		dc.b $EC, $C, 0, $A6, $F1	
-0015C355 02                         SME_JvcIx_75:	dc.b 2	
-0015C356 C40F 00AA F8               		dc.b $C4, $F, 0, $AA, $F8	
-0015C35B E404 00BA 08               		dc.b $E4, 4, 0, $BA, 8	
-0015C360 12                         SME_JvcIx_80:	dc.b $12	
-0015C361 900F 0051 10               		dc.b $90, $F, 0, $51, $10	
-0015C366 B00F 0061 F0               		dc.b $B0, $F, 0, $61, $F0	
-0015C36B D00B 0088 10               		dc.b $D0, $B, 0, $88, $10	
-0015C370 B000 007B 28               		dc.b $B0, 0, 0, $7B, $28	
-0015C375 B007 0071 10               		dc.b $B0, 7, 0, $71, $10	
-0015C37A B000 0079 20               		dc.b $B0, 0, 0, $79, $20	
-0015C37F B800 007A 20               		dc.b $B8, 0, 0, $7A, $20	
-0015C384 F004 0094 00               		dc.b $F0, 4, 0, $94, 0	
-0015C389 D007 0080 00               		dc.b $D0, 7, 0, $80, 0	
-0015C38E D004 007C F0               		dc.b $D0, 4, 0, $7C, $F0	
-0015C393 D804 007E F8               		dc.b $D8, 4, 0, $7E, $F8	
-0015C398 9003 004D 08               		dc.b $90, 3, 0, $4D, 8	
-0015C39D A800 004C 00               		dc.b $A8, 0, 0, $4C, 0	
-0015C3A2 A000 004B 00               		dc.b $A0, 0, 0, $4B, 0	
-0015C3A7 9800 004A 00               		dc.b $98, 0, 0, $4A, 0	
-0015C3AC A800 0049 F8               		dc.b $A8, 0, 0, $49, $F8	
-0015C3B1 A000 0048 F8               		dc.b $A0, 0, 0, $48, $F8	
-0015C3B6 A800 0047 F0               		dc.b $A8, 0, 0, $47, $F0	
-0015C3BC 00                         		even
-0015C3BC 00                         		even
-0015C3BC                            Map_obj87tails:	
-0015C3BC                                include "_maps\obj87tails.asm"		
-0015C3BC                            ; --------------------------------------------------------------------------------
-0015C3BC                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
-0015C3BC                            ; --------------------------------------------------------------------------------
-0015C3BC                            
-0015C3BC                            SME_DTuGR:	
-0015C3BC 0000 0000                  		dc.w SME_DTuGR_10-SME_DTuGR, SME_DTuGR_20-SME_DTuGR	
-0015C3C0 0000 0000                  		dc.w SME_DTuGR_35-SME_DTuGR, SME_DTuGR_45-SME_DTuGR	
-0015C3C4 0000 0000                  		dc.w SME_DTuGR_50-SME_DTuGR, SME_DTuGR_5B-SME_DTuGR	
-0015C3C8 0000 0000                  		dc.w SME_DTuGR_66-SME_DTuGR, SME_DTuGR_71-SME_DTuGR	
-0015C3CC 03                         SME_DTuGR_10:	dc.b 3	
-0015C3CD E80B 0000 F8               		dc.b $E8, $B, 0, 0, $F8	
-0015C3D2 080C 000C F0               		dc.b 8, $C, 0, $C, $F0	
-0015C3D7 F000 00BE F0               		dc.b $F0, 0, 0, $BE, $F0	
-0015C3DC 04                         SME_DTuGR_20:	dc.b 4	
-0015C3DD FC0D 0010 F0               		dc.b $FC, $D, 0, $10, $F0	
-0015C3E2 E80B 0000 F8               		dc.b $E8, $B, 0, 0, $F8	
-0015C3E7 080C 000C F0               		dc.b 8, $C, 0, $C, $F0	
-0015C3EC F000 00BE F0               		dc.b $F0, 0, 0, $BE, $F0	
-0015C3F1 03                         SME_DTuGR_35:	dc.b 3	
-0015C3F2 E809 0018 F8               		dc.b $E8, 9, 0, $18, $F8	
-0015C3F7 F80E 001E F0               		dc.b $F8, $E, 0, $1E, $F0	
-0015C3FC F000 00BF F0               		dc.b $F0, 0, 0, $BF, $F0	
-0015C401 02                         SME_DTuGR_45:	dc.b 2	
-0015C402 E809 002A F8               		dc.b $E8, 9, 0, $2A, $F8	
-0015C407 F80E 0030 F0               		dc.b $F8, $E, 0, $30, $F0	
-0015C40C 02                         SME_DTuGR_50:	dc.b 2	
-0015C40D E809 082A F7               		dc.b $E8, 9, 8, $2A, $F7	
-0015C412 F80E 0830 F7               		dc.b $F8, $E, 8, $30, $F7	
-0015C417 02                         SME_DTuGR_5B:	dc.b 2	
-0015C418 F00F 00D2 F3               		dc.b $F0, $F, 0, $D2, $F3	
-0015C41D E80C 00E2 F3               		dc.b $E8, $C, 0, $E2, $F3	
-0015C422 02                         SME_DTuGR_66:	dc.b 2	
-0015C423 BA0F 00C0 F8               		dc.b $BA, $F, 0, $C0, $F8	
-0015C428 DA04 00D0 08               		dc.b $DA, 4, 0, $D0, 8	
-0015C42D 2B                         SME_DTuGR_71:	dc.b $2B	
-0015C42E C20F 005A F8               		dc.b $C2, $F, 0, $5A, $F8	
-0015C433 E20F 006A D8               		dc.b $E2, $F, 0, $6A, $D8	
-0015C438 E20F 0088 18               		dc.b $E2, $F, 0, $88, $18	
-0015C43D C20F 0098 18               		dc.b $C2, $F, 0, $98, $18	
-0015C442 C207 00B5 38               		dc.b $C2, 7, 0, $B5, $38	
-0015C447 BA00 00BD 40               		dc.b $BA, 0, 0, $BD, $40	
-0015C44C A203 00A8 18               		dc.b $A2, 3, 0, $A8, $18	
-0015C451 BA08 00AC 20               		dc.b $BA, 8, 0, $AC, $20	
-0015C456 E203 00AF 38               		dc.b $E2, 3, 0, $AF, $38	
-0015C45B E200 00B3 40               		dc.b $E2, 0, 0, $B3, $40	
-0015C460 EA00 00B4 40               		dc.b $EA, 0, 0, $B4, $40	
-0015C465 E203 007A F8               		dc.b $E2, 3, 0, $7A, $F8	
-0015C46A E206 007E 00               		dc.b $E2, 6, 0, $7E, 0	
-0015C46F E203 0084 10               		dc.b $E2, 3, 0, $84, $10	
-0015C474 C200 0043 D8               		dc.b $C2, 0, 0, $43, $D8	
-0015C479 C200 0045 E0               		dc.b $C2, 0, 0, $45, $E0	
-0015C47E CA00 0046 E0               		dc.b $CA, 0, 0, $46, $E0	
-0015C483 C200 0047 E8               		dc.b $C2, 0, 0, $47, $E8	
-0015C488 DA00 0048 E8               		dc.b $DA, 0, 0, $48, $E8	
-0015C48D C200 0049 F0               		dc.b $C2, 0, 0, $49, $F0	
-0015C492 CA01 004A F0               		dc.b $CA, 1, 0, $4A, $F0	
-0015C497 DA00 004C F0               		dc.b $DA, 0, 0, $4C, $F0	
-0015C49C BA00 0042 F0               		dc.b $BA, 0, 0, $42, $F0	
-0015C4A1 B200 0041 F0               		dc.b $B2, 0, 0, $41, $F0	
-0015C4A6 B200 003F E8               		dc.b $B2, 0, 0, $3F, $E8	
-0015C4AB BA00 0040 E8               		dc.b $BA, 0, 0, $40, $E8	
-0015C4B0 BA00 003E E0               		dc.b $BA, 0, 0, $3E, $E0	
-0015C4B5 B200 003D E0               		dc.b $B2, 0, 0, $3D, $E0	
-0015C4BA B200 003C D8               		dc.b $B2, 0, 0, $3C, $D8	
-0015C4BF DA00 0044 D8               		dc.b $DA, 0, 0, $44, $D8	
-0015C4C4 BA00 004E F8               		dc.b $BA, 0, 0, $4E, $F8	
-0015C4C9 B200 004D F8               		dc.b $B2, 0, 0, $4D, $F8	
-0015C4CE BA00 0051 00               		dc.b $BA, 0, 0, $51, 0	
-0015C4D3 BA00 0055 08               		dc.b $BA, 0, 0, $55, 8	
-0015C4D8 A200 0056 10               		dc.b $A2, 0, 0, $56, $10	
-0015C4DD AA00 0057 10               		dc.b $AA, 0, 0, $57, $10	
-0015C4E2 B200 0058 10               		dc.b $B2, 0, 0, $58, $10	
-0015C4E7 BA00 0059 10               		dc.b $BA, 0, 0, $59, $10	
-0015C4EC B200 0054 08               		dc.b $B2, 0, 0, $54, 8	
-0015C4F1 AA00 0053 08               		dc.b $AA, 0, 0, $53, 8	
-0015C4F6 A200 0052 08               		dc.b $A2, 0, 0, $52, 8	
-0015C4FB B200 0050 00               		dc.b $B2, 0, 0, $50, 0	
-0015C500 AA00 004F 00               		dc.b $AA, 0, 0, $4F, 0	
-0015C506 00                         		even
-0015C506 00                         		even
-0015C506                            	 even
-0015C506                            	 
-0015C506                            	 
-0015C506                            ; ===========================================================================
-0015C506                            ; ---------------------------------------------------------------------------
-0015C506                            ; Pallet pointers
-0015C506                            ; ---------------------------------------------------------------------------
-0015C506                            PalPointers:
-0015C506                            	include "_inc\Pallet pointers.asm"
-0015C506                            ; ---------------------------------------------------------------------------
-0015C506                            ; Pallet pointers
-0015C506                            ; ---------------------------------------------------------------------------
-0015C506 0000 0000                  	dc.l Pal_SegaBG		; pallet address
-0015C50A FB00                       	dc.w $FB00		; RAM address
-0015C50C 001F                       	dc.w $1F		; (pallet length / 2) - 1
-0015C50E 0000 0000                  	dc.l Pal_Title
-0015C512 FB00                       	dc.w $FB00
-0015C514 001F                       	dc.w $1F
-0015C516 0000 0000                  	dc.l Pal_LevelSel
-0015C51A FB00                       	dc.w $FB00
-0015C51C 001F                       	dc.w $1F
-0015C51E 0000 0000                  	dc.l Pal_Sonic
-0015C522 FB00                       	dc.w $FB00
-0015C524 0007                       	dc.w 7
-0015C526 0000 0000                  	dc.l Pal_GHZ
-0015C52A FB20                       	dc.w $FB20
-0015C52C 0017                       	dc.w $17
-0015C52E 0000 0000                  	dc.l Pal_LZ
-0015C532 FB20                       	dc.w $FB20
-0015C534 0017                       	dc.w $17
-0015C536 0000 0000                  	dc.l Pal_MZ
-0015C53A FB20                       	dc.w $FB20
-0015C53C 0017                       	dc.w $17
-0015C53E 0000 0000                  	dc.l Pal_SLZ
-0015C542 FB20                       	dc.w $FB20
-0015C544 0017                       	dc.w $17
-0015C546 0000 0000                  	dc.l Pal_SYZ
-0015C54A FB20                       	dc.w $FB20
-0015C54C 0017                       	dc.w $17
-0015C54E 0000 0000                  	dc.l Pal_SBZ1
-0015C552 FB20                       	dc.w $FB20
-0015C554 0017                       	dc.w $17
-0015C556 0000 0000                  	dc.l Pal_Special
-0015C55A FB00                       	dc.w $FB00
-0015C55C 001F                       	dc.w $1F
-0015C55E 0000 0000                  	dc.l Pal_LZWater
-0015C562 FB00                       	dc.w $FB00
-0015C564 001F                       	dc.w $1F
-0015C566 0000 0000                  	dc.l Pal_SBZ3
-0015C56A FB20                       	dc.w $FB20
-0015C56C 0017                       	dc.w $17
-0015C56E 0000 0000                  	dc.l Pal_SBZ3Water
-0015C572 FB00                       	dc.w $FB00
-0015C574 001F                       	dc.w $1F
-0015C576 0000 0000                  	dc.l Pal_SBZ2
-0015C57A FB20                       	dc.w $FB20
-0015C57C 0017                       	dc.w $17
-0015C57E 0000 0000                  	dc.l Pal_LZSonWater
-0015C582 FB00                       	dc.w $FB00
-0015C584 0007                       	dc.w 7
-0015C586 0000 0000                  	dc.l Pal_SBZ3SonWat
-0015C58A FB00                       	dc.w $FB00
-0015C58C 0007                       	dc.w 7
-0015C58E 0000 0000                  	dc.l Pal_SpeResult
-0015C592 FB00                       	dc.w $FB00
-0015C594 001F                       	dc.w $1F
-0015C596 0000 0000                  	dc.l Pal_SpeContinue
-0015C59A FB00                       	dc.w $FB00
-0015C59C 000F                       	dc.w $F
-0015C59E 0000 0000                  	dc.l Pal_Ending
-0015C5A2 FB00                       	dc.w $FB00
-0015C5A4 001F                       	dc.w $1F
-0015C5A6 0000 0000                          dc.l Menu_Palette; pallet address
-0015C5AA FB00                       	dc.w $FB00	; RAM address
-0015C5AC 001F                       	dc.w $1F	; (pallet length / 2) - 1
-0015C5AE 0000 0000                  	dc.l Pal_Knux
-0015C5B2 FB00                       	dc.w $FB00
-0015C5B4 0007                       	dc.w 7
-0015C5B6 0000 0000                  	dc.l Pal_SpecialKnux
-0015C5BA FB00                       	dc.w $FB00
-0015C5BC 001F                       	dc.w $1F
-0015C5BE 0000 0000                  	dc.l Pal_EndingKnux
-0015C5C2 FB00                       	dc.w $FB00
-0015C5C4 001F                       	dc.w $1F
-0015C5C6 0000 0000                  	dc.l Pal_SpeContinueKnux
-0015C5CA FB00                       	dc.w $FB00
-0015C5CC 000F                       	dc.w $F
-0015C5CE 0000 0000                  	dc.l Pal_Tails
-0015C5D2 FB00                       	dc.w $FB00
-0015C5D4 0007                       	dc.w 7
-0015C5D6 0000 0000                  	dc.l Pal_SpeContinueTails
-0015C5DA FB00                       	dc.w $FB00
-0015C5DC 000F                       	dc.w $F
-0015C5DE 0000 0000                  	dc.l Pal_SpecialTails
-0015C5E2 FB00                       	dc.w $FB00
-0015C5E4 001F                       	dc.w $1F
-0015C5E6 0000 0000                  	dc.l Pal_SpeResultTails
-0015C5EA FB00                       	dc.w $FB00
-0015C5EC 001F                       	dc.w $1F
-0015C5EE 0000 0000                  	dc.l Pal_SpeResultKnuckles
-0015C5F2 FB00                       	dc.w $FB00
-0015C5F4 001F                       	dc.w $1F
-0015C5F6 0000 0000                  	dc.l Pal_LZTailsWater
-0015C5FA FB00                       	dc.w $FB00
-0015C5FC 0007                       	dc.w 7
-0015C5FE 0000 0000                  	dc.l Pal_LZKnucklesWater
-0015C602 FB00                       	dc.w $FB00
-0015C604 0007                       	dc.w 7
-0015C606 0000 0000                  	dc.l Pal_ABZ
-0015C60A FB20                       	dc.w $FB20
-0015C60C 0017                       	dc.w $17
-0015C60E                            	
-0015C60E                            	
-0015C60E                            PalPointers2:
-0015C60E                            		include "_inc\Pallet pointers2.asm"
-0015C60E                            ; ---------------------------------------------------------------------------
-0015C60E                            ; Pallet pointers
-0015C60E                            ; ---------------------------------------------------------------------------
-0015C60E 0000 0000                  	dc.l Pal_SegaBG		; pallet address
-0015C612 FB00                       	dc.w $FB00		; RAM address
-0015C614 001F                       	dc.w $1F		; (pallet length / 2) - 1
-0015C616 0000 0000                  	dc.l Pal_Title
-0015C61A FB00                       	dc.w $FB00
-0015C61C 001F                       	dc.w $1F
-0015C61E 0000 0000                  	dc.l Pal_LevelSel
-0015C622 FB00                       	dc.w $FB00
-0015C624 001F                       	dc.w $1F
-0015C626 0000 0000                  	dc.l Pal_Sonic
-0015C62A FB00                       	dc.w $FB00
-0015C62C 0007                       	dc.w 7
-0015C62E 0000 0000                  	dc.l Pal_GHZ
-0015C632 FB20                       	dc.w $FB20
-0015C634 0017                       	dc.w $17
-0015C636 0000 0000                  	dc.l Pal_LZ
-0015C63A FB20                       	dc.w $FB20
-0015C63C 0017                       	dc.w $17
-0015C63E 0000 0000                  	dc.l Pal_MZ2
-0015C642 FB20                       	dc.w $FB20
-0015C644 0017                       	dc.w $17
-0015C646 0000 0000                  	dc.l Pal_SLZ
-0015C64A FB20                       	dc.w $FB20
-0015C64C 0017                       	dc.w $17
-0015C64E 0000 0000                  	dc.l Pal_SYZ
-0015C652 FB20                       	dc.w $FB20
-0015C654 0017                       	dc.w $17
-0015C656 0000 0000                  	dc.l Pal_SBZ1
-0015C65A FB20                       	dc.w $FB20
-0015C65C 0017                       	dc.w $17
-0015C65E 0000 0000                  	dc.l Pal_Special
-0015C662 FB00                       	dc.w $FB00
-0015C664 001F                       	dc.w $1F
-0015C666 0000 0000                  	dc.l Pal_LZWater
-0015C66A FB00                       	dc.w $FB00
-0015C66C 001F                       	dc.w $1F
-0015C66E 0000 0000                  	dc.l Pal_SBZ3
-0015C672 FB20                       	dc.w $FB20
-0015C674 0017                       	dc.w $17
-0015C676 0000 0000                  	dc.l Pal_SBZ3Water
-0015C67A FB00                       	dc.w $FB00
-0015C67C 001F                       	dc.w $1F
-0015C67E 0000 0000                  	dc.l Pal_SBZ2
-0015C682 FB20                       	dc.w $FB20
-0015C684 0017                       	dc.w $17
-0015C686 0000 0000                  	dc.l Pal_LZSonWater
-0015C68A FB00                       	dc.w $FB00
-0015C68C 0007                       	dc.w 7
-0015C68E 0000 0000                  	dc.l Pal_SBZ3SonWat
-0015C692 FB00                       	dc.w $FB00
-0015C694 0007                       	dc.w 7
-0015C696 0000 0000                  	dc.l Pal_SpeResult
-0015C69A FB00                       	dc.w $FB00
-0015C69C 001F                       	dc.w $1F
-0015C69E 0000 0000                  	dc.l Pal_SpeContinue
-0015C6A2 FB00                       	dc.w $FB00
-0015C6A4 000F                       	dc.w $F
-0015C6A6 0000 0000                  	dc.l Pal_Ending
-0015C6AA FB00                       	dc.w $FB00
-0015C6AC 001F                       	dc.w $1F
-0015C6AE 0000 0000                          dc.l Menu_Palette; pallet address
-0015C6B2 FB00                       	dc.w $FB00	; RAM address
-0015C6B4 001F                       	dc.w $1F	; (pallet length / 2) - 1
-0015C6B6 0000 0000                  	dc.l Pal_Knux
-0015C6BA FB00                       	dc.w $FB00
-0015C6BC 0007                       	dc.w 7
-0015C6BE 0000 0000                  	dc.l Pal_SpecialKnux
-0015C6C2 FB00                       	dc.w $FB00
-0015C6C4 001F                       	dc.w $1F
-0015C6C6 0000 0000                  	dc.l Pal_EndingKnux
-0015C6CA FB00                       	dc.w $FB00
-0015C6CC 001F                       	dc.w $1F
-0015C6CE 0000 0000                  	dc.l Pal_SpeContinueKnux
-0015C6D2 FB00                       	dc.w $FB00
-0015C6D4 000F                       	dc.w $F
-0015C6D6 0000 0000                  	dc.l Pal_Tails
-0015C6DA FB00                       	dc.w $FB00
-0015C6DC 0007                       	dc.w 7
-0015C6DE 0000 0000                  	dc.l Pal_SpeContinueTails
-0015C6E2 FB00                       	dc.w $FB00
-0015C6E4 000F                       	dc.w $F
-0015C6E6 0000 0000                  	dc.l Pal_SpecialTails
-0015C6EA FB00                       	dc.w $FB00
-0015C6EC 001F                       	dc.w $1F
-0015C6EE 0000 0000                  	dc.l Pal_SpeResultTails
-0015C6F2 FB00                       	dc.w $FB00
-0015C6F4 001F                       	dc.w $1F
-0015C6F6 0000 0000                  	dc.l Pal_SpeResultKnuckles
-0015C6FA FB00                       	dc.w $FB00
-0015C6FC 001F                       	dc.w $1F
-0015C6FE 0000 0000                  	dc.l Pal_LZTailsWater
-0015C702 FB00                       	dc.w $FB00
-0015C704 0007                       	dc.w 7
-0015C706 0000 0000                  	dc.l Pal_LZKnucklesWater
-0015C70A FB00                       	dc.w $FB00
-0015C70C 0007                       	dc.w 7
-0015C70E 0000 0000                  	dc.l Pal_ABZ2
-0015C712 FB20                       	dc.w $FB20
-0015C714 0017                       	dc.w $17
-0015C716                            	
-0015C716                            	
-0015C716                            PalPointers3:
-0015C716                            		include "_inc\Pallet pointers3.asm"
-0015C716                            ; ---------------------------------------------------------------------------
-0015C716                            ; Pallet pointers
-0015C716                            ; ---------------------------------------------------------------------------
-0015C716 0000 0000                  	dc.l Pal_SegaBG		; pallet address
-0015C71A FB00                       	dc.w $FB00		; RAM address
-0015C71C 001F                       	dc.w $1F		; (pallet length / 2) - 1
-0015C71E 0000 0000                  	dc.l Pal_Title
-0015C722 FB00                       	dc.w $FB00
-0015C724 001F                       	dc.w $1F
-0015C726 0000 0000                  	dc.l Pal_LevelSel
-0015C72A FB00                       	dc.w $FB00
-0015C72C 001F                       	dc.w $1F
-0015C72E 0000 0000                  	dc.l Pal_Sonic
-0015C732 FB00                       	dc.w $FB00
-0015C734 0007                       	dc.w 7
-0015C736 0000 0000                  	dc.l Pal_GHZ
-0015C73A FB20                       	dc.w $FB20
-0015C73C 0017                       	dc.w $17
-0015C73E 0000 0000                  	dc.l Pal_LZ
-0015C742 FB20                       	dc.w $FB20
-0015C744 0017                       	dc.w $17
-0015C746 0000 0000                  	dc.l Pal_MZ2
-0015C74A FB20                       	dc.w $FB20
-0015C74C 0017                       	dc.w $17
-0015C74E 0000 0000                  	dc.l Pal_SLZ
-0015C752 FB20                       	dc.w $FB20
-0015C754 0017                       	dc.w $17
-0015C756 0000 0000                  	dc.l Pal_SYZ
-0015C75A FB20                       	dc.w $FB20
-0015C75C 0017                       	dc.w $17
-0015C75E 0000 0000                  	dc.l Pal_SBZ1
-0015C762 FB20                       	dc.w $FB20
-0015C764 0017                       	dc.w $17
-0015C766 0000 0000                  	dc.l Pal_Special
-0015C76A FB00                       	dc.w $FB00
-0015C76C 001F                       	dc.w $1F
-0015C76E 0000 0000                  	dc.l Pal_LZWater
-0015C772 FB00                       	dc.w $FB00
-0015C774 001F                       	dc.w $1F
-0015C776 0000 0000                  	dc.l Pal_SBZ3
-0015C77A FB20                       	dc.w $FB20
-0015C77C 0017                       	dc.w $17
-0015C77E 0000 0000                  	dc.l Pal_SBZ3Water
-0015C782 FB00                       	dc.w $FB00
-0015C784 001F                       	dc.w $1F
-0015C786 0000 0000                  	dc.l Pal_SBZ2
-0015C78A FB20                       	dc.w $FB20
-0015C78C 0017                       	dc.w $17
-0015C78E 0000 0000                  	dc.l Pal_LZSonWater
-0015C792 FB00                       	dc.w $FB00
-0015C794 0007                       	dc.w 7
-0015C796 0000 0000                  	dc.l Pal_SBZ3SonWat
-0015C79A FB00                       	dc.w $FB00
-0015C79C 0007                       	dc.w 7
-0015C79E 0000 0000                  	dc.l Pal_SpeResult
-0015C7A2 FB00                       	dc.w $FB00
-0015C7A4 001F                       	dc.w $1F
-0015C7A6 0000 0000                  	dc.l Pal_SpeContinue
-0015C7AA FB00                       	dc.w $FB00
-0015C7AC 000F                       	dc.w $F
-0015C7AE 0000 0000                  	dc.l Pal_Ending
-0015C7B2 FB00                       	dc.w $FB00
-0015C7B4 001F                       	dc.w $1F
-0015C7B6 0000 0000                          dc.l Menu_Palette; pallet address
-0015C7BA FB00                       	dc.w $FB00	; RAM address
-0015C7BC 001F                       	dc.w $1F	; (pallet length / 2) - 1
-0015C7BE 0000 0000                  	dc.l Pal_Knux
-0015C7C2 FB00                       	dc.w $FB00
-0015C7C4 0007                       	dc.w 7
-0015C7C6 0000 0000                  	dc.l Pal_SpecialKnux
-0015C7CA FB00                       	dc.w $FB00
-0015C7CC 001F                       	dc.w $1F
-0015C7CE 0000 0000                  	dc.l Pal_EndingKnux
-0015C7D2 FB00                       	dc.w $FB00
-0015C7D4 001F                       	dc.w $1F
-0015C7D6 0000 0000                  	dc.l Pal_SpeContinueKnux
-0015C7DA FB00                       	dc.w $FB00
-0015C7DC 000F                       	dc.w $F
-0015C7DE 0000 0000                  	dc.l Pal_Tails
-0015C7E2 FB00                       	dc.w $FB00
-0015C7E4 0007                       	dc.w 7
-0015C7E6 0000 0000                  	dc.l Pal_SpeContinueTails
-0015C7EA FB00                       	dc.w $FB00
-0015C7EC 000F                       	dc.w $F
-0015C7EE 0000 0000                  	dc.l Pal_SpecialTails
-0015C7F2 FB00                       	dc.w $FB00
-0015C7F4 001F                       	dc.w $1F
-0015C7F6 0000 0000                  	dc.l Pal_SpeResultTails
-0015C7FA FB00                       	dc.w $FB00
-0015C7FC 001F                       	dc.w $1F
-0015C7FE 0000 0000                  	dc.l Pal_SpeResultKnuckles
-0015C802 FB00                       	dc.w $FB00
-0015C804 001F                       	dc.w $1F
-0015C806 0000 0000                  	dc.l Pal_LZTailsWater
-0015C80A FB00                       	dc.w $FB00
-0015C80C 0007                       	dc.w 7
-0015C80E 0000 0000                  	dc.l Pal_LZKnucklesWater
-0015C812 FB00                       	dc.w $FB00
-0015C814 0007                       	dc.w 7
-0015C816 0000 0000                  	dc.l Pal_ABZ3
-0015C81A FB20                       	dc.w $FB20
-0015C81C 0017                       	dc.w $17
-0015C81E                            	
-0015C81E                            	
-0015C81E                            
-0015C81E                            ; ---------------------------------------------------------------------------
-0015C81E                            ; Pallet data
-0015C81E                            ; ---------------------------------------------------------------------------
-0015C81E 0000 0EEE 0EC0 0EA0 0E80+  Pal_SegaBG:     dc.w 0, $EEE, $EC0, $EA0, $E80, $E60, $E40, $E20, $E00
-0015C830 0C00 0A00 0800 0600 0000+                  dc.w $C00, $A00, $800, $600, 0, 0, 0, 0, 0, 0, 0, 0, 0
-0015C84A 0000 0000 0000 0000 0000+                  dc.w 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-0015C86C 0000 0000 0000 0000 0000+                  dc.w 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-0015C88E 0000 0000 0000 0000 0000+                  dc.w 0, 0, 0, 0, 0, 0, 0, 0   
-0015C89E                            Pal_Title:	incbin	pallet\title.bin
-0015C91E                            Pal_LevelSel:	incbin	pallet\levelsel.bin
-0015C99E                            Pal_Sonic:	incbin	pallet\sonic.bin
-0015C9BE                            Pal_ysonic:     incbin  pallet\ysonic.bin    ; secretsoncic's normal palette
-0015C9DE                            Pal_GHZ:	incbin	pallet\ghz.bin
-0015CA3E                            Pal_LZ:		incbin	pallet\lz.bin
-0015CA9E                            Pal_LZWater:	incbin	pallet\lz_uw.bin	; LZ underwater pallets
-0015CB1E                            Pal_MZ:		incbin	pallet\mz.bin
-0015CB9E                            Pal_MZ2:		incbin	pallet\mz2.bin
-0015CC1E                            Pal_SLZ:	incbin	pallet\slz.bin
-0015CC7E                            Pal_SYZ:	incbin	pallet\syz.bin
-0015CCFE                            Pal_SBZ1:	incbin	pallet\sbz_act1.bin	; SBZ act 1 pallets
-0015CD5E                            Pal_SBZ2:	incbin	pallet\sbz_act2.bin	; SBZ act 2 & Final Zone pallets
-0015CDBE                            Pal_Special:	incbin	pallet\special.bin	; special stage pallets
-0015CE3E                            Pal_SBZ3:	incbin	pallet\sbz_act3.bin	; SBZ act 3 pallets
-0015CE9E                            Pal_SBZ3Water:	incbin	pallet\sbz_a3uw.bin	; SBZ act 3 (underwater) pallets
-0015CF1E                            Pal_LZSonWater:	incbin	pallet\son_lzuw.bin	; Sonic (underwater in LZ) pallet
-0015CF3E                            Pal_SBZ3SonWat:	incbin	pallet\son_sbzu.bin	; Sonic (underwater in SBZ act 3) pallet
-0015CF5E                            Pal_SpeResult:	incbin	pallet\ssresult.bin	; special stage results screen pallets
-0015CFDE                            Pal_SpeContinue:incbin	pallet\sscontin.bin	; special stage results screen continue pallet
-0015D01E                            Pal_Ending:	incbin	pallet\ending.bin	; ending sequence pallets
-0015D09E                            Pal_ABZ:	incbin	pallet\abz.bin
-0015D11E                            Pal_ABZ2:	incbin	pallet\abz2.bin
-0015D19E                            Pal_ABZ3:	incbin	pallet\abz3.bin
-0015D21E                            Pal_Knux:	incbin	pallet\knuckles.bin
-0015D23E                            Pal_SpecialKnux:	incbin	pallet\specialknuckles.bin	; special stage pallets
-0015D2BE                            Pal_EndingKnux:	incbin	pallet\EndingKnuckles.bin	; ending sequence pallets
-0015D2DE                            Pal_SpeContinueKnux:incbin	pallet\sscontinknux.bin	; special stage results screen continue pallet
-0015D35E                            Pal_Tails:	incbin	pallet\tails.bin
-0015D37E                            Pal_SpeContinueTails:incbin	pallet\sscontintails.bin	; special stage results screen continue pallet
-0015D3FE                            Pal_SpecialTails:	incbin	pallet\specialtails.bin	; special stage pallets
-0015D47E                            Pal_SpeResultTails:	incbin	pallet\ssresulttails.bin	; special stage results screen pallets
-0015D4FE                            Pal_SpeResultKnuckles:	incbin	pallet\ssresultknuckles.bin	; special stage results screen pallets
-0015D57E                            Pal_LZTailsWater:	incbin	pallet\tails_lzuw.bin
-0015D5FE                            Pal_LZKnucklesWater:	incbin	pallet\lz_uwk.bin
-0015D61E                            ; ---------------------------------------------------------------------------	
-0015D61E                            	
-0015D61E                             include  EniCredProg.asm	; here we include the "Credits_MapLoad" subroutine
-0015D61E                            ; How to install this:
-0015D61E                            
-0015D61E                            ; Go to "Cred_ClrPallet:"
-0015D61E                            ; Replace:
-0015D61E                            ; "		move.b	#$8A,($FFFFD080).w ; load credits object"
-0015D61E                            ; with:
-0015D61E                            ; "		jsr	Credits_MapLoad"
-0015D61E                            ; Now, go to the "end of ROM", and put this above it:
-0015D61E                            
-0015D61E                            ;		include  EniCredProg.asm
-0015D61E                            ;		even
-0015D61E                            ;EniCred_0:	incbin	credeni\cred0.bin	; Credits #0 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_1:	incbin	credeni\cred1.bin	; Credits #1 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_2:	incbin	credeni\cred2.bin	; Credits #2 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_3:	incbin	credeni\cred3.bin	; Credits #3 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_4:	incbin	credeni\cred4.bin	; Credits #4 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_5:	incbin	credeni\cred5.bin	; Credits #5 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_6:	incbin	credeni\cred6.bin	; Credits #6 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_7:	incbin	credeni\cred7.bin	; Credits #7 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_8:	incbin	credeni\cred8.bin	; Credits #8 mappings
-0015D61E                            ;		even
-0015D61E                            ;EniCred_9:	incbin	credeni\cred9.bin	; Credits #9 mappings
-0015D61E                            ;		even
-0015D61E                            
-0015D61E                            ; Then uncomment it
-0015D61E                            
-0015D61E                            Credits_MapLoad:
-0015D61E 43F9 00FF 0000             		lea	($FF0000).l,a1
-0015D624 0C78 0000 FFF4             		cmpi.w	#0,($FFFFFFF4).w ; is credit id = 0?
-0015D62A 6600                       		bne.s	EniCred1	 ; if not, branch
-0015D62C 41F9 0000 0000             		lea	(EniCred_0).l,a0 ; load credits enigma mappings
-0015D632                            EniCred1:
-0015D632 0C78 0001 FFF4             		cmpi.w	#1,($FFFFFFF4).w ; is credit id = 1?
-0015D638 6600                       		bne.s	EniCred2	 ; if not, branch
-0015D63A 41F9 0000 0000             		lea	(EniCred_1).l,a0 ; load credits enigma mappings
-0015D640                            EniCred2:
-0015D640 0C78 0002 FFF4             		cmpi.w	#2,($FFFFFFF4).w ; is credit id = 2?
-0015D646 6600                       		bne.s	EniCred3	 ; if not, branch
-0015D648 41F9 0000 0000             		lea	(EniCred_2).l,a0 ; load credits enigma mappings
-0015D64E                            EniCred3:
-0015D64E 0C78 0003 FFF4             		cmpi.w	#3,($FFFFFFF4).w ; is credit id = 3?
-0015D654 6600                       		bne.s	EniCred4	 ; if not, branch
-0015D656 41F9 0000 0000             		lea	(EniCred_3).l,a0 ; load credits enigma mappings
-0015D65C                            EniCred4:
-0015D65C 0C78 0004 FFF4             		cmpi.w	#4,($FFFFFFF4).w ; is credit id = 4?
-0015D662 6600                       		bne.s	EniCred5	 ; if not, branch
-0015D664 41F9 0000 0000             		lea	(EniCred_4).l,a0 ; load credits enigma mappings
-0015D66A                            EniCred5:
-0015D66A 0C78 0005 FFF4             		cmpi.w	#5,($FFFFFFF4).w ; is credit id = 5?
-0015D670 6600                       		bne.s	EniCred6	 ; if not, branch
-0015D672 41F9 0000 0000             		lea	(EniCred_5).l,a0 ; load credits enigma mappings
-0015D678                            EniCred6:
-0015D678 0C78 0006 FFF4             		cmpi.w	#6,($FFFFFFF4).w ; is credit id = 6?
-0015D67E 6600                       		bne.s	EniCred7	 ; if not, branch
-0015D680 41F9 0000 0000             		lea	(EniCred_6).l,a0 ; load credits enigma mappings
-0015D686                            EniCred7:
-0015D686 0C78 0007 FFF4             		cmpi.w	#7,($FFFFFFF4).w ; is credit id = 7?
-0015D68C 6600                       		bne.s	EniCred8	 ; if not, branch
-0015D68E 41F9 0000 0000             		lea	(EniCred_7).l,a0 ; load credits enigma mappings
-0015D694                            EniCred8:
-0015D694 0C78 0008 FFF4             		cmpi.w	#8,($FFFFFFF4).w ; is credit id = 8?
-0015D69A 6600                       		bne.s	EniCred9	 ; if not, branch
-0015D69C 41F9 0000 0000             		lea	(EniCred_8).l,a0 ; load credits enigma mappings
-0015D6A2                            EniCred9:
-0015D6A2 0C78 0009 FFF4             		cmpi.w	#9,($FFFFFFF4).w ; is credit id = 9?
-0015D6A8 6600                       		bne.s	EniCredLoad	 ; if not, branch
-0015D6AA 41F9 0000 0000             		lea	(EniCred_9).l,a0 ; load credits enigma mappings
-0015D6B0                            EniCredLoad:
-0015D6B0 303C 0000                  		move.w	#0,d0
-0015D6B4 4EB8 1626                  		jsr	EniDec
-0015D6B8 43F9 00FF 0000             		lea	($FF0000).l,a1
-0015D6BE 203C 4000 0003             		move.l	#$40000003,d0
-0015D6C4 7227                       		moveq	#39,d1		 ; X size = 40
-0015D6C6 741B                       		moveq	#27,d2		 ; Y size = 28
-0015D6C8 4EB8 117A                  		jsr	ShowVDPGraphics
-0015D6CC                            EniCredEnd:
-0015D6CC 4E75                       		rts
-0015D6CC 4E75                       		rts
-0015D6CE                            		even
-0015D6CE                            EniCred_0:	incbin	credeni\cred0.bin	; Credits #0 mappings
-0015D744                            		even
-0015D744                            EniCred_1:	incbin	credeni\cred1.bin	; Credits #1 mappings
-0015D782                            		even
-0015D782                            EniCred_2:	incbin	credeni\cred2.bin	; Credits #2 mappings
-0015D7C0                            		even
-0015D7C0                            EniCred_3:	incbin	credeni\cred3.bin	; Credits #3 mappings
-0015D7FE                            		even
-0015D7FE                            EniCred_4:	incbin	credeni\cred4.bin	; Credits #4 mappings
-0015D83C                            		even
-0015D83C                            EniCred_5:	incbin	credeni\cred5.bin	; Credits #5 mappings
-0015D87A                            		even
-0015D87A                            EniCred_6:	incbin	credeni\cred6.bin	; Credits #6 mappings
-0015D8B8                            		even
-0015D8B8                            EniCred_7:	incbin	credeni\cred7.bin	; Credits #7 mappings
-0015D8F6                            		even
-0015D8F6                            EniCred_8:	incbin	credeni\cred8.bin	; Credits #8 mappings
-0015D934                            		even
-0015D934                            EniCred_9:	incbin	credeni\cred9.bin	; Credits #9 mappings
-0015D972                            		even	
-0015D972                            
-0015D972                            	
-0015D972                            
-0015D972                            ;Sonic 2 Menu Palette
-0015D972                            Menu_Palette:
-0015D972                                            incbin  'data\menu\menu.pal'
-0015D9F2                            		even	
-0015D9F2                            ; ==============================================================
-0015D9F2                            ; --------------------------------------------------------------
-0015D9F2                            ; Debugging modules
-0015D9F2                            ; --------------------------------------------------------------
-0015D9F2                            
-0015D9F2                               include   "ErrorHandler\ErrorHandler.asm"
-0015D9F2                            
-0015D9F2                            ; ===============================================================
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            ; Error handling and debugging modules
-0015D9F2                            ; 2016-2017, Vladikcomper
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            ; Error handler functions and calls
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            ; Error handler control flags
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            
-0015D9F2                            ; Screen appearence flags
-0015D9F2 =00000001                  _eh_address_error	equ	$01		; use for address and bus errors only (tells error handler to display additional "Address" field)
-0015D9F2 =00000002                  _eh_show_sr_usp		equ	$02		; displays SR and USP registers content on error screen
-0015D9F2                            
-0015D9F2                            ; Advanced execution flags
-0015D9F2                            ; WARNING! For experts only, DO NOT USES them unless you know what you're doing
-0015D9F2 =00000020                  _eh_return			equ	$20
-0015D9F2 =00000040                  _eh_enter_console	equ	$40
-0015D9F2 =00000080                  _eh_align_offset	equ	$80
-0015D9F2                            
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            ; Errors vector table
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            
-0015D9F2                            ; Default screen configuration
-0015D9F2 =00000000                  _eh_default			equ	0 ;_eh_show_sr_usp
-0015D9F2                            
-0015D9F2                            ; ---------------------------------------------------------------
-0015D9F2                            
-0015D9F2                            BusError:
-0015DA30                            
-0015DA30                            AddressError:
-0015DA72                            
-0015DA72                            
-0015DA72                            IllegalInstr:
-0015DABA                            ZeroDivide:
-0015DABA 4EB9 0000 0000 5A45 524F+  	__ErrorMessage "ZERO DIVIDE", _eh_default
-0015DACE                            
-0015DACE                            ChkInstr:
-0015DACE 4EB9 0000 0000 4348 4B20+  	__ErrorMessage "CHK INSTRUCTION", _eh_default
-0015DAE6                            
-0015DAE6                            TrapvInstr:
-0015DAE6 4EB9 0000 0000 5452 4150+  	__ErrorMessage "TRAPV INSTRUCTION", _eh_default
-0015DB00                            
-0015DB00                            PrivilegeViol:
-0015DB00 4EB9 0000 0000 5052 4956+  	__ErrorMessage "PRIVILEGE VIOLATION", _eh_default
-0015DB1C                            
-0015DB1C                            Trace:
-0015DB1C 4EB9 0000 0000 5452 4143+  	__ErrorMessage "TRACE", _eh_default
-0015DB2A                            
-0015DB2A                            Line1010Emu:
-0015DB2A 4EB9 0000 0000 7768 6174+  	__ErrorMessage "what the fuck is a LINE 1010 EMULATOR", _eh_default
-0015DB58                            
-0015DB58                            Line1111Emu:
-0015DB58 4EB9 0000 0000 4C49 4E45+  	__ErrorMessage "LINE 1111 EMULATOR", _eh_default
-0015DB72                            
-0015DB72                            ErrorExcept:
-0015DB72 4EB9 0000 0000 4552 524F+  	__ErrorMessage "ERROR EXCEPTION", _eh_default
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            ; ---------------------------------------------------------------
-0015DB8A                            ; Import error handler global functions
-0015DB8A                            ; ---------------------------------------------------------------
-0015DB8A                            
-0015DB8A                            ErrorHandler.__global__error_initconsole equ ErrorHandler+$146
-0015DB8A                            ErrorHandler.__global__errorhandler_setupvdp equ ErrorHandler+$234
-0015DB8A                            ErrorHandler.__global__console_loadpalette equ ErrorHandler+$A1C
-0015DB8A                            ErrorHandler.__global__console_setposasxy_stack equ ErrorHandler+$A58
-0015DB8A                            ErrorHandler.__global__console_setposasxy equ ErrorHandler+$A5E
-0015DB8A                            ErrorHandler.__global__console_getposasxy equ ErrorHandler+$A8A
-0015DB8A                            ErrorHandler.__global__console_startnewline equ ErrorHandler+$AAC
-0015DB8A                            ErrorHandler.__global__console_setbasepattern equ ErrorHandler+$AD4
-0015DB8A                            ErrorHandler.__global__console_setwidth equ ErrorHandler+$AE8
-0015DB8A                            ErrorHandler.__global__console_writeline_withpattern equ ErrorHandler+$AFE
-0015DB8A                            ErrorHandler.__global__console_writeline equ ErrorHandler+$B00
-0015DB8A                            ErrorHandler.__global__console_write equ ErrorHandler+$B04
-0015DB8A                            ErrorHandler.__global__console_writeline_formatted equ ErrorHandler+$BB0
-0015DB8A                            ErrorHandler.__global__console_write_formatted equ ErrorHandler+$BB4
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            ; ---------------------------------------------------------------
-0015DB8A                            ; Error handler external functions (compiled only when used)
-0015DB8A                            ; ---------------------------------------------------------------
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            
-0015DB8A                            ; ---------------------------------------------------------------
-0015DB8A                            ; Include error handler binary module
-0015DB8A                            ; ---------------------------------------------------------------
-0015DB8A                            
-0015DB8A                            ErrorHandler:
-0015DB8A                            	incbin	ErrorHandler\ErrorHandler.bin
-0015E78A                            
-0015E78A                            ; ---------------------------------------------------------------
-0015E78A                            ; WARNING!
-0015E78A                            ;	DO NOT put any data from now on! DO NOT use ROM padding!
-0015E78A                            ;	Symbol data should be appended here after ROM is compiled
-0015E78A                            ;	by ConvSym utility, otherwise debugger modules won't be able
-0015E78A                            ;	to resolve symbol names.
-0015E78A                            ; ---------------------------------------------------------------
-0015E78A                            ; ---------------------------------------------------------------
-0015E78A                            ART_SEGA:       incbin    "NEWSEGASCREEN/SEGAARTNEM.bin"
-0015EA8A                                        even
-0015EA8A                             
-0015EA8A                            MAPS_SEGA:      incbin    "NEWSEGASCREEN/SEGAMAPSE.bin"
-0015EAE6                                        even
-0015EAE6                             
-0015EAE6                            Pal_SEGANew:        incbin    "NEWSEGASCREEN/SEGAPAL.bin"
-0015EB66                                        even
-0015EB66                            					
-0015EB66                            ; end of 'ROM'
-0015EB66                            EndOfRom:
-0015EB66                            
-0015EB66                            
+00151A94                            SoundC9:	incbin	sound\soundC9.bin
+00151AC2                            		even
+00151AC2                            SoundCA:	incbin	sound\soundCA.bin
+00151AF0                            		even
+00151AF0                            SoundCB:	incbin	sound\soundCB.bin
+00151B3C                            		even
+00151B3C                            SoundCC:	include	sound\soundCC.asm
+00151B3C                            Sound_B1_Header:
+00151B3C =00000003                  smpsHeaderStartSong = 3
+00151B3C 0000                       	smpsHeaderVoice     Sound_B1_Voices
+00151B3E 01                         	smpsHeaderTempoSFX  $01
+00151B3F 01                         	smpsHeaderChanSFX   $01
+00151B40                            
+00151B46                            
+00151B46                            ; FM5 Data
+00151B46                            Sound_B1_FM5:
+00151B48 8001                       	dc.b	nRst, $01
+00151B4A F003 015D 0F               	smpsModSet          $03, $01, $5D, $0F
+00151B4F B00A                       	dc.b	nB3, $0A
+00151B51 F4                         	smpsModOff
+00151B54                            
+00151B54                            Sound_B1_Loop00:
+00151B54 BD02                       	dc.b	nC5, $02
+00151B58 E7                         	dc.b	smpsNoAttack
+00151B59 F700 19FF F7               	smpsLoop            $00, $19, Sound_B1_Loop00
+00151B5E F2                         	smpsStop
+00151B5F                            
+00151B5F                            Sound_B1_Voices:
+00151B5F                            ;	Voice $00
+00151B5F                            ;	$20
+00151B5F                            ;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
+00151B5F                            ;	$07, $06, $06, $08, 	$2F, $1F, $1F, $FF, 	$16, $30, $13, $80
+00151B5F                            	smpsVcAlgorithm     $00
+00151B5F                            	smpsVcFeedback      $04
+00151B5F                            	smpsVcUnusedBits    $00
+00151B5F                            	smpsVcDetune        $03, $03, $03, $03
+00151B5F                            	smpsVcCoarseFreq    $01, $00, $05, $06
+00151B5F                            	smpsVcRateScale     $02, $02, $03, $03
+00151B5F                            	smpsVcAttackRate    $1F, $1F, $1F, $1F
+00151B5F                            	smpsVcAmpMod        $00, $00, $00, $00
+00151B5F                            	smpsVcDecayRate1    $06, $09, $06, $07
+00151B5F                            	smpsVcDecayRate2    $08, $06, $06, $07
+00151B5F                            	smpsVcDecayLevel    $0F, $01, $01, $02
+00151B5F                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+00151B5F 2036 3530 31DF DF9F 9F07+  	smpsVcTotalLevel    $00, $13, $30, $16
+00151B78                            
+00151B78                            ;	Voice $01
+00151B78                            ;	$20
+00151B78                            ;	$31, $33, $30, $31, 	$9F, $9F, $9F, $9F, 	$07, $06, $09, $06
+00151B78                            ;	$07, $06, $06, $08, 	$2F, $1F, $1F, $FF, 	$19, $23, $11, $80
+00151B78                            	smpsVcAlgorithm     $00
+00151B78                            	smpsVcFeedback      $04
+00151B78                            	smpsVcUnusedBits    $00
+00151B78                            	smpsVcDetune        $03, $03, $03, $03
+00151B78                            	smpsVcCoarseFreq    $01, $00, $03, $01
+00151B78                            	smpsVcRateScale     $02, $02, $02, $02
+00151B78                            	smpsVcAttackRate    $1F, $1F, $1F, $1F
+00151B78                            	smpsVcAmpMod        $00, $00, $00, $00
+00151B78                            	smpsVcDecayRate1    $06, $09, $06, $07
+00151B78                            	smpsVcDecayRate2    $08, $06, $06, $07
+00151B78                            	smpsVcDecayLevel    $0F, $01, $01, $02
+00151B78                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+00151B78 2031 3330 319F 9F9F 9F07+  	smpsVcTotalLevel    $00, $11, $23, $19
+00151B91                            
+00151B91                            
+00151B92 00                         		even
+00151B92                            SoundCD:	incbin	sound\soundCD.bin
+00151BA0                            		even
+00151BA0                            SoundCE:	incbin	sound\soundCE.bin
+00151BCE                            		even
+00151BCE                            SoundCF:	incbin	sound\soundCF.bin
+00151C06                            		even
+00151C06                            SoundD0:	incbin	sound\soundD0.bin
+00151C40                            		even
+00151C40                            SoundD1:	incbin	sound\soundD1.bin
+00151C7C                            		even
+00151C7C                            SoundD2:	incbin	sound\soundD2.bin
+00151C94                            		even		
+00151C94                            SoundD3:	incbin	sound\TailsTired.bin
+00151CF6 00                         		even
+00151CF6                            SoundD4:	incbin	sound\Peelout_Release.bin
+00151D8E                            		even	
+00151D8E                            SoundD5:	incbin	sound\PeeloutStop.bin
+00151D9A                            		even	
+00151D9A                            SoundD6:	incbin	sound\PeeloutCharge.bin
+00151DD4 00                         		even	
+00151DD4                            SoundD7:	incbin	sound\Grab.bin
+00151DFC                            		even
+00151DFC                            SoundD8:	include	sound\soundD8.asm
+00151DFC                            SndBE_Roll_Header:
+00151DFC =00000001                  smpsHeaderStartSong = 1
+00151DFC 0000                       	smpsHeaderVoice     SndBE_Roll_Voices
+00151DFE 01                         	smpsHeaderTempoSFX  $01
+00151DFF 01                         	smpsHeaderChanSFX   $01
+00151E00                            
+00151E06                            
+00151E06                            ; FM4 Data
+00151E06                            SndBE_Roll_FM4:
+00151E08 8002                       	dc.b	nRst, $02
+00151E0A F003 0109 FF               	smpsModSet          $03, $01, $09, $FF
+00151E0F CA25                       	dc.b	nCs6, $25
+00151E11 F4                         	smpsModOff
+00151E12                            
+00151E12                            SndBE_Roll_Loop00:
+00151E12 E7                         	dc.b	smpsNoAttack
+00151E13 E601                       	smpsAlterVol        $01
+00151E15 D002                       	dc.b	nG6, $02
+00151E17 F700 2AFF F7               	smpsLoop            $00, $2A, SndBE_Roll_Loop00
+00151E1C F2                         	smpsStop
+00151E1D                            
+00151E1D                            SndBE_Roll_Voices:
+00151E1D                            ;	Voice $00
+00151E1D                            ;	$3C
+00151E1D                            ;	$00, $44, $02, $02, 	$1F, $1F, $1F, $15, 	$00, $1F, $00, $00
+00151E1D                            ;	$00, $00, $00, $00, 	$0F, $0F, $0F, $0F, 	$0D, $00, $28, $00
+00151E1D                            	smpsVcAlgorithm     $04
+00151E1D                            	smpsVcFeedback      $07
+00151E1D                            	smpsVcUnusedBits    $00
+00151E1D                            	smpsVcDetune        $00, $00, $04, $00
+00151E1D                            	smpsVcCoarseFreq    $02, $02, $04, $00
+00151E1D                            	smpsVcRateScale     $00, $00, $00, $00
+00151E1D                            	smpsVcAttackRate    $15, $1F, $1F, $1F
+00151E1D                            	smpsVcAmpMod        $00, $00, $00, $00
+00151E1D                            	smpsVcDecayRate1    $00, $00, $1F, $00
+00151E1D                            	smpsVcDecayRate2    $01, $00, $00, $00
+00151E1D                            	smpsVcDecayLevel    $00, $00, $00, $00
+00151E1D                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+00151E1D 3C00 4402 021F 1F1F 1500+  	smpsVcTotalLevel    $00, $28, $00, $0D
+00151E36                            
+00151E36                            
+00151E36                            		even		
+00151E36                            SoundD9:	incbin	sound\1E.bin
+00151E64                            		even					
+00151E64                            SoundDA:	incbin	sound\Slide.bin
+00151E7C                            		even	
+00151E7C                            SoundDB:	incbin	sound\Land.bin
+00151EA6                            		even						
+00151EA6                            SegaPCM:	incbin	sound\segapcm.bin
+0015A304                            		even
+0015A304                            Art_Dust	incbin	artunc\spindust.bin
+0015BC44                            		even
+0015BC44                            Art_Sonic_Miles:	incbin	artunc\soncmils.bin	; level select s2 background
+0015C144                            		even
+0015C144                            ; ===========================================================================
+0015C144                               
+0015C144                            Nem_Points:	incbin	artnem\points.bin	; points from destroyed enemy or object
+0015C1F6 00                         		even	 	
+0015C1F6                            Map_obj87Knuckles:	
+0015C1F6                                include "_maps\obj87knuckles.asm"	
+0015C1F6                            ; --------------------------------------------------------------------------------
+0015C1F6                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
+0015C1F6                            ; --------------------------------------------------------------------------------
+0015C1F6                            
+0015C1F6                            SME_JvcIx:	
+0015C1F6 0000 0000                  		dc.w SME_JvcIx_10-SME_JvcIx, SME_JvcIx_1B-SME_JvcIx	
+0015C1FA 0000 0000                  		dc.w SME_JvcIx_2B-SME_JvcIx, SME_JvcIx_4A-SME_JvcIx	
+0015C1FE 0000 0000                  		dc.w SME_JvcIx_5A-SME_JvcIx, SME_JvcIx_6A-SME_JvcIx	
+0015C202 0000 0000                  		dc.w SME_JvcIx_75-SME_JvcIx, SME_JvcIx_80-SME_JvcIx	
+0015C206 02                         SME_JvcIx_10:	dc.b 2	
+0015C207 EC0B 0000 F8               		dc.b $EC, $B, 0, 0, $F8	
+0015C20C 0C0C 000C F0               		dc.b $C, $C, 0, $C, $F0	
+0015C211 03                         SME_JvcIx_1B:	dc.b 3	
+0015C212 FC0D 0010 F0               		dc.b $FC, $D, 0, $10, $F0	
+0015C217 EC0B 0000 F8               		dc.b $EC, $B, 0, 0, $F8	
+0015C21C 0C0C 000C F0               		dc.b $C, $C, 0, $C, $F0	
+0015C221 06                         SME_JvcIx_2B:	dc.b 6	
+0015C222 EC09 0018 F9               		dc.b $EC, 9, 0, $18, $F9	
+0015C227 FC0E 001E F1               		dc.b $FC, $E, 0, $1E, $F1	
+0015C22C EC01 003C F1               		dc.b $EC, 1, 0, $3C, $F1	
+0015C231 F403 003E 11               		dc.b $F4, 3, 0, $3E, $11	
+0015C236 EC00 0042 11               		dc.b $EC, 0, 0, $42, $11	
+0015C23B FC01 0043 19               		dc.b $FC, 1, 0, $43, $19	
+0015C240 03                         SME_JvcIx_4A:	dc.b 3	
+0015C241 EC09 002A FB               		dc.b $EC, 9, 0, $2A, $FB	
+0015C246 FC0E 0030 F3               		dc.b $FC, $E, 0, $30, $F3	
+0015C24B EC01 0045 F3               		dc.b $EC, 1, 0, $45, $F3	
+0015C250 03                         SME_JvcIx_5A:	dc.b 3	
+0015C251 EC09 082A F4               		dc.b $EC, 9, 8, $2A, $F4	
+0015C256 FC0E 0830 F4               		dc.b $FC, $E, 8, $30, $F4	
+0015C25B EC01 0845 0C               		dc.b $EC, 1, 8, $45, $C	
+0015C260 02                         SME_JvcIx_6A:	dc.b 2	
+0015C261 F40F 0096 F1               		dc.b $F4, $F, 0, $96, $F1	
+0015C266 EC0C 00A6 F1               		dc.b $EC, $C, 0, $A6, $F1	
+0015C26B 02                         SME_JvcIx_75:	dc.b 2	
+0015C26C C40F 00AA F8               		dc.b $C4, $F, 0, $AA, $F8	
+0015C271 E404 00BA 08               		dc.b $E4, 4, 0, $BA, 8	
+0015C276 12                         SME_JvcIx_80:	dc.b $12	
+0015C277 900F 0051 10               		dc.b $90, $F, 0, $51, $10	
+0015C27C B00F 0061 F0               		dc.b $B0, $F, 0, $61, $F0	
+0015C281 D00B 0088 10               		dc.b $D0, $B, 0, $88, $10	
+0015C286 B000 007B 28               		dc.b $B0, 0, 0, $7B, $28	
+0015C28B B007 0071 10               		dc.b $B0, 7, 0, $71, $10	
+0015C290 B000 0079 20               		dc.b $B0, 0, 0, $79, $20	
+0015C295 B800 007A 20               		dc.b $B8, 0, 0, $7A, $20	
+0015C29A F004 0094 00               		dc.b $F0, 4, 0, $94, 0	
+0015C29F D007 0080 00               		dc.b $D0, 7, 0, $80, 0	
+0015C2A4 D004 007C F0               		dc.b $D0, 4, 0, $7C, $F0	
+0015C2A9 D804 007E F8               		dc.b $D8, 4, 0, $7E, $F8	
+0015C2AE 9003 004D 08               		dc.b $90, 3, 0, $4D, 8	
+0015C2B3 A800 004C 00               		dc.b $A8, 0, 0, $4C, 0	
+0015C2B8 A000 004B 00               		dc.b $A0, 0, 0, $4B, 0	
+0015C2BD 9800 004A 00               		dc.b $98, 0, 0, $4A, 0	
+0015C2C2 A800 0049 F8               		dc.b $A8, 0, 0, $49, $F8	
+0015C2C7 A000 0048 F8               		dc.b $A0, 0, 0, $48, $F8	
+0015C2CC A800 0047 F0               		dc.b $A8, 0, 0, $47, $F0	
+0015C2D2 00                         		even
+0015C2D2 00                         		even
+0015C2D2                            Map_obj87tails:	
+0015C2D2                                include "_maps\obj87tails.asm"		
+0015C2D2                            ; --------------------------------------------------------------------------------
+0015C2D2                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
+0015C2D2                            ; --------------------------------------------------------------------------------
+0015C2D2                            
+0015C2D2                            SME_DTuGR:	
+0015C2D2 0000 0000                  		dc.w SME_DTuGR_10-SME_DTuGR, SME_DTuGR_20-SME_DTuGR	
+0015C2D6 0000 0000                  		dc.w SME_DTuGR_35-SME_DTuGR, SME_DTuGR_45-SME_DTuGR	
+0015C2DA 0000 0000                  		dc.w SME_DTuGR_50-SME_DTuGR, SME_DTuGR_5B-SME_DTuGR	
+0015C2DE 0000 0000                  		dc.w SME_DTuGR_66-SME_DTuGR, SME_DTuGR_71-SME_DTuGR	
+0015C2E2 03                         SME_DTuGR_10:	dc.b 3	
+0015C2E3 E80B 0000 F8               		dc.b $E8, $B, 0, 0, $F8	
+0015C2E8 080C 000C F0               		dc.b 8, $C, 0, $C, $F0	
+0015C2ED F000 00BE F0               		dc.b $F0, 0, 0, $BE, $F0	
+0015C2F2 04                         SME_DTuGR_20:	dc.b 4	
+0015C2F3 FC0D 0010 F0               		dc.b $FC, $D, 0, $10, $F0	
+0015C2F8 E80B 0000 F8               		dc.b $E8, $B, 0, 0, $F8	
+0015C2FD 080C 000C F0               		dc.b 8, $C, 0, $C, $F0	
+0015C302 F000 00BE F0               		dc.b $F0, 0, 0, $BE, $F0	
+0015C307 03                         SME_DTuGR_35:	dc.b 3	
+0015C308 E809 0018 F8               		dc.b $E8, 9, 0, $18, $F8	
+0015C30D F80E 001E F0               		dc.b $F8, $E, 0, $1E, $F0	
+0015C312 F000 00BF F0               		dc.b $F0, 0, 0, $BF, $F0	
+0015C317 02                         SME_DTuGR_45:	dc.b 2	
+0015C318 E809 002A F8               		dc.b $E8, 9, 0, $2A, $F8	
+0015C31D F80E 0030 F0               		dc.b $F8, $E, 0, $30, $F0	
+0015C322 02                         SME_DTuGR_50:	dc.b 2	
+0015C323 E809 082A F7               		dc.b $E8, 9, 8, $2A, $F7	
+0015C328 F80E 0830 F7               		dc.b $F8, $E, 8, $30, $F7	
+0015C32D 02                         SME_DTuGR_5B:	dc.b 2	
+0015C32E F00F 00D2 F3               		dc.b $F0, $F, 0, $D2, $F3	
+0015C333 E80C 00E2 F3               		dc.b $E8, $C, 0, $E2, $F3	
+0015C338 02                         SME_DTuGR_66:	dc.b 2	
+0015C339 BA0F 00C0 F8               		dc.b $BA, $F, 0, $C0, $F8	
+0015C33E DA04 00D0 08               		dc.b $DA, 4, 0, $D0, 8	
+0015C343 2B                         SME_DTuGR_71:	dc.b $2B	
+0015C344 C20F 005A F8               		dc.b $C2, $F, 0, $5A, $F8	
+0015C349 E20F 006A D8               		dc.b $E2, $F, 0, $6A, $D8	
+0015C34E E20F 0088 18               		dc.b $E2, $F, 0, $88, $18	
+0015C353 C20F 0098 18               		dc.b $C2, $F, 0, $98, $18	
+0015C358 C207 00B5 38               		dc.b $C2, 7, 0, $B5, $38	
+0015C35D BA00 00BD 40               		dc.b $BA, 0, 0, $BD, $40	
+0015C362 A203 00A8 18               		dc.b $A2, 3, 0, $A8, $18	
+0015C367 BA08 00AC 20               		dc.b $BA, 8, 0, $AC, $20	
+0015C36C E203 00AF 38               		dc.b $E2, 3, 0, $AF, $38	
+0015C371 E200 00B3 40               		dc.b $E2, 0, 0, $B3, $40	
+0015C376 EA00 00B4 40               		dc.b $EA, 0, 0, $B4, $40	
+0015C37B E203 007A F8               		dc.b $E2, 3, 0, $7A, $F8	
+0015C380 E206 007E 00               		dc.b $E2, 6, 0, $7E, 0	
+0015C385 E203 0084 10               		dc.b $E2, 3, 0, $84, $10	
+0015C38A C200 0043 D8               		dc.b $C2, 0, 0, $43, $D8	
+0015C38F C200 0045 E0               		dc.b $C2, 0, 0, $45, $E0	
+0015C394 CA00 0046 E0               		dc.b $CA, 0, 0, $46, $E0	
+0015C399 C200 0047 E8               		dc.b $C2, 0, 0, $47, $E8	
+0015C39E DA00 0048 E8               		dc.b $DA, 0, 0, $48, $E8	
+0015C3A3 C200 0049 F0               		dc.b $C2, 0, 0, $49, $F0	
+0015C3A8 CA01 004A F0               		dc.b $CA, 1, 0, $4A, $F0	
+0015C3AD DA00 004C F0               		dc.b $DA, 0, 0, $4C, $F0	
+0015C3B2 BA00 0042 F0               		dc.b $BA, 0, 0, $42, $F0	
+0015C3B7 B200 0041 F0               		dc.b $B2, 0, 0, $41, $F0	
+0015C3BC B200 003F E8               		dc.b $B2, 0, 0, $3F, $E8	
+0015C3C1 BA00 0040 E8               		dc.b $BA, 0, 0, $40, $E8	
+0015C3C6 BA00 003E E0               		dc.b $BA, 0, 0, $3E, $E0	
+0015C3CB B200 003D E0               		dc.b $B2, 0, 0, $3D, $E0	
+0015C3D0 B200 003C D8               		dc.b $B2, 0, 0, $3C, $D8	
+0015C3D5 DA00 0044 D8               		dc.b $DA, 0, 0, $44, $D8	
+0015C3DA BA00 004E F8               		dc.b $BA, 0, 0, $4E, $F8	
+0015C3DF B200 004D F8               		dc.b $B2, 0, 0, $4D, $F8	
+0015C3E4 BA00 0051 00               		dc.b $BA, 0, 0, $51, 0	
+0015C3E9 BA00 0055 08               		dc.b $BA, 0, 0, $55, 8	
+0015C3EE A200 0056 10               		dc.b $A2, 0, 0, $56, $10	
+0015C3F3 AA00 0057 10               		dc.b $AA, 0, 0, $57, $10	
+0015C3F8 B200 0058 10               		dc.b $B2, 0, 0, $58, $10	
+0015C3FD BA00 0059 10               		dc.b $BA, 0, 0, $59, $10	
+0015C402 B200 0054 08               		dc.b $B2, 0, 0, $54, 8	
+0015C407 AA00 0053 08               		dc.b $AA, 0, 0, $53, 8	
+0015C40C A200 0052 08               		dc.b $A2, 0, 0, $52, 8	
+0015C411 B200 0050 00               		dc.b $B2, 0, 0, $50, 0	
+0015C416 AA00 004F 00               		dc.b $AA, 0, 0, $4F, 0	
+0015C41C 00                         		even
+0015C41C 00                         		even
+0015C41C                            	 even
+0015C41C                            	 
+0015C41C                            	 
+0015C41C                            ; ===========================================================================
+0015C41C                            ; ---------------------------------------------------------------------------
+0015C41C                            ; Pallet pointers
+0015C41C                            ; ---------------------------------------------------------------------------
+0015C41C                            PalPointers:
+0015C41C                            	include "_inc\Pallet pointers.asm"
+0015C41C                            ; ---------------------------------------------------------------------------
+0015C41C                            ; Pallet pointers
+0015C41C                            ; ---------------------------------------------------------------------------
+0015C41C 0000 0000                  	dc.l Pal_SegaBG		; pallet address
+0015C420 FB00                       	dc.w $FB00		; RAM address
+0015C422 001F                       	dc.w $1F		; (pallet length / 2) - 1
+0015C424 0000 0000                  	dc.l Pal_Title
+0015C428 FB00                       	dc.w $FB00
+0015C42A 001F                       	dc.w $1F
+0015C42C 0000 0000                  	dc.l Pal_LevelSel
+0015C430 FB00                       	dc.w $FB00
+0015C432 001F                       	dc.w $1F
+0015C434 0000 0000                  	dc.l Pal_Sonic
+0015C438 FB00                       	dc.w $FB00
+0015C43A 0007                       	dc.w 7
+0015C43C 0000 0000                  	dc.l Pal_GHZ
+0015C440 FB20                       	dc.w $FB20
+0015C442 0017                       	dc.w $17
+0015C444 0000 0000                  	dc.l Pal_LZ
+0015C448 FB20                       	dc.w $FB20
+0015C44A 0017                       	dc.w $17
+0015C44C 0000 0000                  	dc.l Pal_MZ
+0015C450 FB20                       	dc.w $FB20
+0015C452 0017                       	dc.w $17
+0015C454 0000 0000                  	dc.l Pal_SLZ
+0015C458 FB20                       	dc.w $FB20
+0015C45A 0017                       	dc.w $17
+0015C45C 0000 0000                  	dc.l Pal_SYZ
+0015C460 FB20                       	dc.w $FB20
+0015C462 0017                       	dc.w $17
+0015C464 0000 0000                  	dc.l Pal_SBZ1
+0015C468 FB20                       	dc.w $FB20
+0015C46A 0017                       	dc.w $17
+0015C46C 0000 0000                  	dc.l Pal_Special
+0015C470 FB00                       	dc.w $FB00
+0015C472 001F                       	dc.w $1F
+0015C474 0000 0000                  	dc.l Pal_LZWater
+0015C478 FB00                       	dc.w $FB00
+0015C47A 001F                       	dc.w $1F
+0015C47C 0000 0000                  	dc.l Pal_SBZ3
+0015C480 FB20                       	dc.w $FB20
+0015C482 0017                       	dc.w $17
+0015C484 0000 0000                  	dc.l Pal_SBZ3Water
+0015C488 FB00                       	dc.w $FB00
+0015C48A 001F                       	dc.w $1F
+0015C48C 0000 0000                  	dc.l Pal_SBZ2
+0015C490 FB20                       	dc.w $FB20
+0015C492 0017                       	dc.w $17
+0015C494 0000 0000                  	dc.l Pal_LZSonWater
+0015C498 FB00                       	dc.w $FB00
+0015C49A 0007                       	dc.w 7
+0015C49C 0000 0000                  	dc.l Pal_SBZ3SonWat
+0015C4A0 FB00                       	dc.w $FB00
+0015C4A2 0007                       	dc.w 7
+0015C4A4 0000 0000                  	dc.l Pal_SpeResult
+0015C4A8 FB00                       	dc.w $FB00
+0015C4AA 001F                       	dc.w $1F
+0015C4AC 0000 0000                  	dc.l Pal_SpeContinue
+0015C4B0 FB00                       	dc.w $FB00
+0015C4B2 000F                       	dc.w $F
+0015C4B4 0000 0000                  	dc.l Pal_Ending
+0015C4B8 FB00                       	dc.w $FB00
+0015C4BA 001F                       	dc.w $1F
+0015C4BC 0000 0000                          dc.l Menu_Palette; pallet address
+0015C4C0 FB00                       	dc.w $FB00	; RAM address
+0015C4C2 001F                       	dc.w $1F	; (pallet length / 2) - 1
+0015C4C4 0000 0000                  	dc.l Pal_Knux
+0015C4C8 FB00                       	dc.w $FB00
+0015C4CA 0007                       	dc.w 7
+0015C4CC 0000 0000                  	dc.l Pal_SpecialKnux
+0015C4D0 FB00                       	dc.w $FB00
+0015C4D2 001F                       	dc.w $1F
+0015C4D4 0000 0000                  	dc.l Pal_EndingKnux
+0015C4D8 FB00                       	dc.w $FB00
+0015C4DA 001F                       	dc.w $1F
+0015C4DC 0000 0000                  	dc.l Pal_SpeContinueKnux
+0015C4E0 FB00                       	dc.w $FB00
+0015C4E2 000F                       	dc.w $F
+0015C4E4 0000 0000                  	dc.l Pal_Tails
+0015C4E8 FB00                       	dc.w $FB00
+0015C4EA 0007                       	dc.w 7
+0015C4EC 0000 0000                  	dc.l Pal_SpeContinueTails
+0015C4F0 FB00                       	dc.w $FB00
+0015C4F2 000F                       	dc.w $F
+0015C4F4 0000 0000                  	dc.l Pal_SpecialTails
+0015C4F8 FB00                       	dc.w $FB00
+0015C4FA 001F                       	dc.w $1F
+0015C4FC 0000 0000                  	dc.l Pal_SpeResultTails
+0015C500 FB00                       	dc.w $FB00
+0015C502 001F                       	dc.w $1F
+0015C504 0000 0000                  	dc.l Pal_SpeResultKnuckles
+0015C508 FB00                       	dc.w $FB00
+0015C50A 001F                       	dc.w $1F
+0015C50C 0000 0000                  	dc.l Pal_LZTailsWater
+0015C510 FB00                       	dc.w $FB00
+0015C512 0007                       	dc.w 7
+0015C514 0000 0000                  	dc.l Pal_LZKnucklesWater
+0015C518 FB00                       	dc.w $FB00
+0015C51A 0007                       	dc.w 7
+0015C51C 0000 0000                  	dc.l Pal_ABZ
+0015C520 FB20                       	dc.w $FB20
+0015C522 0017                       	dc.w $17
+0015C524                            	
+0015C524                            	
+0015C524                            PalPointers2:
+0015C524                            		include "_inc\Pallet pointers2.asm"
+0015C524                            ; ---------------------------------------------------------------------------
+0015C524                            ; Pallet pointers
+0015C524                            ; ---------------------------------------------------------------------------
+0015C524 0000 0000                  	dc.l Pal_SegaBG		; pallet address
+0015C528 FB00                       	dc.w $FB00		; RAM address
+0015C52A 001F                       	dc.w $1F		; (pallet length / 2) - 1
+0015C52C 0000 0000                  	dc.l Pal_Title
+0015C530 FB00                       	dc.w $FB00
+0015C532 001F                       	dc.w $1F
+0015C534 0000 0000                  	dc.l Pal_LevelSel
+0015C538 FB00                       	dc.w $FB00
+0015C53A 001F                       	dc.w $1F
+0015C53C 0000 0000                  	dc.l Pal_Sonic
+0015C540 FB00                       	dc.w $FB00
+0015C542 0007                       	dc.w 7
+0015C544 0000 0000                  	dc.l Pal_GHZ
+0015C548 FB20                       	dc.w $FB20
+0015C54A 0017                       	dc.w $17
+0015C54C 0000 0000                  	dc.l Pal_LZ
+0015C550 FB20                       	dc.w $FB20
+0015C552 0017                       	dc.w $17
+0015C554 0000 0000                  	dc.l Pal_MZ2
+0015C558 FB20                       	dc.w $FB20
+0015C55A 0017                       	dc.w $17
+0015C55C 0000 0000                  	dc.l Pal_SLZ
+0015C560 FB20                       	dc.w $FB20
+0015C562 0017                       	dc.w $17
+0015C564 0000 0000                  	dc.l Pal_SYZ
+0015C568 FB20                       	dc.w $FB20
+0015C56A 0017                       	dc.w $17
+0015C56C 0000 0000                  	dc.l Pal_SBZ1
+0015C570 FB20                       	dc.w $FB20
+0015C572 0017                       	dc.w $17
+0015C574 0000 0000                  	dc.l Pal_Special
+0015C578 FB00                       	dc.w $FB00
+0015C57A 001F                       	dc.w $1F
+0015C57C 0000 0000                  	dc.l Pal_LZWater
+0015C580 FB00                       	dc.w $FB00
+0015C582 001F                       	dc.w $1F
+0015C584 0000 0000                  	dc.l Pal_SBZ3
+0015C588 FB20                       	dc.w $FB20
+0015C58A 0017                       	dc.w $17
+0015C58C 0000 0000                  	dc.l Pal_SBZ3Water
+0015C590 FB00                       	dc.w $FB00
+0015C592 001F                       	dc.w $1F
+0015C594 0000 0000                  	dc.l Pal_SBZ2
+0015C598 FB20                       	dc.w $FB20
+0015C59A 0017                       	dc.w $17
+0015C59C 0000 0000                  	dc.l Pal_LZSonWater
+0015C5A0 FB00                       	dc.w $FB00
+0015C5A2 0007                       	dc.w 7
+0015C5A4 0000 0000                  	dc.l Pal_SBZ3SonWat
+0015C5A8 FB00                       	dc.w $FB00
+0015C5AA 0007                       	dc.w 7
+0015C5AC 0000 0000                  	dc.l Pal_SpeResult
+0015C5B0 FB00                       	dc.w $FB00
+0015C5B2 001F                       	dc.w $1F
+0015C5B4 0000 0000                  	dc.l Pal_SpeContinue
+0015C5B8 FB00                       	dc.w $FB00
+0015C5BA 000F                       	dc.w $F
+0015C5BC 0000 0000                  	dc.l Pal_Ending
+0015C5C0 FB00                       	dc.w $FB00
+0015C5C2 001F                       	dc.w $1F
+0015C5C4 0000 0000                          dc.l Menu_Palette; pallet address
+0015C5C8 FB00                       	dc.w $FB00	; RAM address
+0015C5CA 001F                       	dc.w $1F	; (pallet length / 2) - 1
+0015C5CC 0000 0000                  	dc.l Pal_Knux
+0015C5D0 FB00                       	dc.w $FB00
+0015C5D2 0007                       	dc.w 7
+0015C5D4 0000 0000                  	dc.l Pal_SpecialKnux
+0015C5D8 FB00                       	dc.w $FB00
+0015C5DA 001F                       	dc.w $1F
+0015C5DC 0000 0000                  	dc.l Pal_EndingKnux
+0015C5E0 FB00                       	dc.w $FB00
+0015C5E2 001F                       	dc.w $1F
+0015C5E4 0000 0000                  	dc.l Pal_SpeContinueKnux
+0015C5E8 FB00                       	dc.w $FB00
+0015C5EA 000F                       	dc.w $F
+0015C5EC 0000 0000                  	dc.l Pal_Tails
+0015C5F0 FB00                       	dc.w $FB00
+0015C5F2 0007                       	dc.w 7
+0015C5F4 0000 0000                  	dc.l Pal_SpeContinueTails
+0015C5F8 FB00                       	dc.w $FB00
+0015C5FA 000F                       	dc.w $F
+0015C5FC 0000 0000                  	dc.l Pal_SpecialTails
+0015C600 FB00                       	dc.w $FB00
+0015C602 001F                       	dc.w $1F
+0015C604 0000 0000                  	dc.l Pal_SpeResultTails
+0015C608 FB00                       	dc.w $FB00
+0015C60A 001F                       	dc.w $1F
+0015C60C 0000 0000                  	dc.l Pal_SpeResultKnuckles
+0015C610 FB00                       	dc.w $FB00
+0015C612 001F                       	dc.w $1F
+0015C614 0000 0000                  	dc.l Pal_LZTailsWater
+0015C618 FB00                       	dc.w $FB00
+0015C61A 0007                       	dc.w 7
+0015C61C 0000 0000                  	dc.l Pal_LZKnucklesWater
+0015C620 FB00                       	dc.w $FB00
+0015C622 0007                       	dc.w 7
+0015C624 0000 0000                  	dc.l Pal_ABZ2
+0015C628 FB20                       	dc.w $FB20
+0015C62A 0017                       	dc.w $17
+0015C62C                            	
+0015C62C                            	
+0015C62C                            PalPointers3:
+0015C62C                            		include "_inc\Pallet pointers3.asm"
+0015C62C                            ; ---------------------------------------------------------------------------
+0015C62C                            ; Pallet pointers
+0015C62C                            ; ---------------------------------------------------------------------------
+0015C62C 0000 0000                  	dc.l Pal_SegaBG		; pallet address
+0015C630 FB00                       	dc.w $FB00		; RAM address
+0015C632 001F                       	dc.w $1F		; (pallet length / 2) - 1
+0015C634 0000 0000                  	dc.l Pal_Title
+0015C638 FB00                       	dc.w $FB00
+0015C63A 001F                       	dc.w $1F
+0015C63C 0000 0000                  	dc.l Pal_LevelSel
+0015C640 FB00                       	dc.w $FB00
+0015C642 001F                       	dc.w $1F
+0015C644 0000 0000                  	dc.l Pal_Sonic
+0015C648 FB00                       	dc.w $FB00
+0015C64A 0007                       	dc.w 7
+0015C64C 0000 0000                  	dc.l Pal_GHZ
+0015C650 FB20                       	dc.w $FB20
+0015C652 0017                       	dc.w $17
+0015C654 0000 0000                  	dc.l Pal_LZ
+0015C658 FB20                       	dc.w $FB20
+0015C65A 0017                       	dc.w $17
+0015C65C 0000 0000                  	dc.l Pal_MZ2
+0015C660 FB20                       	dc.w $FB20
+0015C662 0017                       	dc.w $17
+0015C664 0000 0000                  	dc.l Pal_SLZ
+0015C668 FB20                       	dc.w $FB20
+0015C66A 0017                       	dc.w $17
+0015C66C 0000 0000                  	dc.l Pal_SYZ
+0015C670 FB20                       	dc.w $FB20
+0015C672 0017                       	dc.w $17
+0015C674 0000 0000                  	dc.l Pal_SBZ1
+0015C678 FB20                       	dc.w $FB20
+0015C67A 0017                       	dc.w $17
+0015C67C 0000 0000                  	dc.l Pal_Special
+0015C680 FB00                       	dc.w $FB00
+0015C682 001F                       	dc.w $1F
+0015C684 0000 0000                  	dc.l Pal_LZWater
+0015C688 FB00                       	dc.w $FB00
+0015C68A 001F                       	dc.w $1F
+0015C68C 0000 0000                  	dc.l Pal_SBZ3
+0015C690 FB20                       	dc.w $FB20
+0015C692 0017                       	dc.w $17
+0015C694 0000 0000                  	dc.l Pal_SBZ3Water
+0015C698 FB00                       	dc.w $FB00
+0015C69A 001F                       	dc.w $1F
+0015C69C 0000 0000                  	dc.l Pal_SBZ2
+0015C6A0 FB20                       	dc.w $FB20
+0015C6A2 0017                       	dc.w $17
+0015C6A4 0000 0000                  	dc.l Pal_LZSonWater
+0015C6A8 FB00                       	dc.w $FB00
+0015C6AA 0007                       	dc.w 7
+0015C6AC 0000 0000                  	dc.l Pal_SBZ3SonWat
+0015C6B0 FB00                       	dc.w $FB00
+0015C6B2 0007                       	dc.w 7
+0015C6B4 0000 0000                  	dc.l Pal_SpeResult
+0015C6B8 FB00                       	dc.w $FB00
+0015C6BA 001F                       	dc.w $1F
+0015C6BC 0000 0000                  	dc.l Pal_SpeContinue
+0015C6C0 FB00                       	dc.w $FB00
+0015C6C2 000F                       	dc.w $F
+0015C6C4 0000 0000                  	dc.l Pal_Ending
+0015C6C8 FB00                       	dc.w $FB00
+0015C6CA 001F                       	dc.w $1F
+0015C6CC 0000 0000                          dc.l Menu_Palette; pallet address
+0015C6D0 FB00                       	dc.w $FB00	; RAM address
+0015C6D2 001F                       	dc.w $1F	; (pallet length / 2) - 1
+0015C6D4 0000 0000                  	dc.l Pal_Knux
+0015C6D8 FB00                       	dc.w $FB00
+0015C6DA 0007                       	dc.w 7
+0015C6DC 0000 0000                  	dc.l Pal_SpecialKnux
+0015C6E0 FB00                       	dc.w $FB00
+0015C6E2 001F                       	dc.w $1F
+0015C6E4 0000 0000                  	dc.l Pal_EndingKnux
+0015C6E8 FB00                       	dc.w $FB00
+0015C6EA 001F                       	dc.w $1F
+0015C6EC 0000 0000                  	dc.l Pal_SpeContinueKnux
+0015C6F0 FB00                       	dc.w $FB00
+0015C6F2 000F                       	dc.w $F
+0015C6F4 0000 0000                  	dc.l Pal_Tails
+0015C6F8 FB00                       	dc.w $FB00
+0015C6FA 0007                       	dc.w 7
+0015C6FC 0000 0000                  	dc.l Pal_SpeContinueTails
+0015C700 FB00                       	dc.w $FB00
+0015C702 000F                       	dc.w $F
+0015C704 0000 0000                  	dc.l Pal_SpecialTails
+0015C708 FB00                       	dc.w $FB00
+0015C70A 001F                       	dc.w $1F
+0015C70C 0000 0000                  	dc.l Pal_SpeResultTails
+0015C710 FB00                       	dc.w $FB00
+0015C712 001F                       	dc.w $1F
+0015C714 0000 0000                  	dc.l Pal_SpeResultKnuckles
+0015C718 FB00                       	dc.w $FB00
+0015C71A 001F                       	dc.w $1F
+0015C71C 0000 0000                  	dc.l Pal_LZTailsWater
+0015C720 FB00                       	dc.w $FB00
+0015C722 0007                       	dc.w 7
+0015C724 0000 0000                  	dc.l Pal_LZKnucklesWater
+0015C728 FB00                       	dc.w $FB00
+0015C72A 0007                       	dc.w 7
+0015C72C 0000 0000                  	dc.l Pal_ABZ3
+0015C730 FB20                       	dc.w $FB20
+0015C732 0017                       	dc.w $17
+0015C734                            	
+0015C734                            	
+0015C734                            
+0015C734                            ; ---------------------------------------------------------------------------
+0015C734                            ; Pallet data
+0015C734                            ; ---------------------------------------------------------------------------
+0015C734 0000 0EEE 0EC0 0EA0 0E80+  Pal_SegaBG:     dc.w 0, $EEE, $EC0, $EA0, $E80, $E60, $E40, $E20, $E00
+0015C746 0C00 0A00 0800 0600 0000+                  dc.w $C00, $A00, $800, $600, 0, 0, 0, 0, 0, 0, 0, 0, 0
+0015C760 0000 0000 0000 0000 0000+                  dc.w 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+0015C782 0000 0000 0000 0000 0000+                  dc.w 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+0015C7A4 0000 0000 0000 0000 0000+                  dc.w 0, 0, 0, 0, 0, 0, 0, 0   
+0015C7B4                            Pal_Title:	incbin	pallet\title.bin
+0015C834                            Pal_LevelSel:	incbin	pallet\levelsel.bin
+0015C8B4                            Pal_Sonic:	incbin	pallet\sonic.bin
+0015C8D4                            Pal_ysonic:     incbin  pallet\ysonic.bin    ; secretsoncic's normal palette
+0015C8F4                            Pal_GHZ:	incbin	pallet\ghz.bin
+0015C954                            Pal_LZ:		incbin	pallet\lz.bin
+0015C9B4                            Pal_LZWater:	incbin	pallet\lz_uw.bin	; LZ underwater pallets
+0015CA34                            Pal_MZ:		incbin	pallet\mz.bin
+0015CAB4                            Pal_MZ2:		incbin	pallet\mz2.bin
+0015CB34                            Pal_SLZ:	incbin	pallet\slz.bin
+0015CB94                            Pal_SYZ:	incbin	pallet\syz.bin
+0015CC14                            Pal_SBZ1:	incbin	pallet\sbz_act1.bin	; SBZ act 1 pallets
+0015CC74                            Pal_SBZ2:	incbin	pallet\sbz_act2.bin	; SBZ act 2 & Final Zone pallets
+0015CCD4                            Pal_Special:	incbin	pallet\special.bin	; special stage pallets
+0015CD54                            Pal_SBZ3:	incbin	pallet\sbz_act3.bin	; SBZ act 3 pallets
+0015CDB4                            Pal_SBZ3Water:	incbin	pallet\sbz_a3uw.bin	; SBZ act 3 (underwater) pallets
+0015CE34                            Pal_LZSonWater:	incbin	pallet\son_lzuw.bin	; Sonic (underwater in LZ) pallet
+0015CE54                            Pal_SBZ3SonWat:	incbin	pallet\son_sbzu.bin	; Sonic (underwater in SBZ act 3) pallet
+0015CE74                            Pal_SpeResult:	incbin	pallet\ssresult.bin	; special stage results screen pallets
+0015CEF4                            Pal_SpeContinue:incbin	pallet\sscontin.bin	; special stage results screen continue pallet
+0015CF34                            Pal_Ending:	incbin	pallet\ending.bin	; ending sequence pallets
+0015CFB4                            Pal_ABZ:	incbin	pallet\abz.bin
+0015D034                            Pal_ABZ2:	incbin	pallet\abz2.bin
+0015D0B4                            Pal_ABZ3:	incbin	pallet\abz3.bin
+0015D134                            Pal_Knux:	incbin	pallet\knuckles.bin
+0015D154                            Pal_SpecialKnux:	incbin	pallet\specialknuckles.bin	; special stage pallets
+0015D1D4                            Pal_EndingKnux:	incbin	pallet\EndingKnuckles.bin	; ending sequence pallets
+0015D1F4                            Pal_SpeContinueKnux:incbin	pallet\sscontinknux.bin	; special stage results screen continue pallet
+0015D274                            Pal_Tails:	incbin	pallet\tails.bin
+0015D294                            Pal_SpeContinueTails:incbin	pallet\sscontintails.bin	; special stage results screen continue pallet
+0015D314                            Pal_SpecialTails:	incbin	pallet\specialtails.bin	; special stage pallets
+0015D394                            Pal_SpeResultTails:	incbin	pallet\ssresulttails.bin	; special stage results screen pallets
+0015D414                            Pal_SpeResultKnuckles:	incbin	pallet\ssresultknuckles.bin	; special stage results screen pallets
+0015D494                            Pal_LZTailsWater:	incbin	pallet\tails_lzuw.bin
+0015D514                            Pal_LZKnucklesWater:	incbin	pallet\lz_uwk.bin
+0015D534                            ; ---------------------------------------------------------------------------	
+0015D534                            	
+0015D534                             include  EniCredProg.asm	; here we include the "Credits_MapLoad" subroutine
+0015D534                            ; How to install this:
+0015D534                            
+0015D534                            ; Go to "Cred_ClrPallet:"
+0015D534                            ; Replace:
+0015D534                            ; "		move.b	#$8A,($FFFFD080).w ; load credits object"
+0015D534                            ; with:
+0015D534                            ; "		jsr	Credits_MapLoad"
+0015D534                            ; Now, go to the "end of ROM", and put this above it:
+0015D534                            
+0015D534                            ;		include  EniCredProg.asm
+0015D534                            ;		even
+0015D534                            ;EniCred_0:	incbin	credeni\cred0.bin	; Credits #0 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_1:	incbin	credeni\cred1.bin	; Credits #1 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_2:	incbin	credeni\cred2.bin	; Credits #2 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_3:	incbin	credeni\cred3.bin	; Credits #3 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_4:	incbin	credeni\cred4.bin	; Credits #4 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_5:	incbin	credeni\cred5.bin	; Credits #5 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_6:	incbin	credeni\cred6.bin	; Credits #6 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_7:	incbin	credeni\cred7.bin	; Credits #7 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_8:	incbin	credeni\cred8.bin	; Credits #8 mappings
+0015D534                            ;		even
+0015D534                            ;EniCred_9:	incbin	credeni\cred9.bin	; Credits #9 mappings
+0015D534                            ;		even
+0015D534                            
+0015D534                            ; Then uncomment it
+0015D534                            
+0015D534                            Credits_MapLoad:
+0015D534 43F9 00FF 0000             		lea	($FF0000).l,a1
+0015D53A 0C78 0000 FFF4             		cmpi.w	#0,($FFFFFFF4).w ; is credit id = 0?
+0015D540 6600                       		bne.s	EniCred1	 ; if not, branch
+0015D542 41F9 0000 0000             		lea	(EniCred_0).l,a0 ; load credits enigma mappings
+0015D548                            EniCred1:
+0015D548 0C78 0001 FFF4             		cmpi.w	#1,($FFFFFFF4).w ; is credit id = 1?
+0015D54E 6600                       		bne.s	EniCred2	 ; if not, branch
+0015D550 41F9 0000 0000             		lea	(EniCred_1).l,a0 ; load credits enigma mappings
+0015D556                            EniCred2:
+0015D556 0C78 0002 FFF4             		cmpi.w	#2,($FFFFFFF4).w ; is credit id = 2?
+0015D55C 6600                       		bne.s	EniCred3	 ; if not, branch
+0015D55E 41F9 0000 0000             		lea	(EniCred_2).l,a0 ; load credits enigma mappings
+0015D564                            EniCred3:
+0015D564 0C78 0003 FFF4             		cmpi.w	#3,($FFFFFFF4).w ; is credit id = 3?
+0015D56A 6600                       		bne.s	EniCred4	 ; if not, branch
+0015D56C 41F9 0000 0000             		lea	(EniCred_3).l,a0 ; load credits enigma mappings
+0015D572                            EniCred4:
+0015D572 0C78 0004 FFF4             		cmpi.w	#4,($FFFFFFF4).w ; is credit id = 4?
+0015D578 6600                       		bne.s	EniCred5	 ; if not, branch
+0015D57A 41F9 0000 0000             		lea	(EniCred_4).l,a0 ; load credits enigma mappings
+0015D580                            EniCred5:
+0015D580 0C78 0005 FFF4             		cmpi.w	#5,($FFFFFFF4).w ; is credit id = 5?
+0015D586 6600                       		bne.s	EniCred6	 ; if not, branch
+0015D588 41F9 0000 0000             		lea	(EniCred_5).l,a0 ; load credits enigma mappings
+0015D58E                            EniCred6:
+0015D58E 0C78 0006 FFF4             		cmpi.w	#6,($FFFFFFF4).w ; is credit id = 6?
+0015D594 6600                       		bne.s	EniCred7	 ; if not, branch
+0015D596 41F9 0000 0000             		lea	(EniCred_6).l,a0 ; load credits enigma mappings
+0015D59C                            EniCred7:
+0015D59C 0C78 0007 FFF4             		cmpi.w	#7,($FFFFFFF4).w ; is credit id = 7?
+0015D5A2 6600                       		bne.s	EniCred8	 ; if not, branch
+0015D5A4 41F9 0000 0000             		lea	(EniCred_7).l,a0 ; load credits enigma mappings
+0015D5AA                            EniCred8:
+0015D5AA 0C78 0008 FFF4             		cmpi.w	#8,($FFFFFFF4).w ; is credit id = 8?
+0015D5B0 6600                       		bne.s	EniCred9	 ; if not, branch
+0015D5B2 41F9 0000 0000             		lea	(EniCred_8).l,a0 ; load credits enigma mappings
+0015D5B8                            EniCred9:
+0015D5B8 0C78 0009 FFF4             		cmpi.w	#9,($FFFFFFF4).w ; is credit id = 9?
+0015D5BE 6600                       		bne.s	EniCredLoad	 ; if not, branch
+0015D5C0 41F9 0000 0000             		lea	(EniCred_9).l,a0 ; load credits enigma mappings
+0015D5C6                            EniCredLoad:
+0015D5C6 303C 0000                  		move.w	#0,d0
+0015D5CA 4EB8 1626                  		jsr	EniDec
+0015D5CE 43F9 00FF 0000             		lea	($FF0000).l,a1
+0015D5D4 203C 4000 0003             		move.l	#$40000003,d0
+0015D5DA 7227                       		moveq	#39,d1		 ; X size = 40
+0015D5DC 741B                       		moveq	#27,d2		 ; Y size = 28
+0015D5DE 4EB8 117A                  		jsr	ShowVDPGraphics
+0015D5E2                            EniCredEnd:
+0015D5E2 4E75                       		rts
+0015D5E2 4E75                       		rts
+0015D5E4                            		even
+0015D5E4                            EniCred_0:	incbin	credeni\cred0.bin	; Credits #0 mappings
+0015D65A                            		even
+0015D65A                            EniCred_1:	incbin	credeni\cred1.bin	; Credits #1 mappings
+0015D698                            		even
+0015D698                            EniCred_2:	incbin	credeni\cred2.bin	; Credits #2 mappings
+0015D6D6                            		even
+0015D6D6                            EniCred_3:	incbin	credeni\cred3.bin	; Credits #3 mappings
+0015D714                            		even
+0015D714                            EniCred_4:	incbin	credeni\cred4.bin	; Credits #4 mappings
+0015D752                            		even
+0015D752                            EniCred_5:	incbin	credeni\cred5.bin	; Credits #5 mappings
+0015D790                            		even
+0015D790                            EniCred_6:	incbin	credeni\cred6.bin	; Credits #6 mappings
+0015D7CE                            		even
+0015D7CE                            EniCred_7:	incbin	credeni\cred7.bin	; Credits #7 mappings
+0015D80C                            		even
+0015D80C                            EniCred_8:	incbin	credeni\cred8.bin	; Credits #8 mappings
+0015D84A                            		even
+0015D84A                            EniCred_9:	incbin	credeni\cred9.bin	; Credits #9 mappings
+0015D888                            		even	
+0015D888                            
+0015D888                            	
+0015D888                            
+0015D888                            ;Sonic 2 Menu Palette
+0015D888                            Menu_Palette:
+0015D888                                            incbin  'data\menu\menu.pal'
+0015D908                            		even	
+0015D908                            ; ==============================================================
+0015D908                            ; --------------------------------------------------------------
+0015D908                            ; Debugging modules
+0015D908                            ; --------------------------------------------------------------
+0015D908                            
+0015D908                               include   "ErrorHandler\ErrorHandler.asm"
+0015D908                            
+0015D908                            ; ===============================================================
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            ; Error handling and debugging modules
+0015D908                            ; 2016-2017, Vladikcomper
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            ; Error handler functions and calls
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            ; Error handler control flags
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            
+0015D908                            ; Screen appearence flags
+0015D908 =00000001                  _eh_address_error	equ	$01		; use for address and bus errors only (tells error handler to display additional "Address" field)
+0015D908 =00000002                  _eh_show_sr_usp		equ	$02		; displays SR and USP registers content on error screen
+0015D908                            
+0015D908                            ; Advanced execution flags
+0015D908                            ; WARNING! For experts only, DO NOT USES them unless you know what you're doing
+0015D908 =00000020                  _eh_return			equ	$20
+0015D908 =00000040                  _eh_enter_console	equ	$40
+0015D908 =00000080                  _eh_align_offset	equ	$80
+0015D908                            
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            ; Errors vector table
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            
+0015D908                            ; Default screen configuration
+0015D908 =00000000                  _eh_default			equ	0 ;_eh_show_sr_usp
+0015D908                            
+0015D908                            ; ---------------------------------------------------------------
+0015D908                            
+0015D908                            BusError:
+0015D946                            
+0015D946                            AddressError:
+0015D988                            
+0015D988                            
+0015D988                            IllegalInstr:
+0015D9D0                            ZeroDivide:
+0015D9D0 4EB9 0000 0000 5A45 524F+  	__ErrorMessage "ZERO DIVIDE", _eh_default
+0015D9E4                            
+0015D9E4                            ChkInstr:
+0015D9E4 4EB9 0000 0000 4348 4B20+  	__ErrorMessage "CHK INSTRUCTION", _eh_default
+0015D9FC                            
+0015D9FC                            TrapvInstr:
+0015D9FC 4EB9 0000 0000 5452 4150+  	__ErrorMessage "TRAPV INSTRUCTION", _eh_default
+0015DA16                            
+0015DA16                            PrivilegeViol:
+0015DA16 4EB9 0000 0000 5052 4956+  	__ErrorMessage "PRIVILEGE VIOLATION", _eh_default
+0015DA32                            
+0015DA32                            Trace:
+0015DA32 4EB9 0000 0000 5452 4143+  	__ErrorMessage "TRACE", _eh_default
+0015DA40                            
+0015DA40                            Line1010Emu:
+0015DA40 7768 6174 2074 6865 2066+  	__ErrorMessage "what the fuck is a LINE 1010 EMULATOR", _eh_default
+0015DA6E                            
+0015DA6E                            Line1111Emu:
+0015DA6E 4EB9 0000 0000 4C49 4E45+  	__ErrorMessage "LINE 1111 EMULATOR", _eh_default
+0015DA88                            
+0015DA88                            ErrorExcept:
+0015DA88 4EB9 0000 0000 4552 524F+  	__ErrorMessage "ERROR EXCEPTION", _eh_default
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            ; ---------------------------------------------------------------
+0015DAA0                            ; Import error handler global functions
+0015DAA0                            ; ---------------------------------------------------------------
+0015DAA0                            
+0015DAA0                            ErrorHandler.__global__error_initconsole equ ErrorHandler+$146
+0015DAA0                            ErrorHandler.__global__errorhandler_setupvdp equ ErrorHandler+$234
+0015DAA0                            ErrorHandler.__global__console_loadpalette equ ErrorHandler+$A1C
+0015DAA0                            ErrorHandler.__global__console_setposasxy_stack equ ErrorHandler+$A58
+0015DAA0                            ErrorHandler.__global__console_setposasxy equ ErrorHandler+$A5E
+0015DAA0                            ErrorHandler.__global__console_getposasxy equ ErrorHandler+$A8A
+0015DAA0                            ErrorHandler.__global__console_startnewline equ ErrorHandler+$AAC
+0015DAA0                            ErrorHandler.__global__console_setbasepattern equ ErrorHandler+$AD4
+0015DAA0                            ErrorHandler.__global__console_setwidth equ ErrorHandler+$AE8
+0015DAA0                            ErrorHandler.__global__console_writeline_withpattern equ ErrorHandler+$AFE
+0015DAA0                            ErrorHandler.__global__console_writeline equ ErrorHandler+$B00
+0015DAA0                            ErrorHandler.__global__console_write equ ErrorHandler+$B04
+0015DAA0                            ErrorHandler.__global__console_writeline_formatted equ ErrorHandler+$BB0
+0015DAA0                            ErrorHandler.__global__console_write_formatted equ ErrorHandler+$BB4
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            ; ---------------------------------------------------------------
+0015DAA0                            ; Error handler external functions (compiled only when used)
+0015DAA0                            ; ---------------------------------------------------------------
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            
+0015DAA0                            ; ---------------------------------------------------------------
+0015DAA0                            ; Include error handler binary module
+0015DAA0                            ; ---------------------------------------------------------------
+0015DAA0                            
+0015DAA0                            ErrorHandler:
+0015DAA0                            	incbin	ErrorHandler\ErrorHandler.bin
+0015E6A0                            
+0015E6A0                            ; ---------------------------------------------------------------
+0015E6A0                            ; WARNING!
+0015E6A0                            ;	DO NOT put any data from now on! DO NOT use ROM padding!
+0015E6A0                            ;	Symbol data should be appended here after ROM is compiled
+0015E6A0                            ;	by ConvSym utility, otherwise debugger modules won't be able
+0015E6A0                            ;	to resolve symbol names.
+0015E6A0                            ; ---------------------------------------------------------------
+0015E6A0                            ; ---------------------------------------------------------------
+0015E6A0                            ART_SEGA:       incbin    "NEWSEGASCREEN/SEGAARTNEM.bin"
+0015E9A0                                        even
+0015E9A0                             
+0015E9A0                            MAPS_SEGA:      incbin    "NEWSEGASCREEN/SEGAMAPSE.bin"
+0015E9FC                                        even
+0015E9FC                             
+0015E9FC                            Pal_SEGANew:        incbin    "NEWSEGASCREEN/SEGAPAL.bin"
+0015EA7C                                        even
+0015EA7C                            					
+0015EA7C                            ; end of 'ROM'
+0015EA7C                            EndOfRom:
+0015EA7C                            
+0015EA7C                            
