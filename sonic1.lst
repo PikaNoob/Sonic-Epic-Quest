@@ -4783,23 +4783,23 @@
 00002E1C                            ; This file stores level order in level select menu
 00002E1C                            ; The format of each item is: ZZAA, where ZZ is zone and AA is act number.
 00002E1C                            ; ===========================================================================
-00002E1C                            
+00002E1C                            
 00002E1C 0000                       		dc.w	$0000	; GHZ 1
 00002E1E 0001                       		dc.w	$0001	; GHZ 2
 00002E20 0002                       		dc.w	$0002	; GHZ 3
-00002E22                            
+00002E22                            
 00002E22 0200                       		dc.w	$0200	; MZ 1
 00002E24 0201                       		dc.w	$0201	; MZ 2
 00002E26 0202                       		dc.w	$0202	; MZ 3
-00002E28                            
+00002E28                            
 00002E28 0400                       		dc.w	$0400	; SYZ 1
 00002E2A 0401                       		dc.w	$0401	; SYZ 2
 00002E2C 0402                       		dc.w	$0402	; SYZ 3
-00002E2E                            
+00002E2E                            
 00002E2E 0100                       		dc.w	$0100	; LZ 1
 00002E30 0101                       		dc.w	$0101	; LZ 2
 00002E32 0102                       		dc.w	$0102	; LZ 3
-00002E34                            
+00002E34                            
 00002E34 0700                       		dc.w	$0700	; LZ 3
 00002E36 0701                       		dc.w	$0701	; LZ 3
 00002E38 0702                       		dc.w	$0702	; LZ 3
@@ -4807,13 +4807,13 @@
 00002E3A 0300                       		dc.w	$0300	; SLZ 1
 00002E3C 0301                       		dc.w	$0301	; SLZ 2
 00002E3E 0302                       		dc.w	$0302	; SLZ 3
-00002E40                            
+00002E40                            
 00002E40 0500                       		dc.w	$0500	; SBZ 1
 00002E42 0501                       		dc.w	$0501	; SBZ 2
 00002E44 0103                       		dc.w	$0103	; SBZ 3 (actually LZ 4)
-00002E46                            
+00002E46                            
 00002E46 0502                       		dc.w	$0502	; Final Zone (actually SBZ 3)
-00002E48                            
+00002E48                            
 00002E48 0900                       		dc.w	$0900	; Special Stage
 00002E4A 8000                       		dc.w	$8000	; Sound select
 00002E4C                                           
@@ -9442,44 +9442,44 @@
 000067EA                            ; ---------------------------------------------------------------------------
 000067EA                            ; Sonic start location array
 000067EA                            ; ---------------------------------------------------------------------------
-000067EA                            
+000067EA                            
 000067EA                            		incbin	"startpos/ghz1.bin"
 000067EE                            		incbin	"startpos/ghz2.bin"
 000067F2                            		incbin	"startpos/ghz3.bin"
 000067F6 0080 00A8                  		dc.w	$80,$A8
-000067FA                            
+000067FA                            
 000067FA                            		incbin	"startpos/lz1.bin"
 000067FE                            		incbin	"startpos/lz2.bin"
 00006802                            		incbin	"startpos/lz3.bin"
 00006806                            		incbin	"startpos/sbz3.bin"
-0000680A                            
+0000680A                            
 0000680A                            		incbin	"startpos/mz1.bin"
 0000680E                            		incbin	"startpos/mz2.bin"
 00006812                            		incbin	"startpos/mz3.bin"
 00006816 0080 00A8                  		dc.w	$80,$A8
-0000681A                            
+0000681A                            
 0000681A                            		incbin	"startpos/slz1.bin"
 0000681E                            		incbin	"startpos/slz2.bin"
 00006822                            		incbin	"startpos/slz3.bin"
 00006826 0080 00A8                  		dc.w	$80,$A8
-0000682A                            
+0000682A                            
 0000682A                            		incbin	"startpos/syz1.bin"
 0000682E                            		incbin	"startpos/syz2.bin"
 00006832                            		incbin	"startpos/syz3.bin"
 00006836 0080 00A8                  		dc.w	$80,$A8
-0000683A                            
+0000683A                            
 0000683A                            		incbin	"startpos/sbz1.bin"
 0000683E                            		incbin	"startpos/sbz2.bin"
 00006842                            		incbin	"startpos/fz.bin"
 00006846 0080 00A8                  		dc.w	$80,$A8
-0000684A                            
+0000684A                            
 0000684A                            		;zonewarning StartLocArray,$10
-0000684A                            
+0000684A                            
 0000684A                            		incbin	"startpos\end1.bin"
 0000684E                            		incbin	"startpos\end2.bin"
 00006852 0080 00A8                  		dc.w	$80,$A8
 00006856 0080 00A8                  		dc.w	$80,$A8
-0000685A                            
+0000685A                            
 0000685A                            		incbin	"startpos\abz1.bin"
 0000685E                            		incbin	"startpos\abz2.bin"
 00006862                            		incbin	"startpos\abz3.bin"
@@ -52831,12 +52831,12 @@
 00021DD8                            ; ---------------------------------------------------------------------------
 00021DD8                            Map_obj21:
 00021DD8                            	include "_maps\obj21.asm"
-00021DD8                            Map_15e4:
-00021DD8 0000                       Map_15e4_0: 	dc.w Map_15e4_8-Map_15e4
-00021DDA 0000                       Map_15e4_2: 	dc.w Map_15e4_3B-Map_15e4
-00021DDC 0000                       Map_15e4_4: 	dc.w Map_15e4_64-Map_15e4
-00021DDE 0000                       Map_15e4_6: 	dc.w Map_15e4_92-Map_15e4
-00021DE0 0A                         Map_15e4_8: 	dc.b $A
+00021DD8                            Map_4cac:
+00021DD8 0000                       Map_4cac_0: 	dc.w Map_4cac_8-Map_4cac
+00021DDA 0000                       Map_4cac_2: 	dc.w Map_4cac_3B-Map_4cac
+00021DDC 0000                       Map_4cac_4: 	dc.w Map_4cac_64-Map_4cac
+00021DDE 0000                       Map_4cac_6: 	dc.w Map_4cac_92-Map_4cac
+00021DE0 0A                         Map_4cac_8: 	dc.b $A
 00021DE1 800D 8000 00               	dc.b $80, $D, $80, $0, $0
 00021DE6 800D 8018 21               	dc.b $80, $D, $80, $18, $21
 00021DEB 800D 8020 40               	dc.b $80, $D, $80, $20, $40
@@ -52847,7 +52847,7 @@
 00021E04 A009 8030 30               	dc.b $A0, $9, $80, $30, $30
 00021E09 4005 810A 00               	dc.b $40, $5, $81, $A, $0
 00021E0E 400D 810E 10               	dc.b $40, $D, $81, $E, $10
-00021E13 08                         Map_15e4_3B: 	dc.b $8
+00021E13 08                         Map_4cac_3B: 	dc.b $8
 00021E14 800D 8000 00               	dc.b $80, $D, $80, $0, $0
 00021E19 800D 8018 21               	dc.b $80, $D, $80, $18, $21
 00021E1E 800D 8020 40               	dc.b $80, $D, $80, $20, $40
@@ -52856,7 +52856,7 @@
 00021E2D A009 8030 30               	dc.b $A0, $9, $80, $30, $30
 00021E32 4005 810A 00               	dc.b $40, $5, $81, $A, $0
 00021E37 400D 810E 10               	dc.b $40, $D, $81, $E, $10
-00021E3C 09                         Map_15e4_64: 	dc.b $9
+00021E3C 09                         Map_4cac_64: 	dc.b $9
 00021E3D 800D 8000 00               	dc.b $80, $D, $80, $0, $0
 00021E42 800D 8018 21               	dc.b $80, $D, $80, $18, $21
 00021E47 800D 8020 40               	dc.b $80, $D, $80, $20, $40
@@ -52866,7 +52866,7 @@
 00021E5B A009 8030 30               	dc.b $A0, $9, $80, $30, $30
 00021E60 4005 810A 00               	dc.b $40, $5, $81, $A, $0
 00021E65 400D 810E 10               	dc.b $40, $D, $81, $E, $10
-00021E6A 07                         Map_15e4_92: 	dc.b $7
+00021E6A 07                         Map_4cac_92: 	dc.b $7
 00021E6B 800D 8000 00               	dc.b $80, $D, $80, $0, $0
 00021E70 800D 8018 21               	dc.b $80, $D, $80, $18, $21
 00021E75 800D 8020 40               	dc.b $80, $D, $80, $20, $40
@@ -58576,7 +58576,7 @@
 00082E54                            	include "_inc\TailsTail.asm"	
 00082E54                            ; --------------------------------------------------------------------------------
 00082E54                            ; Dynamic Pattern Loading Cues - output from SonMapEd - Sonic 1 format; --------------------------------------------------------------------------------
-00082E54                            
+00082E54                            
 00082E54                            SME_IfYBI:	
 00082E54 0000 0000                  		dc.w SME_IfYBI_40-SME_IfYBI, SME_IfYBI_41-SME_IfYBI	
 00082E58 0000 0000                  		dc.w SME_IfYBI_44-SME_IfYBI, SME_IfYBI_47-SME_IfYBI	
@@ -58933,7 +58933,7 @@
 000902F4                            Nem_Hud:	incbin	artnem\hud.bin		; HUD (rings, time, score)
 00090426                            		even
 00090426                            Nem_Lives:	incbin	artnem\lifeicon.bin	; life counter icon
-0009051E                            		even
+0009051E 00                         		even
 0009051E                            Nem_Ring:	incbin	artnem\rings.bin	; rings
 00090612                            		even
 00090612                            Nem_Monitors:	incbin	artnem\monitors.bin	; monitors

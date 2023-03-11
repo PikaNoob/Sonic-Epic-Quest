@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "eb06f60e-fe4f-4126-8308-5539125dc32d",
+    "node": "f64cace9-ccdf-451a-a032-9996c779314b",
     "objects": [
         {
             "name": "misc",
@@ -82,6 +82,31 @@
                         "label": ""
                     },
                     "expanded": true
+                },
+                {
+                    "uuid": "f64cace9-ccdf-451a-a032-9996c779314b",
+                    "format": "Sonic 1.js",
+                    "name": "life icon",
+                    "palettes": [
+                        {
+                            "path": "pallet\\sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "artnem\\lifeicon.bin",
+                        "compression": "Nemesis",
+                        "offset": 0
+                    },
+                    "mappings": {
+                        "path": "_maps\\obj21.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    }
                 }
             ],
             "isDirectory": true,
