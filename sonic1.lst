@@ -63879,8 +63879,8 @@
 0014A82C =00000001                  smpsHeaderStartSong = 1
 0014A82C 0000                       	smpsHeaderVoice     music0C_Voices 
 0014A82E 0603                       	smpsHeaderChan      $06, $03
-0014A830 0100                       	smpsHeaderTempo     $01, $00
-0014A832                            
+0014A830 0105                       	smpsHeaderTempo     $01, $05
+0014A832                            
 0014A836 0000 0318                  	smpsHeaderFM        music0C_FM1,	$03, $18
 0014A83A 0000 030F                  	smpsHeaderFM        music0C_FM2,	$03, $0F
 0014A83E 0000 0318                  	smpsHeaderFM        music0C_FM3,	$03, $18
@@ -63889,68 +63889,68 @@
 0014A84A 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG1,	$EB, $07, $00, fTone_07
 0014A850 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG2,	$EB, $07, $00, fTone_07
 0014A856 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG3,	$EB, $07, $00, fTone_07 ;THIS SONG IS FROM A FUCKING TENNIS GAME -dutch
-0014A85C                            
+0014A85C                            
 0014A85C                            ; FM1 Data
 0014A85C                            music0C_FM1:
 0014A85C                            	;dc.b	nRst, $00 ;i had to rmove this idk lol
 0014A85E A906 A980 A980 A980 A780+  	dc.b	nE3, $06, nE3, nRst, nE3, nRst, nE3, nRst, nD3, nRst, nD3, nRst
 0014A86A 80A7 8080 A9E7 A948        	dc.b	nRst, nD3, nRst, nRst, nE3, smpsNoAttack, nE3, $48
 0014A872 F2                         	smpsStop
-0014A873                            
+0014A873                            
 0014A873                            ; FM2 Data
 0014A873                            music0C_FM2:
 0014A875 9E0C 0606 AA9E 9E9D 0C9B+  	dc.b	nF2, $0C, $06, $06, nF3, nF2, nF2, nE2, $0C, nD2, $06, nE2
 0014A881 9DA9 9D95 A2E7 A248        	dc.b	nE2, nE3, nE2, nAb1, nA2, smpsNoAttack, nA2, $48
 0014A889 F2                         	smpsStop
-0014A88A                            
+0014A88A                            
 0014A88A                            ; FM3 Data
 0014A88A                            music0C_FM3:
 0014A88A E080                       	smpsPan             panLeft, $00
 0014A88E A506 A580 A580 A580 A480+  	dc.b	nC3, $06, nC3, nRst, nC3, nRst, nC3, nRst, nB2, nRst, nB2, nRst
 0014A89A 80A4 8080 A6E7 A648        	dc.b	nRst, nB2, nRst, nRst, nCs3, smpsNoAttack, nCs3, $48
 0014A8A2 F2                         	smpsStop
-0014A8A3                            
+0014A8A3                            
 0014A8A3                            ; FM4 Data
 0014A8A3                            music0C_FM4:
 0014A8A3 E040                       	smpsPan             panRight, $00
 0014A8A7 A206 A280 A280 A280 A080+  	dc.b	nA2, $06, nA2, nRst, nA2, nRst, nA2, nRst, nG2, nRst, nG2, nRst
 0014A8B3 80A0 8080 A2E7 A248        	dc.b	nRst, nG2, nRst, nRst, nA2, smpsNoAttack, nA2, $48
 0014A8BB F2                         	smpsStop
-0014A8BC                            
+0014A8BC                            
 0014A8BC                            ; FM5 Data
 0014A8BC                            music0C_FM5:
 0014A8BE E104                       	smpsAlterNote       $04
 0014A8C0 8006 A906 A980 A980 A980+  	dc.b	nRst, $06, nE3, $06, nE3, nRst, nE3, nRst, nE3, nRst, nD3, nRst
 0014A8CC A780 80A7 8080 A9E7 A942   	dc.b	nD3, nRst, nRst, nD3, nRst, nRst, nE3, smpsNoAttack, nE3, $42
 0014A8D6 F2                         	smpsStop
-0014A8D7                            
+0014A8D7                            
 0014A8D7                            ; PSG1 Data
 0014A8D7                            music0C_PSG1:
 0014A8D7 E101                       	smpsAlterNote       $01
 0014A8D9 A906 A980 A980 A980 A780+  	dc.b	nE3, $06, nE3, nRst, nE3, nRst, nE3, nRst, nD3, nRst, nD3, nRst
 0014A8E5 80A7 8080 A9E7 A948        	dc.b	nRst, nD3, nRst, nRst, nE3, smpsNoAttack, nE3, $48
 0014A8ED F2                         	smpsStop
-0014A8EE                            
+0014A8EE                            
 0014A8EE                            ; PSG2 Data
 0014A8EE                            music0C_PSG2:
 0014A8EE E101                       	smpsAlterNote       $01
 0014A8F0 A506 A580 A580 A580 A480+  	dc.b	nC3, $06, nC3, nRst, nC3, nRst, nC3, nRst, nB2, nRst, nB2, nRst
 0014A8FC 80A4 8080 A6E7 A648        	dc.b	nRst, nB2, nRst, nRst, nCs3, smpsNoAttack, nCs3, $48
 0014A904 F2                         	smpsStop
-0014A905                            
+0014A905                            
 0014A905                            ; PSG3 Data
 0014A905                            music0C_PSG3:
 0014A905 E102                       	smpsAlterNote       $02
 0014A907 A206 A280 A280 A280 A080+  	dc.b	nA2, $06, nA2, nRst, nA2, nRst, nA2, nRst, nG2, nRst, nG2, nRst
 0014A913 80A0 8080 A2E7 A248        	dc.b	nRst, nG2, nRst, nRst, nA2, smpsNoAttack, nA2, $48
 0014A91B F2                         	smpsStop
-0014A91C                            
+0014A91C                            
 0014A91C                            ; DAC Data
 0014A91C                            music0C_DAC:
 0014A91C 8206 8181 8188 8181 8282+  	dc.b	dSnare, $06, dKick, dKick, dKick, dHiTimpani, dKick, dKick, dSnare, dSnare, dHiTimpani, dKick
 0014A928 8188 8A03 038B 0685        	dc.b	dKick, dHiTimpani, dLowTimpani, $03, $03, dVLowTimpani, $06, $85;added crash thingy because its cool
 0014A930 F2                         	smpsStop
-0014A931                            
+0014A931                            
 0014A931                            music0C_Voices:
 0014A931                            ;	Voice $00
 0014A931                            ;	$3C
@@ -63969,7 +63969,7 @@
 0014A931                            	smpsVcDecayLevel    $02, $00, $02, $00
 0014A931                            	smpsVcReleaseRate   $09, $00, $09, $00
 0014A931 3C74 7432 321F 1F1F 1F00+  	smpsVcTotalLevel    $00, $18, $00, $19
-0014A94A                            
+0014A94A                            
 0014A94A                            ;	Voice $01
 0014A94A                            ;	$02
 0014A94A                            ;	$00, $0C, $01, $01, 	$1F, $1F, $1F, $1F, 	$00, $0D, $0D, $0D
@@ -63987,8 +63987,8 @@
 0014A94A                            	smpsVcDecayLevel    $02, $00, $00, $01
 0014A94A                            	smpsVcReleaseRate   $0F, $0A, $0A, $00
 0014A94A 0200 0C01 011F 1F1F 1F00+  	smpsVcTotalLevel    $00, $33, $1A, $22
-0014A963                            
-0014A963                            
+0014A963                            
+0014A963                            
 0014A964 00                         		even
 0014A964                            music0D:	incbin	sound\gogle.bin
 0014ACEA                            		even

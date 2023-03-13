@@ -2,7 +2,7 @@ music0C_Header:
 smpsHeaderStartSong = 1
 	smpsHeaderVoice     music0C_Voices 
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $00
+	smpsHeaderTempo     $01, $05
 
 	smpsHeaderDAC       music0C_DAC,	$00, $10
 	smpsHeaderFM        music0C_FM1,	$03, $18

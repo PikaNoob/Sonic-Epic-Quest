@@ -1,8 +1,8 @@
-music0C_Header:
+music0C_Header: 
 smpsHeaderStartSong = 1
-	smpsHeaderVoice     music0C_Voices
+	smpsHeaderVoice     music0C_Voices 
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $00
+	smpsHeaderTempo     $01, $05
 
 	smpsHeaderDAC       music0C_DAC,	$00, $10
 	smpsHeaderFM        music0C_FM1,	$03, $18
@@ -12,7 +12,7 @@ smpsHeaderStartSong = 1
 	smpsHeaderFM        music0C_FM5,	$03, $26
 	smpsHeaderPSG       music0C_PSG1,	$EB, $07, $00, fTone_07
 	smpsHeaderPSG       music0C_PSG2,	$EB, $07, $00, fTone_07
-	smpsHeaderPSG       music0C_PSG3,	$EB, $07, $00, fTone_07
+	smpsHeaderPSG       music0C_PSG3,	$EB, $07, $00, fTone_07 ;THIS SONG IS FROM A FUCKING TENNIS GAME -dutch
 
 ; FM1 Data
 music0C_FM1:
@@ -69,7 +69,7 @@ music0C_PSG2:
 
 ; PSG3 Data
 music0C_PSG3:
-	smpsAlterNote       $02
+	smpsAlterNote       $01
 	dc.b	nA2, $06, nA2, nRst, nA2, nRst, nA2, nRst, nG2, nRst, nG2, nRst
 	dc.b	nRst, nG2, nRst, nRst, nA2, smpsNoAttack, nA2, $48
 	smpsStop
