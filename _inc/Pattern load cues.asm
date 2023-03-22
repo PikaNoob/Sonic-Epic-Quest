@@ -710,7 +710,7 @@ PLC_abz:	dc.w 8
 		dc.w $A460
 		dc.l Nem_VSpring	; vertical spring
 		dc.w $A660
-PLC_ABZ2:	dc.w 2
+PLC_ABZ2:	dc.w 3
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
 		dc.l Nem_Bridge2		; bridge
@@ -723,6 +723,8 @@ PLC_ABZ2:	dc.w 2
 	;	dc.w $A1E0
 	;	dc.l Nem_GhzWall2	; normal wall
 	;	dc.w $6980
+		dc.l Nem_sign	
+	   dc.w signVramAddr*$20
 PLC_ABZAnimals:	dc.w 1
 		dc.l Nem_Pig		; pig
 		dc.w $B000

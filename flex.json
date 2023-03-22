@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "f64cace9-ccdf-451a-a032-9996c779314b",
+    "node": "d4090e75-2302-4e6b-ba9c-d972704fd4b5",
     "objects": [
         {
             "name": "misc",
@@ -110,7 +110,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "c3818625-7dc3-4674-b561-67d65b836307"
         },
         {
@@ -571,15 +571,40 @@
                                 "label": ""
                             },
                             "expanded": true
+                        },
+                        {
+                            "format": "Sonic 1.js",
+                            "name": "beach sign",
+                            "palettes": [
+                                {
+                                    "path": "pallet\\abz.bin",
+                                    "length": 3
+                                }
+                            ],
+                            "art": {
+                                "path": "artnem\\sign.bin",
+                                "compression": "Nemesis",
+                                "offset": 0
+                            },
+                            "mappings": {
+                                "path": "_maps\\obj19.asm",
+                                "label": ""
+                            },
+                            "dplcs": {
+                                "enabled": false,
+                                "path": "",
+                                "label": ""
+                            },
+                            "uuid": "d4090e75-2302-4e6b-ba9c-d972704fd4b5"
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "uuid": "74f56167-d65b-4363-87d3-b49430d96152"
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {
