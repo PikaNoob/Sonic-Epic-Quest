@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "d4090e75-2302-4e6b-ba9c-d972704fd4b5",
+    "node": "3665642f-4825-41e3-8ace-67261518343b",
     "objects": [
         {
             "name": "misc",
@@ -599,12 +599,12 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "uuid": "74f56167-d65b-4363-87d3-b49430d96152"
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {
@@ -746,7 +746,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "12823f1c-c6b0-4b35-8b4a-349f9e98c8b3"
         }
     ]
