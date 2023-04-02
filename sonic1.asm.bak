@@ -20964,6 +20964,7 @@ obj4F_ShipFall:				; XREF: obj4F_ShipIndex
 		bpl.s	obj4F_ShipRise	; if timer is postive, branch
 		addi.w	#$18,$12(a0)	; add $18 to Y-velocity to make ship fall
 		move.w	#-500,$10(a0)	; WEEEEEEEEEEEEEEEE
+		jsr 	BossDefeated
 		bra.s	loc_179EE2
 
 @StopFall:
@@ -21027,16 +21028,16 @@ obj4F_FaceMain:				; XREF: obj4F_Index
 		bne.s	loc_17A462	; if not, branch
 		moveq	#4,d1		; use laughing animation
 
-loc_17A3E2:
+loc_17A3E2:		
 		subq.b	#6,d0
 		bmi.s	loc_17A462
 		moveq	#$A,d1
 		bra.s	obj4F_FaceApply
 
 loc_17A462:
-		tst.b	$20(a1)		; has the ship been hurt?
-		bne.s	loc_17A502	; if not, branch
-		moveq	#5,d1		; use hurting animation
+		move.w	$10(a1),d0
+		beq.s	loc_17A502 ; if not, branch
+		moveq	#4,d1		; use dashing animation
 		bra.s	obj4F_FaceApply
 
 loc_17A502:
@@ -21064,7 +21065,7 @@ obj4F_FaceDel:
 
 obj4F_FlameMain:			; XREF: obj4F_Index
 		move.b	#7,$1C(a0)
-	   movea.l	$34(a0),a1	; load parent obj
+	    movea.l	$34(a0),a1	; load parent obj
 		cmpi.b	#$C,$25(a1)	; is ship's secondary routine $C (obj4F_RunAway)?
 		bne.s	loc_17A962	; if not, branch
 		move.b	#$B,$1C(a0)
@@ -21089,7 +21090,7 @@ obj4F_Display:				; XREF: obj4F_FaceDisp; obj4F_FlameDisp
 		move.w	8(a1),8(a0)
 		move.w	$C(a1),$C(a0)
 		move.b	$22(a1),$22(a0)
-		lea	(Ani_Eggman).l,a1
+		lea	(Ani_zonik).l,a1
 		jsr	AnimateSprite
 		move.b	$22(a0),d0
 		andi.b	#3,d0
