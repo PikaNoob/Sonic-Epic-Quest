@@ -18,7 +18,7 @@
 	dc.w PLC_SBZ-ArtLoadCues			; 14
 	dc.w PLC_SBZ2-ArtLoadCues			; 15
 	dc.w PLC_TitleCard-ArtLoadCues		; 16
-	dc.w PLC_Boss-ArtLoadCues			; 17
+	dc.w PLC_Boss-ArtLoadCues			; 17 (actually 11)
 	dc.w PLC_Signpost-ArtLoadCues		; 18
 	dc.w PLC_Warp-ArtLoadCues			; 19
 	dc.w PLC_SpeStage-ArtLoadCues		; 20
@@ -44,6 +44,7 @@
 	dc.w PLC_SpeStResultKnuckles-ArtLoadCues	; 40
 	dc.w PLCExtraGhzBoss-ArtLoadCues             ;$29 
 	dc.w PLC_ABZ-ArtLoadCues, PLC_ABZ2-ArtLoadCues, PLC_ABZAnimals-ArtLoadCues ; what are the values lol
+	dc.w PLC_Bosszonik-ArtLoadCues			; 2D
 
 PLCExtraGhzBoss:dc.w 0
                 dc.l NemBossExtraArt
@@ -724,10 +725,20 @@ PLC_ABZ2:	dc.w 3
 	;	dc.l Nem_GhzWall2	; normal wall
 	;	dc.w $6980
 		dc.l Nem_sign	
-	   dc.w ArtAddr*$20
+	   dc.w signVramAddr*$20
 PLC_ABZAnimals:	dc.w 1
 		dc.l Nem_Pig		; pig
 		dc.w $B000
 		dc.l Nem_Chicken	; chicken
 		dc.w $B240
+; ---------------------------------------------------------------------------
+; Pattern load cues - act 3 boss
+; ---------------------------------------------------------------------------
+PLC_Bosszonik:	dc.w 3
+		dc.l Nem_zonik		; Eggman main patterns
+		dc.w $8000
+		dc.l Nem_Weapons	; Eggman's weapons
+		dc.w $8D80
+		dc.l Nem_Prison		; prison capsule
+		dc.w $93A0
 		even

@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "3665642f-4825-41e3-8ace-67261518343b",
+    "node": "eef41e0b-bc61-417f-a113-b53db0b47214",
     "objects": [
         {
             "name": "misc",
@@ -274,10 +274,35 @@
                     },
                     "uuid": "1408c287-c0d4-47d8-8b4b-95447a6c5c00",
                     "format": "Sonic 1.js"
+                },
+                {
+                    "format": "Sonic 1.js",
+                    "name": "zonik lol",
+                    "palettes": [
+                        {
+                            "path": "pallet\\sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "artnem\\zonik.bin",
+                        "compression": "Nemesis",
+                        "offset": 0
+                    },
+                    "mappings": {
+                        "path": "_maps\\zonik.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "uuid": "eef41e0b-bc61-417f-a113-b53db0b47214"
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "8186257d-c386-44f5-a167-d65b836307d3"
         },
         {
@@ -604,7 +629,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {
@@ -617,6 +642,10 @@
                     "palettes": [
                         {
                             "path": "pallet\\sonic.bin",
+                            "length": 1
+                        },
+                        {
+                            "path": "..\\..\\..\\..\\Downloads\\Sonic_1_(Split_and_Text_by_Hivebrain)_(ASM68K)\\pallet\\sonic.bin",
                             "length": 1
                         }
                     ],

@@ -37,3 +37,4 @@
 	dc.l Obj85, Obj86, Obj87, Obj88
 	dc.l Obj89, Obj8A, Obj8B, Obj8C
 	dc.l Obj8D,ObjSpringFallOffBoss;8d ,8E
+	dc.l obj4F ;8F

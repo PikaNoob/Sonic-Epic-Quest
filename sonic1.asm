@@ -10195,6 +10195,14 @@ Resize_FZend2:
 		bra.s	loc_72C2
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
+; Ending sequence dynamic screen resizing (empty)
+; ---------------------------------------------------------------------------
+
+Resize_Ending:				; XREF: Resize_Index
+		rts	
+		
+; ===========================================================================
+; ---------------------------------------------------------------------------
 ; Alpha Beta Zone sequence dynamic screen resizing (empty)
 ; ---------------------------------------------------------------------------
 
@@ -10248,7 +10256,7 @@ loc_6EB02:
 		bcs.s	locret_6EE82
 		bsr.w	SingleObjLoad
 		bne.s	loc_6ED02
-		move.b	#$3D,0(a1)	; load GHZ boss	object
+		move.b	#$8F,(a1)	; load abz boss object
 		move.w	#$2A69,8(a1)	; X-position
 		move.w	#$280,$C(a1)	; Y-position
 
@@ -10257,7 +10265,7 @@ loc_6ED02:
 		jsr	PlaySound	; play boss music
 		move.b	#1,($FFFFF7AA).w ; lock	screen
 		addq.b	#2,($FFFFF742).w
-		moveq	#$11,d0
+		moveq	#$2D,d0
 		jsr	LoadPLC		; load boss patterns
 		moveq	#$29,d0
 		jmp	LoadPLC		; load boss patterns
@@ -10270,13 +10278,6 @@ locret_6EE82:
 Resize_ABZ3end:
 		move.w	($FFFFF700).w,($FFFFF728).w
 		rts
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Ending sequence dynamic screen resizing (empty)
-; ---------------------------------------------------------------------------
-
-Resize_Ending:				; XREF: Resize_Index
-		rts	
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 11 - GHZ bridge
@@ -20735,11 +20736,367 @@ Map_obj40:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Object 4F - blank
+; Object 4F - zonik bot lmao
 ; ---------------------------------------------------------------------------
-
 Obj4F:                             					; XREF: Obj_Index
-       rts
+		moveq	#0,d0
+		move.b	$24(a0),d0
+		move.w	obj4F_Index(pc,d0.w),d1
+		jmp	obj4F_Index(pc,d1.w)
+; ===========================================================================
+obj4F_Index:	dc.w obj4F_Main-obj4F_Index
+		dc.w obj4F_ShipMain-obj4F_Index	 ; for ship object
+		dc.w obj4F_FaceMain-obj4F_Index  ; for face object
+		dc.w obj4F_FlameMain-obj4F_Index ; for flame object
+
+		; routine counter, animation:
+obj4F_ObjData:	dc.b 2,	0	; for ship
+		dc.b 4,	1	; for face
+		dc.b 6,	7	; for flame
+; ===========================================================================
+
+obj4F_Main:				; XREF: obj4F_Index
+		lea	(obj4F_ObjData).l,a2
+		movea.l	a0,a1
+		moveq	#2,d1
+		bra.s	obj4F_LoadBoss	; boss consists of 3 objects
+; ===========================================================================
+
+obj4F_Loop:
+		jsr	SingleObjLoad2
+		bne.s	obj4F_LoadShip
+
+obj4F_LoadBoss:				; XREF: obj4F_Main
+		move.b	(a2)+,$24(a1)	; set routine number
+		move.b	#$8F,0(a1)	; set obj to $8F
+		move.w	8(a0),8(a1)	; copy X
+		move.w	$C(a0),$C(a1)	; copy Y
+		move.l	#Map_zonik,4(a1)
+		move.w	#$400,2(a1)
+		move.b	#4,1(a1)
+		move.b	#$20,$19(a1)
+		move.b	#3,$18(a1)
+		move.b	(a2)+,$1C(a1)	; set animation
+		move.l	a0,$34(a1)	; parent addr
+		dbf	d1,obj4F_Loop	; repeat sequence 2 more times
+
+;loc_17772:
+obj4F_LoadShip:
+		move.w	8(a0),$30(a0)	; copy X-pos to secondary X-pos
+		move.w	$C(a0),$38(a0)	; copy Y-pos to secondary Y-pos
+		move.b	#$F,$20(a0)	; set touch response
+		move.b  #var_BHits_GHZ,$21(a0)
+
+obj4F_ShipMain:				; XREF: obj4F_Index
+		moveq	#0,d0
+		move.b	$25(a0),d0
+		move.w	obj4F_ShipIndex(pc,d0.w),d1
+		jsr	obj4F_ShipIndex(pc,d1.w)
+		lea	(Ani_zonik).l,a1
+		jsr	AnimateSprite
+		move.b	$22(a0),d0
+		andi.b	#3,d0
+		andi.b	#$FC,1(a0)
+		or.b	d0,1(a0)
+		jmp	DisplaySprite
+; ===========================================================================
+obj4F_ShipIndex:dc.w obj4F_ShipStart-obj4F_ShipIndex	; 0
+		dc.w obj4F_MakeBall-obj4F_ShipIndex	; 2
+		dc.w obj4F_ShipMove-obj4F_ShipIndex	; 4
+		dc.w obj4F_ShipMove2-obj4F_ShipIndex	; 6
+		dc.w obj4F_Explode-obj4F_ShipIndex	; 8
+		dc.w obj4F_ShipFall-obj4F_ShipIndex	; $A
+		dc.w obj4F_RunAway-obj4F_ShipIndex	; $C
+; ===========================================================================
+
+obj4F_ShipStart:			; XREF: obj4F_ShipIndex
+		move.w	#$150,$12(a0)	; move ship down
+		jsr 	BossMove
+		cmpi.w	#$39F,$38(a0)	; has the ship reached $338 on Y-axis?
+		bne.s	obj4F_ShipProcess ; if not, branch
+		move.w	#0,$12(a0)	; stop ship
+		addq.b	#2,$25(a0)	; goto next routine
+
+
+; This routine does the main ship stuff
+
+obj4F_ShipProcess:
+		; Move ship slightly up and down during the flight
+		move.b	$4F(a0),d0	; Y-amplitude
+		jsr	(CalcSine).l
+		asr.w	#6,d0		; d0 contains sine
+		add.w	$38(a0),d0	; add secondary Y-pos to d0
+		move.w	d0,$C(a0)	; and we've got Y-pos with the amplitude
+		move.w	$30(a0),8(a0)
+	;	addq.b	#2,$3F(a0)	; reduce the amplitude
+
+		; Touch repsonse stuff
+		cmpi.b	#8,$25(a0)	; is routine more or equals to 8?
+		bcc.s	locret_1784A2	; if yes, branch
+		tst.b	$22(a0)		; was boss defeated?
+		bmi.s	obj4F_ShipGone	; if yes, branch
+		tst.b	$20(a0)		; is touch response zero?
+		bne.s	locret_1784A2	; if not, branch
+		tst.b	$3E(a0)		; is flashes counter zero?
+		bne.s	obj4F_ShipFlash	; if not, branch
+		move.b	#$20,$3E(a0)	; set number of	times to flash
+		move.w	#$AC,d0
+		jsr	(PlaySound_Special).l ;	play boss damage sound
+
+obj4F_ShipFlash:
+		lea	($FFFFFB22).w,a1 ; load	2nd pallet, 2nd	entry
+		moveq	#0,d0		; move 0 (black) to d0
+		tst.w	(a1)		; is colour in pallete black?
+		bne.s	loc_1783C2	; if not, branch
+		move.w	#$EEE,d0	; move 0EEE (white) to d0
+
+loc_1783C2:
+		move.w	d0,(a1)		; apply colour stored in d0
+		subq.b	#1,$3E(a0)	; subtract 1 from flashes counter
+		bne.s	locret_1784A2	; if flashes counter is not zero, branch
+		move.b	#$F,$20(a0)	; restore touch responsibility
+
+locret_1784A2:
+		rts
+; ===========================================================================
+;loc_1784C:
+obj4F_ShipGone:				; XREF: obj4F_ShipProcess
+		moveq	#100,d0
+		jsr 	AddPoints	; add 1000 points
+		move.b	#8,$25(a0)	; set routine to 8 (obj4F_Explode)
+		move.w	#179,$3C(a0)	; set timer to 179 (3 seconds)
+		rts
+
+; ===========================================================================
+
+obj4F_MakeBall:				; XREF: obj4F_ShipIndex
+		move.w	#-$300,$10(a0)	; move left
+	;	move.w	#-$40,$12(a0)	; move slightly up
+		jsr 	BossMove
+		cmpi.w	#$2A00,$30(a0)	; has the boss reached $2A00 on X-axis?
+		bne.s	loc_179162	; if not, branch
+		move.w	#0,$10(a0)	; stop him
+		move.w	#0,$12(a0)	;
+		addq.b	#2,$25(a0)
+		jsr	SingleObjLoad2
+		bne.s	loc_179102
+		;move.b	#$48,0(a1)	; ball notnow
+		nop
+		lea	(Ani_zonik).l,a1
+		jsr	AnimateSprite
+		move.b	$22(a0),d0
+		andi.b	#3,d0
+		andi.b	#$FC,1(a0)
+		or.b	d0,1(a0)
+		jmp	DisplaySprite ;fire
+		move.w	$30(a0),8(a1)
+		move.w	$38(a0),$C(a1)
+		move.l	a0,$34(a1)
+
+loc_179102:
+		move.w	#$77,$3C(a0)	; set timer to $77
+
+loc_179162:
+		bra.w	obj4F_ShipProcess
+; ===========================================================================
+
+obj4F_ShipMove:				; XREF: obj4F_ShipIndex
+		subq.w	#1,$3C(a0)	; subtract 1 from timer
+		bpl.s	obj4F_Reverse	; if time remains, branch
+		addq.b	#2,$25(a0)
+		move.w	#$3F,$3C(a0)
+		move.w	#$300,$10(a0)	; move the ship	sideways (dont fuck this alot -stdh)
+		cmpi.w	#$2A00,$30(a0)	; has the boss reached $2A00 on X-axis?
+		bne.s	obj4F_Reverse	; if not, branch
+		move.w	#$7F,$3C(a0)	; set timer to $7F
+		move.w	#$40,$10(a0)
+
+obj4F_Reverse:
+		btst	#0,$22(a0)	; is ship facing right?
+		bne.s	loc_179502	; if yes, branch
+		neg.w	$10(a0)		; reverse direction of the ship
+
+loc_179502:
+		bra.w	obj4F_ShipProcess
+; ===========================================================================
+
+;loc_17954:
+obj4F_ShipMove2:			; XREF: obj4F_ShipIndex
+		subq.w	#1,$3C(a0)	; subtract 1 from timer
+		bmi.s	loc_179602	; if timer is over, branch
+		jsr 	BossMove
+		bra.s	loc_179762
+
+loc_179602:
+		bchg	#0,$22(a0)	; reverse direction of the ship
+		move.w	#$3F,$3C(a0)	; set timer to $3F
+		subq.b	#2,$25(a0)	; switch to "obj4F_ShipMove" routine
+		move.w	#0,$10(a0)	; stop the ship
+
+loc_179762:
+		bra.w	obj4F_ShipProcess
+; ===========================================================================
+
+;loc_1797A:
+obj4F_Explode:				; XREF: obj4F_ShipIndex
+		subq.w	#1,$3C(a0)	; subtract 1 from timer
+		bmi.s	loc_179842	; if timer is over, branch
+		jsr 	BossDefeated
+
+loc_179842:
+		bset	#0,$22(a0)	; set orientation to 1 (right)
+		bclr	#7,$22(a0)	; clear defeated flag
+		clr.w	$10(a0)		; clear X-velocity
+		addq.b	#2,$25(a0)
+		move.w	#-$26,$3C(a0)	; set timer to -$26
+		tst.b	($FFFFF7A7).w
+		bne.s	locret_179AA2
+		move.b	#1,($FFFFF7A7).w
+
+locret_179AA2:
+		rts	
+; ===========================================================================
+
+;loc_179AC:
+obj4F_ShipFall:				; XREF: obj4F_ShipIndex
+		addq.w	#1,$3C(a0)	; add 1 to timer
+		beq.s	@StopFall	; if timer is zero, branch
+		bpl.s	obj4F_ShipRise	; if timer is postive, branch
+		addi.w	#$18,$12(a0)	; add $18 to Y-velocity to make ship fall
+		move.w	#-500,$10(a0)	; WEEEEEEEEEEEEEEEE
+		jsr 	BossDefeated
+		bra.s	loc_179EE2
+
+@StopFall:
+		clr.w	$12(a0)		; clear Y-velocity
+		bra.s	loc_179EE2
+
+obj4F_ShipRise:
+		cmpi.w	#$30,$3C(a0)	; is timer's value $30?
+		bcs.s	@RiseShip	; if it's less than, branch
+		beq.s	@StopRise	; if it equals, branch
+		cmpi.w	#$38,$3C(a0)	; is timer's value less than $38?
+		bcs.s	loc_179EE2	; if yes, branch
+		addq.b	#2,$25(a0)
+		bra.s	loc_179EE2
+
+@RiseShip:
+		subq.w	#8,$12(a0)	; subtract 8 from Y-vel to make ship rise
+		bra.s	loc_179EE2
+
+@StopRise:
+		clr.w	$12(a0)		; clear Y-velocity
+		move.w	#$11,d0
+		jsr	(PlaySound).l	; play abz music
+
+loc_179EE2:
+		jsr 	BossMove
+		bra.w	obj4F_ShipProcess
+; ===========================================================================
+
+;loc_179F6:
+obj4F_RunAway:				; XREF: obj4F_ShipIndex
+		;move.w	#$400,$10(a0)	; move  right
+		move.w	#$40,$12(a0)	; move zonik slightly down
+		cmpi.w	#$2AC0,($FFFFF72A).w
+		beq.s	loc_17A102
+		addq.w	#2,($FFFFF72A).w ; add 2 to camera's right boundary
+		bra.s	loc_17A162
+
+loc_17A102:
+		tst.b	1(a0)		; is object out of screen?
+		bpl.s	obj4F_ShipDel	; if yes, branch
+
+loc_17A162:
+		jsr	BossMove
+		bra.w	obj4F_ShipProcess
+
+obj4F_ShipDel:
+		jmp	DeleteObject
+
+; ===========================================================================
+; ===========================================================================
+
+obj4F_FaceMain:				; XREF: obj4F_Index
+		moveq	#0,d0
+		moveq	#1,d1
+		movea.l	$34(a0),a1	; load parent obj
+		move.b	$25(a1),d0	; get ship's secondary routine counter
+		subq.b	#4,d0
+		bne.s	loc_17A3E2	; if it's more than 4, branch
+		cmpi.w	#$2A00,$30(a1)	; is ship's X-position $2A00?
+		bne.s	loc_17A462	; if not, branch
+		moveq	#4,d1		; use laughing animation
+
+loc_17A3E2:
+		subq.b	#6,d0
+		bmi.s	loc_17A462
+		moveq	#$A,d1
+		bra.s	obj4F_FaceApply
+
+loc_17A462:
+		tst.b	$20(a1)		; has the ship been hurt?
+		bne.s	loc_17A502	; if not, branch
+		moveq	#5,d1		; use hurting animation
+		bra.s	obj4F_FaceApply
+
+loc_17A502:
+		cmpi.b	#4,($FFFFD024).w ; is Sonic hurt?
+		bcs.s	obj4F_FaceApply	 ; if not, branch
+		moveq	#4,d1		 ; use laughing animation, haha!
+
+;loc_17A5A:
+obj4F_FaceApply:
+		move.b	d1,$1C(a0)	; apply face animation
+		subq.b	#2,d0
+		bne.s	obj4F_FaceDisp
+		move.b	#6,$1C(a0)	; correct animation
+		tst.b	1(a0)		; is object on screen?
+		bpl.s	obj4F_FaceDel	; if not, branch
+
+obj4F_FaceDisp:
+		bra.s	obj4F_Display
+
+obj4F_FaceDel:
+		jmp	DeleteObject
+
+; ===========================================================================
+; ===========================================================================
+
+obj4F_FlameMain:			; XREF: obj4F_Index
+		move.b	#7,$1C(a0)
+	   movea.l	$34(a0),a1	; load parent obj
+		cmpi.b	#$C,$25(a1)	; is ship's secondary routine $C (obj4F_RunAway)?
+		bne.s	loc_17A962	; if not, branch
+		move.b	#$B,$1C(a0)
+		tst.b	1(a0)		; is object on screen?
+		bpl.s	obj4F_FlameDel	; if not, branch
+		bra.s	obj4F_FlameDisp
+
+loc_17A962:
+		move.w	$10(a1),d0
+		beq.s	obj4F_FlameDisp
+		move.b	#8,$1C(a0)
+
+obj4F_FlameDisp:
+		bra.s	obj4F_Display
+
+obj4F_FlameDel:
+		jmp	DeleteObject
+; ===========================================================================
+
+obj4F_Display:				; XREF: obj4F_FaceDisp; obj4F_FlameDisp
+		movea.l	$34(a0),a1
+		move.w	8(a1),8(a0)
+		move.w	$C(a1),$C(a0)
+		move.b	$22(a1),$22(a0)
+		lea	(Ani_Eggman).l,a1
+		jsr	AnimateSprite
+		move.b	$22(a0),d0
+		andi.b	#3,d0
+		andi.b	#$FC,1(a0)
+		or.b	d0,1(a0)
+		jmp	DisplaySprite
 
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
@@ -32904,13 +33261,21 @@ Ani_Eggman:
 ; ---------------------------------------------------------------------------
 Map_Eggman:
 	include "_maps\Eggman.asm"
-
+	
 ; ---------------------------------------------------------------------------
 ; Sprite mappings - extra boss items (e.g. swinging ball on a chain in GHZ)
 ; ---------------------------------------------------------------------------
 Map_BossItems:
 	include "_maps\Boss items.asm"
+; ===========================================================================
+Ani_zonik:
+	include "_anim\zonik.asm"
 
+; ---------------------------------------------------------------------------
+; Sprite mappings - zonik (boss levels)
+; ---------------------------------------------------------------------------
+Map_zonik:
+	include "_maps\zonik.asm"
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 77 - Eggman (LZ)
@@ -40991,6 +41356,8 @@ Nem_EndKnuckles:	incbin	artnem\endknux.bin	; ending sequence Knuckles
 Nem_EndTails:	incbin	artnem\endtails.bin	; ending sequence Knuckles
 		even		
 Nem_EndTailstext  incbin  artnem\Tailsin.bin
+		even	
+Nem_zonik:	incbin	artnem\zonik.bin	; zonik patterns
 		even		
 ; ---------------------------------------------------------------------------
 ; Collision data
