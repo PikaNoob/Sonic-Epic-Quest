@@ -184,8 +184,8 @@ Knuckles_RecordPositions:			  ; ...
 
 
 Knuckles_Water:					  ; ...
-		cmpi.b	#1,($FFFFFE10).w ; is level LZ?
-		beq.s	obj03_InWater	; if yes, branch
+        tst.b    (Water_flag).w  ; does level have water ?
+		bne.s	obj03_InWater	; if yes, branch
 
 locret_12D80k:
 		rts	

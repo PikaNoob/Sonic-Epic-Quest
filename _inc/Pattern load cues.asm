@@ -688,13 +688,13 @@ PLC_SpeStResultKnuckles:dc.w 1
 		dc.l Nem_MiniKnuckles	; mini Sonic
 		dc.w $AA20		
 		even
-PLC_abz:	dc.w 8
+PLC_abz:	dc.w $A
 		dc.l Nem_ABZ	; GHZ main patterns
-		dc.w 0
-		;dc.l Nem_Stalk		; flower stalk
-		;dc.w $6B00
-		;dc.l Nem_PplRock	; purple rock
-		;dc.w $7A00
+		dc.w 0	
+		dc.l Nem_Splash		; waterfalls and splash
+		dc.w $4B20
+		dc.l Nem_Water		; water	surface
+		dc.w $6000
 		dc.l Nem_Crabmeat	; crabmeat enemy
 		dc.w $8000
 		dc.l Nem_Buzz		; buzz bomber enemy

@@ -100,4 +100,6 @@
 	dc.l Pal_ABZ3
 	dc.w $FB20
 	dc.w $17
-	
+	dc.l Pal_ABZuw
+	dc.w $FB20
+	dc.w $17

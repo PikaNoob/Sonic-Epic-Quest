@@ -34,7 +34,7 @@
 	dc.l Pal_Special
 	dc.w $FB00
 	dc.w $1F
-	dc.l Pal_LZWater
+	dc.l Pal_LZWater ;B
 	dc.w $FB00
 	dc.w $1F
 	dc.l Pal_SBZ3
@@ -49,7 +49,7 @@
 	dc.l Pal_LZSonWater
 	dc.w $FB00
 	dc.w 7
-	dc.l Pal_SBZ3SonWat
+	dc.l Pal_SBZ3SonWat ;10
 	dc.w $FB00
 	dc.w 7
 	dc.l Pal_SpeResult
@@ -79,7 +79,7 @@
 	dc.l Pal_Tails
 	dc.w $FB00
 	dc.w 7
-	dc.l Pal_SpeContinueTails
+	dc.l Pal_SpeContinueTails ;1A
 	dc.w $FB00
 	dc.w $F
 	dc.l Pal_SpecialTails
@@ -97,7 +97,9 @@
 	dc.l Pal_LZKnucklesWater
 	dc.w $FB00
 	dc.w 7
-	dc.l Pal_ABZ2
+	dc.l Pal_ABZ2 ;20
 	dc.w $FB20
 	dc.w $17
-	
+	dc.l Pal_ABZuw ;21
+	dc.w $FB20
+	dc.w $17

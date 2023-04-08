@@ -182,8 +182,8 @@ Tails_RecordPos:			; XREF: loc_12c7et; Obj02_Hurt; Obj02_Death
 
 
 Tails_Water:				; XREF: loc_12c7et
-		cmpi.b	#1,($FFFFFE10).w ; is level LZ?
-		beq.s	Obj02_InWater	; if yes, branch
+        tst.b    (Water_flag).w  ; does level have water ?
+		bne.s	Obj02_InWater	; if yes, branch
 
 locret_12d80t:
 		rts	
