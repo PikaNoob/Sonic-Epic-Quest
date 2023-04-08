@@ -4545,9 +4545,9 @@ DynWater_abz1:				; XREF: DynWater_Index
 		cmpi.w	#$500,d0
 		bcs.s	loc_3D122
 		move.w	#$3C8,d1
-		cmpi.w	#$B00,d0
-		bcs.s	loc_3D122
-		move.w	#$428,d1
+		cmpi.w	#$10F0,d0 ;is screen pos 10F0?
+		bcs.s	loc_3D122 ; if not branch
+		move.w	#$358,d1 ;rise dah waterrrrrrr
 
 loc_3D122:
 		move.w	d1,($FFFFF64A).w

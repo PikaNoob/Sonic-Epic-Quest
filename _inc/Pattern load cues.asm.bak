@@ -688,17 +688,13 @@ PLC_SpeStResultKnuckles:dc.w 1
 		dc.l Nem_MiniKnuckles	; mini Sonic
 		dc.w $AA20		
 		even
-PLC_abz:	dc.w $B
+PLC_abz:	dc.w $A
 		dc.l Nem_ABZ	; GHZ main patterns
-		dc.w 0
+		dc.w 0	
 		dc.l Nem_Splash		; waterfalls and splash
 		dc.w $4B20
 		dc.l Nem_Water		; water	surface
 		dc.w $6000
-		;dc.l Nem_Stalk		; flower stalk
-		;dc.w $6B00
-		;dc.l Nem_PplRock	; purple rock
-		;dc.w $7A00
 		dc.l Nem_Crabmeat	; crabmeat enemy
 		dc.w $8000
 		dc.l Nem_Buzz		; buzz bomber enemy
@@ -715,7 +711,7 @@ PLC_abz:	dc.w $B
 		dc.w $A460
 		dc.l Nem_VSpring	; vertical spring
 		dc.w $A660
-PLC_ABZ2:	dc.w 3
+PLC_ABZ2:	dc.w 4
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
 		dc.l Nem_Bridge2		; bridge
@@ -728,8 +724,11 @@ PLC_ABZ2:	dc.w 3
 	;	dc.w $A1E0
 	;	dc.l Nem_GhzWall2	; normal wall
 	;	dc.w $6980
-		dc.l Nem_sign	
+	   dc.l Nem_sign	
 	   dc.w signVramAddr*$20
+		dc.l Nem_Bubbles	; bubbles and numbers
+		dc.w $6900
+	   
 PLC_ABZAnimals:	dc.w 1
 		dc.l Nem_Pig		; pig
 		dc.w $B000
