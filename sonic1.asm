@@ -23,7 +23,7 @@
 
 v_palmuscounter = $FFFFF601 ; counts up to 5 then runs UpdateMusic twice
 Water_Flag         equ       $FFFFFFBC  ; if the level has water
-Saved_Music        equ       $FFFFFFBD  ; store level music
+Saved_Music        equ       $FFFFF608  ; store level music
 
 StartOfRom:
 Vectors:	dc.l $FFFE00, EntryPoint, BusError, AddressError
@@ -3938,11 +3938,11 @@ Level_BgmNotLZ4:
 Level_PlayBgm:
 		lea	(MusicList).l,a1 ; load	music playlist
 		move.b	(a1,d0.w),d0
+		move.w    d0,(Saved_Music).w    ; store level music
 		move.b  ($FFFFFE11).w,d1
 		cmpi.b  #3,d1		; is this act 4?
 		bne.s   Level_PlayBgm2	; if not, branch
 	        subi.b  #1,d1
-		move.w    d0,(Saved_Music).w    ; store level music
                 	
 Level_PlayBgm2:
                 add.b	d1,d0
@@ -28516,11 +28516,11 @@ ResumeMusic:				; XREF: Obj64_Wobble; Sonic_Water; Obj0A_ReduceAir
 ; Vladikcomper: Music play code changed
                 moveq   #0,d0
                 moveq   #0,d1
-			  ;  move.w    (Saved_Music).w,d0    ; prepare to play current level's music
-                move.b  #$92,d0          ; SBZ music
+			    move.w    (Saved_Music).w,d0    ; prepare to play current level's music
+               ; move.b  #$92,d0          ; SBZ music
                 cmpi.b  #3,($FFFFFE11).w ; is this act 4?
                 beq.s	@ExecuteMusic	 ; if yes, branch
-                subi.b	#$E,d0		 ; set music to LZ
+               ; subi.b	#$E,d0		 ; set music to LZ
                 move.b  ($FFFFFE11).w,d1
                 add.b	d1,d0		 ; add act number
 @ExecuteMusic:	jsr	(PlaySound).l	 ; play music
@@ -44570,6 +44570,7 @@ Pal_ABZ:	incbin	pallet\abz.bin
 Pal_ABZ2:	incbin	pallet\abz2.bin
 Pal_ABZ3:	incbin	pallet\abz3.bin
 Pal_ABZuw:	incbin	pallet\abzuw.bin
+Pal_ABZuw2:	incbin	pallet\abzuw2.bin
 Pal_Knux:	incbin	pallet\knuckles.bin
 Pal_SpecialKnux:	incbin	pallet\specialknuckles.bin	; special stage pallets
 Pal_EndingKnux:	incbin	pallet\EndingKnuckles.bin	; ending sequence pallets
