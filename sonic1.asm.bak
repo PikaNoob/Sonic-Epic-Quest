@@ -3918,6 +3918,7 @@ Level_LoadPal:
 ;		cmpi.b	#1,($FFFFFE10).w ; is level LZ?
 ;		bne.s	Level_GetBgm	; if not, branch
 		bsr.w	LoadPalettesCharacterUnderWater
+		bsr.w	PalLoad2	; load Sonic's pallet line
 		;moveq	#$F,d0		; pallet number	$0F (LZ)
 
 		tst.w	($FFFFFFF0).w
@@ -4287,7 +4288,7 @@ WaterHeight:    dc.w    $600,$600,$600,$600 ;ghz
              dc.w    $600,$600,$600,$600 ;syz
              dc.w    $600,$600,$600,$600 ;sbz
              dc.w    $600,$600,$600,$600 ;ending
-             dc.w    $5B8,$328,$900,$228   ; beach
+             dc.w    $3C4,$328,$900,$228   ; beach
         even
 ; ===========================================================================
 

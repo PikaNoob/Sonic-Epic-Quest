@@ -3918,6 +3918,7 @@ Level_LoadPal:
 ;		cmpi.b	#1,($FFFFFE10).w ; is level LZ?
 ;		bne.s	Level_GetBgm	; if not, branch
 		bsr.w	LoadPalettesCharacterUnderWater
+		bsr.w	PalLoad3_Water	; load Sonic's pallet line
 		;moveq	#$F,d0		; pallet number	$0F (LZ)
 
 		tst.w	($FFFFFFF0).w
