@@ -3897,7 +3897,7 @@ Level_ClrRam:	; clear Object RAM
         jsr     (LoadWaterLevel).l     ; T: init water
         tst.b    (Water_flag).w         ; T: in water level?
         beq.s    Level_LoadPal          ; T: if not, branch
-        move.w    #$8014,(a6)            ; T: load water internal features
+        move.w    #$8014,(a6)            ; T: load water internal features 
 
 
 @loop        move.l    d0,(a1)+
@@ -4541,13 +4541,13 @@ loc_3E2C:
 ; =============================================================================
 DynWater_abz1:				; XREF: DynWater_Index
 		move.w	($FFFFF700).w,d0
-		move.w	#$3C4,d1
+		move.w	#$3C4,d1 ;water pos for the begginging 
 		cmpi.w	#$500,d0
 		bcs.s	loc_3D122
 		move.w	#$3C8,d1
 		cmpi.w	#$10F0,d0 ;is screen pos 10F0?
 		bcs.s	loc_3D122 ; if not branch
-		move.w	#$358,d1 ;rise dah waterrrrrrr
+		move.w	#$328,d1 ;rise dah waterrrrrrr
 
 loc_3D122:
 		move.w	d1,($FFFFF64A).w
@@ -11705,7 +11705,7 @@ obj19_Animate:				; XREF: obj19_Index
 		bpl.s	obj19_ChkDel
 		move.b	#7,$1E(a0)
 		addq.b	#1,$1A(a0)
-		cmpi.b	#2,$1A(a0) ; number of frames
+		cmpi.b	#1,$1A(a0) ; number of frames
 		bcs.s	obj19_ChkDel
 		move.b	#0,$1A(a0)
 		
@@ -26252,8 +26252,9 @@ Obj01_ChkInvin:
 		cmpi.w	#$C,($FFFFFE14).w
 		bcs.s	Obj01_RmvInvin
         move.w    (Saved_Music).w,d0
+
 		
-		move.b	(a1,d0.w),d0
+	;	move.b	(a1,d0.w),d0
 		move.b  ($FFFFFE11).w,d1
                 cmpi.b	#3,d1		; is this act 4?
                 bne.s   @Play		; if not, branch
