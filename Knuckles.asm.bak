@@ -185,7 +185,7 @@ Knuckles_RecordPositions:			  ; ...
 
 Knuckles_Water:					  ; ...
         tst.b    (Water_flag).w  ; does level have water ?
-		beq.s	obj03_InWater	; if yes, branch
+		bne.s	obj03_InWater	; if yes, branch
 
 locret_12D80k:
 		rts	
@@ -1488,7 +1488,14 @@ Knuckles_Boundary_CheckBottom:			  ; ...
 ; ---------------------------------------------------------------------------
 
 Knuckles_Boundary_Bottom:			  ; ...
-		jmp	KillSonic
+		cmpi.w	#$501,($FFFFFE10).w ; is level SBZ2 ?
+		bne.w	JmpTo_KillTails	; if not, kill Tails
+		cmpi.w	#$2000,($FFFFD008).w
+		bcs.w	JmpTo_KillTails
+		clr.b	($FFFFFE30).w	; clear	lamppost counter
+		move.w	#1,($FFFFFE02).w ; restart the level
+		move.w	#$103,($FFFFFE10).w ; set level	to SBZ3	(LZ4)
+		rts	
 ; ---------------------------------------------------------------------------
 
 Knuckles_Boundary_Sides:			  ; ...
