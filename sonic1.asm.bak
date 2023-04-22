@@ -4541,13 +4541,13 @@ loc_3E2C:
 ; =============================================================================
 DynWater_abz1:				; XREF: DynWater_Index
 		move.w	($FFFFF700).w,d0
-		move.w	#$3C4,d1
+		move.w	#$3C4,d1 ;water pos for the begginging 
 		cmpi.w	#$500,d0
 		bcs.s	loc_3D122
 		move.w	#$3C8,d1
 		cmpi.w	#$10F0,d0 ;is screen pos 10F0?
 		bcs.s	loc_3D122 ; if not branch
-		move.w	#$328,d1 ;rise dah waterrrrrrr
+		move.w	#$2D8,d1 ;rise dah waterrrrrrr
 
 loc_3D122:
 		move.w	d1,($FFFFF64A).w
@@ -7008,7 +7008,7 @@ LevelSizeArray:        ; GHZ
                dc.w $0004, $0000, $31C0, $0000, $0720, $0060 ; Act 1
                dc.w $0004, $0000, $2E40, $FF00, $0800, $0060 ; Act 2
                dc.w $0004, $2080, $2460, $0510, $0510, $0060 ; Act 3 (Final Zone)
-               dc.w $0004, $0000, $3EC0, $0000, $0720, $0060 ; Act 4 (Scrap Brain Act 3)
+               dc.w $0004, $0000, $2E40, $FF00, $0800, $0060 ; Act 4
                ; Ending
 			   
                dc.w $0004, $0000, $0500, $0110, $0110, $0060 ; Act 1 (Good Ending)
@@ -27036,7 +27036,7 @@ Boundary_Bottom:
 		bcs.w	JmpTo_KillSonic
 		clr.b	($FFFFFE30).w		; clear lamppost counter
 		move.w	#1,($FFFFFE02).w	; restart the level
-		move.w	#$103,($FFFFFE10).w	; set level to SBZ3 (LZ4)
+		move.w	#$503,($FFFFFE10).w	; set level to SBZ3 (LZ4)
  
 Boundary_Bottom_locret:
 		rts		
@@ -41574,7 +41574,7 @@ Level_Index:	dc.w Level_GHZ1-Level_Index, Level_GHZbg-Level_Index, byte_68D70-Le
 		dc.w Level_SBZ1-Level_Index, Level_SBZ1bg-Level_Index, Level_SBZ1bg-Level_Index
 		dc.w Level_SBZ2-Level_Index, Level_SBZ2bg-Level_Index, Level_SBZ2bg-Level_Index
 		dc.w Level_SBZ2-Level_Index, Level_SBZ2bg-Level_Index, byte_6A2F8-Level_Index
-		dc.w byte_6A2FC-Level_Index, byte_6A2FC-Level_Index, byte_6A2FC-Level_Index
+		dc.w Level_SBZ4-Level_Index, Level_SBZ2bg-Level_Index, Level_SBZ2bg-Level_Index
 		dc.w Level_End-Level_Index, Level_GHZbg-Level_Index, byte_6A320-Level_Index
 		dc.w Level_End-Level_Index, Level_GHZbg-Level_Index, byte_6A320-Level_Index
 		dc.w byte_6A320-Level_Index, byte_6A320-Level_Index, byte_6A320-Level_Index
@@ -41657,6 +41657,8 @@ Level_SBZ1bg:	incbin	levels\sbz1bg.bin
 		even
 Level_SBZ2:	incbin	levels\sbz2.bin
 		even
+Level_SBZ4:	incbin	levels\sbz4.bin
+		even
 Level_SBZ2bg:	incbin	levels\sbz2bg.bin
 		even
 byte_6A2F8:	dc.b 0,	0, 0, 0
@@ -41708,7 +41710,7 @@ ObjPos_Index:	dc.w ObjPos_GHZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_SBZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_SBZ2-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_FZ-ObjPos_Index, ObjPos_Null-ObjPos_Index
-		dc.w ObjPos_SBZ1-ObjPos_Index, ObjPos_Null-ObjPos_Index
+		dc.w ObjPos_SBZ4-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
 		dc.w ObjPos_End-ObjPos_Index, ObjPos_Null-ObjPos_Index
@@ -41795,6 +41797,8 @@ ObjPos_SBZ1:	incbin	objpos\sbz1.bin
 ObjPos_SBZ2:	incbin	objpos\sbz2.bin
 		even
 ObjPos_FZ:	incbin	objpos\fz.bin
+		even
+ObjPos_SBZ4:	incbin	objpos\sbz4.bin
 		even
 ObjPos_SBZ1pf1:	incbin	objpos\sbz1pf1.bin
 		even

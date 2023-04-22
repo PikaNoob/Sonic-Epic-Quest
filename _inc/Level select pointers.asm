@@ -31,7 +31,7 @@
 
 		dc.w	$0500	; SBZ 1
 		dc.w	$0501	; SBZ 2
-		dc.w	$0103	; SBZ 3 (actually LZ 4)
+		dc.w	$0503	; SBZ 3 (actually LZ 4)
 
 		dc.w	$0502	; Final Zone (actually SBZ 3)
 

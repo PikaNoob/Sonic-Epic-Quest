@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "d4090e75-2302-4e6b-ba9c-d972704fd4b5",
+    "node": "044048e2-8c51-42ce-96db-188977dfc7d0",
     "objects": [
         {
             "name": "misc",
@@ -484,7 +484,7 @@
                                 "offset": 0
                             },
                             "mappings": {
-                                "path": "_maps\\obj64.asm",
+                                "path": "_maps\\obj0a.asm",
                                 "label": ""
                             },
                             "dplcs": {
@@ -515,7 +515,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "uuid": "8674f561-67d6-4b83-a307-d3b49430d961"
                 },
                 {

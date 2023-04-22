@@ -30,7 +30,7 @@
 		incbin	"startpos/sbz1.bin"
 		incbin	"startpos/sbz2.bin"
 		incbin	"startpos/fz.bin"
-		dc.w	$80,$A8
+		incbin	"startpos/sbz4.bin"
 
 		;zonewarning StartLocArray,$10
 
