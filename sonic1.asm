@@ -25382,11 +25382,21 @@ Obj64_Index:	dc.w Obj64_Main-Obj64_Index
 		dc.w Obj64_Delete3-Obj64_Index
 		dc.w Obj64_BblMaker-Obj64_Index
 ; ===========================================================================
+bubblegenVramAddr: equ $310
 
 Obj64_Main:				; XREF: Obj64_Index
 		addq.b	#2,$24(a0)
 		move.l	#Map_obj64,4(a0)
+		cmpi.b	#7,($FFFFFE10).w ; check if level is beach
+		bne.s	obj64_notbeach
+        move.w    #bubblegenVramAddr+$0000,2(a0)	; beach specific code
+		jmp     obj64_cont
+
+obj64_notbeach:
 		move.w	#$8348,2(a0)
+		jmp     obj64_cont
+		
+obj64_cont:
 		move.b	#$84,1(a0)
 		move.b	#$10,$19(a0)
 		move.b	#1,$18(a0)
@@ -28211,11 +28221,20 @@ Obj0A_Index:	dc.w Obj0A_Main-Obj0A_Index, Obj0A_Animate-Obj0A_Index
 		dc.w Obj0A_AirLeft-Obj0A_Index,	Obj0A_Display-Obj0A_Index
 		dc.w Obj0A_Delete2-Obj0A_Index
 ; ===========================================================================
+bubbleVramAddr: equ $310
 
 Obj0A_Main:				; XREF: Obj0A_Index
 		addq.b	#2,$24(a0)
 		move.l	#Map_obj64,4(a0)
+		cmpi.b	#7,($FFFFFE10).w ; check if level is beach
+		bne.s	notbeachlol
+        move.w    #bubbleVramAddr+$0000,2(a0)	; beach specific code
+		jmp     morecode
+
+notbeachlol:
 		move.w	#$8348,2(a0)
+		
+morecode:
 		move.b	#$84,1(a0)
 		move.b	#$10,$19(a0)
 		move.b	#1,$18(a0)
@@ -28223,6 +28242,14 @@ Obj0A_Main:				; XREF: Obj0A_Index
 		bpl.s	loc_13D00
 		addq.b	#8,$24(a0)
 		move.l	#Map_obj0A,4(a0)
+		cmpi.b	#7,($FFFFFE10).w ; check if level is beach
+		bne.s	notbeach
+        move.w    #bubbleVramAddr+$0000,2(a0)	; beach specific code
+		andi.w	#$7F,d0
+		move.b	d0,$33(a0)
+		bra.w	Obj0A_Countdown
+
+notbeach:
 		move.w	#$440,2(a0)
 		andi.w	#$7F,d0
 		move.b	d0,$33(a0)

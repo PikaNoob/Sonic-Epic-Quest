@@ -712,8 +712,6 @@ PLC_abz:	dc.w $A
 		dc.l Nem_VSpring	; vertical spring
 		dc.w $A660
 PLC_ABZ2:	dc.w 4
-		dc.l Nem_Bubbles	; bubbles and numbers
-        dc.w bubbleVramAddr*$20
 		dc.l Nem_Swing		; swinging platform
 		dc.w $7000
 		dc.l Nem_Bridge2		; bridge
@@ -728,6 +726,8 @@ PLC_ABZ2:	dc.w 4
 	;	dc.w $6980
 	   dc.l Nem_sign	
 	   dc.w signVramAddr*$20
+		dc.l Nem_Bubbles	; bubbles and numbers
+	    dc.w signVramAddr*$20
 	   
 PLC_ABZAnimals:	dc.w 1
 		dc.l Nem_Pig		; pig
