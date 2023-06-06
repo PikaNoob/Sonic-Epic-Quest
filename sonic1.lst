@@ -4156,7 +4156,7 @@
 00002046                            
 00002046                            DelayProgram:				; XREF: PauseGame
 00002046 46FC 2300                  		move	#$2300,sr	; disable interrupts
-0000204A 4A38 F62A                  	@wait:	tst.b	($FFFFF62A).w	; has VBlank routine finished?
+0000204A 4A38 F62A                  	 @wait:	tst.b	($FFFFF62A).w	; has VBlank routine finished?
 0000204E 66FA                       		bne.s	@wait		; if not, branch
 00002050 4E75                       		rts	
 00002052                            ; End of function DelayProgram
@@ -55318,1160 +55318,1160 @@
 00024120                            Eni_SegaLogo:	incbin	mapeni\segalogo.bin	; large Sega logo (mappings)
 0002420E                            		even
 0002420E                            Eni_Title:	incbin	mapeni\titlescr.bin	; title screen foreground (mappings)
-000242FC                            		even
-000242FC                            Nem_TitleFg:	incbin	artnem\titlefor.bin	; title screen foreground
-0002526C                            		even
-0002526C                            Nem_TitleSonic:	incbin	artnem\titleson.bin	; Sonic on title screen
-00025CD4                            		even
-00025CD4                            Nem_TitleTM:	incbin	artnem\titletm.bin	; TM on title screen
-00025D16                            		even
-00025D16                            Eni_JapNames:	incbin	mapeni\japcreds.bin	; Japanese credits (mappings)
-00025D5C                            		even
-00025D5C                            Nem_JapNames:	incbin	artnem\japcreds.bin	; Japanese credits
-00025E34                            		even
-00025E34                            Eni_MenuBg:	incbin	mapeni\menubg.bin	; level select s2 background (mappings)
-00025FE0                            		even
-00025FE0                            Nem_LevelIcons:	incbin	artnem\levelico.bin	; level select s2 icons
-000272DC                            		even
-000272DC                            Eni_LevelIcons:	incbin	mapeni\levelico.bin	; level select s2 icons (mappings)
-000272F2                            		even
-000272F2                            Nem_MenuFont:	incbin	artnem\menufont.bin ; level select s2 font
-00027866                            		even
-00027866                            Nem_MenuBox:	incbin	artnem\menubox.bin  ; menu options box
-000278E6                            		even
-000278E6                            Eni_MenuBox:	incbin	mapeni\menubox.bin	; menu options box (mappings)
-00027912                            		even		
-00027912                            ; ---------------------------------------------------------------------------
-00027912                            ; Sprite mappings - Sonic
-00027912                            ; ---------------------------------------------------------------------------
-00027912                            Map_Sonic:
-00027912                            	include "_maps\Sonic.asm"
-00027912                            Map_fb2b:
-00027912 0000                       Map_fb2b_0: 	dc.w Map_fb2b_100-Map_fb2b
-00027914 0000                       Map_fb2b_2: 	dc.w Map_fb2b_101-Map_fb2b
-00027916 0000                       Map_fb2b_4: 	dc.w Map_fb2b_116-Map_fb2b
-00027918 0000                       Map_fb2b_6: 	dc.w Map_fb2b_12B-Map_fb2b
-0002791A 0000                       Map_fb2b_8: 	dc.w Map_fb2b_140-Map_fb2b
-0002791C 0000                       Map_fb2b_A: 	dc.w Map_fb2b_155-Map_fb2b
-0002791E 0000                       Map_fb2b_C: 	dc.w Map_fb2b_165-Map_fb2b
-00027920 0000                       Map_fb2b_E: 	dc.w Map_fb2b_17A-Map_fb2b
-00027922 0000                       Map_fb2b_10: 	dc.w Map_fb2b_185-Map_fb2b
-00027924 0000                       Map_fb2b_12: 	dc.w Map_fb2b_190-Map_fb2b
-00027926 0000                       Map_fb2b_14: 	dc.w Map_fb2b_1A5-Map_fb2b
-00027928 0000                       Map_fb2b_16: 	dc.w Map_fb2b_1B0-Map_fb2b
-0002792A 0000                       Map_fb2b_18: 	dc.w Map_fb2b_1C0-Map_fb2b
-0002792C 0000                       Map_fb2b_1A: 	dc.w Map_fb2b_1DA-Map_fb2b
-0002792E 0000                       Map_fb2b_1C: 	dc.w Map_fb2b_1F9-Map_fb2b
-00027930 0000                       Map_fb2b_1E: 	dc.w Map_fb2b_20E-Map_fb2b
-00027932 0000                       Map_fb2b_20: 	dc.w Map_fb2b_228-Map_fb2b
-00027934 0000                       Map_fb2b_22: 	dc.w Map_fb2b_23D-Map_fb2b
-00027936 0000                       Map_fb2b_24: 	dc.w Map_fb2b_257-Map_fb2b
-00027938 0000                       Map_fb2b_26: 	dc.w Map_fb2b_26C-Map_fb2b
-0002793A 0000                       Map_fb2b_28: 	dc.w Map_fb2b_277-Map_fb2b
-0002793C 0000                       Map_fb2b_2A: 	dc.w Map_fb2b_282-Map_fb2b
-0002793E 0000                       Map_fb2b_2C: 	dc.w Map_fb2b_297-Map_fb2b
-00027940 0000                       Map_fb2b_2E: 	dc.w Map_fb2b_2A2-Map_fb2b
-00027942 0000                       Map_fb2b_30: 	dc.w Map_fb2b_2B2-Map_fb2b
-00027944 0000                       Map_fb2b_32: 	dc.w Map_fb2b_2D1-Map_fb2b
-00027946 0000                       Map_fb2b_34: 	dc.w Map_fb2b_2F0-Map_fb2b
-00027948 0000                       Map_fb2b_36: 	dc.w Map_fb2b_305-Map_fb2b
-0002794A 0000                       Map_fb2b_38: 	dc.w Map_fb2b_31F-Map_fb2b
-0002794C 0000                       Map_fb2b_3A: 	dc.w Map_fb2b_334-Map_fb2b
-0002794E 0000                       Map_fb2b_3C: 	dc.w Map_fb2b_34E-Map_fb2b
-00027950 0000                       Map_fb2b_3E: 	dc.w Map_fb2b_359-Map_fb2b
-00027952 0000                       Map_fb2b_40: 	dc.w Map_fb2b_364-Map_fb2b
-00027954 0000                       Map_fb2b_42: 	dc.w Map_fb2b_36F-Map_fb2b
-00027956 0000                       Map_fb2b_44: 	dc.w Map_fb2b_37A-Map_fb2b
-00027958 0000                       Map_fb2b_46: 	dc.w Map_fb2b_38F-Map_fb2b
-0002795A 0000                       Map_fb2b_48: 	dc.w Map_fb2b_39F-Map_fb2b
-0002795C 0000                       Map_fb2b_4A: 	dc.w Map_fb2b_3B4-Map_fb2b
-0002795E 0000                       Map_fb2b_4C: 	dc.w Map_fb2b_3C4-Map_fb2b
-00027960 0000                       Map_fb2b_4E: 	dc.w Map_fb2b_3CF-Map_fb2b
-00027962 0000                       Map_fb2b_50: 	dc.w Map_fb2b_3DA-Map_fb2b
-00027964 0000                       Map_fb2b_52: 	dc.w Map_fb2b_3E5-Map_fb2b
-00027966 0000                       Map_fb2b_54: 	dc.w Map_fb2b_3F0-Map_fb2b
-00027968 0000                       Map_fb2b_56: 	dc.w Map_fb2b_405-Map_fb2b
-0002796A 0000                       Map_fb2b_58: 	dc.w Map_fb2b_410-Map_fb2b
-0002796C 0000                       Map_fb2b_5A: 	dc.w Map_fb2b_425-Map_fb2b
-0002796E 0000                       Map_fb2b_5C: 	dc.w Map_fb2b_430-Map_fb2b
-00027970 0000                       Map_fb2b_5E: 	dc.w Map_fb2b_436-Map_fb2b
-00027972 0000                       Map_fb2b_60: 	dc.w Map_fb2b_43C-Map_fb2b
-00027974 0000                       Map_fb2b_62: 	dc.w Map_fb2b_442-Map_fb2b
-00027976 0000                       Map_fb2b_64: 	dc.w Map_fb2b_448-Map_fb2b
-00027978 0000                       Map_fb2b_66: 	dc.w Map_fb2b_44E-Map_fb2b
-0002797A 0000                       Map_fb2b_68: 	dc.w Map_fb2b_459-Map_fb2b
-0002797C 0000                       Map_fb2b_6A: 	dc.w Map_fb2b_45F-Map_fb2b
-0002797E 0000                       Map_fb2b_6C: 	dc.w Map_fb2b_46A-Map_fb2b
-00027980 0000                       Map_fb2b_6E: 	dc.w Map_fb2b_470-Map_fb2b
-00027982 0000                       Map_fb2b_70: 	dc.w Map_fb2b_47B-Map_fb2b
-00027984 0000                       Map_fb2b_72: 	dc.w Map_fb2b_490-Map_fb2b
-00027986 0000                       Map_fb2b_74: 	dc.w Map_fb2b_49B-Map_fb2b
-00027988 0000                       Map_fb2b_76: 	dc.w Map_fb2b_4AB-Map_fb2b
-0002798A 0000                       Map_fb2b_78: 	dc.w Map_fb2b_4BB-Map_fb2b
-0002798C 0000                       Map_fb2b_7A: 	dc.w Map_fb2b_4CB-Map_fb2b
-0002798E 0000                       Map_fb2b_7C: 	dc.w Map_fb2b_4D6-Map_fb2b
-00027990 0000                       Map_fb2b_7E: 	dc.w Map_fb2b_4E6-Map_fb2b
-00027992 0000                       Map_fb2b_80: 	dc.w Map_fb2b_4F6-Map_fb2b
-00027994 0000                       Map_fb2b_82: 	dc.w Map_fb2b_501-Map_fb2b
-00027996 0000                       Map_fb2b_84: 	dc.w Map_fb2b_516-Map_fb2b
-00027998 0000                       Map_fb2b_86: 	dc.w Map_fb2b_52B-Map_fb2b
-0002799A 0000                       Map_fb2b_88: 	dc.w Map_fb2b_545-Map_fb2b
-0002799C 0000                       Map_fb2b_8A: 	dc.w Map_fb2b_55F-Map_fb2b
-0002799E 0000                       Map_fb2b_8C: 	dc.w Map_fb2b_56A-Map_fb2b
-000279A0 0000                       Map_fb2b_8E: 	dc.w Map_fb2b_57A-Map_fb2b
-000279A2 0000                       Map_fb2b_90: 	dc.w Map_fb2b_585-Map_fb2b
-000279A4 0000                       Map_fb2b_92: 	dc.w Map_fb2b_595-Map_fb2b
-000279A6 0000                       Map_fb2b_94: 	dc.w Map_fb2b_5A0-Map_fb2b
-000279A8 0000                       Map_fb2b_96: 	dc.w Map_fb2b_5B0-Map_fb2b
-000279AA 0000                       Map_fb2b_98: 	dc.w Map_fb2b_5C0-Map_fb2b
-000279AC 0000                       Map_fb2b_9A: 	dc.w Map_fb2b_5DA-Map_fb2b
-000279AE 0000                       Map_fb2b_9C: 	dc.w Map_fb2b_5F4-Map_fb2b
-000279B0 0000                       Map_fb2b_9E: 	dc.w Map_fb2b_5FF-Map_fb2b
-000279B2 0000                       Map_fb2b_A0: 	dc.w Map_fb2b_60F-Map_fb2b
-000279B4 0000                       Map_fb2b_A2: 	dc.w Map_fb2b_615-Map_fb2b
-000279B6 0000                       Map_fb2b_A4: 	dc.w Map_fb2b_61B-Map_fb2b
-000279B8 0000                       Map_fb2b_A6: 	dc.w Map_fb2b_621-Map_fb2b
-000279BA 0000                       Map_fb2b_A8: 	dc.w Map_fb2b_631-Map_fb2b
-000279BC 0000                       Map_fb2b_AA: 	dc.w Map_fb2b_641-Map_fb2b
-000279BE 0000                       Map_fb2b_AC: 	dc.w Map_fb2b_651-Map_fb2b
-000279C0 0000                       Map_fb2b_AE: 	dc.w Map_fb2b_661-Map_fb2b
-000279C2 0000                       Map_fb2b_B0: 	dc.w Map_fb2b_671-Map_fb2b
-000279C4 0000                       Map_fb2b_B2: 	dc.w Map_fb2b_677-Map_fb2b
-000279C6 0000                       Map_fb2b_B4: 	dc.w Map_fb2b_67D-Map_fb2b
-000279C8 0000                       Map_fb2b_B6: 	dc.w Map_fb2b_683-Map_fb2b
-000279CA 0000                       Map_fb2b_B8: 	dc.w Map_fb2b_689-Map_fb2b
-000279CC 0000                       Map_fb2b_BA: 	dc.w Map_fb2b_68F-Map_fb2b
-000279CE 0000                       Map_fb2b_BC: 	dc.w Map_fb2b_695-Map_fb2b
-000279D0 0000                       Map_fb2b_BE: 	dc.w Map_fb2b_6A5-Map_fb2b
-000279D2 0000                       Map_fb2b_C0: 	dc.w Map_fb2b_6B5-Map_fb2b
-000279D4 0000                       Map_fb2b_C2: 	dc.w Map_fb2b_6C5-Map_fb2b
-000279D6 0000                       Map_fb2b_C4: 	dc.w Map_fb2b_6D5-Map_fb2b
-000279D8 0000                       Map_fb2b_C6: 	dc.w Map_fb2b_6E0-Map_fb2b
-000279DA 0000                       Map_fb2b_C8: 	dc.w Map_fb2b_6F0-Map_fb2b
-000279DC 0000                       Map_fb2b_CA: 	dc.w Map_fb2b_700-Map_fb2b
-000279DE 0000                       Map_fb2b_CC: 	dc.w Map_fb2b_70B-Map_fb2b
-000279E0 0000                       Map_fb2b_CE: 	dc.w Map_fb2b_716-Map_fb2b
-000279E2 0000                       Map_fb2b_D0: 	dc.w Map_fb2b_721-Map_fb2b
-000279E4 0000                       Map_fb2b_D2: 	dc.w Map_fb2b_731-Map_fb2b
-000279E6 0000                       Map_fb2b_D4: 	dc.w Map_fb2b_741-Map_fb2b
-000279E8 0000                       Map_fb2b_D6: 	dc.w Map_fb2b_74C-Map_fb2b
-000279EA 0000                       Map_fb2b_D8: 	dc.w Map_fb2b_75C-Map_fb2b
-000279EC 0000                       Map_fb2b_DA: 	dc.w Map_fb2b_76C-Map_fb2b
-000279EE 0000                       Map_fb2b_DC: 	dc.w Map_fb2b_77C-Map_fb2b
-000279F0 0000                       Map_fb2b_DE: 	dc.w Map_fb2b_78C-Map_fb2b
-000279F2 0000                       Map_fb2b_E0: 	dc.w Map_fb2b_797-Map_fb2b
-000279F4 0000                       Map_fb2b_E2: 	dc.w Map_fb2b_7A7-Map_fb2b
-000279F6 0000                       Map_fb2b_E4: 	dc.w Map_fb2b_7B7-Map_fb2b
-000279F8 0000                       Map_fb2b_E6: 	dc.w Map_fb2b_7C7-Map_fb2b
-000279FA 0000                       Map_fb2b_E8: 	dc.w Map_fb2b_7D2-Map_fb2b
-000279FC 0000                       Map_fb2b_EA: 	dc.w Map_fb2b_7DD-Map_fb2b
-000279FE 0000                       Map_fb2b_EC: 	dc.w Map_fb2b_7ED-Map_fb2b
-00027A00 0000                       Map_fb2b_EE: 	dc.w Map_fb2b_7FD-Map_fb2b
-00027A02 0000                       Map_fb2b_F0: 	dc.w Map_fb2b_80D-Map_fb2b
-00027A04 0000                       Map_fb2b_F2: 	dc.w Map_fb2b_81D-Map_fb2b
-00027A06 0000                       Map_fb2b_F4: 	dc.w Map_fb2b_828-Map_fb2b
-00027A08 0000                       Map_fb2b_F6: 	dc.w Map_fb2b_833-Map_fb2b
-00027A0A 0000                       Map_fb2b_F8: 	dc.w Map_fb2b_83E-Map_fb2b
-00027A0C 0000                       Map_fb2b_FA: 	dc.w Map_fb2b_849-Map_fb2b
-00027A0E 0000                       Map_fb2b_FC: 	dc.w Map_fb2b_854-Map_fb2b
-00027A10 0000                       Map_fb2b_FE: 	dc.w Map_fb2b_85F-Map_fb2b
-00027A12 00                         Map_fb2b_100: 	dc.b $0
-00027A13 04                         Map_fb2b_101: 	dc.b $4
-00027A14 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
-00027A19 F40D 0003 F0               	dc.b $F4, $D, $0, $3, $F0
-00027A1E 0408 000B F0               	dc.b $4, $8, $0, $B, $F0
-00027A23 0C08 000E F8               	dc.b $C, $8, $0, $E, $F8
-00027A28 04                         Map_fb2b_116: 	dc.b $4
-00027A29 0B0D 0000 EB               	dc.b $B, $D, $0, $0, $EB
-00027A2E EB0B 0008 F3               	dc.b $EB, $B, $0, $8, $F3
-00027A33 0306 0014 09               	dc.b $3, $6, $0, $14, $9
-00027A38 E802 001A 33               	dc.b $E8, $2, $0, $1A, $33
-00027A3D 04                         Map_fb2b_12B: 	dc.b $4
-00027A3E 0B0D 0000 EB               	dc.b $B, $D, $0, $0, $EB
-00027A43 EB0B 0008 F3               	dc.b $EB, $B, $0, $8, $F3
-00027A48 0306 0014 09               	dc.b $3, $6, $0, $14, $9
-00027A4D E902 001A 33               	dc.b $E9, $2, $0, $1A, $33
-00027A52 04                         Map_fb2b_140: 	dc.b $4
-00027A53 EB0B 0000 F1               	dc.b $EB, $B, $0, $0, $F1
-00027A58 EB02 000C 11               	dc.b $EB, $2, $0, $C, $11
-00027A5D 0B09 000F F1               	dc.b $B, $9, $0, $F, $F1
-00027A62 0B01 0015 09               	dc.b $B, $1, $0, $15, $9
-00027A67 03                         Map_fb2b_155: 	dc.b $3
-00027A68 EC0A 0000 F0               	dc.b $EC, $A, $0, $0, $F0
-00027A6D 0408 0009 F0               	dc.b $4, $8, $0, $9, $F0
-00027A72 0C08 000C F8               	dc.b $C, $8, $0, $C, $F8
-00027A77 04                         Map_fb2b_165: 	dc.b $4
-00027A78 EB0D 0000 EC               	dc.b $EB, $D, $0, $0, $EC
-00027A7D FB09 0008 EC               	dc.b $FB, $9, $0, $8, $EC
-00027A82 FB06 000E 04               	dc.b $FB, $6, $0, $E, $4
-00027A87 0B04 0014 EC               	dc.b $B, $4, $0, $14, $EC
-00027A8C 02                         Map_fb2b_17A: 	dc.b $2
-00027A8D EC0D 0000 ED               	dc.b $EC, $D, $0, $0, $ED
-00027A92 FC0E 0008 F5               	dc.b $FC, $E, $0, $8, $F5
-00027A97 02                         Map_fb2b_185: 	dc.b $2
-00027A98 ED09 0000 F3               	dc.b $ED, $9, $0, $0, $F3
-00027A9D FD0A 0006 F3               	dc.b $FD, $A, $0, $6, $F3
-00027AA2 04                         Map_fb2b_190: 	dc.b $4
-00027AA3 EB09 0000 F4               	dc.b $EB, $9, $0, $0, $F4
-00027AA8 FB09 0006 EC               	dc.b $FB, $9, $0, $6, $EC
-00027AAD FB06 000C 04               	dc.b $FB, $6, $0, $C, $4
-00027AB2 0B04 0012 EC               	dc.b $B, $4, $0, $12, $EC
-00027AB7 02                         Map_fb2b_1A5: 	dc.b $2
-00027AB8 EC09 0000 F3               	dc.b $EC, $9, $0, $0, $F3
-00027ABD FC0E 0006 EB               	dc.b $FC, $E, $0, $6, $EB
-00027AC2 03                         Map_fb2b_1B0: 	dc.b $3
-00027AC3 ED0D 0000 EC               	dc.b $ED, $D, $0, $0, $EC
-00027AC8 FD0C 0008 F4               	dc.b $FD, $C, $0, $8, $F4
-00027ACD 0509 000C F4               	dc.b $5, $9, $0, $C, $F4
-00027AD2 05                         Map_fb2b_1C0: 	dc.b $5
-00027AD3 EB09 0000 EB               	dc.b $EB, $9, $0, $0, $EB
-00027AD8 EB06 0006 03               	dc.b $EB, $6, $0, $6, $3
-00027ADD FB08 000C EB               	dc.b $FB, $8, $0, $C, $EB
-00027AE2 0309 000F F3               	dc.b $3, $9, $0, $F, $F3
-00027AE7 1300 0015 FB               	dc.b $13, $0, $0, $15, $FB
-00027AEC 06                         Map_fb2b_1DA: 	dc.b $6
-00027AED EC09 0000 EC               	dc.b $EC, $9, $0, $0, $EC
-00027AF2 EC01 0006 04               	dc.b $EC, $1, $0, $6, $4
-00027AF7 FC0C 0008 EC               	dc.b $FC, $C, $0, $8, $EC
-00027AFC 0409 000C F4               	dc.b $4, $9, $0, $C, $F4
-00027B01 FC05 0012 0C               	dc.b $FC, $5, $0, $12, $C
-00027B06 F400 0016 14               	dc.b $F4, $0, $0, $16, $14
-00027B0B 04                         Map_fb2b_1F9: 	dc.b $4
-00027B0C ED09 0000 ED               	dc.b $ED, $9, $0, $0, $ED
-00027B11 ED01 0006 05               	dc.b $ED, $1, $0, $6, $5
-00027B16 FD0D 0008 F5               	dc.b $FD, $D, $0, $8, $F5
-00027B1B 0D08 0010 FD               	dc.b $D, $8, $0, $10, $FD
-00027B20 05                         Map_fb2b_20E: 	dc.b $5
-00027B21 EB09 0000 EB               	dc.b $EB, $9, $0, $0, $EB
-00027B26 EB05 0006 03               	dc.b $EB, $5, $0, $6, $3
-00027B2B FB0D 000A F3               	dc.b $FB, $D, $0, $A, $F3
-00027B30 0B08 0012 F3               	dc.b $B, $8, $0, $12, $F3
-00027B35 1304 0015 FB               	dc.b $13, $4, $0, $15, $FB
-00027B3A 04                         Map_fb2b_228: 	dc.b $4
-00027B3B EC09 0000 EC               	dc.b $EC, $9, $0, $0, $EC
-00027B40 EC01 0006 04               	dc.b $EC, $1, $0, $6, $4
-00027B45 FC0D 0008 F4               	dc.b $FC, $D, $0, $8, $F4
-00027B4A 0C08 0010 FC               	dc.b $C, $8, $0, $10, $FC
-00027B4F 05                         Map_fb2b_23D: 	dc.b $5
-00027B50 ED09 0000 ED               	dc.b $ED, $9, $0, $0, $ED
-00027B55 ED01 0006 05               	dc.b $ED, $1, $0, $6, $5
-00027B5A FD00 0008 ED               	dc.b $FD, $0, $0, $8, $ED
-00027B5F FD0D 0009 F5               	dc.b $FD, $D, $0, $9, $F5
-00027B64 0D08 0011 FD               	dc.b $D, $8, $0, $11, $FD
-00027B69 04                         Map_fb2b_257: 	dc.b $4
-00027B6A F407 0000 EB               	dc.b $F4, $7, $0, $0, $EB
-00027B6F EC09 0008 FB               	dc.b $EC, $9, $0, $8, $FB
-00027B74 FC04 000E FB               	dc.b $FC, $4, $0, $E, $FB
-00027B79 0409 0010 FB               	dc.b $4, $9, $0, $10, $FB
-00027B7E 02                         Map_fb2b_26C: 	dc.b $2
-00027B7F F407 0000 EC               	dc.b $F4, $7, $0, $0, $EC
-00027B84 EC0B 0008 FC               	dc.b $EC, $B, $0, $8, $FC
-00027B89 02                         Map_fb2b_277: 	dc.b $2
-00027B8A F406 0000 ED               	dc.b $F4, $6, $0, $0, $ED
-00027B8F F40A 0006 FD               	dc.b $F4, $A, $0, $6, $FD
-00027B94 04                         Map_fb2b_282: 	dc.b $4
-00027B95 F406 0000 EB               	dc.b $F4, $6, $0, $0, $EB
-00027B9A EC09 0006 FB               	dc.b $EC, $9, $0, $6, $FB
-00027B9F FC04 000C FB               	dc.b $FC, $4, $0, $C, $FB
-00027BA4 0409 000E FB               	dc.b $4, $9, $0, $E, $FB
-00027BA9 02                         Map_fb2b_297: 	dc.b $2
-00027BAA F406 0000 EC               	dc.b $F4, $6, $0, $0, $EC
-00027BAF F40B 0006 FC               	dc.b $F4, $B, $0, $6, $FC
-00027BB4 03                         Map_fb2b_2A2: 	dc.b $3
-00027BB5 F407 0000 ED               	dc.b $F4, $7, $0, $0, $ED
-00027BBA EC00 0008 FD               	dc.b $EC, $0, $0, $8, $FD
-00027BBF F40A 0009 FD               	dc.b $F4, $A, $0, $9, $FD
-00027BC4 06                         Map_fb2b_2B2: 	dc.b $6
-00027BC5 FD06 0000 EB               	dc.b $FD, $6, $0, $0, $EB
-00027BCA ED04 0006 F3               	dc.b $ED, $4, $0, $6, $F3
-00027BCF F504 0008 EB               	dc.b $F5, $4, $0, $8, $EB
-00027BD4 F50A 000A FB               	dc.b $F5, $A, $0, $A, $FB
-00027BD9 0D00 0013 FB               	dc.b $D, $0, $0, $13, $FB
-00027BDE FD00 0014 13               	dc.b $FD, $0, $0, $14, $13
-00027BE3 06                         Map_fb2b_2D1: 	dc.b $6
-00027BE4 FC06 0000 EC               	dc.b $FC, $6, $0, $0, $EC
-00027BE9 E408 0006 F4               	dc.b $E4, $8, $0, $6, $F4
-00027BEE EC04 0009 FC               	dc.b $EC, $4, $0, $9, $FC
-00027BF3 F404 000B EC               	dc.b $F4, $4, $0, $B, $EC
-00027BF8 F40A 000D FC               	dc.b $F4, $A, $0, $D, $FC
-00027BFD 0C00 0016 FC               	dc.b $C, $0, $0, $16, $FC
-00027C02 04                         Map_fb2b_2F0: 	dc.b $4
-00027C03 FB06 0000 ED               	dc.b $FB, $6, $0, $0, $ED
-00027C08 F304 0006 ED               	dc.b $F3, $4, $0, $6, $ED
-00027C0D EB0A 0008 FD               	dc.b $EB, $A, $0, $8, $FD
-00027C12 0304 0011 FD               	dc.b $3, $4, $0, $11, $FD
-00027C17 05                         Map_fb2b_305: 	dc.b $5
-00027C18 FD06 0000 EB               	dc.b $FD, $6, $0, $0, $EB
-00027C1D ED08 0006 F3               	dc.b $ED, $8, $0, $6, $F3
-00027C22 F504 0009 EB               	dc.b $F5, $4, $0, $9, $EB
-00027C27 F50D 000B FB               	dc.b $F5, $D, $0, $B, $FB
-00027C2C 0508 0013 FB               	dc.b $5, $8, $0, $13, $FB
-00027C31 04                         Map_fb2b_31F: 	dc.b $4
-00027C32 FC06 0000 EC               	dc.b $FC, $6, $0, $0, $EC
-00027C37 F404 0006 EC               	dc.b $F4, $4, $0, $6, $EC
-00027C3C EC0A 0008 FC               	dc.b $EC, $A, $0, $8, $FC
-00027C41 0404 0011 FC               	dc.b $4, $4, $0, $11, $FC
-00027C46 05                         Map_fb2b_334: 	dc.b $5
-00027C47 FB06 0000 ED               	dc.b $FB, $6, $0, $0, $ED
-00027C4C EB0A 0006 FD               	dc.b $EB, $A, $0, $6, $FD
-00027C51 F304 000F ED               	dc.b $F3, $4, $0, $F, $ED
-00027C56 0304 0011 FD               	dc.b $3, $4, $0, $11, $FD
-00027C5B 0B00 0013 FD               	dc.b $B, $0, $0, $13, $FD
-00027C60 02                         Map_fb2b_34E: 	dc.b $2
-00027C61 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
-00027C66 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00027C6B 02                         Map_fb2b_359: 	dc.b $2
-00027C6C FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
-00027C71 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00027C76 02                         Map_fb2b_364: 	dc.b $2
-00027C77 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
-00027C7C EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00027C81 02                         Map_fb2b_36F: 	dc.b $2
-00027C82 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
-00027C87 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
-00027C8C 04                         Map_fb2b_37A: 	dc.b $4
-00027C8D EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
-00027C92 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
-00027C97 FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
-00027C9C FE00 0014 EE               	dc.b $FE, $0, $0, $14, $EE
-00027CA1 03                         Map_fb2b_38F: 	dc.b $3
-00027CA2 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
-00027CA7 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
-00027CAC FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
-00027CB1 04                         Map_fb2b_39F: 	dc.b $4
-00027CB2 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
-00027CB7 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
-00027CBC FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
-00027CC1 FE00 0014 EE               	dc.b $FE, $0, $0, $14, $EE
-00027CC6 03                         Map_fb2b_3B4: 	dc.b $3
-00027CC7 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
-00027CCC EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
-00027CD1 FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
-00027CD6 02                         Map_fb2b_3C4: 	dc.b $2
-00027CD7 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
-00027CDC F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00027CE1 02                         Map_fb2b_3CF: 	dc.b $2
-00027CE2 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
-00027CE7 F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00027CEC 02                         Map_fb2b_3DA: 	dc.b $2
-00027CED F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
-00027CF2 F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00027CF7 02                         Map_fb2b_3E5: 	dc.b $2
-00027CF8 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
-00027CFD F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
-00027D02 04                         Map_fb2b_3F0: 	dc.b $4
-00027D03 FA06 0000 EE               	dc.b $FA, $6, $0, $0, $EE
-00027D08 F204 0006 EE               	dc.b $F2, $4, $0, $6, $EE
-00027D0D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
-00027D12 0A00 0014 FE               	dc.b $A, $0, $0, $14, $FE
-00027D17 02                         Map_fb2b_405: 	dc.b $2
-00027D18 F207 0000 EE               	dc.b $F2, $7, $0, $0, $EE
-00027D1D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
-00027D22 04                         Map_fb2b_410: 	dc.b $4
-00027D23 FA06 0000 EE               	dc.b $FA, $6, $0, $0, $EE
-00027D28 F204 0006 EE               	dc.b $F2, $4, $0, $6, $EE
-00027D2D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
-00027D32 0A00 0014 FE               	dc.b $A, $0, $0, $14, $FE
-00027D37 02                         Map_fb2b_425: 	dc.b $2
-00027D38 F207 0000 EE               	dc.b $F2, $7, $0, $0, $EE
-00027D3D EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
-00027D42 01                         Map_fb2b_430: 	dc.b $1
-00027D43 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D48 01                         Map_fb2b_436: 	dc.b $1
-00027D49 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D4E 01                         Map_fb2b_43C: 	dc.b $1
-00027D4F F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D54 01                         Map_fb2b_442: 	dc.b $1
-00027D55 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D5A 01                         Map_fb2b_448: 	dc.b $1
-00027D5B F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D60 02                         Map_fb2b_44E: 	dc.b $2
-00027D61 F40E 0000 EC               	dc.b $F4, $E, $0, $0, $EC
-00027D66 F402 000C 0C               	dc.b $F4, $2, $0, $C, $C
-00027D6B 01                         Map_fb2b_459: 	dc.b $1
-00027D6C F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D71 02                         Map_fb2b_45F: 	dc.b $2
-00027D72 EC0B 0000 F4               	dc.b $EC, $B, $0, $0, $F4
-00027D77 0C08 000C F4               	dc.b $C, $8, $0, $C, $F4
-00027D7C 01                         Map_fb2b_46A: 	dc.b $1
-00027D7D F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
-00027D82 02                         Map_fb2b_470: 	dc.b $2
-00027D83 ED09 0000 F0               	dc.b $ED, $9, $0, $0, $F0
-00027D88 FD0E 0006 F0               	dc.b $FD, $E, $0, $6, $F0
-00027D8D 04                         Map_fb2b_47B: 	dc.b $4
-00027D8E ED09 0000 F0               	dc.b $ED, $9, $0, $0, $F0
-00027D93 FD0D 0006 F0               	dc.b $FD, $D, $0, $6, $F0
-00027D98 0D04 000E 00               	dc.b $D, $4, $0, $E, $0
-00027D9D 0500 0010 E8               	dc.b $5, $0, $0, $10, $E8
-00027DA2 02                         Map_fb2b_490: 	dc.b $2
-00027DA3 F60B 0000 F9               	dc.b $F6, $B, $0, $0, $F9
-00027DA8 FE06 000C E9               	dc.b $FE, $6, $0, $C, $E9
-00027DAD 03                         Map_fb2b_49B: 	dc.b $3
-00027DAE EC08 0800 E8               	dc.b $EC, $8, $8, $0, $E8
-00027DB3 F402 0803 00               	dc.b $F4, $2, $8, $3, $0
-00027DB8 F40F 0806 E0               	dc.b $F4, $F, $8, $6, $E0
-00027DBD 03                         Map_fb2b_4AB: 	dc.b $3
-00027DBE EC0E 0800 E8               	dc.b $EC, $E, $8, $0, $E8
-00027DC3 040D 080C E0               	dc.b $4, $D, $8, $C, $E0
-00027DC8 0C00 1814 00               	dc.b $C, $0, $18, $14, $0
-00027DCD 03                         Map_fb2b_4BB: 	dc.b $3
-00027DCE F40D 0000 FC               	dc.b $F4, $D, $0, $0, $FC
-00027DD3 FC05 0008 EC               	dc.b $FC, $5, $0, $8, $EC
-00027DD8 0408 000C FC               	dc.b $4, $8, $0, $C, $FC
-00027DDD 02                         Map_fb2b_4CB: 	dc.b $2
-00027DDE F40A 0000 E8               	dc.b $F4, $A, $0, $0, $E8
-00027DE3 F40A 0800 00               	dc.b $F4, $A, $8, $0, $0
-00027DE8 03                         Map_fb2b_4D6: 	dc.b $3
-00027DE9 F40D 0000 E4               	dc.b $F4, $D, $0, $0, $E4
-00027DEE FC00 0008 04               	dc.b $FC, $0, $0, $8, $4
-00027DF3 040C 0009 EC               	dc.b $4, $C, $0, $9, $EC
-00027DF8 03                         Map_fb2b_4E6: 	dc.b $3
-00027DF9 F40D 0000 FC               	dc.b $F4, $D, $0, $0, $FC
-00027DFE FC05 0008 EC               	dc.b $FC, $5, $0, $8, $EC
-00027E03 0408 000C FC               	dc.b $4, $8, $0, $C, $FC
-00027E08 02                         Map_fb2b_4F6: 	dc.b $2
-00027E09 E80B 0000 F0               	dc.b $E8, $B, $0, $0, $F0
-00027E0E 020A 000C F5               	dc.b $2, $A, $0, $C, $F5
-00027E13 04                         Map_fb2b_501: 	dc.b $4
-00027E14 F80E 0000 E8               	dc.b $F8, $E, $0, $0, $E8
-00027E19 0005 000C 08               	dc.b $0, $5, $0, $C, $8
-00027E1E F800 0010 08               	dc.b $F8, $0, $0, $10, $8
-00027E23 F000 0011 F8               	dc.b $F0, $0, $0, $11, $F8
-00027E28 04                         Map_fb2b_516: 	dc.b $4
-00027E29 F80E 0000 E8               	dc.b $F8, $E, $0, $0, $E8
-00027E2E 0005 000C 08               	dc.b $0, $5, $0, $C, $8
-00027E33 F800 0010 08               	dc.b $F8, $0, $0, $10, $8
-00027E38 F000 0011 F8               	dc.b $F0, $0, $0, $11, $F8
-00027E3D 05                         Map_fb2b_52B: 	dc.b $5
-00027E3E E80A 0000 F4               	dc.b $E8, $A, $0, $0, $F4
-00027E43 F001 0009 0C               	dc.b $F0, $1, $0, $9, $C
-00027E48 0009 000B F4               	dc.b $0, $9, $0, $B, $F4
-00027E4D 1004 0011 F4               	dc.b $10, $4, $0, $11, $F4
-00027E52 0000 0013 EC               	dc.b $0, $0, $0, $13, $EC
-00027E57 05                         Map_fb2b_545: 	dc.b $5
-00027E58 E80A 0000 F4               	dc.b $E8, $A, $0, $0, $F4
-00027E5D E801 0009 0C               	dc.b $E8, $1, $0, $9, $C
-00027E62 0009 000B F4               	dc.b $0, $9, $0, $B, $F4
-00027E67 1004 0011 F4               	dc.b $10, $4, $0, $11, $F4
-00027E6C 0000 0013 EC               	dc.b $0, $0, $0, $13, $EC
-00027E71 02                         Map_fb2b_55F: 	dc.b $2
-00027E72 ED0A 0000 F3               	dc.b $ED, $A, $0, $0, $F3
-00027E77 050D 0009 EB               	dc.b $5, $D, $0, $9, $EB
-00027E7C 03                         Map_fb2b_56A: 	dc.b $3
-00027E7D EC0A 0000 F3               	dc.b $EC, $A, $0, $0, $F3
-00027E82 0408 0009 F3               	dc.b $4, $8, $0, $9, $F3
-00027E87 0C04 000C F3               	dc.b $C, $4, $0, $C, $F3
-00027E8C 02                         Map_fb2b_57A: 	dc.b $2
-00027E8D ED0A 0000 F3               	dc.b $ED, $A, $0, $0, $F3
-00027E92 050D 0009 EB               	dc.b $5, $D, $0, $9, $EB
-00027E97 03                         Map_fb2b_585: 	dc.b $3
-00027E98 EC0A 0000 F3               	dc.b $EC, $A, $0, $0, $F3
-00027E9D 0408 0009 F3               	dc.b $4, $8, $0, $9, $F3
-00027EA2 0C04 000C F3               	dc.b $C, $4, $0, $C, $F3
-00027EA7 02                         Map_fb2b_595: 	dc.b $2
-00027EA8 EC09 0000 F0               	dc.b $EC, $9, $0, $0, $F0
-00027EAD FC0E 0006 F0               	dc.b $FC, $E, $0, $6, $F0
-00027EB2 03                         Map_fb2b_5A0: 	dc.b $3
-00027EB3 EC0A 0000 F0               	dc.b $EC, $A, $0, $0, $F0
-00027EB8 0405 0009 F8               	dc.b $4, $5, $0, $9, $F8
-00027EBD E400 000D F8               	dc.b $E4, $0, $0, $D, $F8
-00027EC2 03                         Map_fb2b_5B0: 	dc.b $3
-00027EC3 E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
-00027EC8 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
-00027ECD F80B 000A F4               	dc.b $F8, $B, $0, $A, $F4
-00027ED2 05                         Map_fb2b_5C0: 	dc.b $5
-00027ED3 E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
-00027ED8 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
-00027EDD F809 000A F4               	dc.b $F8, $9, $0, $A, $F4
-00027EE2 080C 0010 F4               	dc.b $8, $C, $0, $10, $F4
-00027EE7 1000 0014 F4               	dc.b $10, $0, $0, $14, $F4
-00027EEC 05                         Map_fb2b_5DA: 	dc.b $5
-00027EED E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
-00027EF2 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
-00027EF7 F809 000A F4               	dc.b $F8, $9, $0, $A, $F4
-00027EFC 080C 0010 F4               	dc.b $8, $C, $0, $10, $F4
-00027F01 1000 0014 F4               	dc.b $10, $0, $0, $14, $F4
-00027F06 02                         Map_fb2b_5F4: 	dc.b $2
-00027F07 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
-00027F0C F40F 0003 F0               	dc.b $F4, $F, $0, $3, $F0
-00027F11 03                         Map_fb2b_5FF: 	dc.b $3
-00027F12 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
-00027F17 F40E 0003 F0               	dc.b $F4, $E, $0, $3, $F0
-00027F1C 0C08 000F F8               	dc.b $C, $8, $0, $F, $F8
-00027F21 01                         Map_fb2b_60F: 	dc.b $1
-00027F22 F00B 0000 F4               	dc.b $F0, $B, $0, $0, $F4
-00027F27 01                         Map_fb2b_615: 	dc.b $1
-00027F28 F406 0000 F8               	dc.b $F4, $6, $0, $0, $F8
-00027F2D 01                         Map_fb2b_61B: 	dc.b $1
-00027F2E F801 0000 FC               	dc.b $F8, $1, $0, $0, $FC
-00027F33 03                         Map_fb2b_621: 	dc.b $3
-00027F34 F40D 0800 E4               	dc.b $F4, $D, $8, $0, $E4
-00027F39 FC05 0808 04               	dc.b $FC, $5, $8, $8, $4
-00027F3E 0408 080C EC               	dc.b $4, $8, $8, $C, $EC
-00027F43 03                         Map_fb2b_631: 	dc.b $3
-00027F44 F40D 0800 FC               	dc.b $F4, $D, $8, $0, $FC
-00027F49 FC00 0808 F4               	dc.b $FC, $0, $8, $8, $F4
-00027F4E 040C 0809 F4               	dc.b $4, $C, $8, $9, $F4
-00027F53 03                         Map_fb2b_641: 	dc.b $3
-00027F54 F00D 0000 E8               	dc.b $F0, $D, $0, $0, $E8
-00027F59 0009 0008 F0               	dc.b $0, $9, $0, $8, $F0
-00027F5E F006 000E 08               	dc.b $F0, $6, $0, $E, $8
-00027F63 03                         Map_fb2b_651: 	dc.b $3
-00027F64 EB09 0000 F4               	dc.b $EB, $9, $0, $0, $F4
-00027F69 FB0E 0006 EC               	dc.b $FB, $E, $0, $6, $EC
-00027F6E 0301 0012 0C               	dc.b $3, $1, $0, $12, $C
-00027F73 03                         Map_fb2b_661: 	dc.b $3
-00027F74 F00D 0000 E8               	dc.b $F0, $D, $0, $0, $E8
-00027F79 0009 0008 F0               	dc.b $0, $9, $0, $8, $F0
-00027F7E F006 000E 08               	dc.b $F0, $6, $0, $E, $8
-00027F83 01                         Map_fb2b_671: 	dc.b $1
-00027F84 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00027F89 01                         Map_fb2b_677: 	dc.b $1
-00027F8A F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00027F8F 01                         Map_fb2b_67D: 	dc.b $1
-00027F90 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00027F95 01                         Map_fb2b_683: 	dc.b $1
-00027F96 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00027F9B 01                         Map_fb2b_689: 	dc.b $1
-00027F9C F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00027FA1 01                         Map_fb2b_68F: 	dc.b $1
-00027FA2 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-00027FA7 03                         Map_fb2b_695: 	dc.b $3
-00027FA8 E80E 0000 F4               	dc.b $E8, $E, $0, $0, $F4
-00027FAD F000 000C EC               	dc.b $F0, $0, $0, $C, $EC
-00027FB2 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
-00027FB7 03                         Map_fb2b_6A5: 	dc.b $3
-00027FB8 EE0E 0000 EB               	dc.b $EE, $E, $0, $0, $EB
-00027FBD 0609 000C F3               	dc.b $6, $9, $0, $C, $F3
-00027FC2 0C08 0012 F8               	dc.b $C, $8, $0, $12, $F8
-00027FC7 03                         Map_fb2b_6B5: 	dc.b $3
-00027FC8 F10E 0000 F4               	dc.b $F1, $E, $0, $0, $F4
-00027FCD 0101 000C EC               	dc.b $1, $1, $0, $C, $EC
-00027FD2 0909 000E F4               	dc.b $9, $9, $0, $E, $F4
-00027FD7 03                         Map_fb2b_6C5: 	dc.b $3
-00027FD8 FD0E 0000 E9               	dc.b $FD, $E, $0, $0, $E9
-00027FDD ED09 000C F9               	dc.b $ED, $9, $0, $C, $F9
-00027FE2 FD01 0012 09               	dc.b $FD, $1, $0, $12, $9
-00027FE7 02                         Map_fb2b_6D5: 	dc.b $2
-00027FE8 060D 0000 EF               	dc.b $6, $D, $0, $0, $EF
-00027FED EE0E 0008 F7               	dc.b $EE, $E, $0, $8, $F7
-00027FF2 03                         Map_fb2b_6E0: 	dc.b $3
-00027FF3 F10E 0000 F4               	dc.b $F1, $E, $0, $0, $F4
-00027FF8 0101 000C EC               	dc.b $1, $1, $0, $C, $EC
-00027FFD 0909 000E F4               	dc.b $9, $9, $0, $E, $F4
-00028002 03                         Map_fb2b_6F0: 	dc.b $3
-00028003 EC0E 0000 F0               	dc.b $EC, $E, $0, $0, $F0
-00028008 0C0D 000C F0               	dc.b $C, $D, $0, $C, $F0
-0002800D 0408 0014 F8               	dc.b $4, $8, $0, $14, $F8
-00028012 02                         Map_fb2b_700: 	dc.b $2
-00028013 EC0F 0000 F0               	dc.b $EC, $F, $0, $0, $F0
-00028018 0C0D 0010 F0               	dc.b $C, $D, $0, $10, $F0
-0002801D 02                         Map_fb2b_70B: 	dc.b $2
-0002801E EC0E 0000 EF               	dc.b $EC, $E, $0, $0, $EF
-00028023 040A 000C F7               	dc.b $4, $A, $0, $C, $F7
-00028028 02                         Map_fb2b_716: 	dc.b $2
-00028029 EC0F 0000 F0               	dc.b $EC, $F, $0, $0, $F0
-0002802E 0C0D 0010 F0               	dc.b $C, $D, $0, $10, $F0
-00028033 03                         Map_fb2b_721: 	dc.b $3
-00028034 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
-00028039 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
-0002803E F405 000F 04               	dc.b $F4, $5, $0, $F, $4
-00028043 03                         Map_fb2b_731: 	dc.b $3
-00028044 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
-00028049 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
-0002804E F405 000F 04               	dc.b $F4, $5, $0, $F, $4
-00028053 02                         Map_fb2b_741: 	dc.b $2
-00028054 EA0B 0000 EC               	dc.b $EA, $B, $0, $0, $EC
-00028059 F207 000C 04               	dc.b $F2, $7, $0, $C, $4
-0002805E 03                         Map_fb2b_74C: 	dc.b $3
-0002805F EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
-00028064 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
-00028069 F405 000F 04               	dc.b $F4, $5, $0, $F, $4
-0002806E 03                         Map_fb2b_75C: 	dc.b $3
-0002806F EC0E 0000 E8               	dc.b $EC, $E, $0, $0, $E8
-00028074 0408 000C E8               	dc.b $4, $8, $0, $C, $E8
-00028079 EC07 000F 08               	dc.b $EC, $7, $0, $F, $8
-0002807E 03                         Map_fb2b_76C: 	dc.b $3
-0002807F ED0E 0000 E7               	dc.b $ED, $E, $0, $0, $E7
-00028084 0500 000C EF               	dc.b $5, $0, $0, $C, $EF
-00028089 ED07 000D 07               	dc.b $ED, $7, $0, $D, $7
-0002808E 03                         Map_fb2b_77C: 	dc.b $3
-0002808F ED0E 0000 E7               	dc.b $ED, $E, $0, $0, $E7
-00028094 0504 000C EF               	dc.b $5, $4, $0, $C, $EF
-00028099 ED06 000E 07               	dc.b $ED, $6, $0, $E, $7
-0002809E 02                         Map_fb2b_78C: 	dc.b $2
-0002809F EC0F 0000 E8               	dc.b $EC, $F, $0, $0, $E8
-000280A4 EC07 0010 08               	dc.b $EC, $7, $0, $10, $8
-000280A9 03                         Map_fb2b_797: 	dc.b $3
-000280AA E80A 0000 FC               	dc.b $E8, $A, $0, $0, $FC
-000280AF F005 0009 EC               	dc.b $F0, $5, $0, $9, $EC
-000280B4 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
-000280B9 03                         Map_fb2b_7A7: 	dc.b $3
-000280BA E80E 0000 F4               	dc.b $E8, $E, $0, $0, $F4
-000280BF F000 000C EC               	dc.b $F0, $0, $0, $C, $EC
-000280C4 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
-000280C9 03                         Map_fb2b_7B7: 	dc.b $3
-000280CA E80E 0000 F7               	dc.b $E8, $E, $0, $0, $F7
-000280CF F000 000C EF               	dc.b $F0, $0, $0, $C, $EF
-000280D4 0006 000D F7               	dc.b $0, $6, $0, $D, $F7
-000280D9 02                         Map_fb2b_7C7: 	dc.b $2
-000280DA E60F 0000 F0               	dc.b $E6, $F, $0, $0, $F0
-000280DF 0609 0010 F0               	dc.b $6, $9, $0, $10, $F0
-000280E4 02                         Map_fb2b_7D2: 	dc.b $2
-000280E5 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
-000280EA F008 0010 F8               	dc.b $F0, $8, $0, $10, $F8
-000280EF 03                         Map_fb2b_7DD: 	dc.b $3
-000280F0 EC0E 0800 F4               	dc.b $EC, $E, $8, $0, $F4
-000280F5 0409 080C F4               	dc.b $4, $9, $8, $C, $F4
-000280FA F402 0812 EC               	dc.b $F4, $2, $8, $12, $EC
-000280FF 03                         Map_fb2b_7ED: 	dc.b $3
-00028100 EC0D 0800 F8               	dc.b $EC, $D, $8, $0, $F8
-00028105 FC0D 0808 F0               	dc.b $FC, $D, $8, $8, $F0
-0002810A 0C04 0810 F8               	dc.b $C, $4, $8, $10, $F8
-0002810F 03                         Map_fb2b_7FD: 	dc.b $3
-00028110 EC0D 0800 F8               	dc.b $EC, $D, $8, $0, $F8
-00028115 FC0D 0808 F0               	dc.b $FC, $D, $8, $8, $F0
-0002811A 0C04 0810 F8               	dc.b $C, $4, $8, $10, $F8
-0002811F 03                         Map_fb2b_80D: 	dc.b $3
-00028120 EC0B 0800 FC               	dc.b $EC, $B, $8, $0, $FC
-00028125 0C08 080C F4               	dc.b $C, $8, $8, $C, $F4
-0002812A F406 080F EC               	dc.b $F4, $6, $8, $F, $EC
-0002812F 02                         Map_fb2b_81D: 	dc.b $2
-00028130 ED0B 0000 F0               	dc.b $ED, $B, $0, $0, $F0
-00028135 0D08 000C F8               	dc.b $D, $8, $0, $C, $F8
-0002813A 02                         Map_fb2b_828: 	dc.b $2
-0002813B EF0F 0000 F0               	dc.b $EF, $F, $0, $0, $F0
-00028140 0F04 0010 00               	dc.b $F, $4, $0, $10, $0
-00028145 02                         Map_fb2b_833: 	dc.b $2
-00028146 EF0F 0000 F0               	dc.b $EF, $F, $0, $0, $F0
-0002814B 0F04 0010 00               	dc.b $F, $4, $0, $10, $0
-00028150 02                         Map_fb2b_83E: 	dc.b $2
-00028151 EF0B 0000 F0               	dc.b $EF, $B, $0, $0, $F0
-00028156 0F0C 000C F0               	dc.b $F, $C, $0, $C, $F0
-0002815B 02                         Map_fb2b_849: 	dc.b $2
-0002815C EF0B 0000 F4               	dc.b $EF, $B, $0, $0, $F4
-00028161 0F08 000C F4               	dc.b $F, $8, $0, $C, $F4
-00028166 02                         Map_fb2b_854: 	dc.b $2
-00028167 EC0B 0000 F0               	dc.b $EC, $B, $0, $0, $F0
-0002816C 0C0C 000C F0               	dc.b $C, $C, $0, $C, $F0
-00028171 02                         Map_fb2b_85F: 	dc.b $2
-00028172 F40E 0000 EC               	dc.b $F4, $E, $0, $0, $EC
-00028177 0C0C 000C F4               	dc.b $C, $C, $0, $C, $F4
-0002817C                            	even
-0002817C                            	even
-0002817C                            
-0002817C                            ; ---------------------------------------------------------------------------
-0002817C                            ; Uncompressed graphics	loading	array for Sonic
-0002817C                            ; ---------------------------------------------------------------------------
-0002817C                            SonicDynPLC:
-0002817C                            	include "_inc\Sonic dynamic pattern load cues.asm"
-0002817C                            DPLC_2bea:
-0002817C 0000                       DPLC_2bea_0: 	dc.w DPLC_2bea_100-DPLC_2bea
-0002817E 0000                       DPLC_2bea_2: 	dc.w DPLC_2bea_101-DPLC_2bea
-00028180 0000                       DPLC_2bea_4: 	dc.w DPLC_2bea_106-DPLC_2bea
-00028182 0000                       DPLC_2bea_6: 	dc.w DPLC_2bea_10B-DPLC_2bea
-00028184 0000                       DPLC_2bea_8: 	dc.w DPLC_2bea_110-DPLC_2bea
-00028186 0000                       DPLC_2bea_A: 	dc.w DPLC_2bea_119-DPLC_2bea
-00028188 0000                       DPLC_2bea_C: 	dc.w DPLC_2bea_11E-DPLC_2bea
-0002818A 0000                       DPLC_2bea_E: 	dc.w DPLC_2bea_123-DPLC_2bea
-0002818C 0000                       DPLC_2bea_10: 	dc.w DPLC_2bea_128-DPLC_2bea
-0002818E 0000                       DPLC_2bea_12: 	dc.w DPLC_2bea_12B-DPLC_2bea
-00028190 0000                       DPLC_2bea_14: 	dc.w DPLC_2bea_130-DPLC_2bea
-00028192 0000                       DPLC_2bea_16: 	dc.w DPLC_2bea_135-DPLC_2bea
-00028194 0000                       DPLC_2bea_18: 	dc.w DPLC_2bea_13A-DPLC_2bea
-00028196 0000                       DPLC_2bea_1A: 	dc.w DPLC_2bea_13F-DPLC_2bea
-00028198 0000                       DPLC_2bea_1C: 	dc.w DPLC_2bea_146-DPLC_2bea
-0002819A 0000                       DPLC_2bea_1E: 	dc.w DPLC_2bea_14B-DPLC_2bea
-0002819C 0000                       DPLC_2bea_20: 	dc.w DPLC_2bea_150-DPLC_2bea
-0002819E 0000                       DPLC_2bea_22: 	dc.w DPLC_2bea_155-DPLC_2bea
-000281A0 0000                       DPLC_2bea_24: 	dc.w DPLC_2bea_15E-DPLC_2bea
-000281A2 0000                       DPLC_2bea_26: 	dc.w DPLC_2bea_163-DPLC_2bea
-000281A4 0000                       DPLC_2bea_28: 	dc.w DPLC_2bea_168-DPLC_2bea
-000281A6 0000                       DPLC_2bea_2A: 	dc.w DPLC_2bea_16B-DPLC_2bea
-000281A8 0000                       DPLC_2bea_2C: 	dc.w DPLC_2bea_170-DPLC_2bea
-000281AA 0000                       DPLC_2bea_2E: 	dc.w DPLC_2bea_175-DPLC_2bea
-000281AC 0000                       DPLC_2bea_30: 	dc.w DPLC_2bea_17C-DPLC_2bea
-000281AE 0000                       DPLC_2bea_32: 	dc.w DPLC_2bea_181-DPLC_2bea
-000281B0 0000                       DPLC_2bea_34: 	dc.w DPLC_2bea_188-DPLC_2bea
-000281B2 0000                       DPLC_2bea_36: 	dc.w DPLC_2bea_18D-DPLC_2bea
-000281B4 0000                       DPLC_2bea_38: 	dc.w DPLC_2bea_192-DPLC_2bea
-000281B6 0000                       DPLC_2bea_3A: 	dc.w DPLC_2bea_197-DPLC_2bea
-000281B8 0000                       DPLC_2bea_3C: 	dc.w DPLC_2bea_1A2-DPLC_2bea
-000281BA 0000                       DPLC_2bea_3E: 	dc.w DPLC_2bea_1A7-DPLC_2bea
-000281BC 0000                       DPLC_2bea_40: 	dc.w DPLC_2bea_1AC-DPLC_2bea
-000281BE 0000                       DPLC_2bea_42: 	dc.w DPLC_2bea_1B1-DPLC_2bea
-000281C0 0000                       DPLC_2bea_44: 	dc.w DPLC_2bea_1B6-DPLC_2bea
-000281C2 0000                       DPLC_2bea_46: 	dc.w DPLC_2bea_1BB-DPLC_2bea
-000281C4 0000                       DPLC_2bea_48: 	dc.w DPLC_2bea_1C0-DPLC_2bea
-000281C6 0000                       DPLC_2bea_4A: 	dc.w DPLC_2bea_1C7-DPLC_2bea
-000281C8 0000                       DPLC_2bea_4C: 	dc.w DPLC_2bea_1CC-DPLC_2bea
-000281CA 0000                       DPLC_2bea_4E: 	dc.w DPLC_2bea_1D1-DPLC_2bea
-000281CC 0000                       DPLC_2bea_50: 	dc.w DPLC_2bea_1D6-DPLC_2bea
-000281CE 0000                       DPLC_2bea_52: 	dc.w DPLC_2bea_1DB-DPLC_2bea
-000281D0 0000                       DPLC_2bea_54: 	dc.w DPLC_2bea_1E0-DPLC_2bea
-000281D2 0000                       DPLC_2bea_56: 	dc.w DPLC_2bea_1E5-DPLC_2bea
-000281D4 0000                       DPLC_2bea_58: 	dc.w DPLC_2bea_1EA-DPLC_2bea
-000281D6 0000                       DPLC_2bea_5A: 	dc.w DPLC_2bea_1F1-DPLC_2bea
-000281D8 0000                       DPLC_2bea_5C: 	dc.w DPLC_2bea_1F6-DPLC_2bea
-000281DA 0000                       DPLC_2bea_5E: 	dc.w DPLC_2bea_1F9-DPLC_2bea
-000281DC 0000                       DPLC_2bea_60: 	dc.w DPLC_2bea_1FC-DPLC_2bea
-000281DE 0000                       DPLC_2bea_62: 	dc.w DPLC_2bea_1FF-DPLC_2bea
-000281E0 0000                       DPLC_2bea_64: 	dc.w DPLC_2bea_202-DPLC_2bea
-000281E2 0000                       DPLC_2bea_66: 	dc.w DPLC_2bea_205-DPLC_2bea
-000281E4 0000                       DPLC_2bea_68: 	dc.w DPLC_2bea_208-DPLC_2bea
-000281E6 0000                       DPLC_2bea_6A: 	dc.w DPLC_2bea_20B-DPLC_2bea
-000281E8 0000                       DPLC_2bea_6C: 	dc.w DPLC_2bea_20E-DPLC_2bea
-000281EA 0000                       DPLC_2bea_6E: 	dc.w DPLC_2bea_211-DPLC_2bea
-000281EC 0000                       DPLC_2bea_70: 	dc.w DPLC_2bea_216-DPLC_2bea
-000281EE 0000                       DPLC_2bea_72: 	dc.w DPLC_2bea_21B-DPLC_2bea
-000281F0 0000                       DPLC_2bea_74: 	dc.w DPLC_2bea_220-DPLC_2bea
-000281F2 0000                       DPLC_2bea_76: 	dc.w DPLC_2bea_225-DPLC_2bea
-000281F4 0000                       DPLC_2bea_78: 	dc.w DPLC_2bea_22C-DPLC_2bea
-000281F6 0000                       DPLC_2bea_7A: 	dc.w DPLC_2bea_22F-DPLC_2bea
-000281F8 0000                       DPLC_2bea_7C: 	dc.w DPLC_2bea_232-DPLC_2bea
-000281FA 0000                       DPLC_2bea_7E: 	dc.w DPLC_2bea_235-DPLC_2bea
-000281FC 0000                       DPLC_2bea_80: 	dc.w DPLC_2bea_238-DPLC_2bea
-000281FE 0000                       DPLC_2bea_82: 	dc.w DPLC_2bea_23D-DPLC_2bea
-00028200 0000                       DPLC_2bea_84: 	dc.w DPLC_2bea_242-DPLC_2bea
-00028202 0000                       DPLC_2bea_86: 	dc.w DPLC_2bea_247-DPLC_2bea
-00028204 0000                       DPLC_2bea_88: 	dc.w DPLC_2bea_24C-DPLC_2bea
-00028206 0000                       DPLC_2bea_8A: 	dc.w DPLC_2bea_251-DPLC_2bea
-00028208 0000                       DPLC_2bea_8C: 	dc.w DPLC_2bea_256-DPLC_2bea
-0002820A 0000                       DPLC_2bea_8E: 	dc.w DPLC_2bea_259-DPLC_2bea
-0002820C 0000                       DPLC_2bea_90: 	dc.w DPLC_2bea_25E-DPLC_2bea
-0002820E 0000                       DPLC_2bea_92: 	dc.w DPLC_2bea_263-DPLC_2bea
-00028210 0000                       DPLC_2bea_94: 	dc.w DPLC_2bea_268-DPLC_2bea
-00028212 0000                       DPLC_2bea_96: 	dc.w DPLC_2bea_26B-DPLC_2bea
-00028214 0000                       DPLC_2bea_98: 	dc.w DPLC_2bea_270-DPLC_2bea
-00028216 0000                       DPLC_2bea_9A: 	dc.w DPLC_2bea_275-DPLC_2bea
-00028218 0000                       DPLC_2bea_9C: 	dc.w DPLC_2bea_27E-DPLC_2bea
-0002821A 0000                       DPLC_2bea_9E: 	dc.w DPLC_2bea_283-DPLC_2bea
-0002821C 0000                       DPLC_2bea_A0: 	dc.w DPLC_2bea_288-DPLC_2bea
-0002821E 0000                       DPLC_2bea_A2: 	dc.w DPLC_2bea_28B-DPLC_2bea
-00028220 0000                       DPLC_2bea_A4: 	dc.w DPLC_2bea_28E-DPLC_2bea
-00028222 0000                       DPLC_2bea_A6: 	dc.w DPLC_2bea_291-DPLC_2bea
-00028224 0000                       DPLC_2bea_A8: 	dc.w DPLC_2bea_294-DPLC_2bea
-00028226 0000                       DPLC_2bea_AA: 	dc.w DPLC_2bea_297-DPLC_2bea
-00028228 0000                       DPLC_2bea_AC: 	dc.w DPLC_2bea_29C-DPLC_2bea
-0002822A 0000                       DPLC_2bea_AE: 	dc.w DPLC_2bea_2A3-DPLC_2bea
-0002822C 0000                       DPLC_2bea_B0: 	dc.w DPLC_2bea_2A8-DPLC_2bea
-0002822E 0000                       DPLC_2bea_B2: 	dc.w DPLC_2bea_2AB-DPLC_2bea
-00028230 0000                       DPLC_2bea_B4: 	dc.w DPLC_2bea_2AE-DPLC_2bea
-00028232 0000                       DPLC_2bea_B6: 	dc.w DPLC_2bea_2B1-DPLC_2bea
-00028234 0000                       DPLC_2bea_B8: 	dc.w DPLC_2bea_2B4-DPLC_2bea
-00028236 0000                       DPLC_2bea_BA: 	dc.w DPLC_2bea_2B7-DPLC_2bea
-00028238 0000                       DPLC_2bea_BC: 	dc.w DPLC_2bea_2BA-DPLC_2bea
-0002823A 0000                       DPLC_2bea_BE: 	dc.w DPLC_2bea_2BF-DPLC_2bea
-0002823C 0000                       DPLC_2bea_C0: 	dc.w DPLC_2bea_2C6-DPLC_2bea
-0002823E 0000                       DPLC_2bea_C2: 	dc.w DPLC_2bea_2CB-DPLC_2bea
-00028240 0000                       DPLC_2bea_C4: 	dc.w DPLC_2bea_2D0-DPLC_2bea
-00028242 0000                       DPLC_2bea_C6: 	dc.w DPLC_2bea_2D5-DPLC_2bea
-00028244 0000                       DPLC_2bea_C8: 	dc.w DPLC_2bea_2DA-DPLC_2bea
-00028246 0000                       DPLC_2bea_CA: 	dc.w DPLC_2bea_2DF-DPLC_2bea
-00028248 0000                       DPLC_2bea_CC: 	dc.w DPLC_2bea_2E4-DPLC_2bea
-0002824A 0000                       DPLC_2bea_CE: 	dc.w DPLC_2bea_2E9-DPLC_2bea
-0002824C 0000                       DPLC_2bea_D0: 	dc.w DPLC_2bea_2EE-DPLC_2bea
-0002824E 0000                       DPLC_2bea_D2: 	dc.w DPLC_2bea_2F3-DPLC_2bea
-00028250 0000                       DPLC_2bea_D4: 	dc.w DPLC_2bea_2F8-DPLC_2bea
-00028252 0000                       DPLC_2bea_D6: 	dc.w DPLC_2bea_2FD-DPLC_2bea
-00028254 0000                       DPLC_2bea_D8: 	dc.w DPLC_2bea_302-DPLC_2bea
-00028256 0000                       DPLC_2bea_DA: 	dc.w DPLC_2bea_307-DPLC_2bea
-00028258 0000                       DPLC_2bea_DC: 	dc.w DPLC_2bea_30C-DPLC_2bea
-0002825A 0000                       DPLC_2bea_DE: 	dc.w DPLC_2bea_311-DPLC_2bea
-0002825C 0000                       DPLC_2bea_E0: 	dc.w DPLC_2bea_316-DPLC_2bea
-0002825E 0000                       DPLC_2bea_E2: 	dc.w DPLC_2bea_31B-DPLC_2bea
-00028260 0000                       DPLC_2bea_E4: 	dc.w DPLC_2bea_320-DPLC_2bea
-00028262 0000                       DPLC_2bea_E6: 	dc.w DPLC_2bea_325-DPLC_2bea
-00028264 0000                       DPLC_2bea_E8: 	dc.w DPLC_2bea_32A-DPLC_2bea
-00028266 0000                       DPLC_2bea_EA: 	dc.w DPLC_2bea_32F-DPLC_2bea
-00028268 0000                       DPLC_2bea_EC: 	dc.w DPLC_2bea_334-DPLC_2bea
-0002826A 0000                       DPLC_2bea_EE: 	dc.w DPLC_2bea_339-DPLC_2bea
-0002826C 0000                       DPLC_2bea_F0: 	dc.w DPLC_2bea_33E-DPLC_2bea
-0002826E 0000                       DPLC_2bea_F2: 	dc.w DPLC_2bea_343-DPLC_2bea
-00028270 0000                       DPLC_2bea_F4: 	dc.w DPLC_2bea_346-DPLC_2bea
-00028272 0000                       DPLC_2bea_F6: 	dc.w DPLC_2bea_34B-DPLC_2bea
-00028274 0000                       DPLC_2bea_F8: 	dc.w DPLC_2bea_350-DPLC_2bea
-00028276 0000                       DPLC_2bea_FA: 	dc.w DPLC_2bea_353-DPLC_2bea
-00028278 0000                       DPLC_2bea_FC: 	dc.w DPLC_2bea_356-DPLC_2bea
-0002827A 0000                       DPLC_2bea_FE: 	dc.w DPLC_2bea_359-DPLC_2bea
-0002827C 00                         DPLC_2bea_100: 	dc.b $0
-0002827D 02                         DPLC_2bea_101: 	dc.b $2
-0002827E F000                       	dc.b $F0, $0
-00028280 0010                       	dc.b $0, $10
-00028282 02                         DPLC_2bea_106: 	dc.b $2
-00028283 F011                       	dc.b $F0, $11
-00028285 C021                       	dc.b $C0, $21
-00028287 02                         DPLC_2bea_10B: 	dc.b $2
-00028288 F011                       	dc.b $F0, $11
-0002828A C021                       	dc.b $C0, $21
-0002828C 04                         DPLC_2bea_110: 	dc.b $4
-0002828D B02E                       	dc.b $B0, $2E
-0002828F 202B                       	dc.b $20, $2B
-00028291 503A                       	dc.b $50, $3A
-00028293 1026                       	dc.b $10, $26
-00028295 02                         DPLC_2bea_119: 	dc.b $2
-00028296 8040                       	dc.b $80, $40
-00028298 500B                       	dc.b $50, $B
-0002829A 02                         DPLC_2bea_11E: 	dc.b $2
-0002829B F049                       	dc.b $F0, $49
-0002829D 5059                       	dc.b $50, $59
-0002829F 02                         DPLC_2bea_123: 	dc.b $2
-000282A0 7049                       	dc.b $70, $49
-000282A2 B05F                       	dc.b $B0, $5F
-000282A4 01                         DPLC_2bea_128: 	dc.b $1
-000282A5 E06B                       	dc.b $E0, $6B
-000282A7 02                         DPLC_2bea_12B: 	dc.b $2
-000282A8 506B                       	dc.b $50, $6B
-000282AA D07A                       	dc.b $D0, $7A
-000282AC 02                         DPLC_2bea_130: 	dc.b $2
-000282AD 506B                       	dc.b $50, $6B
-000282AF B088                       	dc.b $B0, $88
-000282B1 02                         DPLC_2bea_135: 	dc.b $2
-000282B2 7049                       	dc.b $70, $49
-000282B4 9094                       	dc.b $90, $94
-000282B6 02                         DPLC_2bea_13A: 	dc.b $2
-000282B7 F09E                       	dc.b $F0, $9E
-000282B9 50AE                       	dc.b $50, $AE
-000282BB 03                         DPLC_2bea_13F: 	dc.b $3
-000282BC 509E                       	dc.b $50, $9E
-000282BE F0B4                       	dc.b $F0, $B4
-000282C0 00C4                       	dc.b $0, $C4
-000282C2 02                         DPLC_2bea_146: 	dc.b $2
-000282C3 F0C5                       	dc.b $F0, $C5
-000282C5 20D5                       	dc.b $20, $D5
-000282C7 02                         DPLC_2bea_14B: 	dc.b $2
-000282C8 F0D8                       	dc.b $F0, $D8
-000282CA 60E8                       	dc.b $60, $E8
-000282CC 02                         DPLC_2bea_150: 	dc.b $2
-000282CD 50D8                       	dc.b $50, $D8
-000282CF C0EF                       	dc.b $C0, $EF
-000282D1 04                         DPLC_2bea_155: 	dc.b $4
-000282D2 509E                       	dc.b $50, $9E
-000282D4 10B4                       	dc.b $10, $B4
-000282D6 00AA                       	dc.b $0, $AA
-000282D8 A0FC                       	dc.b $A0, $FC
-000282DA 02                         DPLC_2bea_15E: 	dc.b $2
-000282DB F107                       	dc.b $F1, $7
-000282DD 5117                       	dc.b $51, $17
-000282DF 02                         DPLC_2bea_163: 	dc.b $2
-000282E0 7107                       	dc.b $71, $7
-000282E2 B11D                       	dc.b $B1, $1D
-000282E4 01                         DPLC_2bea_168: 	dc.b $1
-000282E5 E129                       	dc.b $E1, $29
-000282E7 02                         DPLC_2bea_16B: 	dc.b $2
-000282E8 5129                       	dc.b $51, $29
-000282EA D138                       	dc.b $D1, $38
-000282EC 02                         DPLC_2bea_170: 	dc.b $2
-000282ED 5129                       	dc.b $51, $29
-000282EF B146                       	dc.b $B1, $46
-000282F1 03                         DPLC_2bea_175: 	dc.b $3
-000282F2 7107                       	dc.b $71, $7
-000282F4 011D                       	dc.b $1, $1D
-000282F6 8152                       	dc.b $81, $52
-000282F8 02                         DPLC_2bea_17C: 	dc.b $2
-000282F9 F15B                       	dc.b $F1, $5B
-000282FB 416B                       	dc.b $41, $6B
-000282FD 03                         DPLC_2bea_181: 	dc.b $3
-000282FE 515B                       	dc.b $51, $5B
-00028300 F170                       	dc.b $F1, $70
-00028302 016E                       	dc.b $1, $6E
-00028304 02                         DPLC_2bea_188: 	dc.b $2
-00028305 F180                       	dc.b $F1, $80
-00028307 2190                       	dc.b $21, $90
-00028309 02                         DPLC_2bea_18D: 	dc.b $2
-0002830A F193                       	dc.b $F1, $93
-0002830C 51A3                       	dc.b $51, $A3
-0002830E 02                         DPLC_2bea_192: 	dc.b $2
-0002830F 5193                       	dc.b $51, $93
-00028311 C1A9                       	dc.b $C1, $A9
-00028313 05                         DPLC_2bea_197: 	dc.b $5
-00028314 515B                       	dc.b $51, $5B
-00028316 81B6                       	dc.b $81, $B6
-00028318 1175                       	dc.b $11, $75
-0002831A 11BF                       	dc.b $11, $BF
-0002831C 016E                       	dc.b $1, $6E
-0002831E 02                         DPLC_2bea_1A2: 	dc.b $2
-0002831F F1C1                       	dc.b $F1, $C1
-00028321 11D1                       	dc.b $11, $D1
-00028323 02                         DPLC_2bea_1A7: 	dc.b $2
-00028324 F1D3                       	dc.b $F1, $D3
-00028326 11E3                       	dc.b $11, $E3
-00028328 02                         DPLC_2bea_1AC: 	dc.b $2
-00028329 F1E5                       	dc.b $F1, $E5
-0002832B 11F5                       	dc.b $11, $F5
-0002832D 02                         DPLC_2bea_1B1: 	dc.b $2
-0002832E F1F7                       	dc.b $F1, $F7
-00028330 1207                       	dc.b $12, $7
-00028332 02                         DPLC_2bea_1B6: 	dc.b $2
-00028333 F209                       	dc.b $F2, $9
-00028335 4219                       	dc.b $42, $19
-00028337 02                         DPLC_2bea_1BB: 	dc.b $2
-00028338 F21E                       	dc.b $F2, $1E
-0002833A 322E                       	dc.b $32, $2E
-0002833C 03                         DPLC_2bea_1C0: 	dc.b $3
-0002833D 5209                       	dc.b $52, $9
-0002833F D232                       	dc.b $D2, $32
-00028341 021D                       	dc.b $2, $1D
-00028343 02                         DPLC_2bea_1C7: 	dc.b $2
-00028344 721E                       	dc.b $72, $1E
-00028346 B240                       	dc.b $B2, $40
-00028348 02                         DPLC_2bea_1CC: 	dc.b $2
-00028349 F24C                       	dc.b $F2, $4C
-0002834B 125C                       	dc.b $12, $5C
-0002834D 02                         DPLC_2bea_1D1: 	dc.b $2
-0002834E 5129                       	dc.b $51, $29
-00028350 B25E                       	dc.b $B2, $5E
-00028352 02                         DPLC_2bea_1D6: 	dc.b $2
-00028353 524C                       	dc.b $52, $4C
-00028355 B26A                       	dc.b $B2, $6A
-00028357 02                         DPLC_2bea_1DB: 	dc.b $2
-00028358 5129                       	dc.b $51, $29
-0002835A B276                       	dc.b $B2, $76
-0002835C 02                         DPLC_2bea_1E0: 	dc.b $2
-0002835D F282                       	dc.b $F2, $82
-0002835F 4292                       	dc.b $42, $92
-00028361 02                         DPLC_2bea_1E5: 	dc.b $2
-00028362 F297                       	dc.b $F2, $97
-00028364 32A7                       	dc.b $32, $A7
-00028366 03                         DPLC_2bea_1EA: 	dc.b $3
-00028367 5282                       	dc.b $52, $82
-00028369 D2AB                       	dc.b $D2, $AB
-0002836B 0296                       	dc.b $2, $96
-0002836D 02                         DPLC_2bea_1F1: 	dc.b $2
-0002836E 7297                       	dc.b $72, $97
-00028370 B2B9                       	dc.b $B2, $B9
-00028372 01                         DPLC_2bea_1F6: 	dc.b $1
-00028373 F2C5                       	dc.b $F2, $C5
-00028375 01                         DPLC_2bea_1F9: 	dc.b $1
-00028376 F2D5                       	dc.b $F2, $D5
-00028378 01                         DPLC_2bea_1FC: 	dc.b $1
-00028379 F2E5                       	dc.b $F2, $E5
-0002837B 01                         DPLC_2bea_1FF: 	dc.b $1
-0002837C F2F5                       	dc.b $F2, $F5
-0002837E 01                         DPLC_2bea_202: 	dc.b $1
-0002837F F305                       	dc.b $F3, $5
-00028381 01                         DPLC_2bea_205: 	dc.b $1
-00028382 E315                       	dc.b $E3, $15
-00028384 01                         DPLC_2bea_208: 	dc.b $1
-00028385 F324                       	dc.b $F3, $24
-00028387 01                         DPLC_2bea_20B: 	dc.b $1
-00028388 E334                       	dc.b $E3, $34
-0002838A 01                         DPLC_2bea_20E: 	dc.b $1
-0002838B F343                       	dc.b $F3, $43
-0002838D 02                         DPLC_2bea_211: 	dc.b $2
-0002838E F353                       	dc.b $F3, $53
-00028390 1363                       	dc.b $13, $63
-00028392 02                         DPLC_2bea_216: 	dc.b $2
-00028393 F365                       	dc.b $F3, $65
-00028395 0375                       	dc.b $3, $75
-00028397 02                         DPLC_2bea_21B: 	dc.b $2
-00028398 F376                       	dc.b $F3, $76
-0002839A 1386                       	dc.b $13, $86
-0002839C 02                         DPLC_2bea_220: 	dc.b $2
-0002839D F388                       	dc.b $F3, $88
-0002839F 5398                       	dc.b $53, $98
-000283A1 03                         DPLC_2bea_225: 	dc.b $3
-000283A2 F39E                       	dc.b $F3, $9E
-000283A4 33AE                       	dc.b $33, $AE
-000283A6 0088                       	dc.b $0, $88
-000283A8 01                         DPLC_2bea_22C: 	dc.b $1
-000283A9 E3B2                       	dc.b $E3, $B2
-000283AB 01                         DPLC_2bea_22F: 	dc.b $1
-000283AC 83C1                       	dc.b $83, $C1
-000283AE 01                         DPLC_2bea_232: 	dc.b $1
-000283AF C3CA                       	dc.b $C3, $CA
-000283B1 01                         DPLC_2bea_235: 	dc.b $1
-000283B2 E3D7                       	dc.b $E3, $D7
-000283B4 02                         DPLC_2bea_238: 	dc.b $2
-000283B5 F3E6                       	dc.b $F3, $E6
-000283B7 43F6                       	dc.b $43, $F6
-000283B9 02                         DPLC_2bea_23D: 	dc.b $2
-000283BA F3FB                       	dc.b $F3, $FB
-000283BC 140B                       	dc.b $14, $B
-000283BE 02                         DPLC_2bea_242: 	dc.b $2
-000283BF F40D                       	dc.b $F4, $D
-000283C1 141D                       	dc.b $14, $1D
-000283C3 02                         DPLC_2bea_247: 	dc.b $2
-000283C4 F41F                       	dc.b $F4, $1F
-000283C6 342F                       	dc.b $34, $2F
-000283C8 02                         DPLC_2bea_24C: 	dc.b $2
-000283C9 A433                       	dc.b $A4, $33
-000283CB 842A                       	dc.b $84, $2A
-000283CD 02                         DPLC_2bea_251: 	dc.b $2
-000283CE F43E                       	dc.b $F4, $3E
-000283D0 044E                       	dc.b $4, $4E
-000283D2 01                         DPLC_2bea_256: 	dc.b $1
-000283D3 D44F                       	dc.b $D4, $4F
-000283D5 02                         DPLC_2bea_259: 	dc.b $2
-000283D6 F45D                       	dc.b $F4, $5D
-000283D8 046D                       	dc.b $4, $6D
-000283DA 02                         DPLC_2bea_25E: 	dc.b $2
-000283DB 844F                       	dc.b $84, $4F
-000283DD 446E                       	dc.b $44, $6E
-000283DF 02                         DPLC_2bea_263: 	dc.b $2
-000283E0 F473                       	dc.b $F4, $73
-000283E2 1483                       	dc.b $14, $83
-000283E4 01                         DPLC_2bea_268: 	dc.b $1
-000283E5 D485                       	dc.b $D4, $85
-000283E7 02                         DPLC_2bea_26B: 	dc.b $2
-000283E8 F493                       	dc.b $F4, $93
-000283EA 54A3                       	dc.b $54, $A3
-000283EC 02                         DPLC_2bea_270: 	dc.b $2
-000283ED F4A9                       	dc.b $F4, $A9
-000283EF 44B9                       	dc.b $44, $B9
-000283F1 04                         DPLC_2bea_275: 	dc.b $4
-000283F2 74BE                       	dc.b $74, $BE
-000283F4 14B1                       	dc.b $14, $B1
-000283F6 54C6                       	dc.b $54, $C6
-000283F8 44B9                       	dc.b $44, $B9
-000283FA 02                         DPLC_2bea_27E: 	dc.b $2
-000283FB F4CC                       	dc.b $F4, $CC
-000283FD 24DC                       	dc.b $24, $DC
-000283FF 02                         DPLC_2bea_283: 	dc.b $2
-00028400 F4DF                       	dc.b $F4, $DF
-00028402 14EF                       	dc.b $14, $EF
-00028404 01                         DPLC_2bea_288: 	dc.b $1
-00028405 B4F1                       	dc.b $B4, $F1
-00028407 01                         DPLC_2bea_28B: 	dc.b $1
-00028408 54FD                       	dc.b $54, $FD
-0002840A 01                         DPLC_2bea_28E: 	dc.b $1
-0002840B 1503                       	dc.b $15, $3
-0002840D 01                         DPLC_2bea_291: 	dc.b $1
-0002840E E3B2                       	dc.b $E3, $B2
-00028410 01                         DPLC_2bea_294: 	dc.b $1
-00028411 C3CA                       	dc.b $C3, $CA
-00028413 02                         DPLC_2bea_297: 	dc.b $2
-00028414 F505                       	dc.b $F5, $5
-00028416 3515                       	dc.b $35, $15
-00028418 03                         DPLC_2bea_29C: 	dc.b $3
-00028419 F519                       	dc.b $F5, $19
-0002841B 1529                       	dc.b $15, $29
-0002841D 1084                       	dc.b $10, $84
-0002841F 02                         DPLC_2bea_2A3: 	dc.b $2
-00028420 F505                       	dc.b $F5, $5
-00028422 3515                       	dc.b $35, $15
-00028424 01                         DPLC_2bea_2A8: 	dc.b $1
-00028425 F52B                       	dc.b $F5, $2B
-00028427 01                         DPLC_2bea_2AB: 	dc.b $1
-00028428 F53B                       	dc.b $F5, $3B
-0002842A 01                         DPLC_2bea_2AE: 	dc.b $1
-0002842B F54B                       	dc.b $F5, $4B
-0002842D 01                         DPLC_2bea_2B1: 	dc.b $1
-0002842E F55B                       	dc.b $F5, $5B
-00028430 01                         DPLC_2bea_2B4: 	dc.b $1
-00028431 F56B                       	dc.b $F5, $6B
-00028433 01                         DPLC_2bea_2B7: 	dc.b $1
-00028434 F57B                       	dc.b $F5, $7B
-00028436 02                         DPLC_2bea_2BA: 	dc.b $2
-00028437 F58B                       	dc.b $F5, $8B
-00028439 259B                       	dc.b $25, $9B
-0002843B 03                         DPLC_2bea_2BF: 	dc.b $3
-0002843C F59E                       	dc.b $F5, $9E
-0002843E 15AE                       	dc.b $15, $AE
-00028440 200E                       	dc.b $20, $E
-00028442 02                         DPLC_2bea_2C6: 	dc.b $2
-00028443 F5B0                       	dc.b $F5, $B0
-00028445 35C0                       	dc.b $35, $C0
-00028447 02                         DPLC_2bea_2CB: 	dc.b $2
-00028448 F5C4                       	dc.b $F5, $C4
-0002844A 35D4                       	dc.b $35, $D4
-0002844C 02                         DPLC_2bea_2D0: 	dc.b $2
-0002844D F5D8                       	dc.b $F5, $D8
-0002844F 35E8                       	dc.b $35, $E8
-00028451 02                         DPLC_2bea_2D5: 	dc.b $2
-00028452 F5EC                       	dc.b $F5, $EC
-00028454 35FC                       	dc.b $35, $FC
-00028456 02                         DPLC_2bea_2DA: 	dc.b $2
-00028457 F600                       	dc.b $F6, $0
-00028459 6610                       	dc.b $66, $10
-0002845B 02                         DPLC_2bea_2DF: 	dc.b $2
-0002845C F617                       	dc.b $F6, $17
-0002845E 7627                       	dc.b $76, $27
-00028460 02                         DPLC_2bea_2E4: 	dc.b $2
-00028461 F62F                       	dc.b $F6, $2F
-00028463 463F                       	dc.b $46, $3F
-00028465 02                         DPLC_2bea_2E9: 	dc.b $2
-00028466 F644                       	dc.b $F6, $44
-00028468 7654                       	dc.b $76, $54
-0002846A 02                         DPLC_2bea_2EE: 	dc.b $2
-0002846B F65C                       	dc.b $F6, $5C
-0002846D 266C                       	dc.b $26, $6C
-0002846F 02                         DPLC_2bea_2F3: 	dc.b $2
-00028470 F66F                       	dc.b $F6, $6F
-00028472 267F                       	dc.b $26, $7F
-00028474 02                         DPLC_2bea_2F8: 	dc.b $2
-00028475 F682                       	dc.b $F6, $82
-00028477 3692                       	dc.b $36, $92
-00028479 02                         DPLC_2bea_2FD: 	dc.b $2
-0002847A F696                       	dc.b $F6, $96
-0002847C 26A6                       	dc.b $26, $A6
-0002847E 02                         DPLC_2bea_302: 	dc.b $2
-0002847F F6A9                       	dc.b $F6, $A9
-00028481 66B9                       	dc.b $66, $B9
-00028483 02                         DPLC_2bea_307: 	dc.b $2
-00028484 F6C0                       	dc.b $F6, $C0
-00028486 46D0                       	dc.b $46, $D0
-00028488 02                         DPLC_2bea_30C: 	dc.b $2
-00028489 F6D5                       	dc.b $F6, $D5
-0002848B 36E5                       	dc.b $36, $E5
-0002848D 02                         DPLC_2bea_311: 	dc.b $2
-0002848E F6E9                       	dc.b $F6, $E9
-00028490 76F9                       	dc.b $76, $F9
-00028492 02                         DPLC_2bea_316: 	dc.b $2
-00028493 F701                       	dc.b $F7, $1
-00028495 2711                       	dc.b $27, $11
-00028497 02                         DPLC_2bea_31B: 	dc.b $2
-00028498 F714                       	dc.b $F7, $14
-0002849A 2724                       	dc.b $27, $24
-0002849C 02                         DPLC_2bea_320: 	dc.b $2
-0002849D F727                       	dc.b $F7, $27
-0002849F 2737                       	dc.b $27, $37
-000284A1 02                         DPLC_2bea_325: 	dc.b $2
-000284A2 F73A                       	dc.b $F7, $3A
-000284A4 574A                       	dc.b $57, $4A
-000284A6 02                         DPLC_2bea_32A: 	dc.b $2
-000284A7 F750                       	dc.b $F7, $50
-000284A9 2760                       	dc.b $27, $60
-000284AB 02                         DPLC_2bea_32F: 	dc.b $2
-000284AC F763                       	dc.b $F7, $63
-000284AE 4773                       	dc.b $47, $73
-000284B0 02                         DPLC_2bea_334: 	dc.b $2
-000284B1 F778                       	dc.b $F7, $78
-000284B3 1788                       	dc.b $17, $88
-000284B5 02                         DPLC_2bea_339: 	dc.b $2
-000284B6 F78A                       	dc.b $F7, $8A
-000284B8 179A                       	dc.b $17, $9A
-000284BA 02                         DPLC_2bea_33E: 	dc.b $2
-000284BB F79C                       	dc.b $F7, $9C
-000284BD 47AC                       	dc.b $47, $AC
-000284BF 01                         DPLC_2bea_343: 	dc.b $1
-000284C0 E7B1                       	dc.b $E7, $B1
-000284C2 02                         DPLC_2bea_346: 	dc.b $2
-000284C3 F80C                       	dc.b $F8, $C
-000284C5 181C                       	dc.b $18, $1C
-000284C7 02                         DPLC_2bea_34B: 	dc.b $2
-000284C8 F81E                       	dc.b $F8, $1E
-000284CA 182E                       	dc.b $18, $2E
-000284CC 01                         DPLC_2bea_350: 	dc.b $1
-000284CD F830                       	dc.b $F8, $30
-000284CF 01                         DPLC_2bea_353: 	dc.b $1
-000284D0 E840                       	dc.b $E8, $40
-000284D2 01                         DPLC_2bea_356: 	dc.b $1
-000284D3 F84F                       	dc.b $F8, $4F
-000284D5 01                         DPLC_2bea_359: 	dc.b $1
-000284D6 F85F                       	dc.b $F8, $5F
-000284D8                            	even
-000284D8                            	even
-000284D8                            
-000284D8                            ; ---------------------------------------------------------------------------
-000284D8                            ; Uncompressed graphics	- Sonic
-000284D8                            ; ---------------------------------------------------------------------------
-000284D8                            Art_Sonic:	incbin	artunc\sonic.bin	; Sonic
-000392B8                            		even
-000392B8                            ; ---------------------------------------------------------------------------
-000392B8                            ; Uncompressed graphics	- Tails
-000392B8                            ; ---------------------------------------------------------------------------
-000392B8                                    align $20000 
+000242FE                            		even
+000242FE                            Nem_TitleFg:	incbin	artnem\titlefor.bin	; title screen foreground
+0002526E                            		even
+0002526E                            Nem_TitleSonic:	incbin	artnem\titleson.bin	; Sonic on title screen
+00025CD6                            		even
+00025CD6                            Nem_TitleTM:	incbin	artnem\titletm.bin	; TM on title screen
+00025D18                            		even
+00025D18                            Eni_JapNames:	incbin	mapeni\japcreds.bin	; Japanese credits (mappings)
+00025D5E                            		even
+00025D5E                            Nem_JapNames:	incbin	artnem\japcreds.bin	; Japanese credits
+00025E36                            		even
+00025E36                            Eni_MenuBg:	incbin	mapeni\menubg.bin	; level select s2 background (mappings)
+00025FE2                            		even
+00025FE2                            Nem_LevelIcons:	incbin	artnem\levelico.bin	; level select s2 icons
+000272DE                            		even
+000272DE                            Eni_LevelIcons:	incbin	mapeni\levelico.bin	; level select s2 icons (mappings)
+000272F4                            		even
+000272F4                            Nem_MenuFont:	incbin	artnem\menufont.bin ; level select s2 font
+00027868                            		even
+00027868                            Nem_MenuBox:	incbin	artnem\menubox.bin  ; menu options box
+000278E8                            		even
+000278E8                            Eni_MenuBox:	incbin	mapeni\menubox.bin	; menu options box (mappings)
+00027914                            		even		
+00027914                            ; ---------------------------------------------------------------------------
+00027914                            ; Sprite mappings - Sonic
+00027914                            ; ---------------------------------------------------------------------------
+00027914                            Map_Sonic:
+00027914                            	include "_maps\Sonic.asm"
+00027914                            Map_fb2b:
+00027914 0000                       Map_fb2b_0: 	dc.w Map_fb2b_100-Map_fb2b
+00027916 0000                       Map_fb2b_2: 	dc.w Map_fb2b_101-Map_fb2b
+00027918 0000                       Map_fb2b_4: 	dc.w Map_fb2b_116-Map_fb2b
+0002791A 0000                       Map_fb2b_6: 	dc.w Map_fb2b_12B-Map_fb2b
+0002791C 0000                       Map_fb2b_8: 	dc.w Map_fb2b_140-Map_fb2b
+0002791E 0000                       Map_fb2b_A: 	dc.w Map_fb2b_155-Map_fb2b
+00027920 0000                       Map_fb2b_C: 	dc.w Map_fb2b_165-Map_fb2b
+00027922 0000                       Map_fb2b_E: 	dc.w Map_fb2b_17A-Map_fb2b
+00027924 0000                       Map_fb2b_10: 	dc.w Map_fb2b_185-Map_fb2b
+00027926 0000                       Map_fb2b_12: 	dc.w Map_fb2b_190-Map_fb2b
+00027928 0000                       Map_fb2b_14: 	dc.w Map_fb2b_1A5-Map_fb2b
+0002792A 0000                       Map_fb2b_16: 	dc.w Map_fb2b_1B0-Map_fb2b
+0002792C 0000                       Map_fb2b_18: 	dc.w Map_fb2b_1C0-Map_fb2b
+0002792E 0000                       Map_fb2b_1A: 	dc.w Map_fb2b_1DA-Map_fb2b
+00027930 0000                       Map_fb2b_1C: 	dc.w Map_fb2b_1F9-Map_fb2b
+00027932 0000                       Map_fb2b_1E: 	dc.w Map_fb2b_20E-Map_fb2b
+00027934 0000                       Map_fb2b_20: 	dc.w Map_fb2b_228-Map_fb2b
+00027936 0000                       Map_fb2b_22: 	dc.w Map_fb2b_23D-Map_fb2b
+00027938 0000                       Map_fb2b_24: 	dc.w Map_fb2b_257-Map_fb2b
+0002793A 0000                       Map_fb2b_26: 	dc.w Map_fb2b_26C-Map_fb2b
+0002793C 0000                       Map_fb2b_28: 	dc.w Map_fb2b_277-Map_fb2b
+0002793E 0000                       Map_fb2b_2A: 	dc.w Map_fb2b_282-Map_fb2b
+00027940 0000                       Map_fb2b_2C: 	dc.w Map_fb2b_297-Map_fb2b
+00027942 0000                       Map_fb2b_2E: 	dc.w Map_fb2b_2A2-Map_fb2b
+00027944 0000                       Map_fb2b_30: 	dc.w Map_fb2b_2B2-Map_fb2b
+00027946 0000                       Map_fb2b_32: 	dc.w Map_fb2b_2D1-Map_fb2b
+00027948 0000                       Map_fb2b_34: 	dc.w Map_fb2b_2F0-Map_fb2b
+0002794A 0000                       Map_fb2b_36: 	dc.w Map_fb2b_305-Map_fb2b
+0002794C 0000                       Map_fb2b_38: 	dc.w Map_fb2b_31F-Map_fb2b
+0002794E 0000                       Map_fb2b_3A: 	dc.w Map_fb2b_334-Map_fb2b
+00027950 0000                       Map_fb2b_3C: 	dc.w Map_fb2b_34E-Map_fb2b
+00027952 0000                       Map_fb2b_3E: 	dc.w Map_fb2b_359-Map_fb2b
+00027954 0000                       Map_fb2b_40: 	dc.w Map_fb2b_364-Map_fb2b
+00027956 0000                       Map_fb2b_42: 	dc.w Map_fb2b_36F-Map_fb2b
+00027958 0000                       Map_fb2b_44: 	dc.w Map_fb2b_37A-Map_fb2b
+0002795A 0000                       Map_fb2b_46: 	dc.w Map_fb2b_38F-Map_fb2b
+0002795C 0000                       Map_fb2b_48: 	dc.w Map_fb2b_39F-Map_fb2b
+0002795E 0000                       Map_fb2b_4A: 	dc.w Map_fb2b_3B4-Map_fb2b
+00027960 0000                       Map_fb2b_4C: 	dc.w Map_fb2b_3C4-Map_fb2b
+00027962 0000                       Map_fb2b_4E: 	dc.w Map_fb2b_3CF-Map_fb2b
+00027964 0000                       Map_fb2b_50: 	dc.w Map_fb2b_3DA-Map_fb2b
+00027966 0000                       Map_fb2b_52: 	dc.w Map_fb2b_3E5-Map_fb2b
+00027968 0000                       Map_fb2b_54: 	dc.w Map_fb2b_3F0-Map_fb2b
+0002796A 0000                       Map_fb2b_56: 	dc.w Map_fb2b_405-Map_fb2b
+0002796C 0000                       Map_fb2b_58: 	dc.w Map_fb2b_410-Map_fb2b
+0002796E 0000                       Map_fb2b_5A: 	dc.w Map_fb2b_425-Map_fb2b
+00027970 0000                       Map_fb2b_5C: 	dc.w Map_fb2b_430-Map_fb2b
+00027972 0000                       Map_fb2b_5E: 	dc.w Map_fb2b_436-Map_fb2b
+00027974 0000                       Map_fb2b_60: 	dc.w Map_fb2b_43C-Map_fb2b
+00027976 0000                       Map_fb2b_62: 	dc.w Map_fb2b_442-Map_fb2b
+00027978 0000                       Map_fb2b_64: 	dc.w Map_fb2b_448-Map_fb2b
+0002797A 0000                       Map_fb2b_66: 	dc.w Map_fb2b_44E-Map_fb2b
+0002797C 0000                       Map_fb2b_68: 	dc.w Map_fb2b_459-Map_fb2b
+0002797E 0000                       Map_fb2b_6A: 	dc.w Map_fb2b_45F-Map_fb2b
+00027980 0000                       Map_fb2b_6C: 	dc.w Map_fb2b_46A-Map_fb2b
+00027982 0000                       Map_fb2b_6E: 	dc.w Map_fb2b_470-Map_fb2b
+00027984 0000                       Map_fb2b_70: 	dc.w Map_fb2b_47B-Map_fb2b
+00027986 0000                       Map_fb2b_72: 	dc.w Map_fb2b_490-Map_fb2b
+00027988 0000                       Map_fb2b_74: 	dc.w Map_fb2b_49B-Map_fb2b
+0002798A 0000                       Map_fb2b_76: 	dc.w Map_fb2b_4AB-Map_fb2b
+0002798C 0000                       Map_fb2b_78: 	dc.w Map_fb2b_4BB-Map_fb2b
+0002798E 0000                       Map_fb2b_7A: 	dc.w Map_fb2b_4CB-Map_fb2b
+00027990 0000                       Map_fb2b_7C: 	dc.w Map_fb2b_4D6-Map_fb2b
+00027992 0000                       Map_fb2b_7E: 	dc.w Map_fb2b_4E6-Map_fb2b
+00027994 0000                       Map_fb2b_80: 	dc.w Map_fb2b_4F6-Map_fb2b
+00027996 0000                       Map_fb2b_82: 	dc.w Map_fb2b_501-Map_fb2b
+00027998 0000                       Map_fb2b_84: 	dc.w Map_fb2b_516-Map_fb2b
+0002799A 0000                       Map_fb2b_86: 	dc.w Map_fb2b_52B-Map_fb2b
+0002799C 0000                       Map_fb2b_88: 	dc.w Map_fb2b_545-Map_fb2b
+0002799E 0000                       Map_fb2b_8A: 	dc.w Map_fb2b_55F-Map_fb2b
+000279A0 0000                       Map_fb2b_8C: 	dc.w Map_fb2b_56A-Map_fb2b
+000279A2 0000                       Map_fb2b_8E: 	dc.w Map_fb2b_57A-Map_fb2b
+000279A4 0000                       Map_fb2b_90: 	dc.w Map_fb2b_585-Map_fb2b
+000279A6 0000                       Map_fb2b_92: 	dc.w Map_fb2b_595-Map_fb2b
+000279A8 0000                       Map_fb2b_94: 	dc.w Map_fb2b_5A0-Map_fb2b
+000279AA 0000                       Map_fb2b_96: 	dc.w Map_fb2b_5B0-Map_fb2b
+000279AC 0000                       Map_fb2b_98: 	dc.w Map_fb2b_5C0-Map_fb2b
+000279AE 0000                       Map_fb2b_9A: 	dc.w Map_fb2b_5DA-Map_fb2b
+000279B0 0000                       Map_fb2b_9C: 	dc.w Map_fb2b_5F4-Map_fb2b
+000279B2 0000                       Map_fb2b_9E: 	dc.w Map_fb2b_5FF-Map_fb2b
+000279B4 0000                       Map_fb2b_A0: 	dc.w Map_fb2b_60F-Map_fb2b
+000279B6 0000                       Map_fb2b_A2: 	dc.w Map_fb2b_615-Map_fb2b
+000279B8 0000                       Map_fb2b_A4: 	dc.w Map_fb2b_61B-Map_fb2b
+000279BA 0000                       Map_fb2b_A6: 	dc.w Map_fb2b_621-Map_fb2b
+000279BC 0000                       Map_fb2b_A8: 	dc.w Map_fb2b_631-Map_fb2b
+000279BE 0000                       Map_fb2b_AA: 	dc.w Map_fb2b_641-Map_fb2b
+000279C0 0000                       Map_fb2b_AC: 	dc.w Map_fb2b_651-Map_fb2b
+000279C2 0000                       Map_fb2b_AE: 	dc.w Map_fb2b_661-Map_fb2b
+000279C4 0000                       Map_fb2b_B0: 	dc.w Map_fb2b_671-Map_fb2b
+000279C6 0000                       Map_fb2b_B2: 	dc.w Map_fb2b_677-Map_fb2b
+000279C8 0000                       Map_fb2b_B4: 	dc.w Map_fb2b_67D-Map_fb2b
+000279CA 0000                       Map_fb2b_B6: 	dc.w Map_fb2b_683-Map_fb2b
+000279CC 0000                       Map_fb2b_B8: 	dc.w Map_fb2b_689-Map_fb2b
+000279CE 0000                       Map_fb2b_BA: 	dc.w Map_fb2b_68F-Map_fb2b
+000279D0 0000                       Map_fb2b_BC: 	dc.w Map_fb2b_695-Map_fb2b
+000279D2 0000                       Map_fb2b_BE: 	dc.w Map_fb2b_6A5-Map_fb2b
+000279D4 0000                       Map_fb2b_C0: 	dc.w Map_fb2b_6B5-Map_fb2b
+000279D6 0000                       Map_fb2b_C2: 	dc.w Map_fb2b_6C5-Map_fb2b
+000279D8 0000                       Map_fb2b_C4: 	dc.w Map_fb2b_6D5-Map_fb2b
+000279DA 0000                       Map_fb2b_C6: 	dc.w Map_fb2b_6E0-Map_fb2b
+000279DC 0000                       Map_fb2b_C8: 	dc.w Map_fb2b_6F0-Map_fb2b
+000279DE 0000                       Map_fb2b_CA: 	dc.w Map_fb2b_700-Map_fb2b
+000279E0 0000                       Map_fb2b_CC: 	dc.w Map_fb2b_70B-Map_fb2b
+000279E2 0000                       Map_fb2b_CE: 	dc.w Map_fb2b_716-Map_fb2b
+000279E4 0000                       Map_fb2b_D0: 	dc.w Map_fb2b_721-Map_fb2b
+000279E6 0000                       Map_fb2b_D2: 	dc.w Map_fb2b_731-Map_fb2b
+000279E8 0000                       Map_fb2b_D4: 	dc.w Map_fb2b_741-Map_fb2b
+000279EA 0000                       Map_fb2b_D6: 	dc.w Map_fb2b_74C-Map_fb2b
+000279EC 0000                       Map_fb2b_D8: 	dc.w Map_fb2b_75C-Map_fb2b
+000279EE 0000                       Map_fb2b_DA: 	dc.w Map_fb2b_76C-Map_fb2b
+000279F0 0000                       Map_fb2b_DC: 	dc.w Map_fb2b_77C-Map_fb2b
+000279F2 0000                       Map_fb2b_DE: 	dc.w Map_fb2b_78C-Map_fb2b
+000279F4 0000                       Map_fb2b_E0: 	dc.w Map_fb2b_797-Map_fb2b
+000279F6 0000                       Map_fb2b_E2: 	dc.w Map_fb2b_7A7-Map_fb2b
+000279F8 0000                       Map_fb2b_E4: 	dc.w Map_fb2b_7B7-Map_fb2b
+000279FA 0000                       Map_fb2b_E6: 	dc.w Map_fb2b_7C7-Map_fb2b
+000279FC 0000                       Map_fb2b_E8: 	dc.w Map_fb2b_7D2-Map_fb2b
+000279FE 0000                       Map_fb2b_EA: 	dc.w Map_fb2b_7DD-Map_fb2b
+00027A00 0000                       Map_fb2b_EC: 	dc.w Map_fb2b_7ED-Map_fb2b
+00027A02 0000                       Map_fb2b_EE: 	dc.w Map_fb2b_7FD-Map_fb2b
+00027A04 0000                       Map_fb2b_F0: 	dc.w Map_fb2b_80D-Map_fb2b
+00027A06 0000                       Map_fb2b_F2: 	dc.w Map_fb2b_81D-Map_fb2b
+00027A08 0000                       Map_fb2b_F4: 	dc.w Map_fb2b_828-Map_fb2b
+00027A0A 0000                       Map_fb2b_F6: 	dc.w Map_fb2b_833-Map_fb2b
+00027A0C 0000                       Map_fb2b_F8: 	dc.w Map_fb2b_83E-Map_fb2b
+00027A0E 0000                       Map_fb2b_FA: 	dc.w Map_fb2b_849-Map_fb2b
+00027A10 0000                       Map_fb2b_FC: 	dc.w Map_fb2b_854-Map_fb2b
+00027A12 0000                       Map_fb2b_FE: 	dc.w Map_fb2b_85F-Map_fb2b
+00027A14 00                         Map_fb2b_100: 	dc.b $0
+00027A15 04                         Map_fb2b_101: 	dc.b $4
+00027A16 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
+00027A1B F40D 0003 F0               	dc.b $F4, $D, $0, $3, $F0
+00027A20 0408 000B F0               	dc.b $4, $8, $0, $B, $F0
+00027A25 0C08 000E F8               	dc.b $C, $8, $0, $E, $F8
+00027A2A 04                         Map_fb2b_116: 	dc.b $4
+00027A2B 0B0D 0000 EB               	dc.b $B, $D, $0, $0, $EB
+00027A30 EB0B 0008 F3               	dc.b $EB, $B, $0, $8, $F3
+00027A35 0306 0014 09               	dc.b $3, $6, $0, $14, $9
+00027A3A E802 001A 33               	dc.b $E8, $2, $0, $1A, $33
+00027A3F 04                         Map_fb2b_12B: 	dc.b $4
+00027A40 0B0D 0000 EB               	dc.b $B, $D, $0, $0, $EB
+00027A45 EB0B 0008 F3               	dc.b $EB, $B, $0, $8, $F3
+00027A4A 0306 0014 09               	dc.b $3, $6, $0, $14, $9
+00027A4F E902 001A 33               	dc.b $E9, $2, $0, $1A, $33
+00027A54 04                         Map_fb2b_140: 	dc.b $4
+00027A55 EB0B 0000 F1               	dc.b $EB, $B, $0, $0, $F1
+00027A5A EB02 000C 11               	dc.b $EB, $2, $0, $C, $11
+00027A5F 0B09 000F F1               	dc.b $B, $9, $0, $F, $F1
+00027A64 0B01 0015 09               	dc.b $B, $1, $0, $15, $9
+00027A69 03                         Map_fb2b_155: 	dc.b $3
+00027A6A EC0A 0000 F0               	dc.b $EC, $A, $0, $0, $F0
+00027A6F 0408 0009 F0               	dc.b $4, $8, $0, $9, $F0
+00027A74 0C08 000C F8               	dc.b $C, $8, $0, $C, $F8
+00027A79 04                         Map_fb2b_165: 	dc.b $4
+00027A7A EB0D 0000 EC               	dc.b $EB, $D, $0, $0, $EC
+00027A7F FB09 0008 EC               	dc.b $FB, $9, $0, $8, $EC
+00027A84 FB06 000E 04               	dc.b $FB, $6, $0, $E, $4
+00027A89 0B04 0014 EC               	dc.b $B, $4, $0, $14, $EC
+00027A8E 02                         Map_fb2b_17A: 	dc.b $2
+00027A8F EC0D 0000 ED               	dc.b $EC, $D, $0, $0, $ED
+00027A94 FC0E 0008 F5               	dc.b $FC, $E, $0, $8, $F5
+00027A99 02                         Map_fb2b_185: 	dc.b $2
+00027A9A ED09 0000 F3               	dc.b $ED, $9, $0, $0, $F3
+00027A9F FD0A 0006 F3               	dc.b $FD, $A, $0, $6, $F3
+00027AA4 04                         Map_fb2b_190: 	dc.b $4
+00027AA5 EB09 0000 F4               	dc.b $EB, $9, $0, $0, $F4
+00027AAA FB09 0006 EC               	dc.b $FB, $9, $0, $6, $EC
+00027AAF FB06 000C 04               	dc.b $FB, $6, $0, $C, $4
+00027AB4 0B04 0012 EC               	dc.b $B, $4, $0, $12, $EC
+00027AB9 02                         Map_fb2b_1A5: 	dc.b $2
+00027ABA EC09 0000 F3               	dc.b $EC, $9, $0, $0, $F3
+00027ABF FC0E 0006 EB               	dc.b $FC, $E, $0, $6, $EB
+00027AC4 03                         Map_fb2b_1B0: 	dc.b $3
+00027AC5 ED0D 0000 EC               	dc.b $ED, $D, $0, $0, $EC
+00027ACA FD0C 0008 F4               	dc.b $FD, $C, $0, $8, $F4
+00027ACF 0509 000C F4               	dc.b $5, $9, $0, $C, $F4
+00027AD4 05                         Map_fb2b_1C0: 	dc.b $5
+00027AD5 EB09 0000 EB               	dc.b $EB, $9, $0, $0, $EB
+00027ADA EB06 0006 03               	dc.b $EB, $6, $0, $6, $3
+00027ADF FB08 000C EB               	dc.b $FB, $8, $0, $C, $EB
+00027AE4 0309 000F F3               	dc.b $3, $9, $0, $F, $F3
+00027AE9 1300 0015 FB               	dc.b $13, $0, $0, $15, $FB
+00027AEE 06                         Map_fb2b_1DA: 	dc.b $6
+00027AEF EC09 0000 EC               	dc.b $EC, $9, $0, $0, $EC
+00027AF4 EC01 0006 04               	dc.b $EC, $1, $0, $6, $4
+00027AF9 FC0C 0008 EC               	dc.b $FC, $C, $0, $8, $EC
+00027AFE 0409 000C F4               	dc.b $4, $9, $0, $C, $F4
+00027B03 FC05 0012 0C               	dc.b $FC, $5, $0, $12, $C
+00027B08 F400 0016 14               	dc.b $F4, $0, $0, $16, $14
+00027B0D 04                         Map_fb2b_1F9: 	dc.b $4
+00027B0E ED09 0000 ED               	dc.b $ED, $9, $0, $0, $ED
+00027B13 ED01 0006 05               	dc.b $ED, $1, $0, $6, $5
+00027B18 FD0D 0008 F5               	dc.b $FD, $D, $0, $8, $F5
+00027B1D 0D08 0010 FD               	dc.b $D, $8, $0, $10, $FD
+00027B22 05                         Map_fb2b_20E: 	dc.b $5
+00027B23 EB09 0000 EB               	dc.b $EB, $9, $0, $0, $EB
+00027B28 EB05 0006 03               	dc.b $EB, $5, $0, $6, $3
+00027B2D FB0D 000A F3               	dc.b $FB, $D, $0, $A, $F3
+00027B32 0B08 0012 F3               	dc.b $B, $8, $0, $12, $F3
+00027B37 1304 0015 FB               	dc.b $13, $4, $0, $15, $FB
+00027B3C 04                         Map_fb2b_228: 	dc.b $4
+00027B3D EC09 0000 EC               	dc.b $EC, $9, $0, $0, $EC
+00027B42 EC01 0006 04               	dc.b $EC, $1, $0, $6, $4
+00027B47 FC0D 0008 F4               	dc.b $FC, $D, $0, $8, $F4
+00027B4C 0C08 0010 FC               	dc.b $C, $8, $0, $10, $FC
+00027B51 05                         Map_fb2b_23D: 	dc.b $5
+00027B52 ED09 0000 ED               	dc.b $ED, $9, $0, $0, $ED
+00027B57 ED01 0006 05               	dc.b $ED, $1, $0, $6, $5
+00027B5C FD00 0008 ED               	dc.b $FD, $0, $0, $8, $ED
+00027B61 FD0D 0009 F5               	dc.b $FD, $D, $0, $9, $F5
+00027B66 0D08 0011 FD               	dc.b $D, $8, $0, $11, $FD
+00027B6B 04                         Map_fb2b_257: 	dc.b $4
+00027B6C F407 0000 EB               	dc.b $F4, $7, $0, $0, $EB
+00027B71 EC09 0008 FB               	dc.b $EC, $9, $0, $8, $FB
+00027B76 FC04 000E FB               	dc.b $FC, $4, $0, $E, $FB
+00027B7B 0409 0010 FB               	dc.b $4, $9, $0, $10, $FB
+00027B80 02                         Map_fb2b_26C: 	dc.b $2
+00027B81 F407 0000 EC               	dc.b $F4, $7, $0, $0, $EC
+00027B86 EC0B 0008 FC               	dc.b $EC, $B, $0, $8, $FC
+00027B8B 02                         Map_fb2b_277: 	dc.b $2
+00027B8C F406 0000 ED               	dc.b $F4, $6, $0, $0, $ED
+00027B91 F40A 0006 FD               	dc.b $F4, $A, $0, $6, $FD
+00027B96 04                         Map_fb2b_282: 	dc.b $4
+00027B97 F406 0000 EB               	dc.b $F4, $6, $0, $0, $EB
+00027B9C EC09 0006 FB               	dc.b $EC, $9, $0, $6, $FB
+00027BA1 FC04 000C FB               	dc.b $FC, $4, $0, $C, $FB
+00027BA6 0409 000E FB               	dc.b $4, $9, $0, $E, $FB
+00027BAB 02                         Map_fb2b_297: 	dc.b $2
+00027BAC F406 0000 EC               	dc.b $F4, $6, $0, $0, $EC
+00027BB1 F40B 0006 FC               	dc.b $F4, $B, $0, $6, $FC
+00027BB6 03                         Map_fb2b_2A2: 	dc.b $3
+00027BB7 F407 0000 ED               	dc.b $F4, $7, $0, $0, $ED
+00027BBC EC00 0008 FD               	dc.b $EC, $0, $0, $8, $FD
+00027BC1 F40A 0009 FD               	dc.b $F4, $A, $0, $9, $FD
+00027BC6 06                         Map_fb2b_2B2: 	dc.b $6
+00027BC7 FD06 0000 EB               	dc.b $FD, $6, $0, $0, $EB
+00027BCC ED04 0006 F3               	dc.b $ED, $4, $0, $6, $F3
+00027BD1 F504 0008 EB               	dc.b $F5, $4, $0, $8, $EB
+00027BD6 F50A 000A FB               	dc.b $F5, $A, $0, $A, $FB
+00027BDB 0D00 0013 FB               	dc.b $D, $0, $0, $13, $FB
+00027BE0 FD00 0014 13               	dc.b $FD, $0, $0, $14, $13
+00027BE5 06                         Map_fb2b_2D1: 	dc.b $6
+00027BE6 FC06 0000 EC               	dc.b $FC, $6, $0, $0, $EC
+00027BEB E408 0006 F4               	dc.b $E4, $8, $0, $6, $F4
+00027BF0 EC04 0009 FC               	dc.b $EC, $4, $0, $9, $FC
+00027BF5 F404 000B EC               	dc.b $F4, $4, $0, $B, $EC
+00027BFA F40A 000D FC               	dc.b $F4, $A, $0, $D, $FC
+00027BFF 0C00 0016 FC               	dc.b $C, $0, $0, $16, $FC
+00027C04 04                         Map_fb2b_2F0: 	dc.b $4
+00027C05 FB06 0000 ED               	dc.b $FB, $6, $0, $0, $ED
+00027C0A F304 0006 ED               	dc.b $F3, $4, $0, $6, $ED
+00027C0F EB0A 0008 FD               	dc.b $EB, $A, $0, $8, $FD
+00027C14 0304 0011 FD               	dc.b $3, $4, $0, $11, $FD
+00027C19 05                         Map_fb2b_305: 	dc.b $5
+00027C1A FD06 0000 EB               	dc.b $FD, $6, $0, $0, $EB
+00027C1F ED08 0006 F3               	dc.b $ED, $8, $0, $6, $F3
+00027C24 F504 0009 EB               	dc.b $F5, $4, $0, $9, $EB
+00027C29 F50D 000B FB               	dc.b $F5, $D, $0, $B, $FB
+00027C2E 0508 0013 FB               	dc.b $5, $8, $0, $13, $FB
+00027C33 04                         Map_fb2b_31F: 	dc.b $4
+00027C34 FC06 0000 EC               	dc.b $FC, $6, $0, $0, $EC
+00027C39 F404 0006 EC               	dc.b $F4, $4, $0, $6, $EC
+00027C3E EC0A 0008 FC               	dc.b $EC, $A, $0, $8, $FC
+00027C43 0404 0011 FC               	dc.b $4, $4, $0, $11, $FC
+00027C48 05                         Map_fb2b_334: 	dc.b $5
+00027C49 FB06 0000 ED               	dc.b $FB, $6, $0, $0, $ED
+00027C4E EB0A 0006 FD               	dc.b $EB, $A, $0, $6, $FD
+00027C53 F304 000F ED               	dc.b $F3, $4, $0, $F, $ED
+00027C58 0304 0011 FD               	dc.b $3, $4, $0, $11, $FD
+00027C5D 0B00 0013 FD               	dc.b $B, $0, $0, $13, $FD
+00027C62 02                         Map_fb2b_34E: 	dc.b $2
+00027C63 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
+00027C68 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
+00027C6D 02                         Map_fb2b_359: 	dc.b $2
+00027C6E FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
+00027C73 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
+00027C78 02                         Map_fb2b_364: 	dc.b $2
+00027C79 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
+00027C7E EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
+00027C83 02                         Map_fb2b_36F: 	dc.b $2
+00027C84 FC0E 0000 EC               	dc.b $FC, $E, $0, $0, $EC
+00027C89 EC09 000C F4               	dc.b $EC, $9, $0, $C, $F4
+00027C8E 04                         Map_fb2b_37A: 	dc.b $4
+00027C8F EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
+00027C94 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
+00027C99 FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
+00027C9E FE00 0014 EE               	dc.b $FE, $0, $0, $14, $EE
+00027CA3 03                         Map_fb2b_38F: 	dc.b $3
+00027CA4 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
+00027CA9 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
+00027CAE FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
+00027CB3 04                         Map_fb2b_39F: 	dc.b $4
+00027CB4 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
+00027CB9 EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
+00027CBE FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
+00027CC3 FE00 0014 EE               	dc.b $FE, $0, $0, $14, $EE
+00027CC8 03                         Map_fb2b_3B4: 	dc.b $3
+00027CC9 EE09 0000 EE               	dc.b $EE, $9, $0, $0, $EE
+00027CCE EE01 0006 06               	dc.b $EE, $1, $0, $6, $6
+00027CD3 FE0E 0008 F6               	dc.b $FE, $E, $0, $8, $F6
+00027CD8 02                         Map_fb2b_3C4: 	dc.b $2
+00027CD9 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
+00027CDE F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
+00027CE3 02                         Map_fb2b_3CF: 	dc.b $2
+00027CE4 F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
+00027CE9 F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
+00027CEE 02                         Map_fb2b_3DA: 	dc.b $2
+00027CEF F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
+00027CF4 F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
+00027CF9 02                         Map_fb2b_3E5: 	dc.b $2
+00027CFA F406 0000 EE               	dc.b $F4, $6, $0, $0, $EE
+00027CFF F40B 0006 FE               	dc.b $F4, $B, $0, $6, $FE
+00027D04 04                         Map_fb2b_3F0: 	dc.b $4
+00027D05 FA06 0000 EE               	dc.b $FA, $6, $0, $0, $EE
+00027D0A F204 0006 EE               	dc.b $F2, $4, $0, $6, $EE
+00027D0F EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
+00027D14 0A00 0014 FE               	dc.b $A, $0, $0, $14, $FE
+00027D19 02                         Map_fb2b_405: 	dc.b $2
+00027D1A F207 0000 EE               	dc.b $F2, $7, $0, $0, $EE
+00027D1F EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
+00027D24 04                         Map_fb2b_410: 	dc.b $4
+00027D25 FA06 0000 EE               	dc.b $FA, $6, $0, $0, $EE
+00027D2A F204 0006 EE               	dc.b $F2, $4, $0, $6, $EE
+00027D2F EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
+00027D34 0A00 0014 FE               	dc.b $A, $0, $0, $14, $FE
+00027D39 02                         Map_fb2b_425: 	dc.b $2
+00027D3A F207 0000 EE               	dc.b $F2, $7, $0, $0, $EE
+00027D3F EA0B 0008 FE               	dc.b $EA, $B, $0, $8, $FE
+00027D44 01                         Map_fb2b_430: 	dc.b $1
+00027D45 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D4A 01                         Map_fb2b_436: 	dc.b $1
+00027D4B F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D50 01                         Map_fb2b_43C: 	dc.b $1
+00027D51 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D56 01                         Map_fb2b_442: 	dc.b $1
+00027D57 F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D5C 01                         Map_fb2b_448: 	dc.b $1
+00027D5D F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D62 02                         Map_fb2b_44E: 	dc.b $2
+00027D63 F40E 0000 EC               	dc.b $F4, $E, $0, $0, $EC
+00027D68 F402 000C 0C               	dc.b $F4, $2, $0, $C, $C
+00027D6D 01                         Map_fb2b_459: 	dc.b $1
+00027D6E F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D73 02                         Map_fb2b_45F: 	dc.b $2
+00027D74 EC0B 0000 F4               	dc.b $EC, $B, $0, $0, $F4
+00027D79 0C08 000C F4               	dc.b $C, $8, $0, $C, $F4
+00027D7E 01                         Map_fb2b_46A: 	dc.b $1
+00027D7F F00F 0000 F0               	dc.b $F0, $F, $0, $0, $F0
+00027D84 02                         Map_fb2b_470: 	dc.b $2
+00027D85 ED09 0000 F0               	dc.b $ED, $9, $0, $0, $F0
+00027D8A FD0E 0006 F0               	dc.b $FD, $E, $0, $6, $F0
+00027D8F 04                         Map_fb2b_47B: 	dc.b $4
+00027D90 ED09 0000 F0               	dc.b $ED, $9, $0, $0, $F0
+00027D95 FD0D 0006 F0               	dc.b $FD, $D, $0, $6, $F0
+00027D9A 0D04 000E 00               	dc.b $D, $4, $0, $E, $0
+00027D9F 0500 0010 E8               	dc.b $5, $0, $0, $10, $E8
+00027DA4 02                         Map_fb2b_490: 	dc.b $2
+00027DA5 F60B 0000 F9               	dc.b $F6, $B, $0, $0, $F9
+00027DAA FE06 000C E9               	dc.b $FE, $6, $0, $C, $E9
+00027DAF 03                         Map_fb2b_49B: 	dc.b $3
+00027DB0 EC08 0800 E8               	dc.b $EC, $8, $8, $0, $E8
+00027DB5 F402 0803 00               	dc.b $F4, $2, $8, $3, $0
+00027DBA F40F 0806 E0               	dc.b $F4, $F, $8, $6, $E0
+00027DBF 03                         Map_fb2b_4AB: 	dc.b $3
+00027DC0 EC0E 0800 E8               	dc.b $EC, $E, $8, $0, $E8
+00027DC5 040D 080C E0               	dc.b $4, $D, $8, $C, $E0
+00027DCA 0C00 1814 00               	dc.b $C, $0, $18, $14, $0
+00027DCF 03                         Map_fb2b_4BB: 	dc.b $3
+00027DD0 F40D 0000 FC               	dc.b $F4, $D, $0, $0, $FC
+00027DD5 FC05 0008 EC               	dc.b $FC, $5, $0, $8, $EC
+00027DDA 0408 000C FC               	dc.b $4, $8, $0, $C, $FC
+00027DDF 02                         Map_fb2b_4CB: 	dc.b $2
+00027DE0 F40A 0000 E8               	dc.b $F4, $A, $0, $0, $E8
+00027DE5 F40A 0800 00               	dc.b $F4, $A, $8, $0, $0
+00027DEA 03                         Map_fb2b_4D6: 	dc.b $3
+00027DEB F40D 0000 E4               	dc.b $F4, $D, $0, $0, $E4
+00027DF0 FC00 0008 04               	dc.b $FC, $0, $0, $8, $4
+00027DF5 040C 0009 EC               	dc.b $4, $C, $0, $9, $EC
+00027DFA 03                         Map_fb2b_4E6: 	dc.b $3
+00027DFB F40D 0000 FC               	dc.b $F4, $D, $0, $0, $FC
+00027E00 FC05 0008 EC               	dc.b $FC, $5, $0, $8, $EC
+00027E05 0408 000C FC               	dc.b $4, $8, $0, $C, $FC
+00027E0A 02                         Map_fb2b_4F6: 	dc.b $2
+00027E0B E80B 0000 F0               	dc.b $E8, $B, $0, $0, $F0
+00027E10 020A 000C F5               	dc.b $2, $A, $0, $C, $F5
+00027E15 04                         Map_fb2b_501: 	dc.b $4
+00027E16 F80E 0000 E8               	dc.b $F8, $E, $0, $0, $E8
+00027E1B 0005 000C 08               	dc.b $0, $5, $0, $C, $8
+00027E20 F800 0010 08               	dc.b $F8, $0, $0, $10, $8
+00027E25 F000 0011 F8               	dc.b $F0, $0, $0, $11, $F8
+00027E2A 04                         Map_fb2b_516: 	dc.b $4
+00027E2B F80E 0000 E8               	dc.b $F8, $E, $0, $0, $E8
+00027E30 0005 000C 08               	dc.b $0, $5, $0, $C, $8
+00027E35 F800 0010 08               	dc.b $F8, $0, $0, $10, $8
+00027E3A F000 0011 F8               	dc.b $F0, $0, $0, $11, $F8
+00027E3F 05                         Map_fb2b_52B: 	dc.b $5
+00027E40 E80A 0000 F4               	dc.b $E8, $A, $0, $0, $F4
+00027E45 F001 0009 0C               	dc.b $F0, $1, $0, $9, $C
+00027E4A 0009 000B F4               	dc.b $0, $9, $0, $B, $F4
+00027E4F 1004 0011 F4               	dc.b $10, $4, $0, $11, $F4
+00027E54 0000 0013 EC               	dc.b $0, $0, $0, $13, $EC
+00027E59 05                         Map_fb2b_545: 	dc.b $5
+00027E5A E80A 0000 F4               	dc.b $E8, $A, $0, $0, $F4
+00027E5F E801 0009 0C               	dc.b $E8, $1, $0, $9, $C
+00027E64 0009 000B F4               	dc.b $0, $9, $0, $B, $F4
+00027E69 1004 0011 F4               	dc.b $10, $4, $0, $11, $F4
+00027E6E 0000 0013 EC               	dc.b $0, $0, $0, $13, $EC
+00027E73 02                         Map_fb2b_55F: 	dc.b $2
+00027E74 ED0A 0000 F3               	dc.b $ED, $A, $0, $0, $F3
+00027E79 050D 0009 EB               	dc.b $5, $D, $0, $9, $EB
+00027E7E 03                         Map_fb2b_56A: 	dc.b $3
+00027E7F EC0A 0000 F3               	dc.b $EC, $A, $0, $0, $F3
+00027E84 0408 0009 F3               	dc.b $4, $8, $0, $9, $F3
+00027E89 0C04 000C F3               	dc.b $C, $4, $0, $C, $F3
+00027E8E 02                         Map_fb2b_57A: 	dc.b $2
+00027E8F ED0A 0000 F3               	dc.b $ED, $A, $0, $0, $F3
+00027E94 050D 0009 EB               	dc.b $5, $D, $0, $9, $EB
+00027E99 03                         Map_fb2b_585: 	dc.b $3
+00027E9A EC0A 0000 F3               	dc.b $EC, $A, $0, $0, $F3
+00027E9F 0408 0009 F3               	dc.b $4, $8, $0, $9, $F3
+00027EA4 0C04 000C F3               	dc.b $C, $4, $0, $C, $F3
+00027EA9 02                         Map_fb2b_595: 	dc.b $2
+00027EAA EC09 0000 F0               	dc.b $EC, $9, $0, $0, $F0
+00027EAF FC0E 0006 F0               	dc.b $FC, $E, $0, $6, $F0
+00027EB4 03                         Map_fb2b_5A0: 	dc.b $3
+00027EB5 EC0A 0000 F0               	dc.b $EC, $A, $0, $0, $F0
+00027EBA 0405 0009 F8               	dc.b $4, $5, $0, $9, $F8
+00027EBF E400 000D F8               	dc.b $E4, $0, $0, $D, $F8
+00027EC4 03                         Map_fb2b_5B0: 	dc.b $3
+00027EC5 E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
+00027ECA E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
+00027ECF F80B 000A F4               	dc.b $F8, $B, $0, $A, $F4
+00027ED4 05                         Map_fb2b_5C0: 	dc.b $5
+00027ED5 E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
+00027EDA E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
+00027EDF F809 000A F4               	dc.b $F8, $9, $0, $A, $F4
+00027EE4 080C 0010 F4               	dc.b $8, $C, $0, $10, $F4
+00027EE9 1000 0014 F4               	dc.b $10, $0, $0, $14, $F4
+00027EEE 05                         Map_fb2b_5DA: 	dc.b $5
+00027EEF E80D 0000 EC               	dc.b $E8, $D, $0, $0, $EC
+00027EF4 E801 0008 0C               	dc.b $E8, $1, $0, $8, $C
+00027EF9 F809 000A F4               	dc.b $F8, $9, $0, $A, $F4
+00027EFE 080C 0010 F4               	dc.b $8, $C, $0, $10, $F4
+00027F03 1000 0014 F4               	dc.b $10, $0, $0, $14, $F4
+00027F08 02                         Map_fb2b_5F4: 	dc.b $2
+00027F09 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
+00027F0E F40F 0003 F0               	dc.b $F4, $F, $0, $3, $F0
+00027F13 03                         Map_fb2b_5FF: 	dc.b $3
+00027F14 EC08 0000 F0               	dc.b $EC, $8, $0, $0, $F0
+00027F19 F40E 0003 F0               	dc.b $F4, $E, $0, $3, $F0
+00027F1E 0C08 000F F8               	dc.b $C, $8, $0, $F, $F8
+00027F23 01                         Map_fb2b_60F: 	dc.b $1
+00027F24 F00B 0000 F4               	dc.b $F0, $B, $0, $0, $F4
+00027F29 01                         Map_fb2b_615: 	dc.b $1
+00027F2A F406 0000 F8               	dc.b $F4, $6, $0, $0, $F8
+00027F2F 01                         Map_fb2b_61B: 	dc.b $1
+00027F30 F801 0000 FC               	dc.b $F8, $1, $0, $0, $FC
+00027F35 03                         Map_fb2b_621: 	dc.b $3
+00027F36 F40D 0800 E4               	dc.b $F4, $D, $8, $0, $E4
+00027F3B FC05 0808 04               	dc.b $FC, $5, $8, $8, $4
+00027F40 0408 080C EC               	dc.b $4, $8, $8, $C, $EC
+00027F45 03                         Map_fb2b_631: 	dc.b $3
+00027F46 F40D 0800 FC               	dc.b $F4, $D, $8, $0, $FC
+00027F4B FC00 0808 F4               	dc.b $FC, $0, $8, $8, $F4
+00027F50 040C 0809 F4               	dc.b $4, $C, $8, $9, $F4
+00027F55 03                         Map_fb2b_641: 	dc.b $3
+00027F56 F00D 0000 E8               	dc.b $F0, $D, $0, $0, $E8
+00027F5B 0009 0008 F0               	dc.b $0, $9, $0, $8, $F0
+00027F60 F006 000E 08               	dc.b $F0, $6, $0, $E, $8
+00027F65 03                         Map_fb2b_651: 	dc.b $3
+00027F66 EB09 0000 F4               	dc.b $EB, $9, $0, $0, $F4
+00027F6B FB0E 0006 EC               	dc.b $FB, $E, $0, $6, $EC
+00027F70 0301 0012 0C               	dc.b $3, $1, $0, $12, $C
+00027F75 03                         Map_fb2b_661: 	dc.b $3
+00027F76 F00D 0000 E8               	dc.b $F0, $D, $0, $0, $E8
+00027F7B 0009 0008 F0               	dc.b $0, $9, $0, $8, $F0
+00027F80 F006 000E 08               	dc.b $F0, $6, $0, $E, $8
+00027F85 01                         Map_fb2b_671: 	dc.b $1
+00027F86 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+00027F8B 01                         Map_fb2b_677: 	dc.b $1
+00027F8C F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+00027F91 01                         Map_fb2b_67D: 	dc.b $1
+00027F92 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+00027F97 01                         Map_fb2b_683: 	dc.b $1
+00027F98 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+00027F9D 01                         Map_fb2b_689: 	dc.b $1
+00027F9E F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+00027FA3 01                         Map_fb2b_68F: 	dc.b $1
+00027FA4 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+00027FA9 03                         Map_fb2b_695: 	dc.b $3
+00027FAA E80E 0000 F4               	dc.b $E8, $E, $0, $0, $F4
+00027FAF F000 000C EC               	dc.b $F0, $0, $0, $C, $EC
+00027FB4 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
+00027FB9 03                         Map_fb2b_6A5: 	dc.b $3
+00027FBA EE0E 0000 EB               	dc.b $EE, $E, $0, $0, $EB
+00027FBF 0609 000C F3               	dc.b $6, $9, $0, $C, $F3
+00027FC4 0C08 0012 F8               	dc.b $C, $8, $0, $12, $F8
+00027FC9 03                         Map_fb2b_6B5: 	dc.b $3
+00027FCA F10E 0000 F4               	dc.b $F1, $E, $0, $0, $F4
+00027FCF 0101 000C EC               	dc.b $1, $1, $0, $C, $EC
+00027FD4 0909 000E F4               	dc.b $9, $9, $0, $E, $F4
+00027FD9 03                         Map_fb2b_6C5: 	dc.b $3
+00027FDA FD0E 0000 E9               	dc.b $FD, $E, $0, $0, $E9
+00027FDF ED09 000C F9               	dc.b $ED, $9, $0, $C, $F9
+00027FE4 FD01 0012 09               	dc.b $FD, $1, $0, $12, $9
+00027FE9 02                         Map_fb2b_6D5: 	dc.b $2
+00027FEA 060D 0000 EF               	dc.b $6, $D, $0, $0, $EF
+00027FEF EE0E 0008 F7               	dc.b $EE, $E, $0, $8, $F7
+00027FF4 03                         Map_fb2b_6E0: 	dc.b $3
+00027FF5 F10E 0000 F4               	dc.b $F1, $E, $0, $0, $F4
+00027FFA 0101 000C EC               	dc.b $1, $1, $0, $C, $EC
+00027FFF 0909 000E F4               	dc.b $9, $9, $0, $E, $F4
+00028004 03                         Map_fb2b_6F0: 	dc.b $3
+00028005 EC0E 0000 F0               	dc.b $EC, $E, $0, $0, $F0
+0002800A 0C0D 000C F0               	dc.b $C, $D, $0, $C, $F0
+0002800F 0408 0014 F8               	dc.b $4, $8, $0, $14, $F8
+00028014 02                         Map_fb2b_700: 	dc.b $2
+00028015 EC0F 0000 F0               	dc.b $EC, $F, $0, $0, $F0
+0002801A 0C0D 0010 F0               	dc.b $C, $D, $0, $10, $F0
+0002801F 02                         Map_fb2b_70B: 	dc.b $2
+00028020 EC0E 0000 EF               	dc.b $EC, $E, $0, $0, $EF
+00028025 040A 000C F7               	dc.b $4, $A, $0, $C, $F7
+0002802A 02                         Map_fb2b_716: 	dc.b $2
+0002802B EC0F 0000 F0               	dc.b $EC, $F, $0, $0, $F0
+00028030 0C0D 0010 F0               	dc.b $C, $D, $0, $10, $F0
+00028035 03                         Map_fb2b_721: 	dc.b $3
+00028036 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
+0002803B 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
+00028040 F405 000F 04               	dc.b $F4, $5, $0, $F, $4
+00028045 03                         Map_fb2b_731: 	dc.b $3
+00028046 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
+0002804B 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
+00028050 F405 000F 04               	dc.b $F4, $5, $0, $F, $4
+00028055 02                         Map_fb2b_741: 	dc.b $2
+00028056 EA0B 0000 EC               	dc.b $EA, $B, $0, $0, $EC
+0002805B F207 000C 04               	dc.b $F2, $7, $0, $C, $4
+00028060 03                         Map_fb2b_74C: 	dc.b $3
+00028061 EC0A 0000 EC               	dc.b $EC, $A, $0, $0, $EC
+00028066 0409 0009 FC               	dc.b $4, $9, $0, $9, $FC
+0002806B F405 000F 04               	dc.b $F4, $5, $0, $F, $4
+00028070 03                         Map_fb2b_75C: 	dc.b $3
+00028071 EC0E 0000 E8               	dc.b $EC, $E, $0, $0, $E8
+00028076 0408 000C E8               	dc.b $4, $8, $0, $C, $E8
+0002807B EC07 000F 08               	dc.b $EC, $7, $0, $F, $8
+00028080 03                         Map_fb2b_76C: 	dc.b $3
+00028081 ED0E 0000 E7               	dc.b $ED, $E, $0, $0, $E7
+00028086 0500 000C EF               	dc.b $5, $0, $0, $C, $EF
+0002808B ED07 000D 07               	dc.b $ED, $7, $0, $D, $7
+00028090 03                         Map_fb2b_77C: 	dc.b $3
+00028091 ED0E 0000 E7               	dc.b $ED, $E, $0, $0, $E7
+00028096 0504 000C EF               	dc.b $5, $4, $0, $C, $EF
+0002809B ED06 000E 07               	dc.b $ED, $6, $0, $E, $7
+000280A0 02                         Map_fb2b_78C: 	dc.b $2
+000280A1 EC0F 0000 E8               	dc.b $EC, $F, $0, $0, $E8
+000280A6 EC07 0010 08               	dc.b $EC, $7, $0, $10, $8
+000280AB 03                         Map_fb2b_797: 	dc.b $3
+000280AC E80A 0000 FC               	dc.b $E8, $A, $0, $0, $FC
+000280B1 F005 0009 EC               	dc.b $F0, $5, $0, $9, $EC
+000280B6 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
+000280BB 03                         Map_fb2b_7A7: 	dc.b $3
+000280BC E80E 0000 F4               	dc.b $E8, $E, $0, $0, $F4
+000280C1 F000 000C EC               	dc.b $F0, $0, $0, $C, $EC
+000280C6 0006 000D F4               	dc.b $0, $6, $0, $D, $F4
+000280CB 03                         Map_fb2b_7B7: 	dc.b $3
+000280CC E80E 0000 F7               	dc.b $E8, $E, $0, $0, $F7
+000280D1 F000 000C EF               	dc.b $F0, $0, $0, $C, $EF
+000280D6 0006 000D F7               	dc.b $0, $6, $0, $D, $F7
+000280DB 02                         Map_fb2b_7C7: 	dc.b $2
+000280DC E60F 0000 F0               	dc.b $E6, $F, $0, $0, $F0
+000280E1 0609 0010 F0               	dc.b $6, $9, $0, $10, $F0
+000280E6 02                         Map_fb2b_7D2: 	dc.b $2
+000280E7 F80F 0000 F0               	dc.b $F8, $F, $0, $0, $F0
+000280EC F008 0010 F8               	dc.b $F0, $8, $0, $10, $F8
+000280F1 03                         Map_fb2b_7DD: 	dc.b $3
+000280F2 EC0E 0800 F4               	dc.b $EC, $E, $8, $0, $F4
+000280F7 0409 080C F4               	dc.b $4, $9, $8, $C, $F4
+000280FC F402 0812 EC               	dc.b $F4, $2, $8, $12, $EC
+00028101 03                         Map_fb2b_7ED: 	dc.b $3
+00028102 EC0D 0800 F8               	dc.b $EC, $D, $8, $0, $F8
+00028107 FC0D 0808 F0               	dc.b $FC, $D, $8, $8, $F0
+0002810C 0C04 0810 F8               	dc.b $C, $4, $8, $10, $F8
+00028111 03                         Map_fb2b_7FD: 	dc.b $3
+00028112 EC0D 0800 F8               	dc.b $EC, $D, $8, $0, $F8
+00028117 FC0D 0808 F0               	dc.b $FC, $D, $8, $8, $F0
+0002811C 0C04 0810 F8               	dc.b $C, $4, $8, $10, $F8
+00028121 03                         Map_fb2b_80D: 	dc.b $3
+00028122 EC0B 0800 FC               	dc.b $EC, $B, $8, $0, $FC
+00028127 0C08 080C F4               	dc.b $C, $8, $8, $C, $F4
+0002812C F406 080F EC               	dc.b $F4, $6, $8, $F, $EC
+00028131 02                         Map_fb2b_81D: 	dc.b $2
+00028132 ED0B 0000 F0               	dc.b $ED, $B, $0, $0, $F0
+00028137 0D08 000C F8               	dc.b $D, $8, $0, $C, $F8
+0002813C 02                         Map_fb2b_828: 	dc.b $2
+0002813D EF0F 0000 F0               	dc.b $EF, $F, $0, $0, $F0
+00028142 0F04 0010 00               	dc.b $F, $4, $0, $10, $0
+00028147 02                         Map_fb2b_833: 	dc.b $2
+00028148 EF0F 0000 F0               	dc.b $EF, $F, $0, $0, $F0
+0002814D 0F04 0010 00               	dc.b $F, $4, $0, $10, $0
+00028152 02                         Map_fb2b_83E: 	dc.b $2
+00028153 EF0B 0000 F0               	dc.b $EF, $B, $0, $0, $F0
+00028158 0F0C 000C F0               	dc.b $F, $C, $0, $C, $F0
+0002815D 02                         Map_fb2b_849: 	dc.b $2
+0002815E EF0B 0000 F4               	dc.b $EF, $B, $0, $0, $F4
+00028163 0F08 000C F4               	dc.b $F, $8, $0, $C, $F4
+00028168 02                         Map_fb2b_854: 	dc.b $2
+00028169 EC0B 0000 F0               	dc.b $EC, $B, $0, $0, $F0
+0002816E 0C0C 000C F0               	dc.b $C, $C, $0, $C, $F0
+00028173 02                         Map_fb2b_85F: 	dc.b $2
+00028174 F40E 0000 EC               	dc.b $F4, $E, $0, $0, $EC
+00028179 0C0C 000C F4               	dc.b $C, $C, $0, $C, $F4
+0002817E                            	even
+0002817E                            	even
+0002817E                            
+0002817E                            ; ---------------------------------------------------------------------------
+0002817E                            ; Uncompressed graphics	loading	array for Sonic
+0002817E                            ; ---------------------------------------------------------------------------
+0002817E                            SonicDynPLC:
+0002817E                            	include "_inc\Sonic dynamic pattern load cues.asm"
+0002817E                            DPLC_2bea:
+0002817E 0000                       DPLC_2bea_0: 	dc.w DPLC_2bea_100-DPLC_2bea
+00028180 0000                       DPLC_2bea_2: 	dc.w DPLC_2bea_101-DPLC_2bea
+00028182 0000                       DPLC_2bea_4: 	dc.w DPLC_2bea_106-DPLC_2bea
+00028184 0000                       DPLC_2bea_6: 	dc.w DPLC_2bea_10B-DPLC_2bea
+00028186 0000                       DPLC_2bea_8: 	dc.w DPLC_2bea_110-DPLC_2bea
+00028188 0000                       DPLC_2bea_A: 	dc.w DPLC_2bea_119-DPLC_2bea
+0002818A 0000                       DPLC_2bea_C: 	dc.w DPLC_2bea_11E-DPLC_2bea
+0002818C 0000                       DPLC_2bea_E: 	dc.w DPLC_2bea_123-DPLC_2bea
+0002818E 0000                       DPLC_2bea_10: 	dc.w DPLC_2bea_128-DPLC_2bea
+00028190 0000                       DPLC_2bea_12: 	dc.w DPLC_2bea_12B-DPLC_2bea
+00028192 0000                       DPLC_2bea_14: 	dc.w DPLC_2bea_130-DPLC_2bea
+00028194 0000                       DPLC_2bea_16: 	dc.w DPLC_2bea_135-DPLC_2bea
+00028196 0000                       DPLC_2bea_18: 	dc.w DPLC_2bea_13A-DPLC_2bea
+00028198 0000                       DPLC_2bea_1A: 	dc.w DPLC_2bea_13F-DPLC_2bea
+0002819A 0000                       DPLC_2bea_1C: 	dc.w DPLC_2bea_146-DPLC_2bea
+0002819C 0000                       DPLC_2bea_1E: 	dc.w DPLC_2bea_14B-DPLC_2bea
+0002819E 0000                       DPLC_2bea_20: 	dc.w DPLC_2bea_150-DPLC_2bea
+000281A0 0000                       DPLC_2bea_22: 	dc.w DPLC_2bea_155-DPLC_2bea
+000281A2 0000                       DPLC_2bea_24: 	dc.w DPLC_2bea_15E-DPLC_2bea
+000281A4 0000                       DPLC_2bea_26: 	dc.w DPLC_2bea_163-DPLC_2bea
+000281A6 0000                       DPLC_2bea_28: 	dc.w DPLC_2bea_168-DPLC_2bea
+000281A8 0000                       DPLC_2bea_2A: 	dc.w DPLC_2bea_16B-DPLC_2bea
+000281AA 0000                       DPLC_2bea_2C: 	dc.w DPLC_2bea_170-DPLC_2bea
+000281AC 0000                       DPLC_2bea_2E: 	dc.w DPLC_2bea_175-DPLC_2bea
+000281AE 0000                       DPLC_2bea_30: 	dc.w DPLC_2bea_17C-DPLC_2bea
+000281B0 0000                       DPLC_2bea_32: 	dc.w DPLC_2bea_181-DPLC_2bea
+000281B2 0000                       DPLC_2bea_34: 	dc.w DPLC_2bea_188-DPLC_2bea
+000281B4 0000                       DPLC_2bea_36: 	dc.w DPLC_2bea_18D-DPLC_2bea
+000281B6 0000                       DPLC_2bea_38: 	dc.w DPLC_2bea_192-DPLC_2bea
+000281B8 0000                       DPLC_2bea_3A: 	dc.w DPLC_2bea_197-DPLC_2bea
+000281BA 0000                       DPLC_2bea_3C: 	dc.w DPLC_2bea_1A2-DPLC_2bea
+000281BC 0000                       DPLC_2bea_3E: 	dc.w DPLC_2bea_1A7-DPLC_2bea
+000281BE 0000                       DPLC_2bea_40: 	dc.w DPLC_2bea_1AC-DPLC_2bea
+000281C0 0000                       DPLC_2bea_42: 	dc.w DPLC_2bea_1B1-DPLC_2bea
+000281C2 0000                       DPLC_2bea_44: 	dc.w DPLC_2bea_1B6-DPLC_2bea
+000281C4 0000                       DPLC_2bea_46: 	dc.w DPLC_2bea_1BB-DPLC_2bea
+000281C6 0000                       DPLC_2bea_48: 	dc.w DPLC_2bea_1C0-DPLC_2bea
+000281C8 0000                       DPLC_2bea_4A: 	dc.w DPLC_2bea_1C7-DPLC_2bea
+000281CA 0000                       DPLC_2bea_4C: 	dc.w DPLC_2bea_1CC-DPLC_2bea
+000281CC 0000                       DPLC_2bea_4E: 	dc.w DPLC_2bea_1D1-DPLC_2bea
+000281CE 0000                       DPLC_2bea_50: 	dc.w DPLC_2bea_1D6-DPLC_2bea
+000281D0 0000                       DPLC_2bea_52: 	dc.w DPLC_2bea_1DB-DPLC_2bea
+000281D2 0000                       DPLC_2bea_54: 	dc.w DPLC_2bea_1E0-DPLC_2bea
+000281D4 0000                       DPLC_2bea_56: 	dc.w DPLC_2bea_1E5-DPLC_2bea
+000281D6 0000                       DPLC_2bea_58: 	dc.w DPLC_2bea_1EA-DPLC_2bea
+000281D8 0000                       DPLC_2bea_5A: 	dc.w DPLC_2bea_1F1-DPLC_2bea
+000281DA 0000                       DPLC_2bea_5C: 	dc.w DPLC_2bea_1F6-DPLC_2bea
+000281DC 0000                       DPLC_2bea_5E: 	dc.w DPLC_2bea_1F9-DPLC_2bea
+000281DE 0000                       DPLC_2bea_60: 	dc.w DPLC_2bea_1FC-DPLC_2bea
+000281E0 0000                       DPLC_2bea_62: 	dc.w DPLC_2bea_1FF-DPLC_2bea
+000281E2 0000                       DPLC_2bea_64: 	dc.w DPLC_2bea_202-DPLC_2bea
+000281E4 0000                       DPLC_2bea_66: 	dc.w DPLC_2bea_205-DPLC_2bea
+000281E6 0000                       DPLC_2bea_68: 	dc.w DPLC_2bea_208-DPLC_2bea
+000281E8 0000                       DPLC_2bea_6A: 	dc.w DPLC_2bea_20B-DPLC_2bea
+000281EA 0000                       DPLC_2bea_6C: 	dc.w DPLC_2bea_20E-DPLC_2bea
+000281EC 0000                       DPLC_2bea_6E: 	dc.w DPLC_2bea_211-DPLC_2bea
+000281EE 0000                       DPLC_2bea_70: 	dc.w DPLC_2bea_216-DPLC_2bea
+000281F0 0000                       DPLC_2bea_72: 	dc.w DPLC_2bea_21B-DPLC_2bea
+000281F2 0000                       DPLC_2bea_74: 	dc.w DPLC_2bea_220-DPLC_2bea
+000281F4 0000                       DPLC_2bea_76: 	dc.w DPLC_2bea_225-DPLC_2bea
+000281F6 0000                       DPLC_2bea_78: 	dc.w DPLC_2bea_22C-DPLC_2bea
+000281F8 0000                       DPLC_2bea_7A: 	dc.w DPLC_2bea_22F-DPLC_2bea
+000281FA 0000                       DPLC_2bea_7C: 	dc.w DPLC_2bea_232-DPLC_2bea
+000281FC 0000                       DPLC_2bea_7E: 	dc.w DPLC_2bea_235-DPLC_2bea
+000281FE 0000                       DPLC_2bea_80: 	dc.w DPLC_2bea_238-DPLC_2bea
+00028200 0000                       DPLC_2bea_82: 	dc.w DPLC_2bea_23D-DPLC_2bea
+00028202 0000                       DPLC_2bea_84: 	dc.w DPLC_2bea_242-DPLC_2bea
+00028204 0000                       DPLC_2bea_86: 	dc.w DPLC_2bea_247-DPLC_2bea
+00028206 0000                       DPLC_2bea_88: 	dc.w DPLC_2bea_24C-DPLC_2bea
+00028208 0000                       DPLC_2bea_8A: 	dc.w DPLC_2bea_251-DPLC_2bea
+0002820A 0000                       DPLC_2bea_8C: 	dc.w DPLC_2bea_256-DPLC_2bea
+0002820C 0000                       DPLC_2bea_8E: 	dc.w DPLC_2bea_259-DPLC_2bea
+0002820E 0000                       DPLC_2bea_90: 	dc.w DPLC_2bea_25E-DPLC_2bea
+00028210 0000                       DPLC_2bea_92: 	dc.w DPLC_2bea_263-DPLC_2bea
+00028212 0000                       DPLC_2bea_94: 	dc.w DPLC_2bea_268-DPLC_2bea
+00028214 0000                       DPLC_2bea_96: 	dc.w DPLC_2bea_26B-DPLC_2bea
+00028216 0000                       DPLC_2bea_98: 	dc.w DPLC_2bea_270-DPLC_2bea
+00028218 0000                       DPLC_2bea_9A: 	dc.w DPLC_2bea_275-DPLC_2bea
+0002821A 0000                       DPLC_2bea_9C: 	dc.w DPLC_2bea_27E-DPLC_2bea
+0002821C 0000                       DPLC_2bea_9E: 	dc.w DPLC_2bea_283-DPLC_2bea
+0002821E 0000                       DPLC_2bea_A0: 	dc.w DPLC_2bea_288-DPLC_2bea
+00028220 0000                       DPLC_2bea_A2: 	dc.w DPLC_2bea_28B-DPLC_2bea
+00028222 0000                       DPLC_2bea_A4: 	dc.w DPLC_2bea_28E-DPLC_2bea
+00028224 0000                       DPLC_2bea_A6: 	dc.w DPLC_2bea_291-DPLC_2bea
+00028226 0000                       DPLC_2bea_A8: 	dc.w DPLC_2bea_294-DPLC_2bea
+00028228 0000                       DPLC_2bea_AA: 	dc.w DPLC_2bea_297-DPLC_2bea
+0002822A 0000                       DPLC_2bea_AC: 	dc.w DPLC_2bea_29C-DPLC_2bea
+0002822C 0000                       DPLC_2bea_AE: 	dc.w DPLC_2bea_2A3-DPLC_2bea
+0002822E 0000                       DPLC_2bea_B0: 	dc.w DPLC_2bea_2A8-DPLC_2bea
+00028230 0000                       DPLC_2bea_B2: 	dc.w DPLC_2bea_2AB-DPLC_2bea
+00028232 0000                       DPLC_2bea_B4: 	dc.w DPLC_2bea_2AE-DPLC_2bea
+00028234 0000                       DPLC_2bea_B6: 	dc.w DPLC_2bea_2B1-DPLC_2bea
+00028236 0000                       DPLC_2bea_B8: 	dc.w DPLC_2bea_2B4-DPLC_2bea
+00028238 0000                       DPLC_2bea_BA: 	dc.w DPLC_2bea_2B7-DPLC_2bea
+0002823A 0000                       DPLC_2bea_BC: 	dc.w DPLC_2bea_2BA-DPLC_2bea
+0002823C 0000                       DPLC_2bea_BE: 	dc.w DPLC_2bea_2BF-DPLC_2bea
+0002823E 0000                       DPLC_2bea_C0: 	dc.w DPLC_2bea_2C6-DPLC_2bea
+00028240 0000                       DPLC_2bea_C2: 	dc.w DPLC_2bea_2CB-DPLC_2bea
+00028242 0000                       DPLC_2bea_C4: 	dc.w DPLC_2bea_2D0-DPLC_2bea
+00028244 0000                       DPLC_2bea_C6: 	dc.w DPLC_2bea_2D5-DPLC_2bea
+00028246 0000                       DPLC_2bea_C8: 	dc.w DPLC_2bea_2DA-DPLC_2bea
+00028248 0000                       DPLC_2bea_CA: 	dc.w DPLC_2bea_2DF-DPLC_2bea
+0002824A 0000                       DPLC_2bea_CC: 	dc.w DPLC_2bea_2E4-DPLC_2bea
+0002824C 0000                       DPLC_2bea_CE: 	dc.w DPLC_2bea_2E9-DPLC_2bea
+0002824E 0000                       DPLC_2bea_D0: 	dc.w DPLC_2bea_2EE-DPLC_2bea
+00028250 0000                       DPLC_2bea_D2: 	dc.w DPLC_2bea_2F3-DPLC_2bea
+00028252 0000                       DPLC_2bea_D4: 	dc.w DPLC_2bea_2F8-DPLC_2bea
+00028254 0000                       DPLC_2bea_D6: 	dc.w DPLC_2bea_2FD-DPLC_2bea
+00028256 0000                       DPLC_2bea_D8: 	dc.w DPLC_2bea_302-DPLC_2bea
+00028258 0000                       DPLC_2bea_DA: 	dc.w DPLC_2bea_307-DPLC_2bea
+0002825A 0000                       DPLC_2bea_DC: 	dc.w DPLC_2bea_30C-DPLC_2bea
+0002825C 0000                       DPLC_2bea_DE: 	dc.w DPLC_2bea_311-DPLC_2bea
+0002825E 0000                       DPLC_2bea_E0: 	dc.w DPLC_2bea_316-DPLC_2bea
+00028260 0000                       DPLC_2bea_E2: 	dc.w DPLC_2bea_31B-DPLC_2bea
+00028262 0000                       DPLC_2bea_E4: 	dc.w DPLC_2bea_320-DPLC_2bea
+00028264 0000                       DPLC_2bea_E6: 	dc.w DPLC_2bea_325-DPLC_2bea
+00028266 0000                       DPLC_2bea_E8: 	dc.w DPLC_2bea_32A-DPLC_2bea
+00028268 0000                       DPLC_2bea_EA: 	dc.w DPLC_2bea_32F-DPLC_2bea
+0002826A 0000                       DPLC_2bea_EC: 	dc.w DPLC_2bea_334-DPLC_2bea
+0002826C 0000                       DPLC_2bea_EE: 	dc.w DPLC_2bea_339-DPLC_2bea
+0002826E 0000                       DPLC_2bea_F0: 	dc.w DPLC_2bea_33E-DPLC_2bea
+00028270 0000                       DPLC_2bea_F2: 	dc.w DPLC_2bea_343-DPLC_2bea
+00028272 0000                       DPLC_2bea_F4: 	dc.w DPLC_2bea_346-DPLC_2bea
+00028274 0000                       DPLC_2bea_F6: 	dc.w DPLC_2bea_34B-DPLC_2bea
+00028276 0000                       DPLC_2bea_F8: 	dc.w DPLC_2bea_350-DPLC_2bea
+00028278 0000                       DPLC_2bea_FA: 	dc.w DPLC_2bea_353-DPLC_2bea
+0002827A 0000                       DPLC_2bea_FC: 	dc.w DPLC_2bea_356-DPLC_2bea
+0002827C 0000                       DPLC_2bea_FE: 	dc.w DPLC_2bea_359-DPLC_2bea
+0002827E 00                         DPLC_2bea_100: 	dc.b $0
+0002827F 02                         DPLC_2bea_101: 	dc.b $2
+00028280 F000                       	dc.b $F0, $0
+00028282 0010                       	dc.b $0, $10
+00028284 02                         DPLC_2bea_106: 	dc.b $2
+00028285 F011                       	dc.b $F0, $11
+00028287 C021                       	dc.b $C0, $21
+00028289 02                         DPLC_2bea_10B: 	dc.b $2
+0002828A F011                       	dc.b $F0, $11
+0002828C C021                       	dc.b $C0, $21
+0002828E 04                         DPLC_2bea_110: 	dc.b $4
+0002828F B02E                       	dc.b $B0, $2E
+00028291 202B                       	dc.b $20, $2B
+00028293 503A                       	dc.b $50, $3A
+00028295 1026                       	dc.b $10, $26
+00028297 02                         DPLC_2bea_119: 	dc.b $2
+00028298 8040                       	dc.b $80, $40
+0002829A 500B                       	dc.b $50, $B
+0002829C 02                         DPLC_2bea_11E: 	dc.b $2
+0002829D F049                       	dc.b $F0, $49
+0002829F 5059                       	dc.b $50, $59
+000282A1 02                         DPLC_2bea_123: 	dc.b $2
+000282A2 7049                       	dc.b $70, $49
+000282A4 B05F                       	dc.b $B0, $5F
+000282A6 01                         DPLC_2bea_128: 	dc.b $1
+000282A7 E06B                       	dc.b $E0, $6B
+000282A9 02                         DPLC_2bea_12B: 	dc.b $2
+000282AA 506B                       	dc.b $50, $6B
+000282AC D07A                       	dc.b $D0, $7A
+000282AE 02                         DPLC_2bea_130: 	dc.b $2
+000282AF 506B                       	dc.b $50, $6B
+000282B1 B088                       	dc.b $B0, $88
+000282B3 02                         DPLC_2bea_135: 	dc.b $2
+000282B4 7049                       	dc.b $70, $49
+000282B6 9094                       	dc.b $90, $94
+000282B8 02                         DPLC_2bea_13A: 	dc.b $2
+000282B9 F09E                       	dc.b $F0, $9E
+000282BB 50AE                       	dc.b $50, $AE
+000282BD 03                         DPLC_2bea_13F: 	dc.b $3
+000282BE 509E                       	dc.b $50, $9E
+000282C0 F0B4                       	dc.b $F0, $B4
+000282C2 00C4                       	dc.b $0, $C4
+000282C4 02                         DPLC_2bea_146: 	dc.b $2
+000282C5 F0C5                       	dc.b $F0, $C5
+000282C7 20D5                       	dc.b $20, $D5
+000282C9 02                         DPLC_2bea_14B: 	dc.b $2
+000282CA F0D8                       	dc.b $F0, $D8
+000282CC 60E8                       	dc.b $60, $E8
+000282CE 02                         DPLC_2bea_150: 	dc.b $2
+000282CF 50D8                       	dc.b $50, $D8
+000282D1 C0EF                       	dc.b $C0, $EF
+000282D3 04                         DPLC_2bea_155: 	dc.b $4
+000282D4 509E                       	dc.b $50, $9E
+000282D6 10B4                       	dc.b $10, $B4
+000282D8 00AA                       	dc.b $0, $AA
+000282DA A0FC                       	dc.b $A0, $FC
+000282DC 02                         DPLC_2bea_15E: 	dc.b $2
+000282DD F107                       	dc.b $F1, $7
+000282DF 5117                       	dc.b $51, $17
+000282E1 02                         DPLC_2bea_163: 	dc.b $2
+000282E2 7107                       	dc.b $71, $7
+000282E4 B11D                       	dc.b $B1, $1D
+000282E6 01                         DPLC_2bea_168: 	dc.b $1
+000282E7 E129                       	dc.b $E1, $29
+000282E9 02                         DPLC_2bea_16B: 	dc.b $2
+000282EA 5129                       	dc.b $51, $29
+000282EC D138                       	dc.b $D1, $38
+000282EE 02                         DPLC_2bea_170: 	dc.b $2
+000282EF 5129                       	dc.b $51, $29
+000282F1 B146                       	dc.b $B1, $46
+000282F3 03                         DPLC_2bea_175: 	dc.b $3
+000282F4 7107                       	dc.b $71, $7
+000282F6 011D                       	dc.b $1, $1D
+000282F8 8152                       	dc.b $81, $52
+000282FA 02                         DPLC_2bea_17C: 	dc.b $2
+000282FB F15B                       	dc.b $F1, $5B
+000282FD 416B                       	dc.b $41, $6B
+000282FF 03                         DPLC_2bea_181: 	dc.b $3
+00028300 515B                       	dc.b $51, $5B
+00028302 F170                       	dc.b $F1, $70
+00028304 016E                       	dc.b $1, $6E
+00028306 02                         DPLC_2bea_188: 	dc.b $2
+00028307 F180                       	dc.b $F1, $80
+00028309 2190                       	dc.b $21, $90
+0002830B 02                         DPLC_2bea_18D: 	dc.b $2
+0002830C F193                       	dc.b $F1, $93
+0002830E 51A3                       	dc.b $51, $A3
+00028310 02                         DPLC_2bea_192: 	dc.b $2
+00028311 5193                       	dc.b $51, $93
+00028313 C1A9                       	dc.b $C1, $A9
+00028315 05                         DPLC_2bea_197: 	dc.b $5
+00028316 515B                       	dc.b $51, $5B
+00028318 81B6                       	dc.b $81, $B6
+0002831A 1175                       	dc.b $11, $75
+0002831C 11BF                       	dc.b $11, $BF
+0002831E 016E                       	dc.b $1, $6E
+00028320 02                         DPLC_2bea_1A2: 	dc.b $2
+00028321 F1C1                       	dc.b $F1, $C1
+00028323 11D1                       	dc.b $11, $D1
+00028325 02                         DPLC_2bea_1A7: 	dc.b $2
+00028326 F1D3                       	dc.b $F1, $D3
+00028328 11E3                       	dc.b $11, $E3
+0002832A 02                         DPLC_2bea_1AC: 	dc.b $2
+0002832B F1E5                       	dc.b $F1, $E5
+0002832D 11F5                       	dc.b $11, $F5
+0002832F 02                         DPLC_2bea_1B1: 	dc.b $2
+00028330 F1F7                       	dc.b $F1, $F7
+00028332 1207                       	dc.b $12, $7
+00028334 02                         DPLC_2bea_1B6: 	dc.b $2
+00028335 F209                       	dc.b $F2, $9
+00028337 4219                       	dc.b $42, $19
+00028339 02                         DPLC_2bea_1BB: 	dc.b $2
+0002833A F21E                       	dc.b $F2, $1E
+0002833C 322E                       	dc.b $32, $2E
+0002833E 03                         DPLC_2bea_1C0: 	dc.b $3
+0002833F 5209                       	dc.b $52, $9
+00028341 D232                       	dc.b $D2, $32
+00028343 021D                       	dc.b $2, $1D
+00028345 02                         DPLC_2bea_1C7: 	dc.b $2
+00028346 721E                       	dc.b $72, $1E
+00028348 B240                       	dc.b $B2, $40
+0002834A 02                         DPLC_2bea_1CC: 	dc.b $2
+0002834B F24C                       	dc.b $F2, $4C
+0002834D 125C                       	dc.b $12, $5C
+0002834F 02                         DPLC_2bea_1D1: 	dc.b $2
+00028350 5129                       	dc.b $51, $29
+00028352 B25E                       	dc.b $B2, $5E
+00028354 02                         DPLC_2bea_1D6: 	dc.b $2
+00028355 524C                       	dc.b $52, $4C
+00028357 B26A                       	dc.b $B2, $6A
+00028359 02                         DPLC_2bea_1DB: 	dc.b $2
+0002835A 5129                       	dc.b $51, $29
+0002835C B276                       	dc.b $B2, $76
+0002835E 02                         DPLC_2bea_1E0: 	dc.b $2
+0002835F F282                       	dc.b $F2, $82
+00028361 4292                       	dc.b $42, $92
+00028363 02                         DPLC_2bea_1E5: 	dc.b $2
+00028364 F297                       	dc.b $F2, $97
+00028366 32A7                       	dc.b $32, $A7
+00028368 03                         DPLC_2bea_1EA: 	dc.b $3
+00028369 5282                       	dc.b $52, $82
+0002836B D2AB                       	dc.b $D2, $AB
+0002836D 0296                       	dc.b $2, $96
+0002836F 02                         DPLC_2bea_1F1: 	dc.b $2
+00028370 7297                       	dc.b $72, $97
+00028372 B2B9                       	dc.b $B2, $B9
+00028374 01                         DPLC_2bea_1F6: 	dc.b $1
+00028375 F2C5                       	dc.b $F2, $C5
+00028377 01                         DPLC_2bea_1F9: 	dc.b $1
+00028378 F2D5                       	dc.b $F2, $D5
+0002837A 01                         DPLC_2bea_1FC: 	dc.b $1
+0002837B F2E5                       	dc.b $F2, $E5
+0002837D 01                         DPLC_2bea_1FF: 	dc.b $1
+0002837E F2F5                       	dc.b $F2, $F5
+00028380 01                         DPLC_2bea_202: 	dc.b $1
+00028381 F305                       	dc.b $F3, $5
+00028383 01                         DPLC_2bea_205: 	dc.b $1
+00028384 E315                       	dc.b $E3, $15
+00028386 01                         DPLC_2bea_208: 	dc.b $1
+00028387 F324                       	dc.b $F3, $24
+00028389 01                         DPLC_2bea_20B: 	dc.b $1
+0002838A E334                       	dc.b $E3, $34
+0002838C 01                         DPLC_2bea_20E: 	dc.b $1
+0002838D F343                       	dc.b $F3, $43
+0002838F 02                         DPLC_2bea_211: 	dc.b $2
+00028390 F353                       	dc.b $F3, $53
+00028392 1363                       	dc.b $13, $63
+00028394 02                         DPLC_2bea_216: 	dc.b $2
+00028395 F365                       	dc.b $F3, $65
+00028397 0375                       	dc.b $3, $75
+00028399 02                         DPLC_2bea_21B: 	dc.b $2
+0002839A F376                       	dc.b $F3, $76
+0002839C 1386                       	dc.b $13, $86
+0002839E 02                         DPLC_2bea_220: 	dc.b $2
+0002839F F388                       	dc.b $F3, $88
+000283A1 5398                       	dc.b $53, $98
+000283A3 03                         DPLC_2bea_225: 	dc.b $3
+000283A4 F39E                       	dc.b $F3, $9E
+000283A6 33AE                       	dc.b $33, $AE
+000283A8 0088                       	dc.b $0, $88
+000283AA 01                         DPLC_2bea_22C: 	dc.b $1
+000283AB E3B2                       	dc.b $E3, $B2
+000283AD 01                         DPLC_2bea_22F: 	dc.b $1
+000283AE 83C1                       	dc.b $83, $C1
+000283B0 01                         DPLC_2bea_232: 	dc.b $1
+000283B1 C3CA                       	dc.b $C3, $CA
+000283B3 01                         DPLC_2bea_235: 	dc.b $1
+000283B4 E3D7                       	dc.b $E3, $D7
+000283B6 02                         DPLC_2bea_238: 	dc.b $2
+000283B7 F3E6                       	dc.b $F3, $E6
+000283B9 43F6                       	dc.b $43, $F6
+000283BB 02                         DPLC_2bea_23D: 	dc.b $2
+000283BC F3FB                       	dc.b $F3, $FB
+000283BE 140B                       	dc.b $14, $B
+000283C0 02                         DPLC_2bea_242: 	dc.b $2
+000283C1 F40D                       	dc.b $F4, $D
+000283C3 141D                       	dc.b $14, $1D
+000283C5 02                         DPLC_2bea_247: 	dc.b $2
+000283C6 F41F                       	dc.b $F4, $1F
+000283C8 342F                       	dc.b $34, $2F
+000283CA 02                         DPLC_2bea_24C: 	dc.b $2
+000283CB A433                       	dc.b $A4, $33
+000283CD 842A                       	dc.b $84, $2A
+000283CF 02                         DPLC_2bea_251: 	dc.b $2
+000283D0 F43E                       	dc.b $F4, $3E
+000283D2 044E                       	dc.b $4, $4E
+000283D4 01                         DPLC_2bea_256: 	dc.b $1
+000283D5 D44F                       	dc.b $D4, $4F
+000283D7 02                         DPLC_2bea_259: 	dc.b $2
+000283D8 F45D                       	dc.b $F4, $5D
+000283DA 046D                       	dc.b $4, $6D
+000283DC 02                         DPLC_2bea_25E: 	dc.b $2
+000283DD 844F                       	dc.b $84, $4F
+000283DF 446E                       	dc.b $44, $6E
+000283E1 02                         DPLC_2bea_263: 	dc.b $2
+000283E2 F473                       	dc.b $F4, $73
+000283E4 1483                       	dc.b $14, $83
+000283E6 01                         DPLC_2bea_268: 	dc.b $1
+000283E7 D485                       	dc.b $D4, $85
+000283E9 02                         DPLC_2bea_26B: 	dc.b $2
+000283EA F493                       	dc.b $F4, $93
+000283EC 54A3                       	dc.b $54, $A3
+000283EE 02                         DPLC_2bea_270: 	dc.b $2
+000283EF F4A9                       	dc.b $F4, $A9
+000283F1 44B9                       	dc.b $44, $B9
+000283F3 04                         DPLC_2bea_275: 	dc.b $4
+000283F4 74BE                       	dc.b $74, $BE
+000283F6 14B1                       	dc.b $14, $B1
+000283F8 54C6                       	dc.b $54, $C6
+000283FA 44B9                       	dc.b $44, $B9
+000283FC 02                         DPLC_2bea_27E: 	dc.b $2
+000283FD F4CC                       	dc.b $F4, $CC
+000283FF 24DC                       	dc.b $24, $DC
+00028401 02                         DPLC_2bea_283: 	dc.b $2
+00028402 F4DF                       	dc.b $F4, $DF
+00028404 14EF                       	dc.b $14, $EF
+00028406 01                         DPLC_2bea_288: 	dc.b $1
+00028407 B4F1                       	dc.b $B4, $F1
+00028409 01                         DPLC_2bea_28B: 	dc.b $1
+0002840A 54FD                       	dc.b $54, $FD
+0002840C 01                         DPLC_2bea_28E: 	dc.b $1
+0002840D 1503                       	dc.b $15, $3
+0002840F 01                         DPLC_2bea_291: 	dc.b $1
+00028410 E3B2                       	dc.b $E3, $B2
+00028412 01                         DPLC_2bea_294: 	dc.b $1
+00028413 C3CA                       	dc.b $C3, $CA
+00028415 02                         DPLC_2bea_297: 	dc.b $2
+00028416 F505                       	dc.b $F5, $5
+00028418 3515                       	dc.b $35, $15
+0002841A 03                         DPLC_2bea_29C: 	dc.b $3
+0002841B F519                       	dc.b $F5, $19
+0002841D 1529                       	dc.b $15, $29
+0002841F 1084                       	dc.b $10, $84
+00028421 02                         DPLC_2bea_2A3: 	dc.b $2
+00028422 F505                       	dc.b $F5, $5
+00028424 3515                       	dc.b $35, $15
+00028426 01                         DPLC_2bea_2A8: 	dc.b $1
+00028427 F52B                       	dc.b $F5, $2B
+00028429 01                         DPLC_2bea_2AB: 	dc.b $1
+0002842A F53B                       	dc.b $F5, $3B
+0002842C 01                         DPLC_2bea_2AE: 	dc.b $1
+0002842D F54B                       	dc.b $F5, $4B
+0002842F 01                         DPLC_2bea_2B1: 	dc.b $1
+00028430 F55B                       	dc.b $F5, $5B
+00028432 01                         DPLC_2bea_2B4: 	dc.b $1
+00028433 F56B                       	dc.b $F5, $6B
+00028435 01                         DPLC_2bea_2B7: 	dc.b $1
+00028436 F57B                       	dc.b $F5, $7B
+00028438 02                         DPLC_2bea_2BA: 	dc.b $2
+00028439 F58B                       	dc.b $F5, $8B
+0002843B 259B                       	dc.b $25, $9B
+0002843D 03                         DPLC_2bea_2BF: 	dc.b $3
+0002843E F59E                       	dc.b $F5, $9E
+00028440 15AE                       	dc.b $15, $AE
+00028442 200E                       	dc.b $20, $E
+00028444 02                         DPLC_2bea_2C6: 	dc.b $2
+00028445 F5B0                       	dc.b $F5, $B0
+00028447 35C0                       	dc.b $35, $C0
+00028449 02                         DPLC_2bea_2CB: 	dc.b $2
+0002844A F5C4                       	dc.b $F5, $C4
+0002844C 35D4                       	dc.b $35, $D4
+0002844E 02                         DPLC_2bea_2D0: 	dc.b $2
+0002844F F5D8                       	dc.b $F5, $D8
+00028451 35E8                       	dc.b $35, $E8
+00028453 02                         DPLC_2bea_2D5: 	dc.b $2
+00028454 F5EC                       	dc.b $F5, $EC
+00028456 35FC                       	dc.b $35, $FC
+00028458 02                         DPLC_2bea_2DA: 	dc.b $2
+00028459 F600                       	dc.b $F6, $0
+0002845B 6610                       	dc.b $66, $10
+0002845D 02                         DPLC_2bea_2DF: 	dc.b $2
+0002845E F617                       	dc.b $F6, $17
+00028460 7627                       	dc.b $76, $27
+00028462 02                         DPLC_2bea_2E4: 	dc.b $2
+00028463 F62F                       	dc.b $F6, $2F
+00028465 463F                       	dc.b $46, $3F
+00028467 02                         DPLC_2bea_2E9: 	dc.b $2
+00028468 F644                       	dc.b $F6, $44
+0002846A 7654                       	dc.b $76, $54
+0002846C 02                         DPLC_2bea_2EE: 	dc.b $2
+0002846D F65C                       	dc.b $F6, $5C
+0002846F 266C                       	dc.b $26, $6C
+00028471 02                         DPLC_2bea_2F3: 	dc.b $2
+00028472 F66F                       	dc.b $F6, $6F
+00028474 267F                       	dc.b $26, $7F
+00028476 02                         DPLC_2bea_2F8: 	dc.b $2
+00028477 F682                       	dc.b $F6, $82
+00028479 3692                       	dc.b $36, $92
+0002847B 02                         DPLC_2bea_2FD: 	dc.b $2
+0002847C F696                       	dc.b $F6, $96
+0002847E 26A6                       	dc.b $26, $A6
+00028480 02                         DPLC_2bea_302: 	dc.b $2
+00028481 F6A9                       	dc.b $F6, $A9
+00028483 66B9                       	dc.b $66, $B9
+00028485 02                         DPLC_2bea_307: 	dc.b $2
+00028486 F6C0                       	dc.b $F6, $C0
+00028488 46D0                       	dc.b $46, $D0
+0002848A 02                         DPLC_2bea_30C: 	dc.b $2
+0002848B F6D5                       	dc.b $F6, $D5
+0002848D 36E5                       	dc.b $36, $E5
+0002848F 02                         DPLC_2bea_311: 	dc.b $2
+00028490 F6E9                       	dc.b $F6, $E9
+00028492 76F9                       	dc.b $76, $F9
+00028494 02                         DPLC_2bea_316: 	dc.b $2
+00028495 F701                       	dc.b $F7, $1
+00028497 2711                       	dc.b $27, $11
+00028499 02                         DPLC_2bea_31B: 	dc.b $2
+0002849A F714                       	dc.b $F7, $14
+0002849C 2724                       	dc.b $27, $24
+0002849E 02                         DPLC_2bea_320: 	dc.b $2
+0002849F F727                       	dc.b $F7, $27
+000284A1 2737                       	dc.b $27, $37
+000284A3 02                         DPLC_2bea_325: 	dc.b $2
+000284A4 F73A                       	dc.b $F7, $3A
+000284A6 574A                       	dc.b $57, $4A
+000284A8 02                         DPLC_2bea_32A: 	dc.b $2
+000284A9 F750                       	dc.b $F7, $50
+000284AB 2760                       	dc.b $27, $60
+000284AD 02                         DPLC_2bea_32F: 	dc.b $2
+000284AE F763                       	dc.b $F7, $63
+000284B0 4773                       	dc.b $47, $73
+000284B2 02                         DPLC_2bea_334: 	dc.b $2
+000284B3 F778                       	dc.b $F7, $78
+000284B5 1788                       	dc.b $17, $88
+000284B7 02                         DPLC_2bea_339: 	dc.b $2
+000284B8 F78A                       	dc.b $F7, $8A
+000284BA 179A                       	dc.b $17, $9A
+000284BC 02                         DPLC_2bea_33E: 	dc.b $2
+000284BD F79C                       	dc.b $F7, $9C
+000284BF 47AC                       	dc.b $47, $AC
+000284C1 01                         DPLC_2bea_343: 	dc.b $1
+000284C2 E7B1                       	dc.b $E7, $B1
+000284C4 02                         DPLC_2bea_346: 	dc.b $2
+000284C5 F80C                       	dc.b $F8, $C
+000284C7 181C                       	dc.b $18, $1C
+000284C9 02                         DPLC_2bea_34B: 	dc.b $2
+000284CA F81E                       	dc.b $F8, $1E
+000284CC 182E                       	dc.b $18, $2E
+000284CE 01                         DPLC_2bea_350: 	dc.b $1
+000284CF F830                       	dc.b $F8, $30
+000284D1 01                         DPLC_2bea_353: 	dc.b $1
+000284D2 E840                       	dc.b $E8, $40
+000284D4 01                         DPLC_2bea_356: 	dc.b $1
+000284D5 F84F                       	dc.b $F8, $4F
+000284D7 01                         DPLC_2bea_359: 	dc.b $1
+000284D8 F85F                       	dc.b $F8, $5F
+000284DA                            	even
+000284DA                            	even
+000284DA                            
+000284DA                            ; ---------------------------------------------------------------------------
+000284DA                            ; Uncompressed graphics	- Sonic
+000284DA                            ; ---------------------------------------------------------------------------
+000284DA                            Art_Sonic:	incbin	artunc\sonic.bin	; Sonic
+000392BA                            		even
+000392BA                            ; ---------------------------------------------------------------------------
+000392BA                            ; Uncompressed graphics	- Tails
+000392BA                            ; ---------------------------------------------------------------------------
+000392BA                                    align $20000 
 00040000                            Art_Tails:	incbin	artunc\Tails.bin	; Tails
 0004C940                            		even	
 0004C940                            		align $30000 
