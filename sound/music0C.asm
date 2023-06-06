@@ -5,14 +5,14 @@ smpsHeaderStartSong = 1
 	smpsHeaderTempo     $01, $05
 
 	smpsHeaderDAC       music0C_DAC,	$00, $10
-	smpsHeaderFM        music0C_FM1,	$03, $18
-	smpsHeaderFM        music0C_FM2,	$03, $0F
-	smpsHeaderFM        music0C_FM3,	$03, $18
-	smpsHeaderFM        music0C_FM4,	$03, $18
-	smpsHeaderFM        music0C_FM5,	$03, $26
-	smpsHeaderPSG       music0C_PSG1,	$EB, $07, $00, fTone_07
-	smpsHeaderPSG       music0C_PSG2,	$EB, $07, $00, fTone_07
-	smpsHeaderPSG       music0C_PSG3,	$EB, $07, $00, fTone_07 ;THIS SONG IS FROM A FUCKING TENNIS GAME -dutch
+	smpsHeaderFM        music0C_FM1,	$03, $10
+	smpsHeaderFM        music0C_FM2,	$03, $0A
+	smpsHeaderFM        music0C_FM3,	$03, $10
+	smpsHeaderFM        music0C_FM4,	$03, $10
+	smpsHeaderFM        music0C_FM5,	$03, $1E
+	smpsHeaderPSG       music0C_PSG1,	$F7, $03, $00, fTone_07
+	smpsHeaderPSG       music0C_PSG2,	$F7, $03, $00, fTone_07
+	smpsHeaderPSG       music0C_PSG3,	$F7, $03, $00, fTone_07 ;THIS SONG IS FROM A FUCKING TENNIS GAME -dutch
 
 ; FM1 Data
 music0C_FM1:

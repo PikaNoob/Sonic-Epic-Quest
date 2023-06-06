@@ -643,7 +643,7 @@
 00000000 =00000060                  smpsPitch08hi:	EQU  +96	; $60
 00000000 =0000006C                  smpsPitch09hi:	EQU +108	; $6C
 00000000 =00000078                  smpsPitch10hi:	EQU +120	; $78
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Note Equates
 00000000 =00000080                  nRst:	EQU $80		; $80
@@ -742,7 +742,7 @@
 00000000 =000000DD                  nAb7:	EQU nG7+1	; $DD
 00000000 =000000DE                  nA7:	EQU nAb7+1	; $DE
 00000000 =000000DF                  nBb7:	EQU nA7+1	; $DF
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; PSG envelope equates
 00000000 =00000000                  fTone_00:	EQU $00
@@ -767,7 +767,7 @@
 00000000 =00000089                  dMidTimpani		EQU	$89
 00000000 =0000008A                  dLowTimpani		EQU	$8A
 00000000 =0000008B                  dVLowTimpani		EQU	$8B
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Channel IDs for SFX
 00000000 =00000080                  cPSG1				EQU $80
@@ -778,7 +778,7 @@
 00000000 =00000004                  cFM4				EQU $04
 00000000 =00000005                  cFM5				EQU $05
 00000000 =00000006                  cFM6				EQU $06	; Only in S3/S&K/S3D, overrides DAC
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ;---------------------------------------------
 00000000                            ; SMPS F_Tone Equates 
@@ -812,7 +812,7 @@
 00000000                            PSGPitch macro pitch
 00000000                            		dc.b	(pitch+psgdelta)&$FF
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            s1TempotoS2 macro tmod
 00000000                            	if tmod<$01
 00000000                            		dc.b ((($FF+tmod-1)*256+($FF+tmod/2))/$FF+tmod)&$FF 	
@@ -841,18 +841,18 @@
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Header Macros
 00000000 =00000000                  smpsHeaderStartSong = 0
-00000000                            
+00000000                            
 00000000                            smpsHeaderVoiceNull macro
 00000000                            	dc.w	$0000
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Voice Location
 00000000                            ; Common to music and SFX
 00000000                            smpsHeaderVoice macro loc
 00000000                            songStart set *
 00000000                            	dc.w	loc-songStart
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Voice Location as S3's Universal Voice Bank
 00000000                            ; Common to music and SFX
 00000000                            smpsHeaderVoiceUVB macro
@@ -862,18 +862,18 @@
 00000000                            	;dc.w	little_endian(z80_UniVoiceBank)
 00000000                            	z80_ptr	z80_UniVoiceBank
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header macros for music (not for SFX)
 00000000                            ; Header - Set up Channel Usage
 00000000                            smpsHeaderChan macro fm,psg
 00000000                            	dc.b	fm,psg
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Tempo
 00000000                            smpsHeaderTempo macro tdiv,tmod
 00000000                            	dc.b	tdiv,tmod
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up DAC Channel
 00000000                            smpsHeaderDAC macro loc,pitch,vol
 00000000                            	dc.w	loc-songStart
@@ -888,30 +888,30 @@
 00000000                            		dc.b	$00
 00000000                            	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up FM Channel
 00000000                            smpsHeaderFM macro loc,pitch,vol
 00000000                            	dc.w	loc-songStart
 00000000                            	dc.b	pitch,vol
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up PSG Channel
 00000000                            smpsHeaderPSG macro loc,pitch,vol,mod,voice
 00000000                            	dc.w	loc-songStart
 00000000                            	dc.b	pitch,vol,mod,voice
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header macros for SFX (not for music)
 00000000                            ; Header - Set up Tempo
 00000000                            smpsHeaderTempoSFX macro div
 00000000                            	dc.b	div
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up Channel Usage
 00000000                            smpsHeaderChanSFX macro chan
 00000000                            	dc.b	chan
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Header - Set up FM Channel
 00000000                            smpsHeaderSFXChannel macro chanid,loc,pitch,vol
 00000000                            	if (chanid=cNoise)
@@ -921,7 +921,7 @@
 00000000                            	dc.w	loc-songStart
 00000000                            	dc.b	pitch, vol
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Co-ord Flag Macros and Equates
 00000000                            ; E0xx - Panning, AMS, FMS
@@ -933,12 +933,12 @@
 00000000                            panCenter set $C0 ; silly Americans :U
 00000000                            	dc.b $E0,direction+amsfms
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E1xx - Set channel frequency displacement to xx
 00000000                            smpsAlterNote macro val
 00000000                            	dc.b	$E1,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E2xx - Useless
 00000000                            smpsNop macro val
 00000000                            	dc.b	$E2,val
@@ -947,29 +947,29 @@
 00000000                            smpsReturn macro val
 00000000                            	dc.b	$E3
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Fade in previous song (ie. 1-Up)
 00000000                            smpsFade macro val
 00000000                            	dc.b	$E4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E5xx - Set channel tempo divider to xx
 00000000                            smpsChanTempoDiv macro val
 00000000                            	dc.b	$E5,val
 00000000                            ;	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; E6xx - Alter Volume by xx
 00000000                            smpsAlterVol macro val
 00000000                            	dc.b	$E6,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            sVol  macro val
 00000000                            	$E6,val
 00000000                            	endm
 00000000                            ; E7 - Prevent attack of next note
 00000000 =000000E7                  smpsNoAttack	EQU $E7
-00000000                            
+00000000                            
 00000000                            ; E8xx - Set note fill to xx
 00000000                            smpsNoteFill macro val
 00000000                            		dc.b	$E8,val
@@ -978,38 +978,38 @@
 00000000                            smpsAlterPitch 	macro	value
 00000000                            	dc.b $E9,value
 00000000                            	endm
-00000000                            
-00000000                            
+00000000                            
+00000000                            
 00000000                            ; Set music tempo modifier to xx
 00000000                            smpsSetTempoMod macro mod
 00000000                            	dc.b	$EA,mod
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set music tempo divider to xx
 00000000                            smpsSetTempoDiv macro val
 00000000                            	dc.b	$EB,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ECxx - Set Volume to xx
 00000000                            smpsSetVol macro val
 00000000                            	dc.b	$EC,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Works on all drivers
 00000000                            smpsPSGAlterVol macro vol
 00000000                            	dc.b	$EC,vol
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Clears pushing sound flag in S1
 00000000                            smpsClearPush macro	
 00000000                            	dc.b	$ED
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Stops special SFX (S1 only) and restarts overridden music track
 00000000                            smpsStopSpecial macro
 00000000                            		dc.b	$EE
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; EFxx[yy] - Set Voice of FM channel to xx; xx < 0 means yy present
 00000000                            smpsSetvoice macro voice,songID
 00000000                            	if narg<=1
@@ -1018,57 +1018,57 @@
 00000000                            		dc.b	$EF,voice|$80,songID+$81
 00000000                            	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F0wwxxyyzz - Modulation - ww: wait time - xx: modulation speed - yy: change per step - zz: number of steps
 00000000                            smpsModSet macro wait,speed,change,step
 00000000                            	dc.b	$F0
 00000000                            	dc.b	wait,speed,change,step
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Turn on Modulation
 00000000                            smpsModOn macro
 00000000                            	dc.b	$F1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F2 - End of channel
 00000000                            smpsStop macro
 00000000                            	dc.b	$F2
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F3xx - PSG waveform to xx
 00000000                            smpsPSGform macro form
 00000000                            	dc.b	$F3,form
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Turn off Modulation
 00000000                            smpsModOff macro
 00000000                            	dc.b	$F4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F5xx - PSG voice to xx
 00000000                            smpsPSGvoice macro voice
 00000000                            	dc.b	$F5,voice
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F6xxxx - Jump to xxxx
 00000000                            smpsJump macro loc
 00000000                            	dc.b	$F6
 00000000                            	dc.w	loc-*-1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F7xxyyzzzz - Loop back to zzzz yy times, xx being the loop index for loop recursion fixing
 00000000                            smpsLoop macro index,loops,loc
 00000000                            	dc.b	$F7
 00000000                            	dc.b	index,loops
 00000000                            	dc.w	loc-*-1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; F8xxxx - Call pattern at xxxx, saving return point
 00000000                            smpsCall macro loc
 00000000                            	dc.b	$F8
 00000000                            	dc.w	loc-*-1
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Alter Volume
 00000000                            smpsFMAlterVol macro val1,val2
@@ -1078,13 +1078,13 @@
 00000000                            		dc.b	$E5,val1,val2
 00000000                            	endc
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; S3/S&K/S3D-only coordination flags
 00000000                            ; Silences FM channel then stops as per smpsStop
 00000000                            smpsStopFM macro
 00000000                            	dc.b	$E3
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Spindash Rev
 00000000                            smpsSpindashRev macro
 00000000                            	dc.b	$E9
@@ -1099,48 +1099,48 @@
 00000000                            	dc.b	index
 00000000                            	dc.w	loc-songStart
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set note values to xx-$40
 00000000                            smpsSetNote macro val
 00000000                            	dc.b	$ED,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsFMICommand macro reg,val
 00000000                            	dc.b	$EE,reg,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set Modulation
 00000000                            smpsModChange2 macro fmmod,psgmod
 00000000                            	dc.b	$F1,fmmod,psgmod
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Set Modulation
 00000000                            smpsModChange macro val
 00000000                            	dc.b	$F4,val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; FCxxxx - Jump to xxxx
 00000000                            smpsContinuousLoop macro loc
 00000000                            	dc.b	$FC
 00000000                            	dc.w	loc-songStart
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsAlternateSMPS macro flag
 00000000                            	dc.b	$FD,flag
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsFM3SpecialMode macro ind1,ind2,ind3,ind4
 00000000                            	dc.b	$FE,ind1,ind2,ind3,ind4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsPlaySound macro index
 00000000                            	dc.b	$FF,$01,index
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsHaltMusic macro flag
 00000000                            	dc.b	$FF,$02,flag
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsCopyData macro data,len
 00000000                            	fail "Coord. Flag to copy data should not be used. Complain to Flamewing if any music uses it."
 00000000                            	dc.b	$FF,$03
@@ -1148,35 +1148,35 @@
 00000000                            	z80_ptr	data
 00000000                            	dc.b	len
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsSSGEG macro op1,op2,op3,op4
 00000000                            	dc.b	$FF,$05,op1,op2,op3,op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsFMFlutter macro tone,mask
 00000000                            	dc.b	$FF,$06,tone,mask
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsResetSpindashRev macro val
 00000000                            	dc.b	$FF,$07
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; ---------------------------------------------------------------------------------------------
 00000000                            ; Macros for FM instruments
 00000000                            ; Voices - Feedback
 00000000                            smpsVcFeedback macro val
 00000000                            vcFeedback set \val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Algorithm
 00000000                            smpsVcAlgorithm macro val
 00000000                            vcAlgorithm set \val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            smpsVcUnusedBits macro val
 00000000                            vcUnusedBits set \val
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Detune
 00000000                            smpsVcDetune macro op1,op2,op3,op4
 00000000                            vcDT1 set \op1
@@ -1184,7 +1184,7 @@
 00000000                            vcDT3 set \op3
 00000000                            vcDT4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Coarse-Frequency
 00000000                            smpsVcCoarseFreq macro op1,op2,op3,op4
 00000000                            vcCF1 set \op1
@@ -1192,7 +1192,7 @@
 00000000                            vcCF3 set \op3
 00000000                            vcCF4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Rate Scale
 00000000                            smpsVcRateScale macro op1,op2,op3,op4
 00000000                            vcRS1 set \op1
@@ -1200,7 +1200,7 @@
 00000000                            vcRS3 set \op3
 00000000                            vcRS4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Attack Rate
 00000000                            smpsVcAttackRate macro op1,op2,op3,op4
 00000000                            vcAR1 set \op1
@@ -1208,7 +1208,7 @@
 00000000                            vcAR3 set \op3
 00000000                            vcAR4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Amplitude Modulation
 00000000                            smpsVcAmpMod macro op1,op2,op3,op4
 00000000                            vcAM1 set \op1
@@ -1216,7 +1216,7 @@
 00000000                            vcAM3 set \op3
 00000000                            vcAM4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - First Decay Rate
 00000000                            smpsVcDecayRate1 macro op1,op2,op3,op4
 00000000                            vcD1R1 set \op1
@@ -1224,7 +1224,7 @@
 00000000                            vcD1R3 set \op3
 00000000                            vcD1R4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Second Decay Rate
 00000000                            smpsVcDecayRate2 macro op1,op2,op3,op4
 00000000                            vcD2R1 set \op1
@@ -1232,7 +1232,7 @@
 00000000                            vcD2R3 set \op3
 00000000                            vcD2R4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Decay Level
 00000000                            smpsVcDecayLevel macro op1,op2,op3,op4
 00000000                            vcDL1 set \op1
@@ -1240,7 +1240,7 @@
 00000000                            vcDL3 set \op3
 00000000                            vcDL4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Release Rate
 00000000                            smpsVcReleaseRate macro op1,op2,op3,op4
 00000000                            vcRR1 set \op1
@@ -1248,7 +1248,7 @@
 00000000                            vcRR3 set \op3
 00000000                            vcRR4 set \op4
 00000000                            	endm
-00000000                            
+00000000                            
 00000000                            ; Voices - Total Level
 00000000                            smpsVcTotalLevel macro op1,op2,op3,op4
 00000000                            vcTL1 set \op1
@@ -1275,8 +1275,8 @@
 00000000                            	dc.b	(vcDL4<<4)+vcRR4,(vcDL3<<4)+vcRR3,(vcDL2<<4)+vcRR2,(vcDL1<<4)+vcRR1
 00000000                            	dc.b	vcTL4|vcTLMask4,vcTL3|vcTLMask3,vcTL2|vcTLMask2,vcTL1|vcTLMask1
 00000000                            	endm
-00000000                            
-00000000                            
+00000000                            
+00000000                            
 00000000                            
 00000000 =FFFFF601                  v_palmuscounter = $FFFFF601 ; counts up to 5 then runs UpdateMusic twice
 00000000 =FFFFFFBC                  Water_Flag         equ       $FFFFFFBC  ; if the level has water
@@ -4788,23 +4788,23 @@
 00002E18                            ; This file stores level order in level select menu
 00002E18                            ; The format of each item is: ZZAA, where ZZ is zone and AA is act number.
 00002E18                            ; ===========================================================================
-00002E18                            
+00002E18                            
 00002E18 0000                       		dc.w	$0000	; GHZ 1
 00002E1A 0001                       		dc.w	$0001	; GHZ 2
 00002E1C 0002                       		dc.w	$0002	; GHZ 3
-00002E1E                            
+00002E1E                            
 00002E1E 0200                       		dc.w	$0200	; MZ 1
 00002E20 0201                       		dc.w	$0201	; MZ 2
 00002E22 0202                       		dc.w	$0202	; MZ 3
-00002E24                            
+00002E24                            
 00002E24 0400                       		dc.w	$0400	; SYZ 1
 00002E26 0401                       		dc.w	$0401	; SYZ 2
 00002E28 0402                       		dc.w	$0402	; SYZ 3
-00002E2A                            
+00002E2A                            
 00002E2A 0100                       		dc.w	$0100	; LZ 1
 00002E2C 0101                       		dc.w	$0101	; LZ 2
 00002E2E 0102                       		dc.w	$0102	; LZ 3
-00002E30                            
+00002E30                            
 00002E30 0700                       		dc.w	$0700	; LZ 3
 00002E32 0701                       		dc.w	$0701	; LZ 3
 00002E34 0702                       		dc.w	$0702	; LZ 3
@@ -4812,13 +4812,13 @@
 00002E36 0300                       		dc.w	$0300	; SLZ 1
 00002E38 0301                       		dc.w	$0301	; SLZ 2
 00002E3A 0302                       		dc.w	$0302	; SLZ 3
-00002E3C                            
+00002E3C                            
 00002E3C 0500                       		dc.w	$0500	; SBZ 1
 00002E3E 0501                       		dc.w	$0501	; SBZ 2
 00002E40 0503                       		dc.w	$0503	; SBZ 3 (actually LZ 4)
-00002E42                            
+00002E42                            
 00002E42 0502                       		dc.w	$0502	; Final Zone (actually SBZ 3)
-00002E44                            
+00002E44                            
 00002E44 0900                       		dc.w	$0900	; Special Stage
 00002E46 8000                       		dc.w	$8000	; Sound select
 00002E48                                           
@@ -5485,10 +5485,10 @@
 0000333E                            ; ---------------------------------------------------------------------------
 0000333E                            ; Subroutine to	code test in the Sound Test
 0000333E                            ; ---------------------------------------------------------------------------
-0000333E                            
+0000333E                            
 0000333E                            ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-0000333E                            
-0000333E                            
+0000333E                            
+0000333E                            
 0000333E                            Menu_Code_Test:
 0000333E 3038 FF0C                  		move.w	($FFFFFF0C).w,d0	; Get the number of correct sound IDs entered so far
 00003342 D0C0                       		adda.w	d0,a0				; Skip to the next entry
@@ -5500,7 +5500,7 @@
 00003354 6600                       		bne.s	Menu_Code_Test_2	; If not, branch
 00003356 4A42                       		tst.w	d2					; Test this to determine which cheat to enable
 00003358 6600                       		bne.s	Menu_Set_DebugMode	; If not 0, branch
-0000335A                            
+0000335A                            
 0000335A 12BC 0001                  		move.b	#$01,(a1)			; Enable the cheat (Level Select)		
 0000335E 6000                       		bra.s	Menu_Test_1_Sound
 00003360                            ; ===========================================================================
@@ -5508,14 +5508,14 @@
 00003360                            	;	move.w	#$0101,(a1)			; Enable the cheat (Debug Mode)	
 00003360 11FC 0001 FFE1             		move.b	#$01,(Slow_Motion_Flag).w	; activate slow motion & frame advance cheat flag
 00003366 11FC 0001 FFE2             		move.b	#$01,(Debug_Mode_Flag).w	; activate debug mode cheat flag
-0000336C                            
+0000336C                            
 0000336C                            Menu_Test_1_Sound:
 0000336C 103C 00B5                  		move.b	#Ring_Snd,d0
 00003370 6100 DD3A                  		bsr.w	PlaySound		; play ring sound
-00003374                            
+00003374                            
 00003374                            Menu_Reset_Code_Counter:
 00003374 31FC 0000 FF0C             		move.w	#0,($FFFFFF0C).w	; Clear the number of correct entries
-0000337A                            
+0000337A                            
 0000337A                            ; ===========================================================================
 0000337A                            Menu_Code_Test_2:		; Do the same procedure with the other cheat
 0000337A 3038 FF0E                  		move.w	($FFFFFF0E).w,d0	; Get the number of correct sound IDs entered so far
@@ -5528,7 +5528,7 @@
 00003390 6600                       		bne.s	Menu_Code_Not_0xFF 
 00003392 4A42                       		tst.w	d2					; Test this to determine which cheat to enable
 00003394 6600                       		bne.s	Menu_Set_All_Emeralds	; If not 0, branch
-00003396                            
+00003396                            
 00003396 11FC 000F FE18             		move.b	#$F,(Continue_count).w		; Give 15 continues
 0000339C                            		; The next line causes the bug where the OOZ music plays until reset.
 0000339C                            		; Remove "&$7F" to fix the bug.
@@ -5540,10 +5540,10 @@
 000033A6 11FC 0006 FE57             		move.b	#$06,($FFFFFE57).w	; set number of chaos emeralds to 6
 000033AC 103C 00F7                  		move.b	#Emerald_Snd,d0
 000033B0 6100 DCFA                  		bsr.w	PlaySound			; play emerald music
-000033B4                            
+000033B4                            
 000033B4                            Menu_Reset_Code_Counter_2:
 000033B4 31FC 0000 FF0E             		move.w	#0,($FFFFFF0E).w	; Clear the number of correct entries
-000033BA                            
+000033BA                            
 000033BA                            Menu_Code_Not_0xFF:
 000033BA 4E75                       		rts
 000033BC                            ; End of function Menu_Code_Test
@@ -5564,14 +5564,14 @@
 000033D2 0401 0206 00               		dc.b	4, 1, 2, 6, 0
 000033D8 00                         		even
 000033D8                            ; ===========================================================================
-000033D8                            
+000033D8                            
 000033D8                            ; ---------------------------------------------------------------------------
 000033D8                            ; Subroutine to	Dynamic Menu
 000033D8                            ; ---------------------------------------------------------------------------
-000033D8                            
+000033D8                            
 000033D8                            ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-000033D8                            
-000033D8                            
+000033D8                            
+000033D8                            
 000033D8                            Dynamic_Menu:
 000033D8 5338 F7B9                  		subq.b	#$01,($FFFFF7B9).w			; Decrementa em 1 o Tempo
 000033DC 6A00                       		bpl.s	Exit_Dinamic_Menu			; Se for maior ou igual a 0 sai da função
@@ -5587,7 +5587,7 @@
 00003404 43F9 0000 0000             		lea		(Art_Sonic_Miles),a1
 0000340A 43F1 0000                  		lea		$00(a1,d0),a1
 0000340E 303C 0009                  		move.w	#$0009,d0		; Tiles-1 a serem carregados por vez 
-00003412                            
+00003412                            
 00003412                            Menu_Loop_Load_Tiles:
 00003412 2C99                       		move.l	(a1)+,(a6)
 00003414 2C99                       		move.l	(a1)+,(a6)
@@ -5598,12 +5598,12 @@
 0000341E 2C99                       		move.l	(a1)+,(a6)
 00003420 2C99                       		move.l	(a1)+,(a6)
 00003422 51C8 FFEE                  		dbra	d0,Menu_Loop_Load_Tiles
-00003426                            
+00003426                            
 00003426                            Exit_Dinamic_Menu:
 00003426 4E75                       		rts
 00003428                            ; End of function Dynamic_Menu
-00003428                            
-00003428                            
+00003428                            
+00003428                            
 00003428                            ;-------------------------------------------------------------------------------
 00003428                            Sonic_Miles_Frame_Select:
 00003428 0000 0000 0000 0000 0000+  		dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -8122,7 +8122,7 @@
 00005626                            ; --------------------------------------------------------------------------------
 00005626                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 00005626                            ; --------------------------------------------------------------------------------
-00005626                            
+00005626                            
 00005626                            SME_uW2cA:	
 00005626 0000 0000                  		dc.w SME_uW2cA_10-SME_uW2cA, SME_uW2cA_48-SME_uW2cA	
 0000562A 0000 0000                  		dc.w SME_uW2cA_53-SME_uW2cA, SME_uW2cA_63-SME_uW2cA	
@@ -8167,7 +8167,7 @@
 000056B6                            ; --------------------------------------------------------------------------------
 000056B6                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 000056B6                            ; --------------------------------------------------------------------------------
-000056B6                            
+000056B6                            
 000056B6                            SME_ZbMlH:	
 000056B6 0000 0000                  		dc.w SME_ZbMlH_10-SME_ZbMlH, SME_ZbMlH_48-SME_ZbMlH	
 000056BA 0000 0000                  		dc.w SME_ZbMlH_53-SME_ZbMlH, SME_ZbMlH_63-SME_ZbMlH	
@@ -8907,7 +8907,7 @@
 00005F5A                            ; --------------------------------------------------------------------------------
 00005F5A                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 00005F5A                            ; --------------------------------------------------------------------------------
-00005F5A                            
+00005F5A                            
 00005F5A                            SME_cbV5U:	
 00005F5A 0000 0000                  		dc.w SME_cbV5U_4-SME_cbV5U, SME_cbV5U_23-SME_cbV5U	
 00005F5E 06                         SME_cbV5U_4:	dc.b 6	
@@ -9579,44 +9579,44 @@
 00006906                            ; ---------------------------------------------------------------------------
 00006906                            ; Sonic start location array
 00006906                            ; ---------------------------------------------------------------------------
-00006906                            
+00006906                            
 00006906                            		incbin	"startpos/ghz1.bin"
 0000690A                            		incbin	"startpos/ghz2.bin"
 0000690E                            		incbin	"startpos/ghz3.bin"
 00006912 0080 00A8                  		dc.w	$80,$A8
-00006916                            
+00006916                            
 00006916                            		incbin	"startpos/lz1.bin"
 0000691A                            		incbin	"startpos/lz2.bin"
 0000691E                            		incbin	"startpos/lz3.bin"
 00006922                            		incbin	"startpos/sbz3.bin"
-00006926                            
+00006926                            
 00006926                            		incbin	"startpos/mz1.bin"
 0000692A                            		incbin	"startpos/mz2.bin"
 0000692E                            		incbin	"startpos/mz3.bin"
 00006932 0080 00A8                  		dc.w	$80,$A8
-00006936                            
+00006936                            
 00006936                            		incbin	"startpos/slz1.bin"
 0000693A                            		incbin	"startpos/slz2.bin"
 0000693E                            		incbin	"startpos/slz3.bin"
 00006942 0080 00A8                  		dc.w	$80,$A8
-00006946                            
+00006946                            
 00006946                            		incbin	"startpos/syz1.bin"
 0000694A                            		incbin	"startpos/syz2.bin"
 0000694E                            		incbin	"startpos/syz3.bin"
 00006952 0080 00A8                  		dc.w	$80,$A8
-00006956                            
+00006956                            
 00006956                            		incbin	"startpos/sbz1.bin"
 0000695A                            		incbin	"startpos/sbz2.bin"
 0000695E                            		incbin	"startpos/fz.bin"
 00006962                            		incbin	"startpos/sbz4.bin"
-00006966                            
+00006966                            
 00006966                            		;zonewarning StartLocArray,$10
-00006966                            
+00006966                            
 00006966                            		incbin	"startpos\end1.bin"
 0000696A                            		incbin	"startpos\end2.bin"
 0000696E 0080 00A8                  		dc.w	$80,$A8
 00006972 0080 00A8                  		dc.w	$80,$A8
-00006976                            
+00006976                            
 00006976                            		incbin	"startpos\abz1.bin"
 0000697A                            		incbin	"startpos\abz2.bin"
 0000697E                            		incbin	"startpos\abz3.bin"
@@ -16736,7 +16736,7 @@
 0000ACEA                            ; ================================================================================
 0000ACEA                            ; Sprite Mappings - generated by Flex 2 Fri Apr 02 2021 21:10:17 GMT+0200 (Midden-Europese zomertijd)
 0000ACEA                            ; ================================================================================
-0000ACEA                            
+0000ACEA                            
 0000ACEA                            DATAICS9EDI0D3G:
 0000ACEA 0000 0000                  	dc.w DATAICS9EDI0D3G_0-DATAICS9EDI0D3G, DATAICS9EDI0D3G_1-DATAICS9EDI0D3G
 0000ACEE 0000 0000                  	dc.w DATAICS9EDI0D3G_2-DATAICS9EDI0D3G, DATAICS9EDI0D3G_3-DATAICS9EDI0D3G
@@ -18074,7 +18074,7 @@
 0000BAE2                            ; ================================================================================
 0000BAE2                            ; Sprite Mappings - generated by Flex 2 Mon Jul 26 2021 16:25:44 GMT+0100 (GMT Summer Time)
 0000BAE2                            ; ================================================================================
-0000BAE2                            
+0000BAE2                            
 0000BAE2                            DATAM9LISANMQV:
 0000BAE2 0000 0000                  	dc.w $0, DATAM9LISANMQV_1-DATAM9LISANMQV
 0000BAE6 0000 0000                  	dc.w DATAM9LISANMQV_2-DATAM9LISANMQV, DATAM9LISANMQV_3-DATAM9LISANMQV
@@ -18131,7 +18131,7 @@
 0000BBB0                            ; ================================================================================
 0000BBB0                            ; Sprite Mappings - generated by Flex 2 Sat Apr 17 2021 16:04:24 GMT+0100 (GMT Summer Time)
 0000BBB0                            ; ================================================================================
-0000BBB0                            
+0000BBB0                            
 0000BBB0                            DATAQWW2FZSPX4:
 0000BBB0 0000 0000                  	dc.w DATAQWW2FZSPX4_0-DATAQWW2FZSPX4, DATAQWW2FZSPX4_1-DATAQWW2FZSPX4
 0000BBB4 0000 0000                  	dc.w DATAQWW2FZSPX4_2-DATAQWW2FZSPX4, DATAQWW2FZSPX4_3-DATAQWW2FZSPX4
@@ -24314,7 +24314,7 @@
 0000FD36                            ; ================================================================================
 0000FD36                            ; Sprite Mappings - generated by Flex 2 Fri Dec 04 2020 21:25:11 GMT+0000 (GMT Standard Time)
 0000FD36                            ; ================================================================================
-0000FD36                            
+0000FD36                            
 0000FD36                            DATA2BQHF0MEJHQ:
 0000FD36 0000                       	dc.w DATA2BQHF0MEJHQ_0-DATA2BQHF0MEJHQ
 0000FD38 08                         DATA2BQHF0MEJHQ_0: dc.b $8
@@ -24716,7 +24716,7 @@
 00010176                            ; ================================================================================
 00010176                            ; Sprite Mappings - generated by Flex 2 Fri Dec 18 2020 23:50:12 GMT+0000 (GMT Standard Time)
 00010176                            ; ================================================================================
-00010176                            
+00010176                            
 00010176                            DATARX01490IQWL:
 00010176 0000 0000                  	dc.w DATARX01490IQWL_0-DATARX01490IQWL, DATARX01490IQWL_1-DATARX01490IQWL
 0001017A 0000 0000                  	dc.w DATARX01490IQWL_2-DATARX01490IQWL, DATARX01490IQWL_3-DATARX01490IQWL
@@ -44454,7 +44454,7 @@
 0001C67A                            ; ================================================================================
 0001C67A                            ; Sprite Mappings - generated by Flex 2 Sat Oct 10 2020 19:57:54 GMT+0100 (GMT Summer Time)
 0001C67A                            ; ================================================================================
-0001C67A                            
+0001C67A                            
 0001C67A                            DATA3EQY7I5NPW3:
 0001C67A 0000 0000                  	dc.w DATA3EQY7I5NPW3_0-DATA3EQY7I5NPW3, DATA3EQY7I5NPW3_1-DATA3EQY7I5NPW3
 0001C67E 0000 0000                  	dc.w DATA3EQY7I5NPW3_2-DATA3EQY7I5NPW3, DATA3EQY7I5NPW3_3-DATA3EQY7I5NPW3
@@ -48865,7 +48865,7 @@
 0001F47C                            ; ================================================================================
 0001F47C                            ; Sprite Mappings - generated by Flex 2 Thu Jan 28 2021 21:46:07 GMT+0100 (Midden-Europese standaardtijd)
 0001F47C                            ; ================================================================================
-0001F47C                            
+0001F47C                            
 0001F47C                            DATA61WSAW7JMY7:
 0001F47C 0000 0000                  	dc.w DATA61WSAW7JMY7_0-DATA61WSAW7JMY7, DATA61WSAW7JMY7_1-DATA61WSAW7JMY7
 0001F480 0000 0000                  	dc.w DATA61WSAW7JMY7_2-DATA61WSAW7JMY7, DATA61WSAW7JMY7_3-DATA61WSAW7JMY7
@@ -58905,7 +58905,7 @@
 00082D58                            ; --------------------------------------------------------------------------------
 00082D58                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 00082D58                            ; --------------------------------------------------------------------------------
-00082D58                            
+00082D58                            
 00082D58                            SME_rswtO:	
 00082D58 0000 0000                  		dc.w SME_rswtO_40-SME_rswtO, SME_rswtO_41-SME_rswtO	
 00082D5C 0000 0000                  		dc.w SME_rswtO_47-SME_rswtO, SME_rswtO_4D-SME_rswtO	
@@ -62453,7 +62453,7 @@
 001133A8 0000                       	smpsHeaderVoice     elgatobattle2_Voices
 001133AA 0503                       	smpsHeaderChan      $05, $03
 001133AC 0103                       	smpsHeaderTempo     $01, $03
-001133AE                            
+001133AE                            
 001133B2 0000 0C02                  	smpsHeaderFM        elgatobattle2_FM1,	$0C, $02
 001133B6 0000 0007                  	smpsHeaderFM        elgatobattle2_FM2,	$00, $07
 001133BA 0000 000A                  	smpsHeaderFM        elgatobattle2_FM3,	$00, $0A
@@ -62461,27 +62461,27 @@
 001133C2 0000 0000 0000             	smpsHeaderPSG       elgatobattle2_PSG1,	$00, $00, $00, $00
 001133C8 0000 0000 0000             	smpsHeaderPSG       elgatobattle2_PSG2,	$00, $00, $00, $00
 001133CE 0000 0000 0002             	smpsHeaderPSG       elgatobattle2_PSG3,	$00, $00, $00, fTone_02
-001133D4                            
+001133D4                            
 001133D4                            ; DAC Data
 001133D4                            elgatobattle2_DAC:
 001133D4 E0C0                       	smpsPan             panCenter, $00
-001133D6                            
+001133D6                            
 001133D6                            elgatobattle2_Loop00:
 001133D6 8112                       	dc.b	dKick, $12
-001133D8                            
+001133D8                            
 001133D8                            elgatobattle2_Loop01:
 001133D8 82                         	dc.b	dSnare
 001133D9 F700 07FF F9               	smpsLoop            $00, $07, elgatobattle2_Loop00
 001133DE 8182 0504 0504 8512        	dc.b	dKick, dSnare, $05, $04, $05, $04, $85, $12
 001133E6 F701 0BFF EE               	smpsLoop            $01, $0B, elgatobattle2_Loop01
-001133EB                            
+001133EB                            
 001133EB                            elgatobattle2_Loop02:
 001133EB 8281                       	dc.b	dSnare, dKick
 001133ED F700 07FF FA               	smpsLoop            $00, $07, elgatobattle2_Loop02
 001133F2 8205 0405 04               	dc.b	dSnare, $05, $04, $05, $04
 001133F7 E0C0                       	smpsPan             panCenter, $00
 001133F9 F6FF D9                    	smpsJump elgatobattle2_DAC
-001133FC                            
+001133FC                            
 001133FC                            ; FM1 Data
 001133FC                            elgatobattle2_FM1:
 001133FC E0C0                       	smpsPan             panCenter, $00
@@ -62518,113 +62518,113 @@
 00113568 B024                       	dc.b	nB3, $24
 0011356A E0C0                       	smpsPan             panCenter, $00
 0011356E F6FE 8C                    	smpsJump elgatobattle2_FM1
-00113571                            
+00113571                            
 00113571                            ; FM2 Data
 00113571                            elgatobattle2_FM2:
 00113571 E0C0                       	smpsPan             panCenter, $00
-00113575                            
+00113575                            
 00113575                            elgatobattle2_Loop0F:
 00113575 A70E A90D AE12 A909 A505+  	dc.b	nD3, $0E, nE3, $0D, nA3, $12, nE3, $09, nC3, $05, nA2, $04
 00113581 A509                       	dc.b	nC3, $09
 00113583 F700 18FF EE               	smpsLoop            $00, $18, elgatobattle2_Loop0F
-00113588                            
+00113588                            
 00113588                            elgatobattle2_Loop10:
 00113588 A90E AB0D B012 AB09 A705+  	dc.b	nE3, $0E, nFs3, $0D, nB3, $12, nFs3, $09, nD3, $05, nB2, $04
 00113594 A709                       	dc.b	nD3, $09
 00113596 F700 18FF EE               	smpsLoop            $00, $18, elgatobattle2_Loop10
 0011359B E0C0                       	smpsPan             panCenter, $00
 0011359F F6FF D0                    	smpsJump elgatobattle2_FM2
-001135A2                            
+001135A2                            
 001135A2                            ; FM3 Data
 001135A2                            elgatobattle2_FM3:
 001135A2 E0C0                       	smpsPan             panCenter, $00
 001135A6                            	;smpsAlterVol        $0B
-001135A6                            
+001135A6                            
 001135A6                            elgatobattle2_Loop09:
 001135A6 BF0E BC0D BD2D             	dc.b	nD5, $0E, nB4, $0D, nC5, $2D
 001135AC F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop09
-001135B1                            
+001135B1                            
 001135B1                            elgatobattle2_Loop0A:
 001135B1 BF0E C20D C12D             	dc.b	nD5, $0E, nF5, $0D, nE5, $2D
 001135B7 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop0A
 001135BC F701 04FF E6               	smpsLoop            $01, $04, elgatobattle2_Loop09
-001135C1                            
+001135C1                            
 001135C1                            elgatobattle2_Loop0B:
 001135C1 B30E B00D B12D             	dc.b	nD4, $0E, nB3, $0D, nC4, $2D
 001135C7 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop0B
-001135CC                            
+001135CC                            
 001135CC                            elgatobattle2_Loop0C:
 001135CC B30E B60D B52D             	dc.b	nD4, $0E, nF4, $0D, nE4, $2D
 001135D2 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop0C
 001135D7 F701 02FF E6               	smpsLoop            $01, $02, elgatobattle2_Loop0B
-001135DC                            
+001135DC                            
 001135DC                            elgatobattle2_Loop0D:
 001135DC C10E BE0D BF2D             	dc.b	nE5, $0E, nCs5, $0D, nD5, $2D
 001135E2 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop0D
-001135E7                            
+001135E7                            
 001135E7                            elgatobattle2_Loop0E:
 001135E7 C10E C40D C32D             	dc.b	nE5, $0E, nG5, $0D, nFs5, $2D
 001135ED F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop0E
 001135F2 F701 06FF E6               	smpsLoop            $01, $06, elgatobattle2_Loop0D
 001135F7 E0C0                       	smpsPan             panCenter, $00
 001135FB F6FF A5                    	smpsJump elgatobattle2_FM3
-001135FE                            
+001135FE                            
 001135FE                            ; FM4 Data
 001135FE                            elgatobattle2_FM4:
 001135FE E0C0                       	smpsPan             panCenter, $00
-00113602                            
+00113602                            
 00113602                            elgatobattle2_Loop03:
 00113602 BA0E B70D B82D             	dc.b	nA4, $0E, nFs4, $0D, nG4, $2D
 00113608 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop03
-0011360D                            
+0011360D                            
 0011360D                            elgatobattle2_Loop04:
 0011360D BA0E BD0D BC2D             	dc.b	nA4, $0E, nC5, $0D, nB4, $2D
 00113613 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop04
 00113618 F701 04FF E6               	smpsLoop            $01, $04, elgatobattle2_Loop03
-0011361D                            
+0011361D                            
 0011361D                            elgatobattle2_Loop05:
 0011361D AE0E AB0D AC2D             	dc.b	nA3, $0E, nFs3, $0D, nG3, $2D
 00113623 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop05
-00113628                            
+00113628                            
 00113628                            elgatobattle2_Loop06:
 00113628 AE0E B10D B02D             	dc.b	nA3, $0E, nC4, $0D, nB3, $2D
 0011362E F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop06
 00113633 F701 02FF E6               	smpsLoop            $01, $02, elgatobattle2_Loop05
-00113638                            
+00113638                            
 00113638                            elgatobattle2_Loop07:
 00113638 BC0E B90D BA2D             	dc.b	nB4, $0E, nAb4, $0D, nA4, $2D
 0011363E F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop07
-00113643                            
+00113643                            
 00113643                            elgatobattle2_Loop08:
 00113643 BC0E BF0D BE2D             	dc.b	nB4, $0E, nD5, $0D, nCs5, $2D
 00113649 F700 02FF F6               	smpsLoop            $00, $02, elgatobattle2_Loop08
 0011364E F701 06FF E6               	smpsLoop            $01, $06, elgatobattle2_Loop07
 00113653 E0C0                       	smpsPan             panCenter, $00
 00113657 F6FF A5                    	smpsJump elgatobattle2_FM4
-0011365A                            
+0011365A                            
 0011365A                            ; PSG3 Data
 0011365A                            elgatobattle2_PSG3:
 0011365A F3E7                       	smpsPSGform         $E7
 0011365C 8009 C6                    	dc.b	nRst, $09, nA5
-0011365F                            
+0011365F                            
 0011365F                            elgatobattle2_Loop11:
 0011365F 12                         	dc.b	$12
 00113660 F700 0EFF FB               	smpsLoop            $00, $0E, elgatobattle2_Loop11
 00113665 24                         	dc.b	$24
 00113666 F701 0BFF F5               	smpsLoop            $01, $0B, elgatobattle2_Loop11
-0011366B                            
+0011366B                            
 0011366B                            elgatobattle2_Loop12:
 0011366B 12                         	dc.b	$12
 0011366C F700 0EFF FB               	smpsLoop            $00, $0E, elgatobattle2_Loop12
 00113671 1B                         	dc.b	$1B
 00113672 F6FF E6                    	smpsJump elgatobattle2_PSG3
-00113675                            
+00113675                            
 00113675                            ; PSG1 Data
 00113675                            elgatobattle2_PSG1:
 00113675                            ; PSG2 Data
 00113675                            elgatobattle2_PSG2:
 00113675 F2                         	smpsStop
-00113676                            
+00113676                            
 00113676                            elgatobattle2_Voices:
 00113676                            ;	Voice $06
 00113676                            ;	$3D
@@ -62643,7 +62643,7 @@
 00113676                            	smpsVcDecayLevel    $01, $01, $01, $02
 00113676                            	smpsVcReleaseRate   $08, $08, $08, $04
 00113676 3D01 0202 0210 5050 5007+  	smpsVcTotalLevel    $09, $09, $09, $1C
-0011368F                            
+0011368F                            
 0011368F                            ;	Voice $01
 0011368F                            ;	$3A
 0011368F                            ;	$70, $76, $30, $71, 	$1F, $95, $1F, $1F, 	$0E, $0F, $05, $0C
@@ -62661,7 +62661,7 @@
 0011368F                            	smpsVcDecayLevel    $05, $01, $04, $02
 0011368F                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 0011368F 3A70 7630 711F 951F 1F0E+  	smpsVcTotalLevel    $00, $28, $12, $21
-001136A8                            
+001136A8                            
 001136A8                            ;	Voice $05
 001136A8                            ;	$38
 001136A8                            ;	$73, $55, $12, $31, 	$16, $15, $14, $12, 	$0E, $01, $05, $04
@@ -62679,12 +62679,12 @@
 001136A8                            	smpsVcDecayLevel    $08, $0D, $0E, $0F
 001136A8                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 001136A8 3873 5512 3116 1514 120E+  	smpsVcTotalLevel    $05, $21, $38, $36
-001136C1                            
-001136C1                            
-001136C1                            
-001136C1                            
-001136C1                            
-001136C1                            
+001136C1                            
+001136C1                            
+001136C1                            
+001136C1                            
+001136C1                            
+001136C1                            
 001136C2 00                         		even
 001136C2                            Music89:	incbin	sound\music89.bin
 0011646C                            		even
@@ -63247,7 +63247,7 @@
 00134492 0000                       	smpsHeaderVoice     drift_Voices
 00134494 0603                       	smpsHeaderChan      $06, $03
 00134496 020B                       	smpsHeaderTempo     $02, $0B
-00134498                            
+00134498                            
 0013449C 0000 000F                  	smpsHeaderFM        drift_FM1,	$00, $0F
 001344A0 0000 0009                  	smpsHeaderFM        drift_FM2,	$00, $09
 001344A4 0000 000F                  	smpsHeaderFM        drift_FM3,	$00, $0F
@@ -63256,15 +63256,15 @@
 001344B0 0000 0000 0000             	smpsHeaderPSG       drift_PSG1,	$00, $00, $00, $00
 001344B6 0000 0000 0000             	smpsHeaderPSG       drift_PSG2,	$00, $00, $00, $00
 001344BC 0000 0000 0002             	smpsHeaderPSG       drift_PSG3,	$00, $00, $00, fTone_02
-001344C2                            
+001344C2                            
 001344C2                            ; DAC Data
 001344C2                            drift_DAC:
 001344C2 E0C0                       	smpsPan             panCenter, $00
 001344C4 8203 0381 8182 8282        	dc.b	dSnare, $03, $03, dKick, dKick, dSnare, dSnare, dSnare
-001344CC                            
+001344CC                            
 001344CC                            drift_Loop00:
 001344CC 82                         	dc.b	dSnare
-001344CD                            
+001344CD                            
 001344CD                            drift_Loop01:
 001344CD 8106                       	dc.b	dKick, $06
 001344CF F700 07FF F9               	smpsLoop            $00, $07, drift_Loop00
@@ -63272,7 +63272,7 @@
 001344DA F701 02FF EF               	smpsLoop            $01, $02, drift_Loop01
 001344DF 8103 8209 8106 8282 0381+  	dc.b	dKick, $03, dSnare, $09, dKick, $06, dSnare, dSnare, $03, dKick, $09, $06
 001344EB 8282 0381 0682 0381 06     	dc.b	dSnare, dSnare, $03, dKick, $06, dSnare, $03, dKick, $06
-001344F4                            
+001344F4                            
 001344F4                            drift_Loop02:
 001344F4 8282 02                    	dc.b	dSnare, dSnare, $02
 001344F7 F700 06FF F9               	smpsLoop            $00, $06, drift_Loop02
@@ -63280,7 +63280,7 @@
 00134501 1A                         	dc.b	$1A
 00134502 E0C0                       	smpsPan             panCenter, $00
 00134504 F2                         	smpsStop
-00134505                            
+00134505                            
 00134505                            ; FM1 Data
 00134505                            drift_FM1:
 00134505 E0C0                       	smpsPan             panCenter, $00
@@ -63307,32 +63307,32 @@
 001345C0 CA80 18                    	dc.b	nCs6, nRst, $18
 001345C3 E0C0                       	smpsPan             panCenter, $00
 001345C7 F2                         	smpsStop
-001345C8                            
+001345C8                            
 001345C8                            ; FM2 Data
 001345C8                            drift_FM2:
 001345C8 E0C0                       	smpsPan             panCenter, $00
 001345CC 8018                       	dc.b	nRst, $18
-001345CE                            
+001345CE                            
 001345CE                            drift_Loop07:
 001345CE A103 80                    	dc.b	nAb2, $03, nRst
 001345D1 F700 04FF F9               	smpsLoop            $00, $04, drift_Loop07
 001345D6 A109 A006 A103 A006        	dc.b	nAb2, $09, nG2, $06, nAb2, $03, nG2, $06
-001345DE                            
+001345DE                            
 001345DE                            drift_Loop08:
 001345DE 9E03 80                    	dc.b	nF2, $03, nRst
 001345E1 F700 04FF F9               	smpsLoop            $00, $04, drift_Loop08
 001345E6 9E09 9D06 9E03 9D06        	dc.b	nF2, $09, nE2, $06, nF2, $03, nE2, $06
-001345EE                            
+001345EE                            
 001345EE                            drift_Loop09:
 001345EE 9A03 80                    	dc.b	nCs2, $03, nRst
 001345F1 F700 04FF F9               	smpsLoop            $00, $04, drift_Loop09
 001345F6 9A09 9906 9A03 9906        	dc.b	nCs2, $09, nC2, $06, nCs2, $03, nC2, $06
-001345FE                            
+001345FE                            
 001345FE                            drift_Loop0A:
 001345FE 9C03 80                    	dc.b	nEb2, $03, nRst
 00134601 F700 04FF F9               	smpsLoop            $00, $04, drift_Loop0A
 00134606 9F80 9F80 9C80 9C          	dc.b	nFs2, nRst, nFs2, nRst, nEb2, nRst, nEb2
-0013460D                            
+0013460D                            
 0013460D                            drift_Loop0B:
 0013460D 8098 9409 9603 8098        	dc.b	nRst, nB1, nG1, $09, nA1, $03, nRst, nB1
 00134615 F700 02FF F4               	smpsLoop            $00, $02, drift_Loop0B
@@ -63342,43 +63342,43 @@
 0013462E 8018                       	dc.b	nRst, $18
 00134630 E0C0                       	smpsPan             panCenter, $00
 00134634 F2                         	smpsStop
-00134635                            
+00134635                            
 00134635                            ; FM3 Data
 00134635                            drift_FM3:
 00134635 E0C0                       	smpsPan             panCenter, $00
 00134639 8018 B930 B6B2 B418 B704+  	dc.b	nRst, $18, nAb4, $30, nF4, nCs4, nEb4, $18, nFs4, $04, $04, $04
 00134645 B409 8006                  	dc.b	nEb4, $09, nRst, $06
-00134649                            
+00134649                            
 00134649                            drift_Loop05:
 00134649 AC09 AE03 800C             	dc.b	nG3, $09, nA3, $03, nRst, $0C
 0013464F F700 03FF F6               	smpsLoop            $00, $03, drift_Loop05
 00134654 AC09 AE03 8009 B930 B6B2+  	dc.b	nG3, $09, nA3, $03, nRst, $09, nAb4, $30, nF4, nCs4, nEb4, $18
 00134660 B704 0404 B409 8006        	dc.b	nFs4, $04, $04, $04, nEb4, $09, nRst, $06
-00134668                            
+00134668                            
 00134668                            drift_Loop06:
 00134668 AC09 AE03 800C             	dc.b	nG3, $09, nA3, $03, nRst, $0C
 0013466E F700 03FF F6               	smpsLoop            $00, $03, drift_Loop06
 00134673 AC09 AE03 8021             	dc.b	nG3, $09, nA3, $03, nRst, $21
 00134679 E0C0                       	smpsPan             panCenter, $00
 0013467D F2                         	smpsStop
-0013467E                            
+0013467E                            
 0013467E                            ; FM4 Data
 0013467E                            drift_FM4:
 0013467E E0C0                       	smpsPan             panCenter, $00
 00134682 807F 5C                    	dc.b	nRst, $7F, $5C
-00134685                            
+00134685                            
 00134685                            drift_Loop03:
 00134685 B009 B203 800C             	dc.b	nB3, $09, nCs4, $03, nRst, $0C
 0013468B F700 03FF F6               	smpsLoop            $00, $03, drift_Loop03
 00134690 B009 B203 807F 4D          	dc.b	nB3, $09, nCs4, $03, nRst, $7F, $4D
-00134697                            
+00134697                            
 00134697                            drift_Loop04:
 00134697 B009 B203 800C             	dc.b	nB3, $09, nCs4, $03, nRst, $0C
 0013469D F700 03FF F6               	smpsLoop            $00, $03, drift_Loop04
 001346A2 B009 B203 8021             	dc.b	nB3, $09, nCs4, $03, nRst, $21
 001346A8 E0C0                       	smpsPan             panCenter, $00
 001346AC F2                         	smpsStop
-001346AD                            
+001346AD                            
 001346AD                            ; FM5 Data
 001346AD                            drift_FM5:
 001346AD E103                               smpsAlterNote       $03
@@ -63406,24 +63406,24 @@
 0013476A CA80 18                    	dc.b	nCs6, nRst, $18
 0013476D E0C0                       	smpsPan             panCenter, $00
 00134771 F2                         	smpsStop
-00134772                            
+00134772                            
 00134772                            ; PSG3 Data
 00134772                            drift_PSG3:
 00134772 F3E7                       	smpsPSGform         $E7
 00134774 8018 C6                    	dc.b	nRst, $18, nA5
-00134777                            
+00134777                            
 00134777                            drift_Loop0C:
 00134777 06                         	dc.b	$06
 00134778 F700 5FFF FB               	smpsLoop            $00, $5F, drift_Loop0C
 0013477D 1E                         	dc.b	$1E
 0013477E F2                         	smpsStop
-0013477F                            
+0013477F                            
 0013477F                            ; PSG1 Data
 0013477F                            drift_PSG1:
 0013477F                            ; PSG2 Data
 0013477F                            drift_PSG2:
 0013477F F2                         	smpsStop
-00134780                            
+00134780                            
 00134780                            drift_Voices:
 00134780                            ;	Voice $00
 00134780                            ;	$3A
@@ -63442,7 +63442,7 @@
 00134780                            	smpsVcDecayLevel    $00, $01, $0F, $01
 00134780                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00134780 3A01 0701 018E 8E8D 530E+  	smpsVcTotalLevel    $00, $27, $28, $18
-00134799                            
+00134799                            
 00134799                            ;	Voice $01
 00134799                            ;	$20
 00134799                            ;	$7A, $31, $00, $00, 	$9F, $D8, $DC, $DF, 	$10, $0A, $04, $04
@@ -63460,8 +63460,8 @@
 00134799                            	smpsVcDecayLevel    $0B, $0B, $05, $05
 00134799                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00134799 207A 3100 009F D8DC DF10+  	smpsVcTotalLevel    $00, $17, $2B, $14
-001347B2                            
-001347B2                            
+001347B2                            
+001347B2                            
 001347B2                            		even	
 001347B2                            Music99:	incbin	sound\music99.bin
 00135166 00                         		even	
@@ -63473,7 +63473,7 @@
 001356B2 0000                       	smpsHeaderVoice     seqtitle_Voices
 001356B4 0503                       	smpsHeaderChan      $05, $03
 001356B6 0296                       	smpsHeaderTempo     $02, $96
-001356B8                            
+001356B8                            
 001356BC 0000 000D                  	smpsHeaderFM        seqtitle_FM1,	$00, $0D
 001356C0 0000 000D                  	smpsHeaderFM        seqtitle_FM2,	$00, $0D
 001356C4 0000 0010                  	smpsHeaderFM        seqtitle_FM3,	$00, $10
@@ -63481,28 +63481,28 @@
 001356CC 0000 0003 0000             	smpsHeaderPSG       seqtitle_PSG1,	$00, $03, $00, $00
 001356D2 0000 0000 0000             	smpsHeaderPSG       seqtitle_PSG2,	$00, $00, $00, $00
 001356D8 0000 0002 0000             	smpsHeaderPSG       seqtitle_PSG3,	$00, $02, $00, $00
-001356DE                            
+001356DE                            
 001356DE                            ; DAC Data
 001356DE                            seqtitle_DAC:
 001356DE E0C0                       	smpsPan             panCenter, $00
 001356E0 82                         	dc.b	dSnare
-001356E1                            
+001356E1                            
 001356E1                            seqtitle_Loop00:
 001356E1 030F 030F 0309             	dc.b	$03, $0F, $03, $0F, $03, $09
 001356E7 F700 04FF F6               	smpsLoop            $00, $04, seqtitle_Loop00
-001356EC                            
+001356EC                            
 001356EC                            seqtitle_Loop01:
 001356EC 8106 82                    	dc.b	dKick, $06, dSnare
 001356EF F700 0FFF F9               	smpsLoop            $00, $0F, seqtitle_Loop01
 001356F4 8103 8282                  	dc.b	dKick, $03, dSnare, dSnare
-001356F8                            
+001356F8                            
 001356F8                            seqtitle_Loop02:
 001356F8 8281 06                    	dc.b	dSnare, dKick, $06
 001356FB F700 0CFF F9               	smpsLoop            $00, $0C, seqtitle_Loop02
 00135700 821E 8548                  	dc.b	dSnare, $1E, $85, $48
 00135704 E0C0                       	smpsPan             panCenter, $00
 00135706 F2                         	smpsStop
-00135707                            
+00135707                            
 00135707                            ; FM1 Data
 00135707                            seqtitle_FM1:
 00135707 E080                       	smpsPan             panLeft, $00
@@ -63525,16 +63525,16 @@
 0013576A B180 27                    	dc.b	nC4, nRst, $27
 0013576D E0C0                       	smpsPan             panCenter, $00
 00135771 F2                         	smpsStop
-00135772                            
+00135772                            
 00135772                            ; FM2 Data
 00135772                            seqtitle_FM2:
 00135772 E040                       	smpsPan             panRight, $00
-00135776                            
+00135776                            
 00135776                            seqtitle_Loop06:
 00135776 A003 0380 06A0 0380        	dc.b	nG2, $03, $03, nRst, $06, nG2, $03, nRst
 0013577E F700 02FF F4               	smpsLoop            $00, $02, seqtitle_Loop06
 00135783 A0A0 8006                  	dc.b	nG2, nG2, nRst, $06
-00135787                            
+00135787                            
 00135787                            seqtitle_Loop07:
 00135787 A203 0380 06A2 0380        	dc.b	nA2, $03, $03, nRst, $06, nA2, $03, nRst
 0013578F F700 02FF F4               	smpsLoop            $00, $02, seqtitle_Loop07
@@ -63560,11 +63560,11 @@
 00135809 AC80 27                    	dc.b	nG3, nRst, $27
 0013580C E0C0                       	smpsPan             panCenter, $00
 00135810 F2                         	smpsStop
-00135811                            
+00135811                            
 00135811                            ; FM3 Data
 00135811                            seqtitle_FM3:
 00135811 E0C0                       	smpsPan             panCenter, $00
-00135815                            
+00135815                            
 00135815                            seqtitle_Loop04:
 00135815 AC03 0303 8009 AC03 0303+  	dc.b	nG3, $03, $03, $03, nRst, $09, nG3, $03, $03, $03, nRst, nE3
 00135821 80AA 80AB 80               	dc.b	nRst, nF3, nRst, nFs3, nRst
@@ -63572,7 +63572,7 @@
 0013582B ACAC AC80 09AC 0303 0380+  	dc.b	nG3, nG3, nG3, nRst, $09, nG3, $03, $03, $03, nRst, nAb3, nRst
 00135837 AE80 B0                    	dc.b	nA3, nRst, nB3
 0013583A E6FA                               smpsAlterVol        $FA
-0013583C                            
+0013583C                            
 0013583C                            seqtitle_Loop05:
 0013583E 80A5 80AC 80AF 80B1 A580+  	dc.b	nRst, nC3, nRst, nG3, nRst, nBb3, nRst, nC4, nC3, nRst, nC3, nG3
 0013584A 80AF 80B1                  	dc.b	nRst, nBb3, nRst, nC4
@@ -63581,60 +63581,60 @@
 0013585F 8045                       	dc.b	nRst, $45
 00135861 E0C0                       	smpsPan             panCenter, $00
 00135865 F2                         	smpsStop
-00135866                            
+00135866                            
 00135866                            ; FM4 Data
 00135866                            seqtitle_FM4:
 00135866 E0C0                       	smpsPan             panCenter, $00
-0013586A                            
+0013586A                            
 0013586A                            seqtitle_Loop03:
 0013586A B803 BDC1 C2C4 C2C1 B1     	dc.b	nG4, $03, nC5, nE5, nF5, nG5, nF5, nE5, nC4
 00135873 F700 08FF F3               	smpsLoop            $00, $08, seqtitle_Loop03
 00135878 807F 7F7F 33               	dc.b	nRst, $7F, $7F, $7F, $33
 0013587D E0C0                       	smpsPan             panCenter, $00
 00135881 F2                         	smpsStop
-00135882                            
+00135882                            
 00135882                            ; PSG1 Data
 00135882                            seqtitle_PSG1:
 00135882 807F 0594 0695 0196 989B+  	dc.b	nRst, $7F, $05, nG1, $06, nAb1, $01, nA1, nB1, nD2, nE2, nFs2
-0013588E                            
+0013588E                            
 0013588E                            seqtitle_Loop0C:
 0013588E AC06 01AB A9A7 A4A0        	dc.b	nG3, $06, $01, nFs3, nE3, nD3, nB2, nG2
 00135896 F700 04FF F4               	smpsLoop            $00, $04, seqtitle_Loop0C
 0013589B 807F 7F7F 33               	dc.b	nRst, $7F, $7F, $7F, $33
 001358A0 F500                       	smpsPSGvoice        $00
 001358A2 F2                         	smpsStop
-001358A3                            
+001358A3                            
 001358A3                            ; PSG3 Data
 001358A3                            seqtitle_PSG3:
 001358A3 F3E7                       	smpsPSGform         $E7
 001358A5 8003                       	dc.b	nRst, $03
 001358A7 F502                       	smpsPSGvoice        fTone_02
 001358A9 C6C6 C6C6                  	dc.b	nA5, nA5, nA5, nA5
-001358AD                            
+001358AD                            
 001358AD                            seqtitle_Loop08:
 001358AD 0903                       	dc.b	$09, $03
-001358AF                            
+001358AF                            
 001358AF                            seqtitle_Loop09:
 001358AF 0303 0903                  	dc.b	$03, $03, $09, $03
 001358B3 F700 02FF F6               	smpsLoop            $00, $02, seqtitle_Loop08
 001358B8 F701 03FF F3               	smpsLoop            $01, $03, seqtitle_Loop09
 001358BD 0303 0903                  	dc.b	$03, $03, $09, $03
-001358C1                            
+001358C1                            
 001358C1                            seqtitle_Loop0A:
 001358C1 0303 06                    	dc.b	$03, $03, $06
 001358C4 F700 0EFF F9               	smpsLoop            $00, $0E, seqtitle_Loop0A
 001358C9 0603 060C                  	dc.b	$06, $03, $06, $0C
-001358CD                            
+001358CD                            
 001358CD                            seqtitle_Loop0B:
 001358CD 0306 03                    	dc.b	$03, $06, $03
 001358D0 F700 0CFF F9               	smpsLoop            $00, $0C, seqtitle_Loop0B
 001358D5 0609 094B                  	dc.b	$06, $09, $09, $4B
 001358D9 F2                         	smpsStop
-001358DA                            
+001358DA                            
 001358DA                            ; PSG2 Data
 001358DA                            seqtitle_PSG2:
 001358DA F2                         	smpsStop
-001358DB                            
+001358DB                            
 001358DB                            seqtitle_Voices:
 001358DB                            ;	Voice $00
 001358DB                            ;	$2C
@@ -63653,8 +63653,8 @@
 001358DB                            	smpsVcDecayLevel    $00, $00, $00, $00
 001358DB                            	smpsVcReleaseRate   $08, $00, $08, $00
 001358DB 2C74 7434 341F 121F 1F00+  	smpsVcTotalLevel    $00, $17, $00, $16
-001358F4                            
-001358F4                            
+001358F4                            
+001358F4                            
 001358F4                            ;	Voice $01
 001358F4                            ;	$3C
 001358F4                            ;	$01, $00, $00, $00, 	$1F, $1F, $15, $1F, 	$11, $0D, $12, $05
@@ -63672,7 +63672,7 @@
 001358F4                            	smpsVcDecayLevel    $01, $02, $03, $05
 001358F4                            	smpsVcReleaseRate   $0A, $05, $0A, $05
 001358F4 3C01 0000 001F 1F15 1F11+  	smpsVcTotalLevel    $00, $07, $00, $1A
-0013590D                            
+0013590D                            
 0013590D                            ;	Voice $02
 0013590D                            ;	$34
 0013590D                            ;	$33, $41, $7E, $74, 	$5B, $9F, $5F, $1F, 	$04, $07, $07, $08
@@ -63690,7 +63690,7 @@
 0013590D                            	smpsVcDecayLevel    $0F, $0E, $0F, $0F
 0013590D                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 0013590D 3433 417E 745B 9F5F 1F04+  	smpsVcTotalLevel    $07, $29, $00, $23
-00135926                            
+00135926                            
 00135926                            ;	Voice $03
 00135926                            ;	$08
 00135926                            ;	$0A, $70, $30, $00, 	$1F, $1F, $5F, $5F, 	$12, $0E, $0A, $0A
@@ -63708,8 +63708,8 @@
 00135926                            	smpsVcDecayLevel    $02, $02, $02, $02
 00135926                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00135926 080A 7030 001F 1F5F 5F12+  	smpsVcTotalLevel    $00, $13, $2D, $24
-0013593F                            
-0013593F                            
+0013593F                            
+0013593F                            
 00135940 00                         		even	
 00135940                            Music9C:	incbin	sound\music9C.bin
 00138706                            		even	
@@ -63723,11 +63723,11 @@
 00139BEE 0000                       	smpsHeaderVoice     seqextralife_Voices
 00139BF0 0400                       	smpsHeaderChan      $04, $00
 00139BF2 020F                       	smpsHeaderTempo     $02, $0F
-00139BF4                            
+00139BF4                            
 00139BF8 0000 000D                  	smpsHeaderFM        seqextralife_FM1,	$00, $0D
 00139BFC 0000 000D                  	smpsHeaderFM        seqextralife_FM2,	$00, $0D
 00139C00 0000 000C                  	smpsHeaderFM        seqextralife_FM3,	$00, $0C
-00139C04                            
+00139C04                            
 00139C04                            ; DAC Data
 00139C04                            seqextralife_DAC:
 00139C04 E0C0                       	smpsPan             panCenter, $00
@@ -63735,21 +63735,21 @@
 00139C12 8A8A 85                    	dc.b	dLowTimpani, dLowTimpani, $85
 00139C15 E0C0                       	smpsPan             panCenter, $00
 00139C17 E4                         	smpsFade
-00139C18                            
+00139C18                            
 00139C18                            ; FM1 Data
 00139C18                            seqextralife_FM1:
 00139C18 E080                       	smpsPan             panLeft, $00
 00139C1C AC0C 09AA A906 AAA9 1F     	dc.b	nG3, $0C, $09, nF3, nE3, $06, nF3, nE3, $1F
 00139C25 E0C0                       	smpsPan             panCenter, $00
 00139C29 F2                         	smpsStop
-00139C2A                            
+00139C2A                            
 00139C2A                            ; FM2 Data
 00139C2A                            seqextralife_FM2:
 00139C2A E040                       	smpsPan             panRight, $00
 00139C2E A90C 09A7 A506 A7A5 1F     	dc.b	nE3, $0C, $09, nD3, nC3, $06, nD3, nC3, $1F
 00139C37 E0C0                       	smpsPan             panCenter, $00
 00139C3B F2                         	smpsStop
-00139C3C                            
+00139C3C                            
 00139C3C                            ; FM3 Data
 00139C3C                            seqextralife_FM3:
 00139C3C E0C0                       	smpsPan             panCenter, $00
@@ -63757,7 +63757,7 @@
 00139C4C 80AF 80B1 1F               	dc.b	nRst, nBb3, nRst, nC4, $1F
 00139C51 E0C0                       	smpsPan             panCenter, $00
 00139C55 F2                         	smpsStop
-00139C56                            
+00139C56                            
 00139C56                            seqextralife_Voices:
 00139C56                            ;	Voice $00
 00139C56                            ;	$2C
@@ -63776,7 +63776,7 @@
 00139C56                            	smpsVcDecayLevel    $00, $00, $00, $00
 00139C56                            	smpsVcReleaseRate   $08, $00, $08, $00
 00139C56 2C74 7434 341F 121F 1F00+  	smpsVcTotalLevel    $00, $17, $00, $16
-00139C6F                            
+00139C6F                            
 00139C6F                            ;	Voice $01
 00139C6F                            ;	$08
 00139C6F                            ;	$0A, $70, $30, $00, 	$1F, $1F, $5F, $5F, 	$12, $0E, $0A, $0A
@@ -63794,8 +63794,8 @@
 00139C6F                            	smpsVcDecayLevel    $02, $02, $02, $02
 00139C6F                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00139C6F 080A 7030 001F 1F5F 5F12+  	smpsVcTotalLevel    $00, $13, $2D, $24
-00139C88                            
-00139C88                            
+00139C88                            
+00139C88                            
 00139C88                            		even		
 00139C88                            MusicIndex00:
 00139C88 0000 0000                  		dc.l	Music01 ; Music for slot $01
@@ -64039,33 +64039,33 @@
 00142AFA 0000                       	smpsHeaderVoice     music05_Voices
 00142AFC 0601                       	smpsHeaderChan      $06, $01
 00142AFE 0108                       	smpsHeaderTempo     $01, $08
-00142B00                            
+00142B00                            
 00142B04 0000 000E                  	smpsHeaderFM        music05_FM1,	$00, $0E
 00142B08 0000 000E                  	smpsHeaderFM        music05_FM2,	$00, $0E
 00142B0C 0000 0013                  	smpsHeaderFM        music05_FM3,	$00, $13
 00142B10 0000 000E                  	smpsHeaderFM        music05_FM4,	$00, $0E
 00142B14 0000 0008                  	smpsHeaderFM        music05_FM5,	$00, $08
 00142B18 0000 0000 0000             	smpsHeaderPSG       music05_PSG1,	$00, $00, $00, $00
-00142B1E                            
+00142B1E                            
 00142B1E                            ; DAC Data
 00142B1E                            music05_DAC:
 00142B1E E0C0                       	smpsPan             panCenter, $00
 00142B20 8012 8848 2482 0404 0A09+  	dc.b	nRst, $12, dHiTimpani, $48, $24, dSnare, $04, $04, $0A, $09, $09, dHiTimpani
 00142B2C 4804 8282 0A09 0988 24     	dc.b	$48, $04, dSnare, dSnare, $0A, $09, $09, dHiTimpani, $24
-00142B35                            
+00142B35                            
 00142B35                            music05_Loop00:
 00142B35 8109 82                    	dc.b	dKick, $09, dSnare
 00142B38 F700 07FF F9               	smpsLoop            $00, $07, music05_Loop00
 00142B3D 8182 0504                  	dc.b	dKick, dSnare, $05, $04
-00142B41                            
+00142B41                            
 00142B41                            music05_Loop01:
 00142B41 8109 82                    	dc.b	dKick, $09, dSnare
 00142B44 F700 06FF F9               	smpsLoop            $00, $06, music05_Loop01
 00142B49 8104 8282 0109             	dc.b	dKick, $04, dSnare, dSnare, $01, $09
-00142B4F                            
+00142B4F                            
 00142B4F                            music05_Loop03:
 00142B4F 8182 0504                  	dc.b	dKick, dSnare, $05, $04
-00142B53                            
+00142B53                            
 00142B53                            music05_Loop02:
 00142B53 8109 82                    	dc.b	dKick, $09, dSnare
 00142B56 F700 07FF F9               	smpsLoop            $00, $07, music05_Loop02
@@ -64073,88 +64073,88 @@
 00142B60 8182 053A                  	dc.b	dKick, dSnare, $05, $3A
 00142B64 E0C0                       	smpsPan             panCenter, $00
 00142B66 F6FF B6                    	smpsJump            music05_DAC
-00142B69                            
+00142B69                            
 00142B69                            ; FM1 Data
 00142B69                            music05_FM1:
 00142B69 E0C0                       	smpsPan             panCenter, $00
 00142B6D BC04 8001 B004 80          	dc.b	nB4, $04, nRst, $01, nB3, $04, nRst
-00142B74                            
+00142B74                            
 00142B74                            music05_Loop0F:
 00142B74 6D                         	dc.b	$6D
 00142B75 F700 1BFF FB               	smpsLoop            $00, $1B, music05_Loop0F
 00142B7A E0C0                       	smpsPan             panCenter, $00
 00142B7E F6FF E9                    	smpsJump            music05_FM1
-00142B81                            
+00142B81                            
 00142B81                            ; FM2 Data
 00142B81                            music05_FM2:
 00142B81 E0C0                       	smpsPan             panCenter, $00
 00142B85 8012                       	dc.b	nRst, $12
-00142B87                            
+00142B87                            
 00142B87                            music05_Loop0E:
 00142B87 A748 A8A9 AA               	dc.b	nD3, $48, nEb3, nE3, nF3
 00142B8C F700 0AFF F7               	smpsLoop            $00, $0A, music05_Loop0E
 00142B91 8036                       	dc.b	nRst, $36
 00142B93 E0C0                       	smpsPan             panCenter, $00
 00142B97 F6FF E8                    	smpsJump            music05_FM2
-00142B9A                            
+00142B9A                            
 00142B9A                            ; FM3 Data
 00142B9A                            music05_FM3:
 00142B9A E0C0                       	smpsPan             panCenter, $00
 00142B9E 8012                       	dc.b	nRst, $12
-00142BA0                            
+00142BA0                            
 00142BA0                            music05_Loop0D:
 00142BA0 A448 A5A6 A7               	dc.b	nB2, $48, nC3, nCs3, nD3
 00142BA5 F700 0AFF F7               	smpsLoop            $00, $0A, music05_Loop0D
 00142BAA 8036                       	dc.b	nRst, $36
 00142BAC E0C0                       	smpsPan             panCenter, $00
 00142BB0 F6FF E8                    	smpsJump            music05_FM3
-00142BB3                            
+00142BB3                            
 00142BB3                            ; FM4 Data
 00142BB3                            music05_FM4:
 00142BB3 E0C0                       	smpsPan             panCenter, $00
 00142BB7 807F 7F34                  	dc.b	nRst, $7F, $7F, $34
-00142BBB                            
+00142BBB                            
 00142BBB                            music05_Loop05:
 00142BBB A404 8005                  	dc.b	nB2, $04, nRst, $05
 00142BBF F700 08FF F8               	smpsLoop            $00, $08, music05_Loop05
-00142BC4                            
+00142BC4                            
 00142BC4                            music05_Loop06:
 00142BC4 A504 8005                  	dc.b	nC3, $04, nRst, $05
 00142BC8 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop06
-00142BCD                            
+00142BCD                            
 00142BCD                            music05_Loop07:
 00142BCD A604 8005                  	dc.b	nCs3, $04, nRst, $05
 00142BD1 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop07
-00142BD6                            
+00142BD6                            
 00142BD6                            music05_Loop08:
 00142BD6 A704 8005                  	dc.b	nD3, $04, nRst, $05
 00142BDA F700 08FF F8               	smpsLoop            $00, $08, music05_Loop08
 00142BDF F701 08FF D8               	smpsLoop            $01, $08, music05_Loop05
-00142BE4                            
+00142BE4                            
 00142BE4                            music05_Loop09:
 00142BE4 A404 8005                  	dc.b	nB2, $04, nRst, $05
 00142BE8 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop09
-00142BED                            
+00142BED                            
 00142BED                            music05_Loop0A:
 00142BED A504 8005                  	dc.b	nC3, $04, nRst, $05
 00142BF1 F700 08FF F8               	smpsLoop            $00, $08, music05_Loop0A
-00142BF6                            
+00142BF6                            
 00142BF6                            music05_Loop0B:
 00142BF6 A604 8005                  	dc.b	nCs3, $04, nRst, $05
 00142BFA F700 08FF F8               	smpsLoop            $00, $08, music05_Loop0B
-00142BFF                            
+00142BFF                            
 00142BFF                            music05_Loop0C:
 00142BFF A704 8005                  	dc.b	nD3, $04, nRst, $05
 00142C03 F700 07FF F8               	smpsLoop            $00, $07, music05_Loop0C
 00142C08 A704 803B                  	dc.b	nD3, $04, nRst, $3B
 00142C0C E0C0                       	smpsPan             panCenter, $00
 00142C10 F6FF A1                    	smpsJump            music05_FM4
-00142C13                            
+00142C13                            
 00142C13                            ; FM5 Data
 00142C13                            music05_FM5:
 00142C13 E0C0                       	smpsPan             panCenter, $00
 00142C17 8063 6363 6363 63          	dc.b	nRst, $63, $63, $63, $63, $63, $63
-00142C1E                            
+00142C1E                            
 00142C1E                            music05_Loop04:
 00142C1E B31B B8B9 36B8 12BD BC1B+  	dc.b	nD4, $1B, nG4, nAb4, $36, nG4, $12, nC5, nB4, $1B, nG4, nBb4
 00142C2A 121B BA04 8001 B904 B824+  	dc.b	$12, $1B, nA4, $04, nRst, $01, nAb4, $04, nG4, $24, nD4, $1B
@@ -64164,27 +64164,27 @@
 00142C4E 8036                       	dc.b	nRst, $36
 00142C50 E0C0                       	smpsPan             panCenter, $00
 00142C54 F6FF BD                    	smpsJump            music05_FM5
-00142C57                            
+00142C57                            
 00142C57                            ; PSG1 Data
 00142C57                            music05_PSG1:
 00142C57 8012                       	dc.b	nRst, $12
-00142C59                            
+00142C59                            
 00142C59                            music05_Loop11:
 00142C59 9C09 97                    	dc.b	nEb2, $09, nBb1
 00142C5C F700 07FF F7               	smpsLoop            $00, $07, music05_PSG1
 00142C61 8012 9C09 9707             	dc.b	nRst, $12, nEb2, $09, nBb1, $07
-00142C67                            
+00142C67                            
 00142C67                            music05_Loop10:
 00142C67 8002 9780 0397 02          	dc.b	nRst, $02, nBb1, nRst, $03, nBb1, $02
 00142C6E F700 02FF F5               	smpsLoop            $00, $02, music05_Loop10
 00142C73 80                         	dc.b	nRst
 00142C74 F701 09FF E1               	smpsLoop            $01, $09, music05_Loop11
-00142C79                            
+00142C79                            
 00142C79                            music05_Loop12:
 00142C79 9C09 9780 12               	dc.b	nEb2, $09, nBb1, nRst, $12
 00142C7E F700 07FF F7               	smpsLoop            $00, $07, music05_Loop12
 00142C83 9C09 9707                  	dc.b	nEb2, $09, nBb1, $07
-00142C87                            
+00142C87                            
 00142C87                            music05_Loop13:
 00142C87 8002 9780 0397 02          	dc.b	nRst, $02, nBb1, nRst, $03, nBb1, $02
 00142C8E F700 02FF F5               	smpsLoop            $00, $02, music05_Loop13
@@ -64209,7 +64209,7 @@
 00142C9A                            	smpsVcDecayLevel    $01, $00, $01, $00
 00142C9A                            	smpsVcReleaseRate   $06, $00, $06, $00
 00142C9A 2C72 7834 341F 121F 1200+  	smpsVcTotalLevel    $00, $17, $00, $16
-00142CB3                            
+00142CB3                            
 00142CB3                            ;	Voice $01
 00142CB3                            ;	$2C
 00142CB3                            ;	$74, $74, $34, $34, 	$1F, $12, $1F, $1F, 	$00, $04, $00, $04
@@ -64227,7 +64227,7 @@
 00142CB3                            	smpsVcDecayLevel    $00, $00, $00, $00
 00142CB3                            	smpsVcReleaseRate   $08, $00, $08, $00
 00142CB3 2C74 7434 341F 121F 1F00+  	smpsVcTotalLevel    $00, $17, $00, $16
-00142CCC                            
+00142CCC                            
 00142CCC                            ;	Voice $02
 00142CCC                            ;	$1F
 00142CCC                            ;	$66, $31, $53, $22, 	$1C, $98, $1F, $1F, 	$12, $0F, $0F, $0F
@@ -64245,7 +64245,7 @@
 00142CCC                            	smpsVcDecayLevel    $00, $00, $00, $0F
 00142CCC                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00142CCC 1F66 3153 221C 981F 1F12+  	smpsVcTotalLevel    $00, $20, $02, $22
-00142CE5                            
+00142CE5                            
 00142CE5                            ;	Voice $03
 00142CE5                            ;	$3A
 00142CE5                            ;	$01, $07, $01, $01, 	$8E, $8E, $8D, $53, 	$0E, $0E, $0E, $03
@@ -64263,7 +64263,7 @@
 00142CE5                            	smpsVcDecayLevel    $00, $01, $0F, $01
 00142CE5                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00142CE5 3A01 0701 018E 8E8D 530E+  	smpsVcTotalLevel    $00, $27, $28, $18
-00142CFE                            
+00142CFE                            
 00142CFE                            ;	Voice $04
 00142CFE                            ;	$20
 00142CFE                            ;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
@@ -64281,8 +64281,8 @@
 00142CFE                            	smpsVcDecayLevel    $0F, $01, $01, $02
 00142CFE                            	smpsVcReleaseRate   $08, $00, $00, $00
 00142CFE 2036 3530 31DF DF9F 9F07+  	smpsVcTotalLevel    $00, $13, $37, $19
-00142D17                            
-00142D17                            
+00142D17                            
+00142D17                            
 00142D18 00                         		even
 00142D18                            Music06:	incbin	sound\music06.bin
 0014366A                            		even
@@ -64303,14 +64303,14 @@
 0014AFBC 0603                       	smpsHeaderChan      $06, $03
 0014AFBE 0105                       	smpsHeaderTempo     $01, $05
 0014AFC0                            
-0014AFC4 0000 0318                  	smpsHeaderFM        music0C_FM1,	$03, $18
-0014AFC8 0000 030F                  	smpsHeaderFM        music0C_FM2,	$03, $0F
-0014AFCC 0000 0318                  	smpsHeaderFM        music0C_FM3,	$03, $18
-0014AFD0 0000 0318                  	smpsHeaderFM        music0C_FM4,	$03, $18
-0014AFD4 0000 0326                  	smpsHeaderFM        music0C_FM5,	$03, $26
-0014AFD8 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG1,	$EB, $07, $00, fTone_07
-0014AFDE 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG2,	$EB, $07, $00, fTone_07
-0014AFE4 0000 EB07 0007             	smpsHeaderPSG       music0C_PSG3,	$EB, $07, $00, fTone_07 ;THIS SONG IS FROM A FUCKING TENNIS GAME -dutch
+0014AFC4 0000 0310                  	smpsHeaderFM        music0C_FM1,	$03, $10
+0014AFC8 0000 030A                  	smpsHeaderFM        music0C_FM2,	$03, $0A
+0014AFCC 0000 0310                  	smpsHeaderFM        music0C_FM3,	$03, $10
+0014AFD0 0000 0310                  	smpsHeaderFM        music0C_FM4,	$03, $10
+0014AFD4 0000 031E                  	smpsHeaderFM        music0C_FM5,	$03, $1E
+0014AFD8 0000 F703 0007             	smpsHeaderPSG       music0C_PSG1,	$F7, $03, $00, fTone_07
+0014AFDE 0000 F703 0007             	smpsHeaderPSG       music0C_PSG2,	$F7, $03, $00, fTone_07
+0014AFE4 0000 F703 0007             	smpsHeaderPSG       music0C_PSG3,	$F7, $03, $00, fTone_07 ;THIS SONG IS FROM A FUCKING TENNIS GAME -dutch
 0014AFEA                            
 0014AFEA                            ; FM1 Data
 0014AFEA                            music0C_FM1:
@@ -64547,21 +64547,21 @@
 00151E06 0000                       	smpsHeaderVoice     Sound_B1_Voices
 00151E08 01                         	smpsHeaderTempoSFX  $01
 00151E09 01                         	smpsHeaderChanSFX   $01
-00151E0A                            
-00151E10                            
+00151E0A                            
+00151E10                            
 00151E10                            ; FM5 Data
 00151E10                            Sound_B1_FM5:
 00151E12 8001                       	dc.b	nRst, $01
 00151E14 F003 015D 0F               	smpsModSet          $03, $01, $5D, $0F
 00151E19 B00A                       	dc.b	nB3, $0A
 00151E1B F4                         	smpsModOff
-00151E1E                            
+00151E1E                            
 00151E1E                            Sound_B1_Loop00:
 00151E1E BD02                       	dc.b	nC5, $02
 00151E22 E7                         	dc.b	smpsNoAttack
 00151E23 F700 19FF F7               	smpsLoop            $00, $19, Sound_B1_Loop00
 00151E28 F2                         	smpsStop
-00151E29                            
+00151E29                            
 00151E29                            Sound_B1_Voices:
 00151E29                            ;	Voice $00
 00151E29                            ;	$20
@@ -64580,7 +64580,7 @@
 00151E29                            	smpsVcDecayLevel    $0F, $01, $01, $02
 00151E29                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00151E29 2036 3530 31DF DF9F 9F07+  	smpsVcTotalLevel    $00, $13, $30, $16
-00151E42                            
+00151E42                            
 00151E42                            ;	Voice $01
 00151E42                            ;	$20
 00151E42                            ;	$31, $33, $30, $31, 	$9F, $9F, $9F, $9F, 	$07, $06, $09, $06
@@ -64598,8 +64598,8 @@
 00151E42                            	smpsVcDecayLevel    $0F, $01, $01, $02
 00151E42                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 00151E42 2031 3330 319F 9F9F 9F07+  	smpsVcTotalLevel    $00, $11, $23, $19
-00151E5B                            
-00151E5B                            
+00151E5B                            
+00151E5B                            
 00151E5C 00                         		even
 00151E5C                            SoundCD:	incbin	sound\soundCD.bin
 00151E6A                            		even
@@ -64629,22 +64629,22 @@
 001520C6 0000                       	smpsHeaderVoice     SndBE_Roll_Voices
 001520C8 01                         	smpsHeaderTempoSFX  $01
 001520C9 01                         	smpsHeaderChanSFX   $01
-001520CA                            
-001520D0                            
+001520CA                            
+001520D0                            
 001520D0                            ; FM4 Data
 001520D0                            SndBE_Roll_FM4:
 001520D2 8002                       	dc.b	nRst, $02
 001520D4 F003 0109 FF               	smpsModSet          $03, $01, $09, $FF
 001520D9 CA25                       	dc.b	nCs6, $25
 001520DB F4                         	smpsModOff
-001520DC                            
+001520DC                            
 001520DC                            SndBE_Roll_Loop00:
 001520DC E7                         	dc.b	smpsNoAttack
 001520DD E601                       	smpsAlterVol        $01
 001520DF D002                       	dc.b	nG6, $02
 001520E1 F700 2AFF F7               	smpsLoop            $00, $2A, SndBE_Roll_Loop00
 001520E6 F2                         	smpsStop
-001520E7                            
+001520E7                            
 001520E7                            SndBE_Roll_Voices:
 001520E7                            ;	Voice $00
 001520E7                            ;	$3C
@@ -64663,8 +64663,8 @@
 001520E7                            	smpsVcDecayLevel    $00, $00, $00, $00
 001520E7                            	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 001520E7 3C00 4402 021F 1F1F 1500+  	smpsVcTotalLevel    $00, $28, $00, $0D
-00152100                            
-00152100                            
+00152100                            
+00152100                            
 00152100                            		even		
 00152100                            SoundD9:	incbin	sound\1E.bin
 0015212E                            		even					
@@ -64687,7 +64687,7 @@
 0015C4C0                            ; --------------------------------------------------------------------------------
 0015C4C0                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 0015C4C0                            ; --------------------------------------------------------------------------------
-0015C4C0                            
+0015C4C0                            
 0015C4C0                            SME_JvcIx:	
 0015C4C0 0000 0000                  		dc.w SME_JvcIx_10-SME_JvcIx, SME_JvcIx_1B-SME_JvcIx	
 0015C4C4 0000 0000                  		dc.w SME_JvcIx_2B-SME_JvcIx, SME_JvcIx_4A-SME_JvcIx	
@@ -64747,7 +64747,7 @@
 0015C59C                            ; --------------------------------------------------------------------------------
 0015C59C                            ; Sprite mappings - output from SonMapEd - Sonic 1 format
 0015C59C                            ; --------------------------------------------------------------------------------
-0015C59C                            
+0015C59C                            
 0015C59C                            SME_DTuGR:	
 0015C59C 0000 0000                  		dc.w SME_DTuGR_10-SME_DTuGR, SME_DTuGR_20-SME_DTuGR	
 0015C5A0 0000 0000                  		dc.w SME_DTuGR_35-SME_DTuGR, SME_DTuGR_45-SME_DTuGR	
