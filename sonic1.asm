@@ -6585,8 +6585,7 @@ Cred_ClrPallet:
 
 		moveq	#3,d0
 		bsr.w	PalLoad1	; load Sonic's pallet
-		;move.b	#$8A,($FFFFD080).w ; load credits object
-		jsr	Credits_MapLoad	; We'll include this routine in the next step
+		move.b	#$8A,($FFFFD080).w ; load credits object		
 		jsr	ObjectsLoad
 		jsr	BuildSprites
 		bsr.w	EndingDemoLoad
@@ -32402,7 +32401,34 @@ Obj8A_Display:				; XREF: Obj8A_Index
 ; Sprite mappings - "SONIC TEAM	PRESENTS" and credits
 ; ---------------------------------------------------------------------------
 Map_obj8A:
-	include "_maps\obj8A.asm"
+	        dc.w byte_172F8-Map_obj8A, byte_1733F-Map_obj8A
+		dc.w byte_17390-Map_obj8A, byte_173C3-Map_obj8A
+		dc.w byte_1743C-Map_obj8A, byte_174A1-Map_obj8A
+		dc.w byte_17524-Map_obj8A, byte_17598-Map_obj8A
+		dc.w byte_17634-Map_obj8A, byte_17680-Map_obj8A
+		dc.w byte_176A9-Map_obj8A
+byte_172F8:	incbin "mapbin\credits_map_1.bin"
+		even
+byte_1733F:	incbin "mapbin\credits_map_2.bin"
+		even
+byte_17390:	incbin "mapbin\credits_map_3.bin"
+		even
+byte_173C3:	incbin "mapbin\credits_map_4.bin"
+		even
+byte_1743C:	incbin "mapbin\credits_map_5.bin"
+		even
+byte_174A1:	incbin "mapbin\credits_map_6.bin"
+		even
+byte_17524:	incbin "mapbin\credits_map_7.bin"
+		even
+byte_17598:	incbin "mapbin\credits_map_8.bin"
+		even
+byte_17634:	incbin "mapbin\credits_map_9.bin"
+		even
+byte_17680:	incbin "mapbin\credits_map_10.bin"
+		even
+byte_176A9:	incbin "mapbin\credits_map_0.bin"
+		even
 Bosses_Timer = $3C ;objoff_3C
 Boss_Flash =  $3F ;objoff_3F
 
@@ -44616,31 +44642,6 @@ Pal_LZTailsWater:	incbin	pallet\tails_lzuw.bin
 Pal_LZKnucklesWater:	incbin	pallet\lz_uwk.bin
 ; ---------------------------------------------------------------------------	
 	
- include  EniCredProg.asm	; here we include the "Credits_MapLoad" subroutine
-		even
-EniCred_0:	incbin	credeni\cred0.bin	; Credits #0 mappings
-		even
-EniCred_1:	incbin	credeni\cred1.bin	; Credits #1 mappings
-		even
-EniCred_2:	incbin	credeni\cred2.bin	; Credits #2 mappings
-		even
-EniCred_3:	incbin	credeni\cred3.bin	; Credits #3 mappings
-		even
-EniCred_4:	incbin	credeni\cred4.bin	; Credits #4 mappings
-		even
-EniCred_5:	incbin	credeni\cred5.bin	; Credits #5 mappings
-		even
-EniCred_6:	incbin	credeni\cred6.bin	; Credits #6 mappings
-		even
-EniCred_7:	incbin	credeni\cred7.bin	; Credits #7 mappings
-		even
-EniCred_8:	incbin	credeni\cred8.bin	; Credits #8 mappings
-		even
-EniCred_9:	incbin	credeni\cred9.bin	; Credits #9 mappings
-		even	
-
-	
-
 ;Sonic 2 Menu Palette
 Menu_Palette:
                 incbin  'data\menu\menu.pal'
