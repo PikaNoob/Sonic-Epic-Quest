@@ -4,63 +4,63 @@
 
 ; files
 ArtNem_FontStuff				equ	Nem_MenuFont
-ArtNem_1P2PWins					equ Nem_1P2PWins
+ArtNem_1P2PWins					equ     Nem_1P2PWins
 MapEng_MenuBack					equ	Eni_MenuBg
 MapEng_Options					equ	Eni_MenuBox
 
 ; ===========================================================================
 ; routines
 JmpTo_PlayMusic					equ	PlaySound
-PlayMusic						equ	PlaySound
-WaitForVint						equ	DelayProgram
-JmpTo2_Dynamic_Normal			equ	Dynamic_Menu
+PlayMusic				        equ	PlaySound
+WaitForVint				        equ	DelayProgram
+JmpTo2_Dynamic_Normal			        equ	Dynamic_Menu
 Anim_SonicMilesBG				equ	Sonic_Miles_Frame_Select
 level_select_cheat				equ	Code_Level_Select
 continues_cheat					equ	Code_Continues
-CheckCheats						equ	Menu_Code_Test
-JmpTo_PlaneMapToVRAM			equ	ShowVDPGraphics
+CheckCheats			                equ	Menu_Code_Test
+JmpTo_PlaneMapToVRAM			        equ	ShowVDPGraphics
 PlaneMapToVRAM					equ	ShowVDPGraphics
-RunObjects						equ	ObjectsLoad
+RunObjects				        equ	ObjectsLoad
 
 ; ===========================================================================
 ; constants
-Level_Select_Menu_snd			=	$0091
-MusID_Options					=	$0091
-SndID_ContinueJingle			=	$00BF
+Level_Select_Menu_snd			                =	$0091
+MusID_Options					        =	$0091
+SndID_ContinueJingle			                =	$00BF
 Emerald_Snd						=	$00F7
 Ring_Snd						=	$00B5
 Volume_Down						=	$00E0
 Stop_Sound						=	$00E4
 
 PalID_Menu						=	$14
-MusID_2PResult					=	$81
+MusID_2PResult					        =	$81
 
-GameModeID_Level				=	$0C
-GameModeID_SegaScreen			=	$00
-GameModeID_SpecialStage			=	$10
-GameModeID_2PResults			=	$20
-GameModeID_2PLevelSelect		=	$20
+GameModeID_Level				        =	$0C
+GameModeID_SegaScreen			                =	$00
+GameModeID_SpecialStage			                =	$10
+GameModeID_2PResults			                =	$20
+GameModeID_2PLevelSelect		                =	$20
 
 button_up						=	0
 button_down						=	1
 button_left						=	2
-button_right					=	3
+button_right					        =	3
 button_A						=	6
-button_A_mask					=	$40
-button_B_mask					=	$10
-button_C_mask					=	$20
-button_start_mask				=	$80
+button_A_mask					        =	$40
+button_B_mask					        =	$10
+button_C_mask					        =	$20
+button_start_mask				        =	$80
 
 VsRSID_Act						equ	0
 VsRSID_Zone						equ	1
 VsRSID_Game						equ	2
 VsRSID_SS						equ	3
-VsRSID_SSZone					equ	4
+VsRSID_SSZone					        equ	4
 
 ObjID_HUD						equ	$90
-id								equ	$40
+id							equ	$40
 
-render_flags					equ	1
+render_flags					        equ	1
 art_tile						equ	2
 mappings						equ	4
 x_pixel							equ	8
@@ -70,20 +70,20 @@ x_vel							equ	$10
 y_vel							equ	$12
 inertia							equ	$14
 priority						equ	$18
-width_pixels					equ	$19
-mapping_frame					equ	$1A
+width_pixels					        equ	$19
+mapping_frame					        equ	$1A
 anim_frame						equ	$1B
 anim							equ	$1C
 next_anim						equ	$1D
-anim_frame_duration				equ	$1E
+anim_frame_duration				        equ	$1E
 status							equ	$22
 routine							equ	$24
 angle							equ	$26
 flip_angle						equ	$27
 flip_turned						equ	$29
 obj_control						equ	$2A
-status_secondary				equ	$2B
-objoff_30						equ $30
+status_secondary				        equ	$2B
+objoff_30						equ     $30
 objoff_31						equ	$31
 
 __ = $00
@@ -124,38 +124,38 @@ Colarry2_Pointer: equ Colarry1_Pointer+$4 ;$FFFFF66C ; 4 bytes
 ; ===========================================================================
 ; variables and flags
 VDP_control_port				equ	$C00004
-Chunk_Table						equ	$FFFF0000
-VDP_Command_Buffer_Slot			equ	$FFFFC8FC
+Chunk_Table				        equ	$FFFF0000
+VDP_Command_Buffer_Slot			        equ	$FFFFC8FC
 MainCharacter					equ	$FFFFD000
 VSResults_HUD					equ	$FFFFD000
-Sonic_Dust                      equ $FFFFD100
+Sonic_Dust                                      equ     $FFFFD100
 VDP_Command_Buffer				equ	$FFFFDC00
 Camera_X_pos					equ	$FFFFEE00
 Camera_Y_pos					equ	$FFFFEE04
-Game_Mode						equ	$FFFFF600
+Game_Mode					equ	$FFFFF600
 VDP_Reg1_val					equ	$FFFFF60C
 Ctrl_1_Press					equ	$FFFFF605
 Demo_Time_left					equ	$FFFFF614
 Vscroll_Factor					equ	$FFFFF61A
 Vint_routine					equ	$FFFFF62A
-Plc_Buffer						equ	$FFFFF680
+Plc_Buffer					equ	$FFFFF680
 Level_started_flag				equ	$FFFFF711
 Vint_runcount					equ	$FFFFFE0C
 Current_Zone:
 Current_ZoneAndAct				equ	$FFFFFE10
 Current_Zone_2P					equ	$FFFFFE10
-Current_Act						equ	$FFFFFE11
+Current_Act					equ	$FFFFFE11
 Current_Act_2P					equ	$FFFFFE11
-Life_count						equ	$FFFFFE12
-Current_Special_Stage			equ	$FFFFFE16
+Life_count					equ	$FFFFFE12
+Current_Special_Stage			        equ	$FFFFFE16
 Continue_count					equ	$FFFFFE18
-Super_Sonic_flag				equ $FFFFFE19
-Ring_count						equ	$FFFFFE20
-Timer							equ	$FFFFFE22
+Super_Sonic_flag				equ     $FFFFFE19
+Ring_count					equ	$FFFFFE20
+Timer						equ	$FFFFFE22
 Timer_minute_word				equ	$FFFFFE22
 Timer_second					equ	$FFFFFE24
-Timer_frame						equ	$FFFFFE25
-Score							equ	$FFFFFE26
+Timer_frame					equ	$FFFFFE25
+Score					        equ	$FFFFFE26
 Last_star_pole_hit				equ	$FFFFFE30
 Emeralds_flag					equ	$FFFFFE57
 Game_Over_2P					equ	$FFFFFEC2

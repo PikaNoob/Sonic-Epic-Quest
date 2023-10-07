@@ -15,11 +15,11 @@
 ; Vladikcomper:	Remember, that this ASM code and some files were heavy
 ;		modificated, so replacing them may cause compilation errors.
 
-	    include   "Debugger.asm"
-       include	"s2_constants.asm" ; Easy way to do it!
+	   include      "Debugger.asm"
+           include	"s2_constants.asm" ; Easy way to do it!
 	   include	"config.asm"	; S1HS hack configuration
 	   include	"macro.asm"	; S1HS macros    
-           include "sound/_smps2asm_inc.asm"
+           include      "sound/_smps2asm_inc.asm"
 
 v_palmuscounter = $FFFFF601 ; counts up to 5 then runs UpdateMusic twice
 Water_Flag         equ       $FFFFFFBC  ; if the level has water
