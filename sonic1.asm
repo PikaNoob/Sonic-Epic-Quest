@@ -34091,7 +34091,7 @@ DeleteFallenObj:
 CauseFlickerBranchOb8E:
                rts
 
-loc_18302:
+loc_18302:   
                 move.b	#$20,$16(a0)
 		move.b	#$FF,$17(a0)
            	jsr   ObjectFall			; XREF: Obj73_ShipIndex
@@ -34100,8 +34100,8 @@ loc_18302:
 		bpl.s	@return	; if yes, branch
 		add.w	d1,$C(a0)	; match	object's position with the floor
 		addq.b  #4,$25(a0)
-		move.b  #$E,$28(a0)
-		move.b  #$60,$30(a0)
+		move.b  #$30,$28(a0) ; the value for how high the boss bounces up
+		move.b  #$20,$30(a0) ; the value for how fast the boss hits downwards
                 move.w  #$CC,d0         ; play spring sound
 		jsr	(PlaySound).l
 
@@ -34267,6 +34267,7 @@ ObjMoveCappedX:   rts
 		ext.l	d0
 		lsl.l	#8,d0		; multiply by $100
 		add.l	d0,$C(a0)	; add to y-axis	position
+		move.w	$C(a0),d0	; load horizontal speed
 		rts
 ; ===========================================================================
 
