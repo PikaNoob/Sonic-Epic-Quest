@@ -33869,7 +33869,7 @@ GiVeObjSpring:
 		rts
 Obj73SpringSprite:
 
-       		move.l	#Map_af74,4(a0)
+       		move.l	#Map_cbb3,4(a0)
 		move.w	#$46C,2(a0)
 		move.b	#4,1(a0)
 		move.b	#$20,$19(a0)
@@ -34049,19 +34049,22 @@ Obj73_ShipIndex: bra.w loc_18302  ;0
 BossDefeatRoutine: movea.w $14(a0),a1
                    move.b  #$8E,(a1)
                    move.b  #$C,$24(a0)
-                   clr.l   $10(a0) ; clear both x and y vel
+                   clr.l   $10(a0) ; clear both x and y vel                   
                    rts
 BossExploadingFor3Seconds:
                 jsr	DisplaySprite
                 subq.w	#1,$3C(a0)
 		bmi.s	BossAdvancedScreenLeave
-		jmp     (BadnickDefeated).l
+		jmp     (BossDefeated).l               
+
  BossAdvancedScreenLeave:
                 addq.b  #$2,$24(a0)
                 bset	#0,$22(a0)
                 move.w  #$400,$10(a0)
                 addi.w  #$100,($FFFFF72A).w 
-BossLeaveAfterExploationIsDone:
+                move.w  #$89,d0
+		jsr	(PlaySound).l ; play FZ music
+BossLeaveAfterExploationIsDone:                 
                  move.w  8(a0),d0
                  sub.w   ($FFFFD008).w,d0
                  bpl.s   @PbjOppisetedirection
@@ -34099,7 +34102,7 @@ loc_18302:
 		addq.b  #4,$25(a0)
 		move.b  #$E,$28(a0)
 		move.b  #$60,$30(a0)
-                move.w  #$CC,d0
+                move.w  #$CC,d0         ; play spring sound
 		jsr	(PlaySound).l
 
 
@@ -34175,8 +34178,8 @@ TargetAnXpos_EveryTimeYouReach_It:
 
 
                 add.w d2,$10(a0)
-                move.w	#$AE,d0
-		jsr	(PlaySound_Special).l ;	play lava sound
+                ;move.w	#$AE,d0
+		;jsr	(PlaySound_Special).l ;	play lava sound
 
 
  .GetObjFacingBits:
