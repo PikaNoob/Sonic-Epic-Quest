@@ -34091,23 +34091,41 @@ DeleteFallenObj:
 CauseFlickerBranchOb8E:
                rts
 
-loc_18302:   
+loc_18302:  
+		cmpi.b	#5,$21(a0)	; has player hit the boss 4 times?
+		bcs.s   bosspinch	; if yes, branch		
                 move.b	#$20,$16(a0)
 		move.b	#$FF,$17(a0)
+		
+bossnormal:
            	jsr   ObjectFall			; XREF: Obj73_ShipIndex
                 jsr	ObjHitFloor
 		tst.w	d1		; is object above the ground?
 		bpl.s	@return	; if yes, branch
 		add.w	d1,$C(a0)	; match	object's position with the floor
-		addq.b  #4,$25(a0)
+		addq.b  #4,$25(a0)	
 		move.b  #$30,$28(a0) ; the value for how high the boss bounces up
 		move.b  #$20,$30(a0) ; the value for how fast the boss hits downwards
-                move.w  #$CC,d0         ; play spring sound
+		jmp     bosssfxnorm
+	
+@return:
+		rts 
+		
+bosssfxnorm:
+		cmpi.b	#5,$21(a0)	; has player hit the boss 4 times?
+		bcs.s   bosspinchsfx	; if yes, branch		
+        move.w  #$CC,d0         ; play spring sound
 		jsr	(PlaySound).l
-
-
- @return:
-		rts
+		
+bosspinch:  ; 
+        move.b	#$80,$16(a0)
+		move.b	#$FF,$17(a0)
+        jmp bossnormal
+		
+bosspinchsfx:
+        move.w  #$BD,d0         ; play spring sound
+		jsr	(PlaySound).l
+		
 BossBounceUp:
                 jsr    ObjTargetInitialSwinging
                 neg.w   d3
