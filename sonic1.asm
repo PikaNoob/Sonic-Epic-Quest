@@ -7445,7 +7445,7 @@ Deform_Title:
 		bsr.w	ScrollBlock6
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#7,d4
+		asl.l	#4,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock5
 		lea	($FFFFCC00).w,a1
@@ -7475,7 +7475,7 @@ Deform_Title_2:				; XREF: Deform_GHZ
 		move.w	($FFFFA800).w,d0
 		add.w	($FFFFF718).w,d0
 		neg.w	d0
-		move.w	#$1F,d1
+		move.w	#$1E,d1
 		sub.w	d4,d1
 		bcs.s	Deform_Title_4
 
@@ -7487,7 +7487,7 @@ Deform_Title_4:				; XREF: Deform_GHZ
 		move.w	($FFFFA804).w,d0
 		add.w	($FFFFF718).w,d0
 		neg.w	d0
-		move.w	#$F,d1
+		move.w	#$15,d1
 
 Deform_Title_5:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
