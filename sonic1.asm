@@ -40088,8 +40088,6 @@ Obj21_MoveOnScreen:
         cmpi.w  #$90,8(a0)
         bne.s   Obj21_Flash
         addq.b  #2,$24(a0)
-        move.w  #$C5,d0
-        jsr      (PlaySound_Special).l
         jmp Obj21_Flash
 
 Obj21_MoveOffScreen:
