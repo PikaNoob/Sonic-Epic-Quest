@@ -26753,7 +26753,7 @@ loc_13120:
 		move.b	#$D,$1C(a0)	; use "stopping" animation
 		bset	#0,$22(a0)
 		move.w	#$A4,d0
-		jsr	(PlaySound_Special).l ;	play stopping sound
+		jsr	(PlaySound_Special).l ;	play stopping sound                
                 move.b    #6,($FFFFD1E4).w    ; set the spin dash dust routine to skid dust
                 move.b    #$15,($FFFFD1DA).w
                
@@ -26906,9 +26906,7 @@ loc_13242:
 Sonic_ChgJumpDir:			; XREF: Obj01_MdJump; Obj01_MdJump2
 		move.w	($FFFFF760).w,d6
 		move.w	($FFFFF762).w,d5
-		asl.w	#1,d5
-		btst	#4,$22(a0)
-		bne.s	Obj01_ResetScr2
+		asl.w	#1,d5		
 		move.w	$10(a0),d0
 		btst	#iLeft,(SonicControl|Held)	; is left being pressed?
 		beq.s	loc_13278			; if not, branch
@@ -27169,8 +27167,7 @@ locret_1348E:
 		rts	
 ; ===========================================================================
 
-loc_13490:
-		bset	#4,$22(a0)
+loc_13490:		
 		rts	
 ; End of function Sonic_Jump
 
@@ -27746,11 +27743,10 @@ loc_137AEk:
     bne.s	loc_137AETails
 	jmp	(Tails_ResetOnFloor).l
 loc_137AETails:	
-		btst	#4,$22(a0)
-		beq.s	loc_137AE
-		nop
-		nop	
-		nop	
+		bclr    #5,$22(a0)
+                bclr    #1,$22(a0)
+                btst    #2,$22(a0)
+                beq.s   loc_137E4
 
 loc_137AE:
 		bclr	#5,$22(a0)

@@ -1377,9 +1377,7 @@ loc_13242k:
 Knuckles_ChgJumpDir:				  ; ...
 		move.w	($FFFFF760).w,d6
 		move.w	($FFFFF762).w,d5
-		asl.w	#1,d5
-		btst	#4,$22(a0)
-		bne.s	obj03_Jump_ResetScreen
+		asl.w	#1,d5		
 		move.w	$10(a0),d0
 		btst	#2,($FFFFF602).w
 		beq.s	loc_31630E
@@ -1606,8 +1604,7 @@ return_3164EC:					  ; ...
 		rts
 ; ---------------------------------------------------------------------------
 
-Knuckles_RollJump:				  ; ...
-		bset	#4,$22(a0)
+Knuckles_RollJump:				  ; ...		
 		rts
 ; End of function Knuckles_Jump
 

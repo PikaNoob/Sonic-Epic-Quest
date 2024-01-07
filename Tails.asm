@@ -624,9 +624,7 @@ loc_13242t:
 Tails_ChgJumpDir:			; XREF: Obj02_MdJump; Obj02_MdJump2
 		move.w	($FFFFF760).w,d6
 		move.w	($FFFFF762).w,d5
-		asl.w	#1,d5
-		btst	#4,$22(a0)
-		bne.s	Obj02_ResetScr2
+		asl.w	#1,d5		
 		move.w	$10(a0),d0
 		btst	#2,($FFFFF602).w ; is left being pressed?
 		beq.s	loc_13278t	; if not, branch
@@ -870,8 +868,7 @@ locret_1348et:
 		rts	
 ; ===========================================================================
 
-loc_13490t:
-		bset	#4,$22(a0)
+loc_13490t:		
 		rts	
 ; End of function Tails_Jump
 
@@ -1459,11 +1456,10 @@ locret_1379et:
 
 
 Tails_ResetOnFloor:			; XREF: PlatformObject; et al
-		btst	#4,$22(a0)
-		beq.s	loc_137aet
-		nop	
-		nop	
-		nop	
+		bclr    #5,$22(a0)
+                bclr    #1,$22(a0)
+                btst    #2,$22(a0)
+                beq.s   loc_137E4t	
 
 loc_137aet:
 		bclr	#5,$22(a0)
