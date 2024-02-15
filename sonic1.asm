@@ -10047,6 +10047,7 @@ Resize_SLZx:	dc.w Resize_SLZ12-Resize_SLZx
 		dc.w Resize_SLZ12-Resize_SLZx
 		dc.w Resize_SLZ3-Resize_SLZx
 ; ===========================================================================
+Resize_SLZ1:
 
 Resize_SLZ12:
 		rts	
@@ -20249,7 +20250,15 @@ loc_ECD0:
 		move.w	($FFFFFE20).w,d0 ; load	number of rings
 		mulu.w	#10,d0		; multiply by 10
 		move.w	d0,($FFFFF7D4).w ; set ring bonus
-		move.w	#$0C,d0
+        cmpi.b	#2,($FFFFFE11).w	; is this act 3?
+        bne.s   normalmusic		; if not, branch
+		move.w	#$0D,d0
+        jmp     actuallyplayit
+		
+normalmusic:
+		move.w	#$0c,d0
+		
+actuallyplayit:
 		jsr	(PlaySound_Special).l ;	play "Sonic got	through" music
 
 locret_ECEE:
@@ -44329,7 +44338,7 @@ Music81:	incbin	sound\music81.bin
 		even
 Music82:	incbin	sound\music82.bin
 		even
-Music83:	incbin	sound\music83.bin
+Music83:	include sound\music83.asm
 		even
 Music84:	incbin	sound\music84.bin
 		even
@@ -44345,7 +44354,7 @@ Music89:	incbin	sound\music89.bin
 		even
 Music8A:	incbin	sound\music8A.bin
 		even
-Music8B:	incbin	sound\music8B.bin
+Music8B:	include	sound\music8B.asm
 		even
 Music8C:	incbin	sound\music8C.bin
 		even
@@ -44366,7 +44375,7 @@ Music93:	incbin	sound\music93.bin
 ; Vladikcomper:	Here goes extra music slots to fit 3 different songs per zone
 Music94:	include	sound\music94.asm
 		even
-Music95:	incbin	sound\music95.bin
+Music95:	include sound\music95.asm
 		even	
 Music96:	incbin	sound\music96.bin
 		even
@@ -44380,7 +44389,7 @@ Music9A:	incbin	sound\music9A.bin
 		even	
 Music9B:	include	sound\music9B.asm
 		even	
-Music9C:	incbin	sound\music9C.bin
+Music9C:	include	sound\music9C.asm
 		even	
 Music9D:	incbin	sound\music9D.bin
 		even	
@@ -44424,7 +44433,7 @@ music0B:	incbin	sound\chant.bin
 		even
 music0C:	include	sound\music0C.asm
 		even
-music0D:	incbin	sound\gogle.bin
+music0D:	include	sound\music0D.asm
 		even
 music0E:	incbin	sound\music0E.bin
 		even
@@ -44587,8 +44596,6 @@ SoundDB:	incbin	sound\Land.bin
 		even						
 SegaPCM:	incbin	sound\segapcm.bin
 		even
-Art_Dust	incbin	artunc\spindust.bin
-		even
 Art_Sonic_Miles:	incbin	artunc\soncmils.bin	; level select s2 background
 		even
 ; ===========================================================================
@@ -44678,7 +44685,9 @@ MAPS_SEGA:      incbin    "NEWSEGASCREEN/SEGAMAPSE.bin"
  
 Pal_SEGANew:        incbin    "NEWSEGASCREEN/SEGAPAL.bin"
             even
-					
+				
+Art_Dust	incbin	artunc\spindust.bin
+		even				
 ; end of 'ROM'
 EndOfRom:
 

@@ -9,6 +9,9 @@ align0	macro	val
 smpsWeirdD1LRR macro
 		dc.b	$F9
 	endm
+
+nMaxPSG		EQU nA5
+
 ; ---------------------------------------------------------------------------------------------
 ; Standard Octave Pitch Equates
 smpsPitch10lo:	EQU -120	; $88
