@@ -3170,7 +3170,7 @@ TitleScreen:				; XREF: GameModeArray
 		bsr.w	NemDec
 
 		; load Sonic title screen patterns
-		vram	$6000
+		vram	$7000
 		lea	(Nem_TitleSonic).l,a0
 		bsr.w	NemDec
 
@@ -3249,7 +3249,7 @@ Title_ClrObjRam2:
 		dbf	d1,Title_ClrObjRam2
 		
 		move.b	#$E,($FFFFD040).w ; load big Sonic object
-		move.b	#$F,($FFFFD080).w ; load "PRESS	START BUTTON" object
+		move.b	#$10,($FFFFD080).w ; load "PRESS	START BUTTON" object
 		move.b	#$F,($FFFFD0C0).w ; load "TM" object
 		move.b	#3,($FFFFD0DA).w
 		move.b	#$F,($FFFFD100).w
@@ -3337,9 +3337,11 @@ loc_3230:
 		andi.b	#Start,(Joypad|Press)	; check if Start is pressed
 		beq.w	loc_317C		; if not, branch
 
+
 Title_ChkLevSel:
-;		tst.b	($FFFFFFE0).w		; check	if level select	code is	on
-;		beq.w	PlayLevel2		; if not, play level
+
+		tst.b	($FFFFFF86).w		; check	if options flag is	on
+		beq.w	PlayLevel		; if not, play level
 		btst	#iA,(Joypad|Held).w	; check if A is held
 		beq.w	PlayLevel2		; if not, play level
 		moveq	#2,d0
@@ -14551,7 +14553,7 @@ Obj0E_Main:				; XREF: Obj0E_Index
 		move.w	#$F0,8(a0)
 		move.w	#$DE,$A(a0)
 		move.l	#Map_obj0E,4(a0)
-		move.w	#$2300,2(a0)
+		move.w   #$4380,2(a0)
 		move.b	#1,$18(a0)
 		move.b	#29,$1F(a0)	; set time delay to 0.5	seconds
 		lea	(Ani_obj0E).l,a1
@@ -14566,6 +14568,7 @@ Obj0E_Delay:				; XREF: Obj0E_Index
 
 Obj0E_Wait:				; XREF: Obj0E_Delay
 		rts	
+
 ; ===========================================================================
 
 Obj0E_Move:				; XREF: Obj0E_Index
@@ -14614,7 +14617,7 @@ Obj0F_Main:				; XREF: Obj0F_Index
 		addq.b	#2,$24(a0)
 		cmpi.b	#3,$1A(a0)	; is the object	"TM"?
 		bne.s	locret_A6F8	; if not, branch
-		move.w	#$2510,2(a0)	; "TM" specific	code
+		move.w	#$4510,2(a0)	; "TM" specific	code
 		move.w	#$170,8(a0)
 		move.w	#$F8,$A(a0)
 
@@ -14625,6 +14628,11 @@ locret_A6F8:				; XREF: Obj0F_Index
 Obj0F_PrsStart:				; XREF: Obj0F_Index
 		lea	(Ani_obj0F).l,a1
 		bra.w	AnimateSprite
+		andi.b	#Start,(Joypad|Press)	; check if Start is pressed
+		beq.w	locret_A6F82		; if not, branch
+		
+locret_A6F82:				; XREF: Obj0F_Index
+		rts	
 ; ===========================================================================
 Ani_obj0E:
 	include "_anim\obj0E.asm"
@@ -39574,90 +39582,55 @@ Obj09_NoGlass:
 ; ---------------------------------------------------------------------------
 
 Obj10:					; XREF: Obj_Index			
-		tst.w	($FFFFFE08).w	; is debug mode	being used?
-		bne.w	locret_3F0A2	; if yes, branch
-	;	lea	(LZWind_Data2).l,a2
 		moveq	#0,d0
-		move.b	($FFFFFE11).w,d0
-		lsl.w	#3,d0
-		adda.w	d0,a2
-		moveq	#0,d1
-		tst.b	($FFFFFE11).w
-		bne.s	loc_3E562
-		moveq	#1,d1
-		subq.w	#8,a2
-
-loc_3E562:
-		lea	($FFFFD000).w,a1
-
-LZWind_Loop2:
-		move.w	8(a1),d0
-		cmp.w	(a2),d0
-		bcs.w	loc_3EF42
-		cmp.w	4(a2),d0
-		bcc.w	loc_3EF42
-		move.w	$C(a1),d2
-		cmp.w	2(a2),d2
-		bcs.w	loc_3EF42
-		cmp.w	6(a2),d2
-		bcc.w	loc_3EF42
-		move.b	($FFFFFE0F).w,d0
-		andi.b	#$3F,d0
-		bne.s	loc_3E902
-		move.w	#$D0,d0
-		jsr	(PlaySound_Special).l ;	play rushing water sound
-
-loc_3E902:
-		tst.b	($FFFFF7C9).w
-		bne.w	locret_3F0A2
-		cmpi.b	#4,$24(a1)
-		bcc.s	loc_3F062
-		move.b	#1,($FFFFF7C7).w
-		subi.w	#$80,d0
-		cmp.w	(a2),d0
-		bcc.s	LZWind_Move2
-		moveq	#2,d0
-		cmpi.b	#1,($FFFFFE11).w
-		bne.s	loc_3EBA2
-		neg.w	d0
-
-loc_3EBA2:
-		add.w	d0,$C(a1)
-
-LZWind_Move2:
-		addq.w	#4,8(a1)
-		move.w	#$400,$10(a1)	; move Sonic horizontally
-		move.w	#0,$12(a1)
-		move.b  #0,$21(a1)
-		move.b	#$F,$1C(a1)	; use floating animation
-		bset	#1,$22(a1)
-		btst	#iUp,(SonicControl|Held)	; is up pressed?
-		beq.s	LZWind_MoveDown2		; if not, branch
-		subq.w	#1,$C(a1)			; move Sonic up
-
-LZWind_MoveDown2:
-		btst	#iDown,(SonicControl|Held)	; is down being pressed?
-		beq.s	locret_3EF22		; if not, branch
-		addq.w	#1,$C(a1)			; move Sonic down
-
-locret_3EF22:
-		rts
-; ===========================================================================
-
-loc_3EF42:				; XREF: LZWindTunnels
-		addq.w	#8,a2
-		dbf	d1,LZWind_Loop2
-		tst.b	($FFFFF7C7).w
-		beq.s	locret_3F0A2
-		move.b	#0,$1C(a1)
-
-loc_3F062:
-		clr.b	($FFFFF7C7).w
-
-locret_3F0A2:
+		move.b	$24(a0),d0
+		move.w	loc_10A6C(pc,d0),d1
+		jsr	loc_10A6C(pc,d1)
+		jmp	displaySprite	
+loc_10A6C:
+		dc.w	loc_10A70-loc_10A6C
+		dc.w	loc_10A9E-loc_10A6C
+loc_10A70:
+		addq.b	#2,$24(a0)
+		move.w	#$128,8(a0)
+		move.w	#$14C,$A(a0)
+		move.l	#_1Player2Vs_Mappings,4(a0) 
+		move.w	#($4000/$20),2(a0)
+		;bsr	ModifySpriteAttr_2P	
+		move.b	($FFFFFF86).w,$1A(a0)
+		and.b	#1,$1A(a0)
+loc_10A9E:
+		move.b	($FFFFF605).w,d0
+		and.b	#3,d0
+		beq.s	loc_10AB4
+		bchg	#0,$1A(a0)
+		move.b	$1A(a0),($FFFFFF86).w
+loc_10AB4:
+		moveq	#0,d0
+		move.b	($FFFFFF86).w,d0
+		move.w	d0,($FFFFFF8A).w
 		rts	
-; End of function LZWindTunnels
-		rts	
+		
+_1Player2Vs_Mappings:
+_1Player2Vs_Mappings_0: 	dc.w _1Player2Vs_Mappings_4-_1Player2Vs_Mappings
+_1Player2Vs_Mappings_2: 	dc.w _1Player2Vs_Mappings_1E-_1Player2Vs_Mappings
+_1Player2Vs_Mappings_4: 	dc.b $5
+	dc.b $F4, $0, $21, $0, $D7
+	dc.b $F4, $C, $21, $1, $E4
+	dc.b $F4, $4, $21, $5, $4
+	dc.b $4, $C, $1, $7, $D9
+	dc.b $4, $8, $1, $B, $F8
+_1Player2Vs_Mappings_1E: 	dc.b $5
+	dc.b $F4, $0, $1, $0, $D7
+	dc.b $F4, $C, $1, $1, $E4
+	dc.b $F4, $4, $1, $5, $4
+	dc.b $4, $C, $21, $7, $D9
+	dc.b $4, $8, $21, $B, $F8
+	even
+;===============================================================================
+; Object 0x0F 1 Player 2 Vs In Title Screen
+; [ End ]
+;===============================================================================
 ; ---------------------------------------------------------------------------
 ; Subroutine to	animate	level graphics
 ; ---------------------------------------------------------------------------
