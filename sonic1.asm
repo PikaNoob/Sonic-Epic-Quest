@@ -39608,7 +39608,7 @@ loc_10A9E:
 loc_10AB4:
 		moveq	#0,d0
 		move.b	($FFFFFF86).w,d0
-		move.w	d0,($FFFFFF8A).w
+;		move.w	d0,($FFFFFF8A).w
 		rts	
 		
 _1Player2Vs_Mappings:
