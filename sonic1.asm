@@ -6574,7 +6574,7 @@ Cred_ClrObjRam:
 
 ; Vladikcomper:	To fit more letters in credits alphabet patterns, it's now placed
 ;		at $B000 in VRAM, in original game it was placed at $B400
-		vram	$B400
+		vram	$B000
 		lea	(Nem_CreditText).l,a0	; load credits alphabet patterns
 		bsr.w	NemDec
 		lea	($FFFFFB80).w,a1
@@ -8014,12 +8014,12 @@ sbz_DeformLoop_5:
 Deform_ABZ:
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#7,d4
+		asl.l	#4,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock6
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#7,d4
+		asl.l	#4,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock5
 		lea	($FFFFCC00).w,a1
@@ -8073,7 +8073,7 @@ Deform_ABZ_5:				; XREF: Deform_GHZ
 Deform_ABZ_6:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_ABZ_6
-		move.w	#$27,d1	; '''
+		move.w	#$28,d1	; '''
 		move.w	($FFFFF710).w,d0
 		neg.w	d0
 
@@ -8603,7 +8603,7 @@ ScrollBlock6:				; XREF: Deform_GHZ, Deform_MZ, ...
 		eor.b	d3,d1
 		bne.s	ScrollBlock6_End
 		eori.b	#$10,($FFFFF750).w
-		;sub.l	d2,d0
+		sub.l	d2,d0
 		bpl.s	ScrollBlock6_1
 		bset	d6,($FFFFF75A).w
 		bra.s	ScrollBlock6_End

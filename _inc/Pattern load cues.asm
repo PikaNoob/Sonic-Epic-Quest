@@ -580,11 +580,9 @@ PLC_SignpostKnuckles:	dc.w 2
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - ending sequence
 ; ---------------------------------------------------------------------------
-PLC_EndingKnuckles:	dc.w $E
-		dc.l Nem_GHZ_1st	; GHZ main patterns
+PLC_EndingKnuckles:	dc.w $D
+		dc.l Nem_GHZ	; GHZ main patterns
 		dc.w 0
-		dc.l Nem_GHZ_2nd	; GHZ secondary	patterns
-		dc.w $39A0
 		dc.l Nem_Stalk		; flower stalk
 		dc.w $6B00
 		dc.l Nem_EndFlower	; flowers
@@ -640,11 +638,9 @@ PLC_SignpostTails:	dc.w 2
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - ending sequence
 ; ---------------------------------------------------------------------------
-PLC_EndingTails:	dc.w $E
-		dc.l Nem_GHZ_1st	; GHZ main patterns
+PLC_EndingTails:	dc.w $D
+		dc.l Nem_GHZ	; GHZ main patterns
 		dc.w 0
-		dc.l Nem_GHZ_2nd	; GHZ secondary	patterns
-		dc.w $39A0
 		dc.l Nem_Stalk		; flower stalk
 		dc.w $6B00
 		dc.l Nem_EndFlower	; flowers
