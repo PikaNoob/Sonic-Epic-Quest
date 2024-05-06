@@ -25,6 +25,18 @@ v_palmuscounter = $FFFFF601 ; counts up to 5 then runs UpdateMusic twice
 Water_Flag         equ       $FFFFFFBC  ; if the level has water
 Saved_Music        equ       $FFFFF608  ; store level music
 
+Snd_Special_FadeOut		equ	$E0
+Snd_Special_SEGA		equ	$E1
+Snd_Special_StopSng		equ	$E4
+RAM_SpriteAddr			equ	$FFFFD000		;(Only used in SegaScreen) Change: $FFFFD000 for s1 or $FFFFB000 for s2
+
+Game_Mode			equ	$FFFFF600		;Delete this variable if you are using the S2 AS disasm
+ModeID_Title			equ	$4
+
+;Don't add these variables if you used the 6 button guide
+RAM_Control_1_Press 		equ	$FFFFF605
+JoyStart			equ	$80
+
 StartOfRom:
 Vectors:	dc.l $FFFE00, EntryPoint, BusError, AddressError
 		dc.l IllegalInstr, ZeroDivide, ChkInstr, TrapvInstr
@@ -3003,65 +3015,8 @@ Angle_Data:	incbin	misc\angles.bin
 ; Sega screen
 ; ---------------------------------------------------------------------------
 
-SegaScreen:                                  ; CODE XREF: loc_39C?j
-				move.b  #$E0,d0
-				bsr.w   PlaySound_Special
-                bsr.w   ClearPLC
-                bsr.w   Pal_FadeFrom
-                lea     ($C00004).l,a6
-                move.w  #$8004,(a6)
-                move.w  #$8230,(a6)
-                move.w  #$8407,(a6)
-                move.w  #$8700,(a6)
-                move.w  #$8B00,(a6)
-                move.w  ($FFFFF60C).w,d0
-                andi.b  #$BF,d0
-                move.w  d0,($C00004).l
-
-loc_24BC:       
-				bsr.w	ClearScreen
-                move.l  #$40000000,($C00004).l
-                lea     (byte_18720).l,a0
-                bsr.w   NemDec
-				lea	($FF0000).l,a1		; load destination, where to decompress mapping
-                lea     (byte_18A56).l,a0
-                move.w  #0,d0
-                bsr.w   EniDec
-				lea	($FF0000).l,a1		; load destination, where to decompress mapping
-                move.l  #$461C0003,d0
-                moveq   #$B,d1
-                moveq   #3,d2
-                bsr.w   ShowVDPGraphics
-                moveq   #0,d0
-                bsr.w   PalLoad2
-                move.b  #$0B,d0
-                bsr.w	PlaySound_Special ;  fuckels chaotix 
-                move.w  #$28,($FFFFF632).w
-                move.w  #0,($FFFFF662).w
-                move.w  #0,($FFFFF660).w
-                move.w  #$D7,($FFFFF614).w ; the amount of frames the segascreen goes on for
-                move.w  ($FFFFF60C).w,d0
-                ori.b   #$40,d0
-                move.w  d0,($C00004).l
-
-Loc_2528:                               ; CODE XREF: 00002542?j
-		move.b	#2,($FFFFF62A).w
-		bsr.w	DelayProgram	
-                bsr.w   PalCycle_SEGA
-                tst.w   ($FFFFF614).w
-                beq.s   loc_2544
-		andi.b	#$80,($FFFFF605).w ; is	Start button pressed?
-                beq.s   loc_2528
-
-loc_2544:                               ; CODE XREF: 0000253A?j
-
-        bsr.w   SegaScreen2 ; go to next screen
-        rts
-
-byte_18720:     incbin   artnem\segaart.bin
-		even
-
-byte_18A56:     dc.b 6, 0, 0, 1, 0, 0, $29, 3, $CF, $F, $F8, 0				 		
+SegaScreen:                        ;XREF: GameModeArray
+     include	"SegaScreen1/code.asm"				 		
 
 SegaScreen2:
     move.b  #$E4,d0             ; set music ID to "stop music"
