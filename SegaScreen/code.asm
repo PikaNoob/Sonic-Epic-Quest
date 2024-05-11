@@ -1,4 +1,4 @@
-
+SegaScreen:
 		jsr	Pal_FadeFrom
 		jsr	ClearPLC
 		jsr	ClearVRAM
@@ -59,8 +59,8 @@ loc_3270_2:
 		move.l	d0,(a1)+
 		dbf	d1,loc_3270_2
 
-		move.b  #$0B,d0
-        bsr.w	PlaySound_Special ;  fuckels chaotix
+		move.b  #Snd_Special_SegaChant,d0
+        jsr	PlaySound_Special
 		jsr	Pal_FadeFrom
 
 		lea	(Maps_SegaLogoClassic).l,a1
@@ -172,7 +172,7 @@ SEGALogo_Delay2:
 
 ;===================================================================================
 ArtUnc_SegaLogoClassic:
-		incbin	"SegaScreen1\GFX.bin"
+		incbin	"SegaScreen\GFX.bin"
 		even
 	
 Maps_SegaLogoClassic:
@@ -183,12 +183,12 @@ Maps_SegaLogoClassic:
 		even
 
 Pal_SegaLogoClassic:
-		incbin	"SegaScreen1\PAL.bin"
+		incbin	"SegaScreen\PAL.bin"
 		even
 
 
 PalCyc_SegaLogoClassic:
-		incbin	"SegaScreen1\ANIPAL.bin"
+		incbin	"SegaScreen\ANIPAL.bin"
 		even
 
 ;====================================================================================

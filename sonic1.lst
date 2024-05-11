@@ -1288,6 +1288,7 @@
 00000000 =000000E0                  Snd_Special_FadeOut		equ	$E0
 00000000 =000000E1                  Snd_Special_SEGA		equ	$E1
 00000000 =000000E4                  Snd_Special_StopSng		equ	$E4
+00000000 =0000000B                  Snd_Special_SegaChant	equ	$0B
 00000000 =FFFFD000                  RAM_SpriteAddr			equ	$FFFFD000		;(Only used in SegaScreen) Change: $FFFFD000 for s1 or $FFFFB000 for s2
 00000000                            
 00000000 =FFFFF600                  Game_Mode			equ	$FFFFF600		;Delete this variable if you are using the S2 AS disasm
@@ -4335,9 +4336,9 @@
 000024AE                            ; Sega screen
 000024AE                            ; ---------------------------------------------------------------------------
 000024AE                            
-000024AE                            SegaScreen:                        ;XREF: GameModeArray
-000024AE                                 include	"SegaScreen1/code.asm"				 		
-000024AE                            
+000024AE                            Segah:
+000024AE                                 include	"SegaScreen/code.asm"			 		
+000024AE                            SegaScreen:
 000024AE 4EB8 1CE4                  		jsr	Pal_FadeFrom
 000024B2 4EB8 14DC                  		jsr	ClearPLC
 000024B6 4EB9 0000 0000             		jsr	ClearVRAM
@@ -4398,8 +4399,8 @@
 0000254A 22C0                       		move.l	d0,(a1)+
 0000254C 51C9 FFFC                  		dbf	d1,loc_3270_2
 00002550                            
-00002550 103C 000B                  		move.b  #$0B,d0
-00002554 6100 EB7E                          bsr.w	PlaySound_Special ;  fuckels chaotix
+00002550 103C 000B                  		move.b  #Snd_Special_SegaChant,d0
+00002554 4EB8 10D4                          jsr	PlaySound_Special
 00002558 4EB8 1CE4                  		jsr	Pal_FadeFrom
 0000255C                            
 0000255C 43F9 0000 0000             		lea	(Maps_SegaLogoClassic).l,a1
@@ -4511,7 +4512,7 @@
 00002676                            
 00002676                            ;===================================================================================
 00002676                            ArtUnc_SegaLogoClassic:
-00002676                            		incbin	"SegaScreen1\GFX.bin"
+00002676                            		incbin	"SegaScreen\GFX.bin"
 00002C96                            		even
 00002C96                            	
 00002C96                            Maps_SegaLogoClassic:
@@ -4522,12 +4523,12 @@
 00002CF6                            		even
 00002CF6                            
 00002CF6                            Pal_SegaLogoClassic:
-00002CF6                            		incbin	"SegaScreen1\PAL.bin"
+00002CF6                            		incbin	"SegaScreen\PAL.bin"
 00002D16                            		even
 00002D16                            
 00002D16                            
 00002D16                            PalCyc_SegaLogoClassic:
-00002D16                            		incbin	"SegaScreen1\ANIPAL.bin"
+00002D16                            		incbin	"SegaScreen\ANIPAL.bin"
 00002D5C                            		even
 00002D5C                            
 00002D5C                            ;====================================================================================

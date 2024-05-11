@@ -28,6 +28,7 @@ Saved_Music        equ       $FFFFF608  ; store level music
 Snd_Special_FadeOut		equ	$E0
 Snd_Special_SEGA		equ	$E1
 Snd_Special_StopSng		equ	$E4
+Snd_Special_SegaChant	equ	$0B
 RAM_SpriteAddr			equ	$FFFFD000		;(Only used in SegaScreen) Change: $FFFFD000 for s1 or $FFFFB000 for s2
 
 Game_Mode			equ	$FFFFF600		;Delete this variable if you are using the S2 AS disasm
@@ -3015,8 +3016,8 @@ Angle_Data:	incbin	misc\angles.bin
 ; Sega screen
 ; ---------------------------------------------------------------------------
 
-SegaScreen:                        ;XREF: GameModeArray
-     include	"SegaScreen1/code.asm"				 		
+Segah:
+     include	"SegaScreen/code.asm"			 		
 
 SegaScreen2:
     move.b  #$E4,d0             ; set music ID to "stop music"
