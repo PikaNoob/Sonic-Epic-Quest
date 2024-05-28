@@ -3180,7 +3180,7 @@ TitleScreen:				; XREF: GameModeArray
 		move.w	#0,d0
 		bsr.w	EniDec
 		lea	($FF0000).l,a1
-		vram	$C206,d0
+		vram	$C208,d0
 		moveq	#$21,d1	; cols
 		moveq	#$15,d2	; rows
 		bsr.w	ShowVDPGraphics
@@ -14506,7 +14506,7 @@ Obj0E_Index:	dc.w Obj0E_Main-Obj0E_Index
 
 Obj0E_Main:				; XREF: Obj0E_Index
 		addq.b	#2,$24(a0)
-		move.w	#$F0,8(a0)
+		move.w	#$F8,8(a0)
 		move.w	#$DE,$A(a0)
 		move.l	#Map_obj0E,4(a0)
 		move.w   #$4380,2(a0)
@@ -14574,7 +14574,7 @@ Obj0F_Main:				; XREF: Obj0F_Index
 		cmpi.b	#3,$1A(a0)	; is the object	"TM"?
 		bne.s	locret_A6F8	; if not, branch
 		move.w	#$4510,2(a0)	; "TM" specific	code
-		move.w	#$170,8(a0)
+		move.w	#$178,8(a0)
 		move.w	#$F8,$A(a0)
 
 locret_A6F8:				; XREF: Obj0F_Index
