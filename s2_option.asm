@@ -160,7 +160,7 @@ OptionScreen_Select_Not1P:
 ; ===========================================================================
 ; loc_90D8:
 OptionScreen_Select_Other:
-		move.b	#4,($FFFFF600).w ; go to title screen
+		bsr.w   brickheadsScreen ; go to next screen
 		rts
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||

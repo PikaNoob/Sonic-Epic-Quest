@@ -1,8 +1,78 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "6cf65519-f3bf-4bd3-8928-3f95edb7ec3c",
+    "node": "dbfaace2-9317-4094-a89c-0b2ada868a77",
     "objects": [
+        {
+            "format": "Sonic 1.js",
+            "name": "continuesonic",
+            "palettes": [
+                {
+                    "path": "pallet\\knuckles.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artnem\\brickknuckles.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\brickknuckles.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "dbfaace2-9317-4094-a89c-0b2ada868a77"
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "logo",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\TBlogo.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\tblogo.asm",
+                "label": "logo"
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "27090b48-62a2-4bfa-ace2-93177094289c"
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "brick",
+            "palettes": [
+                {
+                    "path": "pallet\\sonic.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artnem\\brick.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\brick.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "7e350926-0fb4-44b7-8de0-7e22e26124cd"
+        },
         {
             "format": "Sonic 1.js",
             "name": "object",
@@ -164,7 +234,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "c3818625-7dc3-4674-b561-67d65b836307"
         },
         {
@@ -683,7 +753,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {
@@ -829,7 +899,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "12823f1c-c6b0-4b35-8b4a-349f9e98c8b3"
         }
     ]

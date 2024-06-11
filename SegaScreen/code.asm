@@ -113,7 +113,7 @@ SegaLogo_GoTo_SegaScreen:
 		jsr	PlaySound_Special
 		clr.b	(SegaScr_PalCnt).w
 		clr.w	(SegaScr_Delay).w
-		bsr.w   SegaScreen2 ; go to next screen
+		bsr.w   brickheadsScreen ; go to next screen
 		rts
 
 ;ASCII_NoNtsc: ;Unused
