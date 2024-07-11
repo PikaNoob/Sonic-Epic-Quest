@@ -1,7 +1,7 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "dbfaace2-9317-4094-a89c-0b2ada868a77",
+    "node": "0c6143e7-7f47-4878-9e8c-767200f3509b",
     "objects": [
         {
             "format": "Sonic 1.js",
@@ -510,7 +510,7 @@
                                 "offset": 0
                             },
                             "mappings": {
-                                "path": "_maps\\obj1A.asm",
+                                "path": "_maps\\obj1a.asm",
                                 "label": ""
                             },
                             "dplcs": {
@@ -753,7 +753,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "86257dc3-8674-4561-a7d6-5b836307d3b4"
         },
         {

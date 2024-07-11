@@ -92,7 +92,7 @@ PLC_GHZ:	dc.w $A
 		dc.l Nem_GHZ		; GHZ main patterns
 		dc.w 0
 		dc.l Nem_Stalk		; flower stalk
-		dc.w $6B00
+		dc.w $6280
 		dc.l Nem_PplRock	; purple rock
 		dc.w $7A00
 		dc.l Nem_Crabmeat	; crabmeat enemy
@@ -123,7 +123,7 @@ PLC_GHZ2:	dc.w 5
 		dc.l Nem_GhzWall1	; breakable wall
 		dc.w $A1E0
 		dc.l Nem_GhzWall2	; normal wall
-		dc.w $6980
+		dc.w $7D00
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------

@@ -3088,7 +3088,7 @@ LoadPaletteCont2:
 		bsr.w	PalLoad1	; load continue	screen pallet
 ;		move.b	#$03,d0
 	;	bsr.w	PlaySound	; play brickheads	music
-		move.w	#659,($FFFFF614).w ; set time delay to 11 seconds
+		move.w	#359,($FFFFF614).w ; set time delay to 11 seconds
 		clr.l	($FFFFF700).w
 		move.l	#$1000000,($FFFFF704).w
 		move.b	#$90,($FFFFD000).w ; load Sonic	object
@@ -12194,7 +12194,7 @@ Obj1A_Collapse:				; XREF: Obj1A_ChkTouch
 
 loc_847A:				; XREF: Obj1A_Touch
 		lea	(Obj53_Data1).l,a4
-		moveq	#$18,d1
+		moveq	#$15,d1 ; tile amount
 		addq.b	#2,$1A(a0)
 
 loc_8486:				; XREF: Obj53_Collapse
@@ -19727,7 +19727,7 @@ Obj44_Index:	dc.w Obj44_Main-Obj44_Index
 Obj44_Main:				; XREF: Obj44_Index
 		addq.b	#2,$24(a0)
 		move.l	#Map_obj44,4(a0)
-		move.w	#$434C,2(a0)
+		move.w	#($7D00/$20),2(a0)
 		ori.b	#4,1(a0)
 		move.b	#8,$19(a0)
 		move.b	#6,$18(a0)
@@ -39891,7 +39891,7 @@ AniArt_GHZ:				; XREF: AniArt_Index
 		lea	$100(a1),a1	; load next frame
 
 loc_1C078:
-		move.l	#$6F000001,($C00004).l ; VRAM address
+		move.l	#$63000001,($C00004).l ; VRAM address
 		move.w	#7,d1		; number of 8x8	tiles
 		bra.w	LoadTiles
 ; ===========================================================================
@@ -39908,7 +39908,7 @@ loc_1C08A:
 		lea	$200(a1),a1
 
 loc_1C0AE:
-		move.l	#$6B800001,($C00004).l
+		move.l	#$5F000001,($C00004).l
 		move.w	#$F,d1
 		bra.w	LoadTiles
 ; ===========================================================================
@@ -39930,7 +39930,7 @@ loc_1C0E8:
 		move.w	d0,d1
 		add.w	d0,d0
 		add.w	d1,d0
-		move.l	#$6D800001,($C00004).l
+		move.l	#$61000001,($C00004).l
 		lea	(Art_GhzFlower2).l,a1 ;	load small flower patterns
 		lea	(a1,d0.w),a1
 		move.w	#$B,d1
@@ -44539,7 +44539,7 @@ Music81:	incbin	sound\music81.bin
 		even
 Music82:	incbin	sound\music82.bin
 		even
-Music83:	include sound\music83.asm
+Music83:	include sound\epicboss.asm
 		even
 Music84:	incbin	sound\music84.bin
 		even
@@ -44594,7 +44594,7 @@ Music9C:	include	sound\music9C.asm
 		even	
 Music9D:	incbin	sound\music9D.bin
 		even	
-Music9E:	incbin	sound\music9E.bin
+Music9E:	incbin sound\music9E.bin
 		even		
 Music9F:	include	sound\seqextralife.asm
 		even		
