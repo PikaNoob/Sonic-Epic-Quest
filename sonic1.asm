@@ -44539,7 +44539,7 @@ Music81:	incbin	sound\music81.bin
 		even
 Music82:	incbin	sound\music82.bin
 		even
-Music83:	include sound\epicboss.asm
+Music83:	include sound\music83.asm
 		even
 Music84:	incbin	sound\music84.bin
 		even
