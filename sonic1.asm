@@ -3821,7 +3821,6 @@ LevelMenuText:
 ; Music	playlist
 ; ---------------------------------------------------------------------------
 MusicList:	dc.b	$81, $84, $87, $8A, $8D, $90, $93, $0F
-
 ; ===========================================================================
 
 ; ---------------------------------------------------------------------------
@@ -42770,7 +42769,7 @@ Sound_ExIndex:
 ; ---------------------------------------------------------------------------
 
 Sound_E1:
-		lea	(SegaPCM).l,a2		; load PCM sample
+		;lea	(SegaPCM).l,a2		; load PCM sample
 		move.l	#$8000,d3		; load sample size
 		move.b	#$2A,($A04000).l
 
@@ -44609,7 +44608,7 @@ MusicIndex00:
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F, music10		
-                dc.l    music11, music12
+                dc.l    music11, music12, music13
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
 Music02:	include	sound\music02.asm
@@ -44645,6 +44644,8 @@ music10:	incbin	sound\music10.bin
 music11:	incbin	sound\music11.bin
 		even
 music12:	incbin	sound\futuresecretzonemusic.bin
+		even
+music13:	incbin	sound\secretzone2.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
@@ -44795,8 +44796,8 @@ SoundDA:	incbin	sound\Slide.bin
 		even	
 SoundDB:	incbin	sound\Land.bin
 		even						
-SegaPCM:	incbin	sound\segapcm.bin
-		even
+;SegaPCM:	incbin	sound\segapcm.bin
+;		even
 Art_Sonic_Miles:	incbin	artunc\soncmils.bin	; level select s2 background
 		even
 ; ===========================================================================
