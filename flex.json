@@ -1,8 +1,132 @@
 {
     "Flex": 2,
     "name": "epic",
-    "node": "3aedd014-f8be-4cd0-923d-963565a48f65",
+    "node": "cb327084-eb9f-44fb-bea6-8900a69e395c",
     "objects": [
+        {
+            "format": "Sonic 1.js",
+            "name": "continuesonic",
+            "palettes": [
+                {
+                    "path": "pallet\\knuckles.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artnem\\brickknuckles.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\brickknuckles.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "dbfaace2-9317-4094-a89c-0b2ada868a77"
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "logo",
+            "palettes": [],
+            "art": {
+                "path": "artnem\\TBlogo.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\tblogo.asm",
+                "label": "logo"
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "27090b48-62a2-4bfa-ace2-93177094289c"
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "brick",
+            "palettes": [
+                {
+                    "path": "pallet\\sonic.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "artnem\\brick.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "_maps\\brick.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "7e350926-0fb4-44b7-8de0-7e22e26124cd"
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "object",
+            "palettes": [
+                {
+                    "path": "pallet\\levelsel.bin",
+                    "length": 4
+                },
+                {
+                    "path": "",
+                    "length": 2
+                }
+            ],
+            "art": {
+                "path": "artunc\\menutext.bin",
+                "compression": "Uncompressed",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "8564f74e-ac54-4434-8c5b-9c028feed886"
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "titlescreenoption",
+            "palettes": [
+                {
+                    "path": "pallet\\title.bin",
+                    "length": 4
+                }
+            ],
+            "art": {
+                "path": "artnem\\titlefor.bin",
+                "compression": "Nemesis",
+                "offset": 0
+            },
+            "mappings": {
+                "path": "..\\..\\..\\..\\Downloads\\nsew 2.asm",
+                "label": "_1Player2Vs_Mappings"
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "uuid": "6cf65519-f3bf-4bd3-8928-3f95edb7ec3c"
+        },
         {
             "name": "misc",
             "children": [
@@ -386,7 +510,7 @@
                                 "offset": 0
                             },
                             "mappings": {
-                                "path": "_maps\\obj1A.asm",
+                                "path": "_maps\\obj1a.asm",
                                 "label": ""
                             },
                             "dplcs": {
@@ -775,7 +899,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "uuid": "12823f1c-c6b0-4b35-8b4a-349f9e98c8b3"
         }
     ]

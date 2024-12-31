@@ -31,10 +31,10 @@
 	dc.l Blk16_SBZ+$F000000
 	dc.l Blk256_SBZ
 	dc.b 0,	$86, 9,	9
-	dc.l Nem_GHZ_2nd	; main load block for ending
-	dc.l Blk16_GHZ
+	dc.l Nem_GHZ	; main load block for ending
+ 	dc.l Blk16_GHZ
 	dc.l Blk256_GHZ
-	dc.b 0,	$86, $13, $13
+	dc.b 0,	$81, $13, $13
 	dc.l Nem_ABZ+$2A000000
 	dc.l Blk16_ABZ+$2B000000
 	dc.l Blk256_ABZ

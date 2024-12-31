@@ -25,6 +25,19 @@ v_palmuscounter = $FFFFF601 ; counts up to 5 then runs UpdateMusic twice
 Water_Flag         equ       $FFFFFFBC  ; if the level has water
 Saved_Music        equ       $FFFFF608  ; store level music
 
+Snd_Special_FadeOut		equ	$E0
+Snd_Special_SEGA		equ	$E1
+Snd_Special_StopSng		equ	$E4
+Snd_Special_SegaChant	equ	$0B
+RAM_SpriteAddr			equ	$FFFFD000		;(Only used in SegaScreen) Change: $FFFFD000 for s1 or $FFFFB000 for s2
+
+Game_Mode			equ	$FFFFF600		;Delete this variable if you are using the S2 AS disasm
+ModeID_Title			equ	$4
+
+;Don't add these variables if you used the 6 button guide
+RAM_Control_1_Press 		equ	$FFFFF605
+JoyStart			equ	$80
+
 StartOfRom:
 Vectors:	dc.l $FFFE00, EntryPoint, BusError, AddressError
 		dc.l IllegalInstr, ZeroDivide, ChkInstr, TrapvInstr
@@ -3003,109 +3016,121 @@ Angle_Data:	incbin	misc\angles.bin
 ; Sega screen
 ; ---------------------------------------------------------------------------
 
-SegaScreen:                                  ; CODE XREF: loc_39C?j
-				move.b  #$E0,d0
-				bsr.w   PlaySound_Special
-                bsr.w   ClearPLC
-                bsr.w   Pal_FadeFrom
-                lea     ($C00004).l,a6
-                move.w  #$8004,(a6)
-                move.w  #$8230,(a6)
-                move.w  #$8407,(a6)
-                move.w  #$8700,(a6)
-                move.w  #$8B00,(a6)
-                move.w  ($FFFFF60C).w,d0
-                andi.b  #$BF,d0
-                move.w  d0,($C00004).l
+Segah:
+     include	"SegaScreen/code.asm"			 		
 
-loc_24BC:       
-				bsr.w	ClearScreen
-                move.l  #$40000000,($C00004).l
-                lea     (byte_18720).l,a0
-                bsr.w   NemDec
-				lea	($FF0000).l,a1		; load destination, where to decompress mapping
-                lea     (byte_18A56).l,a0
-                move.w  #0,d0
-                bsr.w   EniDec
-				lea	($FF0000).l,a1		; load destination, where to decompress mapping
-                move.l  #$461C0003,d0
-                moveq   #$B,d1
-                moveq   #3,d2
-                bsr.w   ShowVDPGraphics
-                moveq   #0,d0
-                bsr.w   PalLoad2
-                move.b  #$0B,d0
-                bsr.w	PlaySound_Special ;  fuckels chaotix 
-                move.w  #$28,($FFFFF632).w
-                move.w  #0,($FFFFF662).w
-                move.w  #0,($FFFFF660).w
-                move.w  #$D7,($FFFFF614).w ; the amount of frames the segascreen goes on for
-                move.w  ($FFFFF60C).w,d0
-                ori.b   #$40,d0
-                move.w  d0,($C00004).l
 
-Loc_2528:                               ; CODE XREF: 00002542?j
-		move.b	#2,($FFFFF62A).w
-		bsr.w	DelayProgram	
-                bsr.w   PalCycle_SEGA
-                tst.w   ($FFFFF614).w
-                beq.s   loc_2544
-		andi.b	#$80,($FFFFF605).w ; is	Start button pressed?
-                beq.s   loc_2528
+; ---------------------------------------------------------------------------
+; brickheads screen
+; ---------------------------------------------------------------------------
 
-loc_2544:                               ; CODE XREF: 0000253A?j
+brickheadsScreen:				; XREF: GameModeArray
+        move.b  #$E4,d0             ; set music ID to "stop music"
+        jsr     Playsound_Special.w     ; play ID
+		bsr.w	Pal_FadeFrom
+		move	#$2700,sr	; disable interrupts
+		move.w	($FFFFF60C).w,d0
+		andi.b	#$BF,d0
+		move.w	d0,($C00004).l
+		lea	($C00004).l,a6
+		move.w	#$8004,(a6)
+		move.w	#$8700,(a6)
+		bsr.w	ClearScreen
+		lea	($FFFFD000).w,a1
+		moveq	#0,d0
+		move.w	#$7FF,d1
 
-        bsr.w   SegaScreen2 ; go to next screen
-        rts
+brick_ClrObjRam:
+		move.l	d0,(a1)+
+		dbf	d1,brick_ClrObjRam ; clear object RAM
 
-byte_18720:     incbin   artnem\segaart.bin
-		even
+		; load title card patterns
+		vram	$B000
+		lea	(Nem_TitleCard).l,a0
+		bsr.w	NemDec
+		
+		; load brick patterns
+		vram	$9000
+		lea	(Nem_brick).l,a0
+		bsr.w	NemDec
+		
+		; load brickheads logo patterns
+		vram	$9A00
+		lea	(Nem_tblogo).l,a0
+		bsr.w	NemDec
+		
+		; load Sonic patterns
+		vram	$A000
+		lea	(Nem_brickSonic).l,a0
+	;	bsr.w	NemDec
+		cmpi.b	#$01, ($FFFFFF8B).w	
+		bne.s   LoadbrickArtContinue
+		lea	(Nem_bricktails).l,a0
+LoadbrickArtContinue:
+        cmpi.b	#$02, ($FFFFFF8B).w	
+		bne.s   LoadbrickArtContinue2
+		lea	(Nem_brickknuckles).l,a0	
+LoadbrickArtContinue2:		
+		bsr.w	NemDec
+		
+palletesload:
+		moveq	#10,d1
+		jsr	ContScrCounter	; run countdown	(start from 10)
+		moveq	#$12,d0
+		cmpi.b	#$01, ($FFFFFF8B).w	
+		bne.s   LoadPaletteCont
+		moveq	#$1A,d0
+LoadPaletteCont:	
+        cmpi.b	#$02, ($FFFFFF8B).w	
+		bne.s   LoadPaletteCont2
+		moveq	#$18,d0	
+LoadPaletteCont2:		
+		bsr.w	PalLoad1	; load continue	screen pallet
+;		move.b	#$03,d0
+	;	bsr.w	PlaySound	; play brickheads	music
+		move.w	#359,($FFFFF614).w ; set time delay to 11 seconds
+		clr.l	($FFFFF700).w
+		move.l	#$1000000,($FFFFF704).w
+		move.b	#$90,($FFFFD000).w ; load Sonic	object
+	;	move.b	#$80,($FFFFD040).w ; load brickheads screen objects
+	;	move.b	#$80,($FFFFD080).w ;
+		move.b	#3,($FFFFD098).w
+		move.b	#4,($FFFFD09A).w
+		move.b	#$80,($FFFFD0C0).w
+		move.b	#4,($FFFFD0E4).w
+		jsr	ObjectsLoad
+		jsr	BuildSprites
+		move.w	($FFFFF60C).w,d0
+		ori.b	#$40,d0
+		move.w	d0,($C00004).l
+		bsr.w	Pal_FadeTo
 
-byte_18A56:     dc.b 6, 0, 0, 1, 0, 0, $29, 3, $CF, $F, $F8, 0				 		
+; ---------------------------------------------------------------------------
+; brickheads screen main loop
+; ---------------------------------------------------------------------------
 
-SegaScreen2:
-    move.b  #$E4,d0             ; set music ID to "stop music"
-    jsr     Playsound_Special.w     ; play ID
-    jsr     Pal_FadeFrom.w          ; fade palettes out
-    jsr     ClearScreen.w           ; clear the plane mappings
-    ; load art, mappings and the palette
-	
-    lea     ($FF0000).l,a1          ; load dump location
-    lea     MAPS_SEGA.l,a0          ; load compressed mappings address
-    move.w  #320,d0             ; prepare pattern index value to patch to mappings
-    jsr     EniDec.w            ; decompress and dump
-    lea     ($FF0000).l,a1
-    move.l  #$60000003,d0
-    moveq   #39,d1
-    moveq   #30,d2
-    bsr.w   ShowVDPGraphics         ; flush mappings to VRAM
-    move.l  #$68000000,($FFC00004).l    ; set vdp loc
-    lea     ART_SEGA.l,a0           ; load background art
-    jsr     NemDec              ; run NemDec to decompress art for display
-    lea Pal_SEGANew.l,a0        ; load this palette
-    lea ($FFFFFB80).l,a1        ; set as line 2
-    move.w  #$F,d0	
- 
-SegaScreen_PalLoop2:
-    move.l  (a0)+,(a1)+         ; copy colours to buffer
-    move.l  (a0)+,(a1)+         ; ''
-    dbf d0,SegaScreen_PalLoop2      ; repeat until done
-    jsr Pal_FadeTo          ; fade palette in
-    move.b  #$A3,d0             ; set music ID to "splash" stdh: hurt
-    jsr     Playsound_Special.w     ; play ID
-    move.w  #2*60,($FFFFF614).w     ; set delay time (3 seconds on a 60hz system)
- 
-Sega_MainLoop2:
-    move.b  #2,($FFFFF62A).w        ; set V-blank routine to run
-    jsr DelayProgram.w          ; wait for V-blank (decreases "Demo_Time_left")
-    tst.b   ($FFFFF605).w           ; has player 1 pressed start button?
-    bmi.s   sega_GotoTitle2         ; if so, branch
-    tst.w   ($FFFFF614).w           ; has the delay time finished?
-    bne.s   Sega_MainLoop2          ; if not, branch
- 
-sega_GotoTitle2:
+brick_MainLoop:
+        tst.b   ($FFFFF605).w           ; has player 1 pressed start button?
+        bmi.s   gototitle         ; if so, branch
+		move.b	#$16,($FFFFF62A).w
+		bsr.w	DelayProgram
+		cmpi.b	#6,($FFFFD024).w
+		bcc.s	loc_4DF22
+		move	#$2700,sr		; disable interrupts
+		move.w	($FFFFF614).w,d1
+		divu.w	#$3C,d1
+		andi.l	#$F,d1
+		jsr	ContScrCounter
+		move	#$2300,sr		; enable interrupts
+
+loc_4DF22:
+		jsr	ObjectsLoad
+		jsr	BuildSprites
+		tst.w	($FFFFF614).w
+		bne.w	brick_MainLoop
+gototitle:
     move.b  #$04,($FFFFF600).w      ; set the screen mode to Title Screen
-    rts                     ; return
+		rts	
 ; ==========================================================================================
 ; ---------------------------------------------------------------------------
 ; Title	screen
@@ -3170,7 +3195,7 @@ TitleScreen:				; XREF: GameModeArray
 		bsr.w	NemDec
 
 		; load Sonic title screen patterns
-		vram	$6000
+		vram	$7000
 		lea	(Nem_TitleSonic).l,a0
 		bsr.w	NemDec
 
@@ -3224,7 +3249,7 @@ TitleScreen:				; XREF: GameModeArray
 		move.w	#0,d0
 		bsr.w	EniDec
 		lea	($FF0000).l,a1
-		vram	$C206,d0
+		vram	$C208,d0
 		moveq	#$21,d1	; cols
 		moveq	#$15,d2	; rows
 		bsr.w	ShowVDPGraphics
@@ -3249,7 +3274,7 @@ Title_ClrObjRam2:
 		dbf	d1,Title_ClrObjRam2
 		
 		move.b	#$E,($FFFFD040).w ; load big Sonic object
-		move.b	#$F,($FFFFD080).w ; load "PRESS	START BUTTON" object
+		move.b	#$10,($FFFFD080).w ; load "PRESS	START BUTTON" object
 		move.b	#$F,($FFFFD0C0).w ; load "TM" object
 		move.b	#3,($FFFFD0DA).w
 		move.b	#$F,($FFFFD100).w
@@ -3337,9 +3362,11 @@ loc_3230:
 		andi.b	#Start,(Joypad|Press)	; check if Start is pressed
 		beq.w	loc_317C		; if not, branch
 
+
 Title_ChkLevSel:
-;		tst.b	($FFFFFFE0).w		; check	if level select	code is	on
-;		beq.w	PlayLevel2		; if not, play level
+
+		tst.b	($FFFFFF86).w		; check	if options flag is	on
+		beq.w	PlayLevel		; if not, play level
 		btst	#iA,(Joypad|Held).w	; check if A is held
 		beq.w	PlayLevel2		; if not, play level
 		moveq	#2,d0
@@ -3794,7 +3821,6 @@ LevelMenuText:
 ; Music	playlist
 ; ---------------------------------------------------------------------------
 MusicList:	dc.b	$81, $84, $87, $8A, $8D, $90, $93, $0F
-
 ; ===========================================================================
 
 ; ---------------------------------------------------------------------------
@@ -5950,7 +5976,197 @@ Map_obj80tails:
 Map_obj80knuckles:
 	include "_maps\obj80knuckles.asm"	
 	even
+; ---------------------------------------------------------------------------
+; Object 90 - Sonic on the brickheads splash screen
+; ---------------------------------------------------------------------------
 
+obj90:					; XREF: Obj_Index
+		moveq	#0,d0
+		move.b	$24(a0),d0
+		move.w	obj90_Index(pc,d0.w),d1
+		jsr	obj90_Index(pc,d1.w)
+		jmp	DisplaySprite
+; ===========================================================================
+obj90_Index:	dc.w obj90_Main-obj90_Index
+		dc.w obj90_ChkLand-obj90_Index
+		dc.w obj90_Animate-obj90_Index
+		dc.w waiting-obj90_Index
+; ===========================================================================
+
+obj90_Main:				; XREF: obj90_Index
+		addq.b	#2,$24(a0)
+		move.w	#$150,8(a0)
+		move.w	#$170,$C(a0)
+		cmpi.b	#$01, ($FFFFFF8B).w	 ; are you tails
+		bne.s   loadstuff ; if not continue
+		move.w	#$168,$C(a0) ; make him walk higher cause hes a short bitch
+loadstuff:
+		bsr.w	Map_Characters
+		;move.l	#Map_Sonic,4(a0)
+		move.w	#$780,2(a0)
+		move.b	#4,1(a0)
+		move.b	#2,$18(a0)
+		bset	#0,$22(a0)
+		move.b	#$1,$1C(a0)	; use "floating" animation
+		move.w	#-$200,$10(a0)	; make Sonic fall from above
+
+obj90_ChkLand:				; XREF: obj90_Index
+		cmpi.w	#$A0,8(a0)	; has Sonic landed yet?
+		bne.s	obj90_ShowFall	; if not, branch
+		addq.b	#2,$24(a0)
+		clr.w	$10(a0)		; stop Sonic falling
+		;bsr.w	Map_ContinueScreen
+		;move.w	#$8500,2(a0)
+		jsr	SingleObjLoad
+		bne.s	obj90_ShowFall
+		move.b	#$91,0(a1)	; load explosion object
+		move.l	#Map_bricksonic,4(a0)
+		cmpi.b	#$02, ($FFFFFF8B).w	 ; are you knux
+		bne.s   moreee ; if not continue
+		move.l	#Map_brickknuckles,4(a0)
+		
+moreee:
+		move.w	#$8500,2(a0)
+		move.b	#0,$1C(a0)	
+		lea	(Ani_obj4A).l,a1
+		jmp	AnimateSprite		
+; ===========================================================================
+
+obj90_ShowFall:				; XREF: obj90_ChkLand
+		jsr	SpeedToPos
+		cmpi.b	#$01, ($FFFFFF8B).w	
+		bne.s   obj90_ShowFall_rts
+		jsr	Tails_Animate
+		jmp	LoadTailsDynPLC
+obj90_ShowFall_rts:
+        cmpi.b	#$02, ($FFFFFF8B).w	
+		bne.s   obj90_ShowFall_rts2
+		jsr	Knuckles_Animate
+		jmp	LoadKnucklesDynPLC
+obj90_ShowFall_rts2:		
+		jsr	Sonic_Animate
+		jmp	LoadSonicDynPLC
+; ===========================================================================
+
+obj90_Animate:				; XREF: obj90_Index
+		addq.b	#2,$24(a0)
+
+		cmpi.b	#$1, ($FFFFF60E).w	; is the multiple character flag set to $01 (Metal Sonic)?
+		bne.s	waiting		; if not, load Sonic's art
+		move.b	#7,$1C(a0)
+		jsr	Sonic_Animate
+		jmp	LoadSonicDynPLC
+
+waiting: ; XREF: obj90_Index
+		subq.b	#2,$24(a0)	; switch to "Obj3D_ShipMove" routine
+	
+        rts	
+		
+Map_bricksonic:
+	include "_maps\bricksonic.asm"
+Map_brickknuckles:
+	include "_maps\brickknuckles.asm"
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Object 91 -brick for splash screen
+; ---------------------------------------------------------------------------
+
+obj91:					; XREF: Obj_Index
+		moveq	#0,d0
+		move.b	$24(a0),d0
+		move.w	obj91_Index(pc,d0.w),d1
+		jsr	obj91_Index(pc,d1.w)
+		jmp	DisplaySprite
+	;	lea	(Ani_obj91).l,a1
+	;	jmp	AnimateSprite
+; ===========================================================================
+obj91_Index:	dc.w obj91_Main-obj91_Index
+		dc.w obj91_ChkLand-obj91_Index
+		dc.w obj91_Wait-obj91_Index
+
+; ===========================================================================
+
+obj91_Main:				; XREF: obj91_Index
+		addq.b	#2,$24(a0)
+		move.w	#$A0,8(a0)
+		move.w	#$C0,$C(a0)
+		;bsr.w	Map_Brick
+		move.l	#Map_brick,4(a0)
+		move.w	#($9000/$20),2(a0)	
+		move.b	#4,1(a0)
+		move.b	#2,$18(a0)
+		move.b	#0,$1C(a0)	; use "floating" animation
+		move.w	#$400,$12(a0)	; make Sonic fall from above
+
+obj91_ChkLand:				; XREF: obj91_Index
+		cmpi.w	#$150,$C(a0)	; has Sonic landed yet?
+		bne.s	obj91_Wait	; if not, branch
+		addq.b	#2,$24(a0)
+		clr.w	$12(a0)		; stop Sonic falling
+	;	move.b	#5,$1C(a0)
+		jsr	SingleObjLoad
+		bne.s	obj91_Wait
+		move.b	#$92,0(a1)	; load explosion object
+		move.b	#$b9,d0
+		jsr 	PlaySound	; play brickheads	music
+		move.w  #$01,($FFFFF60E).w ;set brick land flag to 1
+; ===========================================================================
+obj91_Wait:
+		jsr	SpeedToPos
+		lea	(Ani_obj4a).l,a1
+		jmp	AnimateSprite
+		;rts	
+
+Map_brick:
+	include "_maps\brick.asm"
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Object 92 - the brickheads logo
+; ---------------------------------------------------------------------------
+obj92:					; XREF: Obj_Index
+		moveq	#0,d0
+		move.b	$24(a0),d0
+		move.w	obj92_Index(pc,d0.w),d1
+		jsr	obj92_Index(pc,d1.w)
+		jmp	DisplaySprite
+	;	lea	(Ani_obj92).l,a1
+	;	jmp	AnimateSprite
+; ===========================================================================
+obj92_Index:	dc.w obj92_Main-obj92_Index
+		dc.w obj92_ChkLand-obj92_Index
+		dc.w obj92_Wait-obj92_Index
+
+; ===========================================================================
+
+obj92_Main:				; XREF: obj92_Index
+		addq.b	#2,$24(a0)
+		move.w	#$A0,8(a0)
+		move.w	#$200,$C(a0)
+		;bsr.w	Map_Brick
+		move.l	#Map_TBlogo,4(a0)
+		move.w	#($9A00/$20),2(a0)	
+		move.b	#4,1(a0)
+		move.b	#2,$18(a0)
+		move.b	#0,$1C(a0)	; use "floating" animation
+		move.w	#-$400,$12(a0)	; make Sonic fall from above
+
+obj92_ChkLand:				; XREF: obj92_Index
+		cmpi.w	#$190,$C(a0)	; has Sonic landed yet?
+		bne.s	obj92_Wait	; if not, branch
+		addq.b	#2,$24(a0)
+		clr.w	$12(a0)		; stop Sonic falling
+	;	move.b	#5,$1C(a0)
+
+		move.w  #$01,($FFFFF60E).w ;set brick land flag to 1
+; ===========================================================================
+obj92_Wait:
+		jsr	SpeedToPos
+		lea	(Ani_obj4A).l,a1
+		jmp	AnimateSprite
+		;rts	
+
+Map_TBlogo:
+	include "_maps\tblogo.asm"
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Ending sequence in Green Hill	Zone
@@ -6254,6 +6470,7 @@ Obj87_Main:				; XREF: Obj87_Index
 Obj87_Main2:				; XREF: Obj87_Main
 		addq.b	#2,$25(a0)
 		move.l	#Map_obj87,4(a0)
+
 		cmpi.b  #$01,($FFFFFF8B).w
 		bne.s   Obj87_Main3
 		move.l	#Map_obj87tails,4(a0)	
@@ -6572,7 +6789,7 @@ Cred_ClrObjRam:
 
 ; Vladikcomper:	To fit more letters in credits alphabet patterns, it's now placed
 ;		at $B000 in VRAM, in original game it was placed at $B400
-		vram	$B400
+		vram	$B000
 		lea	(Nem_CreditText).l,a0	; load credits alphabet patterns
 		bsr.w	NemDec
 		lea	($FFFFFB80).w,a1
@@ -8012,12 +8229,12 @@ sbz_DeformLoop_5:
 Deform_ABZ:
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#7,d4
+		asl.l	#4,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock6
 		move.w	($FFFFF73A).w,d4
 		ext.l	d4
-		asl.l	#7,d4
+		asl.l	#4,d4
 		moveq	#0,d6
 		bsr.w	ScrollBlock5
 		lea	($FFFFCC00).w,a1
@@ -8071,7 +8288,7 @@ Deform_ABZ_5:				; XREF: Deform_GHZ
 Deform_ABZ_6:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_ABZ_6
-		move.w	#$27,d1	; '''
+		move.w	#$28,d1	; '''
 		move.w	($FFFFF710).w,d0
 		neg.w	d0
 
@@ -8601,7 +8818,7 @@ ScrollBlock6:				; XREF: Deform_GHZ, Deform_MZ, ...
 		eor.b	d3,d1
 		bne.s	ScrollBlock6_End
 		eori.b	#$10,($FFFFF750).w
-		;sub.l	d2,d0
+		sub.l	d2,d0
 		bpl.s	ScrollBlock6_1
 		bset	d6,($FFFFF75A).w
 		bra.s	ScrollBlock6_End
@@ -10047,6 +10264,7 @@ Resize_SLZx:	dc.w Resize_SLZ12-Resize_SLZx
 		dc.w Resize_SLZ12-Resize_SLZx
 		dc.w Resize_SLZ3-Resize_SLZx
 ; ===========================================================================
+Resize_SLZ1:
 
 Resize_SLZ12:
 		rts	
@@ -11975,7 +12193,7 @@ Obj1A_Collapse:				; XREF: Obj1A_ChkTouch
 
 loc_847A:				; XREF: Obj1A_Touch
 		lea	(Obj53_Data1).l,a4
-		moveq	#$18,d1
+		moveq	#$15,d1 ; tile amount
 		addq.b	#2,$1A(a0)
 
 loc_8486:				; XREF: Obj53_Collapse
@@ -14547,10 +14765,10 @@ Obj0E_Index:	dc.w Obj0E_Main-Obj0E_Index
 
 Obj0E_Main:				; XREF: Obj0E_Index
 		addq.b	#2,$24(a0)
-		move.w	#$F0,8(a0)
+		move.w	#$F8,8(a0)
 		move.w	#$DE,$A(a0)
 		move.l	#Map_obj0E,4(a0)
-		move.w	#$2300,2(a0)
+		move.w   #$4380,2(a0)
 		move.b	#1,$18(a0)
 		move.b	#29,$1F(a0)	; set time delay to 0.5	seconds
 		lea	(Ani_obj0E).l,a1
@@ -14565,6 +14783,7 @@ Obj0E_Delay:				; XREF: Obj0E_Index
 
 Obj0E_Wait:				; XREF: Obj0E_Delay
 		rts	
+
 ; ===========================================================================
 
 Obj0E_Move:				; XREF: Obj0E_Index
@@ -14613,8 +14832,8 @@ Obj0F_Main:				; XREF: Obj0F_Index
 		addq.b	#2,$24(a0)
 		cmpi.b	#3,$1A(a0)	; is the object	"TM"?
 		bne.s	locret_A6F8	; if not, branch
-		move.w	#$2510,2(a0)	; "TM" specific	code
-		move.w	#$170,8(a0)
+		move.w	#$4510,2(a0)	; "TM" specific	code
+		move.w	#$178,8(a0)
 		move.w	#$F8,$A(a0)
 
 locret_A6F8:				; XREF: Obj0F_Index
@@ -14624,6 +14843,11 @@ locret_A6F8:				; XREF: Obj0F_Index
 Obj0F_PrsStart:				; XREF: Obj0F_Index
 		lea	(Ani_obj0F).l,a1
 		bra.w	AnimateSprite
+		andi.b	#Start,(Joypad|Press)	; check if Start is pressed
+		beq.w	locret_A6F82		; if not, branch
+		
+locret_A6F82:				; XREF: Obj0F_Index
+		rts	
 ; ===========================================================================
 Ani_obj0E:
 	include "_anim\obj0E.asm"
@@ -19502,7 +19726,7 @@ Obj44_Index:	dc.w Obj44_Main-Obj44_Index
 Obj44_Main:				; XREF: Obj44_Index
 		addq.b	#2,$24(a0)
 		move.l	#Map_obj44,4(a0)
-		move.w	#$434C,2(a0)
+		move.w	#($7D00/$20),2(a0)
 		ori.b	#4,1(a0)
 		move.b	#8,$19(a0)
 		move.b	#6,$18(a0)
@@ -20249,7 +20473,15 @@ loc_ECD0:
 		move.w	($FFFFFE20).w,d0 ; load	number of rings
 		mulu.w	#10,d0		; multiply by 10
 		move.w	d0,($FFFFF7D4).w ; set ring bonus
-		move.w	#$0C,d0
+        cmpi.b	#2,($FFFFFE11).w	; is this act 3?
+        bne.s   normalmusic		; if not, branch
+		move.w	#$0D,d0
+        jmp     actuallyplayit
+		
+normalmusic:
+		move.w	#$0c,d0
+		
+actuallyplayit:
 		jsr	(PlaySound_Special).l ;	play "Sonic got	through" music
 
 locret_ECEE:
@@ -28726,7 +28958,6 @@ Obj4A_LoadSonic:			; XREF: Obj4A_Index
 
 Obj4A_Wait:
 		rts	
-		
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 08 - water splash (LZ)
@@ -39565,90 +39796,55 @@ Obj09_NoGlass:
 ; ---------------------------------------------------------------------------
 
 Obj10:					; XREF: Obj_Index			
-		tst.w	($FFFFFE08).w	; is debug mode	being used?
-		bne.w	locret_3F0A2	; if yes, branch
-	;	lea	(LZWind_Data2).l,a2
 		moveq	#0,d0
-		move.b	($FFFFFE11).w,d0
-		lsl.w	#3,d0
-		adda.w	d0,a2
-		moveq	#0,d1
-		tst.b	($FFFFFE11).w
-		bne.s	loc_3E562
-		moveq	#1,d1
-		subq.w	#8,a2
-
-loc_3E562:
-		lea	($FFFFD000).w,a1
-
-LZWind_Loop2:
-		move.w	8(a1),d0
-		cmp.w	(a2),d0
-		bcs.w	loc_3EF42
-		cmp.w	4(a2),d0
-		bcc.w	loc_3EF42
-		move.w	$C(a1),d2
-		cmp.w	2(a2),d2
-		bcs.w	loc_3EF42
-		cmp.w	6(a2),d2
-		bcc.w	loc_3EF42
-		move.b	($FFFFFE0F).w,d0
-		andi.b	#$3F,d0
-		bne.s	loc_3E902
-		move.w	#$D0,d0
-		jsr	(PlaySound_Special).l ;	play rushing water sound
-
-loc_3E902:
-		tst.b	($FFFFF7C9).w
-		bne.w	locret_3F0A2
-		cmpi.b	#4,$24(a1)
-		bcc.s	loc_3F062
-		move.b	#1,($FFFFF7C7).w
-		subi.w	#$80,d0
-		cmp.w	(a2),d0
-		bcc.s	LZWind_Move2
-		moveq	#2,d0
-		cmpi.b	#1,($FFFFFE11).w
-		bne.s	loc_3EBA2
-		neg.w	d0
-
-loc_3EBA2:
-		add.w	d0,$C(a1)
-
-LZWind_Move2:
-		addq.w	#4,8(a1)
-		move.w	#$400,$10(a1)	; move Sonic horizontally
-		move.w	#0,$12(a1)
-		move.b  #0,$21(a1)
-		move.b	#$F,$1C(a1)	; use floating animation
-		bset	#1,$22(a1)
-		btst	#iUp,(SonicControl|Held)	; is up pressed?
-		beq.s	LZWind_MoveDown2		; if not, branch
-		subq.w	#1,$C(a1)			; move Sonic up
-
-LZWind_MoveDown2:
-		btst	#iDown,(SonicControl|Held)	; is down being pressed?
-		beq.s	locret_3EF22		; if not, branch
-		addq.w	#1,$C(a1)			; move Sonic down
-
-locret_3EF22:
-		rts
-; ===========================================================================
-
-loc_3EF42:				; XREF: LZWindTunnels
-		addq.w	#8,a2
-		dbf	d1,LZWind_Loop2
-		tst.b	($FFFFF7C7).w
-		beq.s	locret_3F0A2
-		move.b	#0,$1C(a1)
-
-loc_3F062:
-		clr.b	($FFFFF7C7).w
-
-locret_3F0A2:
+		move.b	$24(a0),d0
+		move.w	loc_10A6C(pc,d0),d1
+		jsr	loc_10A6C(pc,d1)
+		jmp	displaySprite	
+loc_10A6C:
+		dc.w	loc_10A70-loc_10A6C
+		dc.w	loc_10A9E-loc_10A6C
+loc_10A70:
+		addq.b	#2,$24(a0)
+		move.w	#$128,8(a0)
+		move.w	#$14C,$A(a0)
+		move.l	#_1Player2Vs_Mappings,4(a0) 
+		move.w	#($4000/$20),2(a0)
+		;bsr	ModifySpriteAttr_2P	
+		move.b	($FFFFFF86).w,$1A(a0)
+		and.b	#1,$1A(a0)
+loc_10A9E:
+		move.b	($FFFFF605).w,d0
+		and.b	#3,d0
+		beq.s	loc_10AB4
+		bchg	#0,$1A(a0)
+		move.b	$1A(a0),($FFFFFF86).w
+loc_10AB4:
+		moveq	#0,d0
+		move.b	($FFFFFF86).w,d0
+;		move.w	d0,($FFFFFF8A).w
 		rts	
-; End of function LZWindTunnels
-		rts	
+		
+_1Player2Vs_Mappings:
+_1Player2Vs_Mappings_0: 	dc.w _1Player2Vs_Mappings_4-_1Player2Vs_Mappings
+_1Player2Vs_Mappings_2: 	dc.w _1Player2Vs_Mappings_1E-_1Player2Vs_Mappings
+_1Player2Vs_Mappings_4: 	dc.b $5
+	dc.b $F4, $0, $21, $0, $D7
+	dc.b $F4, $C, $21, $1, $E4
+	dc.b $F4, $4, $21, $5, $4
+	dc.b $4, $C, $1, $7, $D9
+	dc.b $4, $8, $1, $B, $F8
+_1Player2Vs_Mappings_1E: 	dc.b $5
+	dc.b $F4, $0, $1, $0, $D7
+	dc.b $F4, $C, $1, $1, $E4
+	dc.b $F4, $4, $1, $5, $4
+	dc.b $4, $C, $21, $7, $D9
+	dc.b $4, $8, $21, $B, $F8
+	even
+;===============================================================================
+; Object 0x0F 1 Player 2 Vs In Title Screen
+; [ End ]
+;===============================================================================
 ; ---------------------------------------------------------------------------
 ; Subroutine to	animate	level graphics
 ; ---------------------------------------------------------------------------
@@ -39694,7 +39890,7 @@ AniArt_GHZ:				; XREF: AniArt_Index
 		lea	$100(a1),a1	; load next frame
 
 loc_1C078:
-		move.l	#$6F000001,($C00004).l ; VRAM address
+		move.l	#$63000001,($C00004).l ; VRAM address
 		move.w	#7,d1		; number of 8x8	tiles
 		bra.w	LoadTiles
 ; ===========================================================================
@@ -39711,7 +39907,7 @@ loc_1C08A:
 		lea	$200(a1),a1
 
 loc_1C0AE:
-		move.l	#$6B800001,($C00004).l
+		move.l	#$5F000001,($C00004).l
 		move.w	#$F,d1
 		bra.w	LoadTiles
 ; ===========================================================================
@@ -39733,7 +39929,7 @@ loc_1C0E8:
 		move.w	d0,d1
 		add.w	d0,d0
 		add.w	d1,d0
-		move.l	#$6D800001,($C00004).l
+		move.l	#$61000001,($C00004).l
 		lea	(Art_GhzFlower2).l,a1 ;	load small flower patterns
 		lea	(a1,d0.w),a1
 		move.w	#$B,d1
@@ -41430,8 +41626,21 @@ Nem_MonitorsT:	incbin	artnem\monitorsT.bin	; monitorstails
 Nem_MonitorsK:	incbin	artnem\monitorsK.bin	; monitorstails
 		even			
 ; ---------------------------------------------------------------------------
-; Compressed graphics - continue screen
+; Compressed graphics - brickheads splash
 ; ---------------------------------------------------------------------------
+Nem_brick:	incbin	artnem\brick.bin	; the fucking brick
+		even
+Nem_tblogo:	incbin	artnem\tblogo.bin	; best logo ever
+		even
+Nem_brickSonic:	incbin	artnem\bricksonic.bin	; Sonic
+		even
+Nem_bricktails:	incbin	artnem\bricktails.bin	; tails
+		even
+Nem_brickknuckles:	incbin	artnem\brickknuckles.bin	;knuckle
+		even
+; ---------------------------------------------------------------------------
+; Compressed graphics - continue sceren
+; ---------------------------------------------------------------------------		
 Nem_ContSonic:	incbin	artnem\cntsonic.bin	; Sonic on continue screen
 		even
 Nem_MiniSonic:	incbin	artnem\cntother.bin	; mini Sonic and text on continue screen
@@ -42560,7 +42769,7 @@ Sound_ExIndex:
 ; ---------------------------------------------------------------------------
 
 Sound_E1:
-		lea	(SegaPCM).l,a2		; load PCM sample
+		;lea	(SegaPCM).l,a2		; load PCM sample
 		move.l	#$8000,d3		; load sample size
 		move.b	#$2A,($A04000).l
 
@@ -44329,7 +44538,7 @@ Music81:	incbin	sound\music81.bin
 		even
 Music82:	incbin	sound\music82.bin
 		even
-Music83:	incbin	sound\music83.bin
+Music83:	include sound\music83.asm
 		even
 Music84:	incbin	sound\music84.bin
 		even
@@ -44345,7 +44554,7 @@ Music89:	incbin	sound\music89.bin
 		even
 Music8A:	incbin	sound\music8A.bin
 		even
-Music8B:	incbin	sound\music8B.bin
+Music8B:	include	sound\music8B.asm
 		even
 Music8C:	incbin	sound\music8C.bin
 		even
@@ -44366,7 +44575,7 @@ Music93:	incbin	sound\music93.bin
 ; Vladikcomper:	Here goes extra music slots to fit 3 different songs per zone
 Music94:	include	sound\music94.asm
 		even
-Music95:	incbin	sound\music95.bin
+Music95:	include sound\music95.asm
 		even	
 Music96:	incbin	sound\music96.bin
 		even
@@ -44380,11 +44589,11 @@ Music9A:	incbin	sound\music9A.bin
 		even	
 Music9B:	include	sound\music9B.asm
 		even	
-Music9C:	incbin	sound\music9C.bin
+Music9C:	include	sound\music9C.asm
 		even	
 Music9D:	incbin	sound\music9D.bin
 		even	
-Music9E:	incbin	sound\music9E.bin
+Music9E:	incbin sound\music9E.bin
 		even		
 Music9F:	include	sound\seqextralife.asm
 		even		
@@ -44399,7 +44608,7 @@ MusicIndex00:
                 dc.l	Music08, music09, Music0A
                 dc.l    music0B, music0C, music0D
                 dc.l    music0E, music0F, music10		
-                dc.l    music11, music12
+                dc.l    music11, music12, music13
 Music01:	incbin	sound\DingADongRemasterSMPSbyEddyTF.bin
 		even
 Music02:	include	sound\music02.asm
@@ -44424,7 +44633,7 @@ music0B:	incbin	sound\chant.bin
 		even
 music0C:	include	sound\music0C.asm
 		even
-music0D:	incbin	sound\gogle.bin
+music0D:	include	sound\music0D.asm
 		even
 music0E:	incbin	sound\music0E.bin
 		even
@@ -44435,6 +44644,8 @@ music10:	incbin	sound\music10.bin
 music11:	incbin	sound\music11.bin
 		even
 music12:	incbin	sound\futuresecretzonemusic.bin
+		even
+music13:	incbin	sound\secretzone2.bin
 		even
 MusicIndexFF:
 		dc.l	MusicE5; Music for slot $E5
@@ -44585,10 +44796,8 @@ SoundDA:	incbin	sound\Slide.bin
 		even	
 SoundDB:	incbin	sound\Land.bin
 		even						
-SegaPCM:	incbin	sound\segapcm.bin
-		even
-Art_Dust	incbin	artunc\spindust.bin
-		even
+;SegaPCM:	incbin	sound\segapcm.bin
+;		even
 Art_Sonic_Miles:	incbin	artunc\soncmils.bin	; level select s2 background
 		even
 ; ===========================================================================
@@ -44678,7 +44887,9 @@ MAPS_SEGA:      incbin    "NEWSEGASCREEN/SEGAMAPSE.bin"
  
 Pal_SEGANew:        incbin    "NEWSEGASCREEN/SEGAPAL.bin"
             even
-					
+				
+Art_Dust	incbin	artunc\spindust.bin
+		even				
 ; end of 'ROM'
 EndOfRom:
 

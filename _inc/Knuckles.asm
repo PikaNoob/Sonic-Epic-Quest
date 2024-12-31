@@ -1,673 +1,673 @@
-DPLC_7ee5:
-DPLC_7ee5_0: 	dc.w DPLC_7ee5_110-DPLC_7ee5
-DPLC_7ee5_2: 	dc.w DPLC_7ee5_111-DPLC_7ee5
-DPLC_7ee5_4: 	dc.w DPLC_7ee5_116-DPLC_7ee5
-DPLC_7ee5_6: 	dc.w DPLC_7ee5_11B-DPLC_7ee5
-DPLC_7ee5_8: 	dc.w DPLC_7ee5_120-DPLC_7ee5
-DPLC_7ee5_A: 	dc.w DPLC_7ee5_125-DPLC_7ee5
-DPLC_7ee5_C: 	dc.w DPLC_7ee5_12A-DPLC_7ee5
-DPLC_7ee5_E: 	dc.w DPLC_7ee5_133-DPLC_7ee5
-DPLC_7ee5_10: 	dc.w DPLC_7ee5_13E-DPLC_7ee5
-DPLC_7ee5_12: 	dc.w DPLC_7ee5_147-DPLC_7ee5
-DPLC_7ee5_14: 	dc.w DPLC_7ee5_150-DPLC_7ee5
-DPLC_7ee5_16: 	dc.w DPLC_7ee5_157-DPLC_7ee5
-DPLC_7ee5_18: 	dc.w DPLC_7ee5_15E-DPLC_7ee5
-DPLC_7ee5_1A: 	dc.w DPLC_7ee5_167-DPLC_7ee5
-DPLC_7ee5_1C: 	dc.w DPLC_7ee5_16C-DPLC_7ee5
-DPLC_7ee5_1E: 	dc.w DPLC_7ee5_171-DPLC_7ee5
-DPLC_7ee5_20: 	dc.w DPLC_7ee5_17A-DPLC_7ee5
-DPLC_7ee5_22: 	dc.w DPLC_7ee5_181-DPLC_7ee5
-DPLC_7ee5_24: 	dc.w DPLC_7ee5_188-DPLC_7ee5
-DPLC_7ee5_26: 	dc.w DPLC_7ee5_18D-DPLC_7ee5
-DPLC_7ee5_28: 	dc.w DPLC_7ee5_196-DPLC_7ee5
-DPLC_7ee5_2A: 	dc.w DPLC_7ee5_19F-DPLC_7ee5
-DPLC_7ee5_2C: 	dc.w DPLC_7ee5_1A6-DPLC_7ee5
-DPLC_7ee5_2E: 	dc.w DPLC_7ee5_1AF-DPLC_7ee5
-DPLC_7ee5_30: 	dc.w DPLC_7ee5_1B6-DPLC_7ee5
-DPLC_7ee5_32: 	dc.w DPLC_7ee5_1BD-DPLC_7ee5
-DPLC_7ee5_34: 	dc.w DPLC_7ee5_1C4-DPLC_7ee5
-DPLC_7ee5_36: 	dc.w DPLC_7ee5_1CD-DPLC_7ee5
-DPLC_7ee5_38: 	dc.w DPLC_7ee5_1D4-DPLC_7ee5
-DPLC_7ee5_3A: 	dc.w DPLC_7ee5_1D9-DPLC_7ee5
-DPLC_7ee5_3C: 	dc.w DPLC_7ee5_1E0-DPLC_7ee5
-DPLC_7ee5_3E: 	dc.w DPLC_7ee5_1E7-DPLC_7ee5
-DPLC_7ee5_40: 	dc.w DPLC_7ee5_1F0-DPLC_7ee5
-DPLC_7ee5_42: 	dc.w DPLC_7ee5_1F9-DPLC_7ee5
-DPLC_7ee5_44: 	dc.w DPLC_7ee5_200-DPLC_7ee5
-DPLC_7ee5_46: 	dc.w DPLC_7ee5_205-DPLC_7ee5
-DPLC_7ee5_48: 	dc.w DPLC_7ee5_20E-DPLC_7ee5
-DPLC_7ee5_4A: 	dc.w DPLC_7ee5_217-DPLC_7ee5
-DPLC_7ee5_4C: 	dc.w DPLC_7ee5_21E-DPLC_7ee5
-DPLC_7ee5_4E: 	dc.w DPLC_7ee5_227-DPLC_7ee5
-DPLC_7ee5_50: 	dc.w DPLC_7ee5_22E-DPLC_7ee5
-DPLC_7ee5_52: 	dc.w DPLC_7ee5_235-DPLC_7ee5
-DPLC_7ee5_54: 	dc.w DPLC_7ee5_23C-DPLC_7ee5
-DPLC_7ee5_56: 	dc.w DPLC_7ee5_243-DPLC_7ee5
-DPLC_7ee5_58: 	dc.w DPLC_7ee5_248-DPLC_7ee5
-DPLC_7ee5_5A: 	dc.w DPLC_7ee5_24D-DPLC_7ee5
-DPLC_7ee5_5C: 	dc.w DPLC_7ee5_254-DPLC_7ee5
-DPLC_7ee5_5E: 	dc.w DPLC_7ee5_25B-DPLC_7ee5
-DPLC_7ee5_60: 	dc.w DPLC_7ee5_260-DPLC_7ee5
-DPLC_7ee5_62: 	dc.w DPLC_7ee5_265-DPLC_7ee5
-DPLC_7ee5_64: 	dc.w DPLC_7ee5_26A-DPLC_7ee5
-DPLC_7ee5_66: 	dc.w DPLC_7ee5_26F-DPLC_7ee5
-DPLC_7ee5_68: 	dc.w DPLC_7ee5_278-DPLC_7ee5
-DPLC_7ee5_6A: 	dc.w DPLC_7ee5_281-DPLC_7ee5
-DPLC_7ee5_6C: 	dc.w DPLC_7ee5_288-DPLC_7ee5
-DPLC_7ee5_6E: 	dc.w DPLC_7ee5_28F-DPLC_7ee5
-DPLC_7ee5_70: 	dc.w DPLC_7ee5_294-DPLC_7ee5
-DPLC_7ee5_72: 	dc.w DPLC_7ee5_299-DPLC_7ee5
-DPLC_7ee5_74: 	dc.w DPLC_7ee5_29E-DPLC_7ee5
-DPLC_7ee5_76: 	dc.w DPLC_7ee5_2A3-DPLC_7ee5
-DPLC_7ee5_78: 	dc.w DPLC_7ee5_2AC-DPLC_7ee5
-DPLC_7ee5_7A: 	dc.w DPLC_7ee5_2B5-DPLC_7ee5
-DPLC_7ee5_7C: 	dc.w DPLC_7ee5_2BC-DPLC_7ee5
-DPLC_7ee5_7E: 	dc.w DPLC_7ee5_2C3-DPLC_7ee5
-DPLC_7ee5_80: 	dc.w DPLC_7ee5_2C6-DPLC_7ee5
-DPLC_7ee5_82: 	dc.w DPLC_7ee5_2C9-DPLC_7ee5
-DPLC_7ee5_84: 	dc.w DPLC_7ee5_2CC-DPLC_7ee5
-DPLC_7ee5_86: 	dc.w DPLC_7ee5_2CF-DPLC_7ee5
-DPLC_7ee5_88: 	dc.w DPLC_7ee5_2D2-DPLC_7ee5
-DPLC_7ee5_8A: 	dc.w DPLC_7ee5_2D7-DPLC_7ee5
-DPLC_7ee5_8C: 	dc.w DPLC_7ee5_2E0-DPLC_7ee5
-DPLC_7ee5_8E: 	dc.w DPLC_7ee5_2E5-DPLC_7ee5
-DPLC_7ee5_90: 	dc.w DPLC_7ee5_2EA-DPLC_7ee5
-DPLC_7ee5_92: 	dc.w DPLC_7ee5_2F3-DPLC_7ee5
-DPLC_7ee5_94: 	dc.w DPLC_7ee5_2FC-DPLC_7ee5
-DPLC_7ee5_96: 	dc.w DPLC_7ee5_305-DPLC_7ee5
-DPLC_7ee5_98: 	dc.w DPLC_7ee5_30E-DPLC_7ee5
-DPLC_7ee5_9A: 	dc.w DPLC_7ee5_317-DPLC_7ee5
-DPLC_7ee5_9C: 	dc.w DPLC_7ee5_320-DPLC_7ee5
-DPLC_7ee5_9E: 	dc.w DPLC_7ee5_329-DPLC_7ee5
-DPLC_7ee5_A0: 	dc.w DPLC_7ee5_332-DPLC_7ee5
-DPLC_7ee5_A2: 	dc.w DPLC_7ee5_33B-DPLC_7ee5
-DPLC_7ee5_A4: 	dc.w DPLC_7ee5_344-DPLC_7ee5
-DPLC_7ee5_A6: 	dc.w DPLC_7ee5_34D-DPLC_7ee5
-DPLC_7ee5_A8: 	dc.w DPLC_7ee5_356-DPLC_7ee5
-DPLC_7ee5_AA: 	dc.w DPLC_7ee5_35D-DPLC_7ee5
-DPLC_7ee5_AC: 	dc.w DPLC_7ee5_362-DPLC_7ee5
-DPLC_7ee5_AE: 	dc.w DPLC_7ee5_365-DPLC_7ee5
-DPLC_7ee5_B0: 	dc.w DPLC_7ee5_36A-DPLC_7ee5
-DPLC_7ee5_B2: 	dc.w DPLC_7ee5_371-DPLC_7ee5
-DPLC_7ee5_B4: 	dc.w DPLC_7ee5_376-DPLC_7ee5
-DPLC_7ee5_B6: 	dc.w DPLC_7ee5_37D-DPLC_7ee5
-DPLC_7ee5_B8: 	dc.w DPLC_7ee5_380-DPLC_7ee5
-DPLC_7ee5_BA: 	dc.w DPLC_7ee5_387-DPLC_7ee5
-DPLC_7ee5_BC: 	dc.w DPLC_7ee5_38C-DPLC_7ee5
-DPLC_7ee5_BE: 	dc.w DPLC_7ee5_393-DPLC_7ee5
-DPLC_7ee5_C0: 	dc.w DPLC_7ee5_39C-DPLC_7ee5
-DPLC_7ee5_C2: 	dc.w DPLC_7ee5_3A5-DPLC_7ee5
-DPLC_7ee5_C4: 	dc.w DPLC_7ee5_3AE-DPLC_7ee5
-DPLC_7ee5_C6: 	dc.w DPLC_7ee5_3B5-DPLC_7ee5
-DPLC_7ee5_C8: 	dc.w DPLC_7ee5_3BC-DPLC_7ee5
-DPLC_7ee5_CA: 	dc.w DPLC_7ee5_3C3-DPLC_7ee5
-DPLC_7ee5_CC: 	dc.w DPLC_7ee5_3CA-DPLC_7ee5
-DPLC_7ee5_CE: 	dc.w DPLC_7ee5_3D3-DPLC_7ee5
-DPLC_7ee5_D0: 	dc.w DPLC_7ee5_3DC-DPLC_7ee5
-DPLC_7ee5_D2: 	dc.w DPLC_7ee5_3E7-DPLC_7ee5
-DPLC_7ee5_D4: 	dc.w DPLC_7ee5_3F0-DPLC_7ee5
-DPLC_7ee5_D6: 	dc.w DPLC_7ee5_3F9-DPLC_7ee5
-DPLC_7ee5_D8: 	dc.w DPLC_7ee5_402-DPLC_7ee5
-DPLC_7ee5_DA: 	dc.w DPLC_7ee5_40B-DPLC_7ee5
-DPLC_7ee5_DC: 	dc.w DPLC_7ee5_414-DPLC_7ee5
-DPLC_7ee5_DE: 	dc.w DPLC_7ee5_41B-DPLC_7ee5
-DPLC_7ee5_E0: 	dc.w DPLC_7ee5_422-DPLC_7ee5
-DPLC_7ee5_E2: 	dc.w DPLC_7ee5_427-DPLC_7ee5
-DPLC_7ee5_E4: 	dc.w DPLC_7ee5_42A-DPLC_7ee5
-DPLC_7ee5_E6: 	dc.w DPLC_7ee5_42F-DPLC_7ee5
-DPLC_7ee5_E8: 	dc.w DPLC_7ee5_436-DPLC_7ee5
-DPLC_7ee5_EA: 	dc.w DPLC_7ee5_439-DPLC_7ee5
-DPLC_7ee5_EC: 	dc.w DPLC_7ee5_43C-DPLC_7ee5
-DPLC_7ee5_EE: 	dc.w DPLC_7ee5_445-DPLC_7ee5
-DPLC_7ee5_F0: 	dc.w DPLC_7ee5_44A-DPLC_7ee5
-DPLC_7ee5_F2: 	dc.w DPLC_7ee5_451-DPLC_7ee5
-DPLC_7ee5_F4: 	dc.w DPLC_7ee5_458-DPLC_7ee5
-DPLC_7ee5_F6: 	dc.w DPLC_7ee5_45F-DPLC_7ee5
-DPLC_7ee5_F8: 	dc.w DPLC_7ee5_466-DPLC_7ee5
-DPLC_7ee5_FA: 	dc.w DPLC_7ee5_46D-DPLC_7ee5
-DPLC_7ee5_FC: 	dc.w DPLC_7ee5_474-DPLC_7ee5
-DPLC_7ee5_FE: 	dc.w DPLC_7ee5_47B-DPLC_7ee5
-DPLC_7ee5_100: 	dc.w DPLC_7ee5_482-DPLC_7ee5
-DPLC_7ee5_102: 	dc.w DPLC_7ee5_489-DPLC_7ee5
-DPLC_7ee5_104: 	dc.w DPLC_7ee5_490-DPLC_7ee5
-DPLC_7ee5_106: 	dc.w DPLC_7ee5_495-DPLC_7ee5
-DPLC_7ee5_108: 	dc.w DPLC_7ee5_49C-DPLC_7ee5
-DPLC_7ee5_10A: 	dc.w DPLC_7ee5_4A1-DPLC_7ee5
-DPLC_7ee5_10C: 	dc.w DPLC_7ee5_4A8-DPLC_7ee5
-DPLC_7ee5_10E: 	dc.w DPLC_7ee5_4AF-DPLC_7ee5
-DPLC_7ee5_110: 	dc.b $0
-DPLC_7ee5_111: 	dc.b $2
-	dc.b $5D, $69
-	dc.b $BD, $6F
-DPLC_7ee5_116: 	dc.b $2
-	dc.b $BD, $7B
-	dc.b $3D, $87
-DPLC_7ee5_11B: 	dc.b $2
-	dc.b $BD, $7B
-	dc.b $3D, $8B
-DPLC_7ee5_120: 	dc.b $2
-	dc.b $BD, $8F
-	dc.b $3D, $87
-DPLC_7ee5_125: 	dc.b $2
-	dc.b $5D, $BF
-	dc.b $BD, $C5
-DPLC_7ee5_12A: 	dc.b $4
-	dc.b $2D, $D1
-	dc.b $7D, $D4
-	dc.b $2D, $DC
-	dc.b $3D, $DF
-DPLC_7ee5_133: 	dc.b $5
-	dc.b $2D, $E3
-	dc.b $3D, $E6
-	dc.b $3D, $EA
-	dc.b $2D, $EE
-	dc.b $3D, $DF
-DPLC_7ee5_13E: 	dc.b $4
-	dc.b $2D, $F1
-	dc.b $7D, $F4
-	dc.b $2D, $FC
-	dc.b $3D, $FF
-DPLC_7ee5_147: 	dc.b $4
-	dc.b $2E, $3
-	dc.b $7E, $6
-	dc.b $2E, $E
-	dc.b $3E, $11
-DPLC_7ee5_150: 	dc.b $3
-	dc.b $2E, $15
-	dc.b $7E, $18
-	dc.b $5E, $20
-DPLC_7ee5_157: 	dc.b $3
-	dc.b $8E, $26
-	dc.b $3E, $2F
-	dc.b $5E, $33
-DPLC_7ee5_15E: 	dc.b $4
-	dc.b $BE, $39
-	dc.b $1E, $45
-	dc.b $2E, $47
-	dc.b $3E, $4A
-DPLC_7ee5_167: 	dc.b $2
-	dc.b $5D, $9B
-	dc.b $BD, $A1
-DPLC_7ee5_16C: 	dc.b $2
-	dc.b $5D, $AD
-	dc.b $BD, $B3
-DPLC_7ee5_171: 	dc.b $4
+DPLC_f2e1:
+DPLC_f2e1_0: 	dc.w DPLC_f2e1_110-DPLC_f2e1
+DPLC_f2e1_2: 	dc.w DPLC_f2e1_111-DPLC_f2e1
+DPLC_f2e1_4: 	dc.w DPLC_f2e1_116-DPLC_f2e1
+DPLC_f2e1_6: 	dc.w DPLC_f2e1_11B-DPLC_f2e1
+DPLC_f2e1_8: 	dc.w DPLC_f2e1_120-DPLC_f2e1
+DPLC_f2e1_A: 	dc.w DPLC_f2e1_125-DPLC_f2e1
+DPLC_f2e1_C: 	dc.w DPLC_f2e1_12A-DPLC_f2e1
+DPLC_f2e1_E: 	dc.w DPLC_f2e1_133-DPLC_f2e1
+DPLC_f2e1_10: 	dc.w DPLC_f2e1_13E-DPLC_f2e1
+DPLC_f2e1_12: 	dc.w DPLC_f2e1_147-DPLC_f2e1
+DPLC_f2e1_14: 	dc.w DPLC_f2e1_150-DPLC_f2e1
+DPLC_f2e1_16: 	dc.w DPLC_f2e1_157-DPLC_f2e1
+DPLC_f2e1_18: 	dc.w DPLC_f2e1_15E-DPLC_f2e1
+DPLC_f2e1_1A: 	dc.w DPLC_f2e1_167-DPLC_f2e1
+DPLC_f2e1_1C: 	dc.w DPLC_f2e1_16C-DPLC_f2e1
+DPLC_f2e1_1E: 	dc.w DPLC_f2e1_171-DPLC_f2e1
+DPLC_f2e1_20: 	dc.w DPLC_f2e1_17A-DPLC_f2e1
+DPLC_f2e1_22: 	dc.w DPLC_f2e1_181-DPLC_f2e1
+DPLC_f2e1_24: 	dc.w DPLC_f2e1_188-DPLC_f2e1
+DPLC_f2e1_26: 	dc.w DPLC_f2e1_18D-DPLC_f2e1
+DPLC_f2e1_28: 	dc.w DPLC_f2e1_196-DPLC_f2e1
+DPLC_f2e1_2A: 	dc.w DPLC_f2e1_19F-DPLC_f2e1
+DPLC_f2e1_2C: 	dc.w DPLC_f2e1_1A6-DPLC_f2e1
+DPLC_f2e1_2E: 	dc.w DPLC_f2e1_1AF-DPLC_f2e1
+DPLC_f2e1_30: 	dc.w DPLC_f2e1_1B6-DPLC_f2e1
+DPLC_f2e1_32: 	dc.w DPLC_f2e1_1BD-DPLC_f2e1
+DPLC_f2e1_34: 	dc.w DPLC_f2e1_1C4-DPLC_f2e1
+DPLC_f2e1_36: 	dc.w DPLC_f2e1_1CD-DPLC_f2e1
+DPLC_f2e1_38: 	dc.w DPLC_f2e1_1D4-DPLC_f2e1
+DPLC_f2e1_3A: 	dc.w DPLC_f2e1_1D9-DPLC_f2e1
+DPLC_f2e1_3C: 	dc.w DPLC_f2e1_1E0-DPLC_f2e1
+DPLC_f2e1_3E: 	dc.w DPLC_f2e1_1E7-DPLC_f2e1
+DPLC_f2e1_40: 	dc.w DPLC_f2e1_1F0-DPLC_f2e1
+DPLC_f2e1_42: 	dc.w DPLC_f2e1_1F9-DPLC_f2e1
+DPLC_f2e1_44: 	dc.w DPLC_f2e1_200-DPLC_f2e1
+DPLC_f2e1_46: 	dc.w DPLC_f2e1_205-DPLC_f2e1
+DPLC_f2e1_48: 	dc.w DPLC_f2e1_20E-DPLC_f2e1
+DPLC_f2e1_4A: 	dc.w DPLC_f2e1_217-DPLC_f2e1
+DPLC_f2e1_4C: 	dc.w DPLC_f2e1_21E-DPLC_f2e1
+DPLC_f2e1_4E: 	dc.w DPLC_f2e1_227-DPLC_f2e1
+DPLC_f2e1_50: 	dc.w DPLC_f2e1_22E-DPLC_f2e1
+DPLC_f2e1_52: 	dc.w DPLC_f2e1_235-DPLC_f2e1
+DPLC_f2e1_54: 	dc.w DPLC_f2e1_23C-DPLC_f2e1
+DPLC_f2e1_56: 	dc.w DPLC_f2e1_243-DPLC_f2e1
+DPLC_f2e1_58: 	dc.w DPLC_f2e1_248-DPLC_f2e1
+DPLC_f2e1_5A: 	dc.w DPLC_f2e1_24D-DPLC_f2e1
+DPLC_f2e1_5C: 	dc.w DPLC_f2e1_254-DPLC_f2e1
+DPLC_f2e1_5E: 	dc.w DPLC_f2e1_25B-DPLC_f2e1
+DPLC_f2e1_60: 	dc.w DPLC_f2e1_260-DPLC_f2e1
+DPLC_f2e1_62: 	dc.w DPLC_f2e1_265-DPLC_f2e1
+DPLC_f2e1_64: 	dc.w DPLC_f2e1_26A-DPLC_f2e1
+DPLC_f2e1_66: 	dc.w DPLC_f2e1_26F-DPLC_f2e1
+DPLC_f2e1_68: 	dc.w DPLC_f2e1_278-DPLC_f2e1
+DPLC_f2e1_6A: 	dc.w DPLC_f2e1_281-DPLC_f2e1
+DPLC_f2e1_6C: 	dc.w DPLC_f2e1_288-DPLC_f2e1
+DPLC_f2e1_6E: 	dc.w DPLC_f2e1_28F-DPLC_f2e1
+DPLC_f2e1_70: 	dc.w DPLC_f2e1_294-DPLC_f2e1
+DPLC_f2e1_72: 	dc.w DPLC_f2e1_299-DPLC_f2e1
+DPLC_f2e1_74: 	dc.w DPLC_f2e1_29E-DPLC_f2e1
+DPLC_f2e1_76: 	dc.w DPLC_f2e1_2A3-DPLC_f2e1
+DPLC_f2e1_78: 	dc.w DPLC_f2e1_2AC-DPLC_f2e1
+DPLC_f2e1_7A: 	dc.w DPLC_f2e1_2B5-DPLC_f2e1
+DPLC_f2e1_7C: 	dc.w DPLC_f2e1_2BC-DPLC_f2e1
+DPLC_f2e1_7E: 	dc.w DPLC_f2e1_2C3-DPLC_f2e1
+DPLC_f2e1_80: 	dc.w DPLC_f2e1_2C6-DPLC_f2e1
+DPLC_f2e1_82: 	dc.w DPLC_f2e1_2C9-DPLC_f2e1
+DPLC_f2e1_84: 	dc.w DPLC_f2e1_2CC-DPLC_f2e1
+DPLC_f2e1_86: 	dc.w DPLC_f2e1_2CF-DPLC_f2e1
+DPLC_f2e1_88: 	dc.w DPLC_f2e1_2D2-DPLC_f2e1
+DPLC_f2e1_8A: 	dc.w DPLC_f2e1_2D7-DPLC_f2e1
+DPLC_f2e1_8C: 	dc.w DPLC_f2e1_2E0-DPLC_f2e1
+DPLC_f2e1_8E: 	dc.w DPLC_f2e1_2E5-DPLC_f2e1
+DPLC_f2e1_90: 	dc.w DPLC_f2e1_2EA-DPLC_f2e1
+DPLC_f2e1_92: 	dc.w DPLC_f2e1_2F3-DPLC_f2e1
+DPLC_f2e1_94: 	dc.w DPLC_f2e1_2FC-DPLC_f2e1
+DPLC_f2e1_96: 	dc.w DPLC_f2e1_305-DPLC_f2e1
+DPLC_f2e1_98: 	dc.w DPLC_f2e1_30E-DPLC_f2e1
+DPLC_f2e1_9A: 	dc.w DPLC_f2e1_317-DPLC_f2e1
+DPLC_f2e1_9C: 	dc.w DPLC_f2e1_320-DPLC_f2e1
+DPLC_f2e1_9E: 	dc.w DPLC_f2e1_329-DPLC_f2e1
+DPLC_f2e1_A0: 	dc.w DPLC_f2e1_332-DPLC_f2e1
+DPLC_f2e1_A2: 	dc.w DPLC_f2e1_33B-DPLC_f2e1
+DPLC_f2e1_A4: 	dc.w DPLC_f2e1_344-DPLC_f2e1
+DPLC_f2e1_A6: 	dc.w DPLC_f2e1_34D-DPLC_f2e1
+DPLC_f2e1_A8: 	dc.w DPLC_f2e1_356-DPLC_f2e1
+DPLC_f2e1_AA: 	dc.w DPLC_f2e1_35D-DPLC_f2e1
+DPLC_f2e1_AC: 	dc.w DPLC_f2e1_362-DPLC_f2e1
+DPLC_f2e1_AE: 	dc.w DPLC_f2e1_365-DPLC_f2e1
+DPLC_f2e1_B0: 	dc.w DPLC_f2e1_36A-DPLC_f2e1
+DPLC_f2e1_B2: 	dc.w DPLC_f2e1_371-DPLC_f2e1
+DPLC_f2e1_B4: 	dc.w DPLC_f2e1_376-DPLC_f2e1
+DPLC_f2e1_B6: 	dc.w DPLC_f2e1_37D-DPLC_f2e1
+DPLC_f2e1_B8: 	dc.w DPLC_f2e1_380-DPLC_f2e1
+DPLC_f2e1_BA: 	dc.w DPLC_f2e1_387-DPLC_f2e1
+DPLC_f2e1_BC: 	dc.w DPLC_f2e1_38C-DPLC_f2e1
+DPLC_f2e1_BE: 	dc.w DPLC_f2e1_393-DPLC_f2e1
+DPLC_f2e1_C0: 	dc.w DPLC_f2e1_39C-DPLC_f2e1
+DPLC_f2e1_C2: 	dc.w DPLC_f2e1_3A5-DPLC_f2e1
+DPLC_f2e1_C4: 	dc.w DPLC_f2e1_3AE-DPLC_f2e1
+DPLC_f2e1_C6: 	dc.w DPLC_f2e1_3B5-DPLC_f2e1
+DPLC_f2e1_C8: 	dc.w DPLC_f2e1_3BC-DPLC_f2e1
+DPLC_f2e1_CA: 	dc.w DPLC_f2e1_3C3-DPLC_f2e1
+DPLC_f2e1_CC: 	dc.w DPLC_f2e1_3CA-DPLC_f2e1
+DPLC_f2e1_CE: 	dc.w DPLC_f2e1_3D3-DPLC_f2e1
+DPLC_f2e1_D0: 	dc.w DPLC_f2e1_3DC-DPLC_f2e1
+DPLC_f2e1_D2: 	dc.w DPLC_f2e1_3E7-DPLC_f2e1
+DPLC_f2e1_D4: 	dc.w DPLC_f2e1_3F0-DPLC_f2e1
+DPLC_f2e1_D6: 	dc.w DPLC_f2e1_3F9-DPLC_f2e1
+DPLC_f2e1_D8: 	dc.w DPLC_f2e1_402-DPLC_f2e1
+DPLC_f2e1_DA: 	dc.w DPLC_f2e1_40B-DPLC_f2e1
+DPLC_f2e1_DC: 	dc.w DPLC_f2e1_414-DPLC_f2e1
+DPLC_f2e1_DE: 	dc.w DPLC_f2e1_41B-DPLC_f2e1
+DPLC_f2e1_E0: 	dc.w DPLC_f2e1_422-DPLC_f2e1
+DPLC_f2e1_E2: 	dc.w DPLC_f2e1_427-DPLC_f2e1
+DPLC_f2e1_E4: 	dc.w DPLC_f2e1_42A-DPLC_f2e1
+DPLC_f2e1_E6: 	dc.w DPLC_f2e1_42F-DPLC_f2e1
+DPLC_f2e1_E8: 	dc.w DPLC_f2e1_436-DPLC_f2e1
+DPLC_f2e1_EA: 	dc.w DPLC_f2e1_439-DPLC_f2e1
+DPLC_f2e1_EC: 	dc.w DPLC_f2e1_43C-DPLC_f2e1
+DPLC_f2e1_EE: 	dc.w DPLC_f2e1_445-DPLC_f2e1
+DPLC_f2e1_F0: 	dc.w DPLC_f2e1_44A-DPLC_f2e1
+DPLC_f2e1_F2: 	dc.w DPLC_f2e1_451-DPLC_f2e1
+DPLC_f2e1_F4: 	dc.w DPLC_f2e1_458-DPLC_f2e1
+DPLC_f2e1_F6: 	dc.w DPLC_f2e1_45F-DPLC_f2e1
+DPLC_f2e1_F8: 	dc.w DPLC_f2e1_466-DPLC_f2e1
+DPLC_f2e1_FA: 	dc.w DPLC_f2e1_46D-DPLC_f2e1
+DPLC_f2e1_FC: 	dc.w DPLC_f2e1_474-DPLC_f2e1
+DPLC_f2e1_FE: 	dc.w DPLC_f2e1_47B-DPLC_f2e1
+DPLC_f2e1_100: 	dc.w DPLC_f2e1_482-DPLC_f2e1
+DPLC_f2e1_102: 	dc.w DPLC_f2e1_489-DPLC_f2e1
+DPLC_f2e1_104: 	dc.w DPLC_f2e1_490-DPLC_f2e1
+DPLC_f2e1_106: 	dc.w DPLC_f2e1_495-DPLC_f2e1
+DPLC_f2e1_108: 	dc.w DPLC_f2e1_49C-DPLC_f2e1
+DPLC_f2e1_10A: 	dc.w DPLC_f2e1_4A1-DPLC_f2e1
+DPLC_f2e1_10C: 	dc.w DPLC_f2e1_4A8-DPLC_f2e1
+DPLC_f2e1_10E: 	dc.w DPLC_f2e1_4AF-DPLC_f2e1
+DPLC_f2e1_110: 	dc.b $0
+DPLC_f2e1_111: 	dc.b $2
+	dc.b $58, $B
+	dc.b $B8, $11
+DPLC_f2e1_116: 	dc.b $2
+	dc.b $B8, $1D
+	dc.b $38, $29
+DPLC_f2e1_11B: 	dc.b $2
+	dc.b $B8, $1D
+	dc.b $38, $2D
+DPLC_f2e1_120: 	dc.b $2
+	dc.b $B8, $31
+	dc.b $38, $29
+DPLC_f2e1_125: 	dc.b $2
+	dc.b $58, $61
+	dc.b $B8, $67
+DPLC_f2e1_12A: 	dc.b $4
+	dc.b $28, $73
+	dc.b $78, $76
+	dc.b $28, $7E
+	dc.b $38, $81
+DPLC_f2e1_133: 	dc.b $5
+	dc.b $28, $85
+	dc.b $38, $88
+	dc.b $38, $8C
+	dc.b $28, $90
+	dc.b $38, $81
+DPLC_f2e1_13E: 	dc.b $4
+	dc.b $28, $93
+	dc.b $78, $96
+	dc.b $28, $9E
+	dc.b $38, $A1
+DPLC_f2e1_147: 	dc.b $4
+	dc.b $28, $A5
+	dc.b $78, $A8
+	dc.b $28, $B0
+	dc.b $38, $B3
+DPLC_f2e1_150: 	dc.b $3
+	dc.b $28, $B7
+	dc.b $78, $BA
+	dc.b $58, $C2
+DPLC_f2e1_157: 	dc.b $3
+	dc.b $88, $C8
+	dc.b $38, $D1
+	dc.b $58, $D5
+DPLC_f2e1_15E: 	dc.b $4
+	dc.b $B8, $DB
+	dc.b $18, $E7
+	dc.b $28, $E9
+	dc.b $38, $EC
+DPLC_f2e1_167: 	dc.b $2
+	dc.b $58, $3D
+	dc.b $B8, $43
+DPLC_f2e1_16C: 	dc.b $2
+	dc.b $58, $4F
+	dc.b $B8, $55
+DPLC_f2e1_171: 	dc.b $4
 	dc.b $20, $0
 	dc.b $B0, $3
 	dc.b $20, $F
 	dc.b $10, $12
-DPLC_7ee5_17A: 	dc.b $3
+DPLC_f2e1_17A: 	dc.b $3
 	dc.b $10, $14
 	dc.b $F0, $16
 	dc.b $20, $26
-DPLC_7ee5_181: 	dc.b $3
+DPLC_f2e1_181: 	dc.b $3
 	dc.b $50, $29
 	dc.b $70, $2F
 	dc.b $10, $37
-DPLC_7ee5_188: 	dc.b $2
+DPLC_f2e1_188: 	dc.b $2
 	dc.b $50, $39
 	dc.b $B0, $3F
-DPLC_7ee5_18D: 	dc.b $4
+DPLC_f2e1_18D: 	dc.b $4
 	dc.b $20, $4B
 	dc.b $B0, $4E
 	dc.b $10, $5A
 	dc.b $30, $5C
-DPLC_7ee5_196: 	dc.b $4
+DPLC_f2e1_196: 	dc.b $4
 	dc.b $10, $60
 	dc.b $20, $62
 	dc.b $B0, $65
 	dc.b $10, $71
-DPLC_7ee5_19F: 	dc.b $3
+DPLC_f2e1_19F: 	dc.b $3
 	dc.b $10, $73
 	dc.b $B0, $75
 	dc.b $20, $81
-DPLC_7ee5_1A6: 	dc.b $4
+DPLC_f2e1_1A6: 	dc.b $4
 	dc.b $20, $84
 	dc.b $20, $87
 	dc.b $B0, $8A
 	dc.b $0, $96
-DPLC_7ee5_1AF: 	dc.b $3
+DPLC_f2e1_1AF: 	dc.b $3
 	dc.b $B0, $97
 	dc.b $20, $A3
 	dc.b $30, $A6
-DPLC_7ee5_1B6: 	dc.b $3
+DPLC_f2e1_1B6: 	dc.b $3
 	dc.b $F0, $AA
 	dc.b $20, $BA
 	dc.b $10, $BD
-DPLC_7ee5_1BD: 	dc.b $3
+DPLC_f2e1_1BD: 	dc.b $3
 	dc.b $20, $BF
 	dc.b $B0, $C2
 	dc.b $0, $CE
-DPLC_7ee5_1C4: 	dc.b $4
+DPLC_f2e1_1C4: 	dc.b $4
 	dc.b $20, $CF
 	dc.b $70, $D2
 	dc.b $20, $DA
 	dc.b $10, $DD
-DPLC_7ee5_1CD: 	dc.b $3
+DPLC_f2e1_1CD: 	dc.b $3
 	dc.b $F0, $DF
 	dc.b $10, $EF
 	dc.b $10, $F1
-DPLC_7ee5_1D4: 	dc.b $2
+DPLC_f2e1_1D4: 	dc.b $2
 	dc.b $B0, $F3
 	dc.b $30, $FF
-DPLC_7ee5_1D9: 	dc.b $3
+DPLC_f2e1_1D9: 	dc.b $3
 	dc.b $21, $3
 	dc.b $B1, $6
 	dc.b $1, $12
-DPLC_7ee5_1E0: 	dc.b $3
+DPLC_f2e1_1E0: 	dc.b $3
 	dc.b $21, $13
 	dc.b $B1, $16
 	dc.b $11, $22
-DPLC_7ee5_1E7: 	dc.b $4
+DPLC_f2e1_1E7: 	dc.b $4
 	dc.b $31, $24
 	dc.b $B1, $28
 	dc.b $1, $34
 	dc.b $21, $35
-DPLC_7ee5_1F0: 	dc.b $4
+DPLC_f2e1_1F0: 	dc.b $4
 	dc.b $31, $38
 	dc.b $71, $3C
 	dc.b $1, $44
 	dc.b $71, $45
-DPLC_7ee5_1F9: 	dc.b $3
+DPLC_f2e1_1F9: 	dc.b $3
 	dc.b $B1, $4D
 	dc.b $11, $59
 	dc.b $11, $5B
-DPLC_7ee5_200: 	dc.b $2
+DPLC_f2e1_200: 	dc.b $2
 	dc.b $51, $5D
 	dc.b $B1, $63
-DPLC_7ee5_205: 	dc.b $4
+DPLC_f2e1_205: 	dc.b $4
 	dc.b $21, $6F
 	dc.b $B1, $72
 	dc.b $1, $7E
 	dc.b $21, $7F
-DPLC_7ee5_20E: 	dc.b $4
+DPLC_f2e1_20E: 	dc.b $4
 	dc.b $21, $82
 	dc.b $B1, $85
 	dc.b $11, $91
 	dc.b $11, $93
-DPLC_7ee5_217: 	dc.b $3
+DPLC_f2e1_217: 	dc.b $3
 	dc.b $21, $95
 	dc.b $B1, $98
 	dc.b $11, $A4
-DPLC_7ee5_21E: 	dc.b $4
+DPLC_f2e1_21E: 	dc.b $4
 	dc.b $11, $A6
 	dc.b $B1, $A8
 	dc.b $21, $B4
 	dc.b $1, $B7
-DPLC_7ee5_227: 	dc.b $3
+DPLC_f2e1_227: 	dc.b $3
 	dc.b $21, $B8
 	dc.b $B1, $BB
 	dc.b $31, $C7
-DPLC_7ee5_22E: 	dc.b $3
+DPLC_f2e1_22E: 	dc.b $3
 	dc.b $21, $CB
 	dc.b $F1, $CE
 	dc.b $11, $DE
-DPLC_7ee5_235: 	dc.b $3
+DPLC_f2e1_235: 	dc.b $3
 	dc.b $21, $E0
 	dc.b $B1, $E3
 	dc.b $1, $EF
-DPLC_7ee5_23C: 	dc.b $3
+DPLC_f2e1_23C: 	dc.b $3
 	dc.b $11, $F0
 	dc.b $B1, $F2
 	dc.b $11, $FE
-DPLC_7ee5_243: 	dc.b $2
+DPLC_f2e1_243: 	dc.b $2
 	dc.b $F2, $0
 	dc.b $52, $10
-DPLC_7ee5_248: 	dc.b $2
+DPLC_f2e1_248: 	dc.b $2
 	dc.b $B2, $16
 	dc.b $32, $22
-DPLC_7ee5_24D: 	dc.b $3
+DPLC_f2e1_24D: 	dc.b $3
 	dc.b $22, $26
 	dc.b $B2, $29
 	dc.b $2, $35
-DPLC_7ee5_254: 	dc.b $3
+DPLC_f2e1_254: 	dc.b $3
 	dc.b $22, $36
 	dc.b $B2, $39
 	dc.b $12, $45
-DPLC_7ee5_25B: 	dc.b $2
+DPLC_f2e1_25B: 	dc.b $2
 	dc.b $22, $47
 	dc.b $F2, $4A
-DPLC_7ee5_260: 	dc.b $2
+DPLC_f2e1_260: 	dc.b $2
 	dc.b $22, $5A
 	dc.b $F2, $5D
-DPLC_7ee5_265: 	dc.b $2
+DPLC_f2e1_265: 	dc.b $2
 	dc.b $22, $47
 	dc.b $F2, $6D
-DPLC_7ee5_26A: 	dc.b $2
+DPLC_f2e1_26A: 	dc.b $2
 	dc.b $22, $7D
 	dc.b $F2, $80
-DPLC_7ee5_26F: 	dc.b $4
-	dc.b $22, $93
-	dc.b $B2, $96
-	dc.b $12, $A2
+DPLC_f2e1_26F: 	dc.b $4
+	dc.b $22, $90
+	dc.b $B2, $93
+	dc.b $12, $9F
+	dc.b $22, $A1
+DPLC_f2e1_278: 	dc.b $4
 	dc.b $22, $A4
-DPLC_7ee5_278: 	dc.b $4
-	dc.b $22, $A7
-	dc.b $B2, $AA
-	dc.b $12, $B6
+	dc.b $B2, $A7
+	dc.b $12, $B3
+	dc.b $22, $B5
+DPLC_f2e1_281: 	dc.b $3
 	dc.b $22, $B8
-DPLC_7ee5_281: 	dc.b $3
-	dc.b $22, $BB
-	dc.b $72, $BE
-	dc.b $52, $C6
-DPLC_7ee5_288: 	dc.b $3
-	dc.b $22, $CC
-	dc.b $F2, $CF
-	dc.b $12, $DF
-DPLC_7ee5_28F: 	dc.b $2
-	dc.b $22, $E1
-	dc.b $F2, $E4
-DPLC_7ee5_294: 	dc.b $2
-	dc.b $22, $F4
-	dc.b $F2, $F7
-DPLC_7ee5_299: 	dc.b $2
-	dc.b $23, $7
-	dc.b $F3, $A
-DPLC_7ee5_29E: 	dc.b $2
-	dc.b $23, $1A
-	dc.b $F3, $1D
-DPLC_7ee5_2A3: 	dc.b $4
-	dc.b $13, $2D
-	dc.b $B3, $2F
-	dc.b $13, $3B
-	dc.b $33, $3D
-DPLC_7ee5_2AC: 	dc.b $4
-	dc.b $33, $41
-	dc.b $B3, $45
-	dc.b $13, $51
-	dc.b $13, $53
-DPLC_7ee5_2B5: 	dc.b $3
-	dc.b $B3, $55
-	dc.b $13, $61
-	dc.b $23, $63
-DPLC_7ee5_2BC: 	dc.b $3
-	dc.b $F3, $66
-	dc.b $23, $76
-	dc.b $13, $79
-DPLC_7ee5_2C3: 	dc.b $1
-	dc.b $F9, $69
-DPLC_7ee5_2C6: 	dc.b $1
-	dc.b $F9, $79
-DPLC_7ee5_2C9: 	dc.b $1
-	dc.b $F9, $89
-DPLC_7ee5_2CC: 	dc.b $1
-	dc.b $F9, $99
-DPLC_7ee5_2CF: 	dc.b $1
-	dc.b $F9, $A9
-DPLC_7ee5_2D2: 	dc.b $2
-	dc.b $19, $D3
-	dc.b $F9, $D5
-DPLC_7ee5_2D7: 	dc.b $4
-	dc.b $29, $E5
-	dc.b $F9, $E8
-	dc.b $9, $F8
-	dc.b $39, $F9
-DPLC_7ee5_2E0: 	dc.b $2
-	dc.b $29, $B9
-	dc.b $B9, $BC
-DPLC_7ee5_2E5: 	dc.b $2
-	dc.b $29, $C8
-	dc.b $79, $CB
-DPLC_7ee5_2EA: 	dc.b $4
-	dc.b $29, $FD
-	dc.b $BA, $0
-	dc.b $1A, $C
-	dc.b $2A, $E
-DPLC_7ee5_2F3: 	dc.b $4
-	dc.b $2A, $11
-	dc.b $BA, $14
-	dc.b $5A, $20
-	dc.b $2A, $26
-DPLC_7ee5_2FC: 	dc.b $4
-	dc.b $A, $29
-	dc.b $BA, $2A
-	dc.b $7A, $36
-	dc.b $5A, $3E
-DPLC_7ee5_305: 	dc.b $4
-	dc.b $BA, $44
-	dc.b $1A, $50
-	dc.b $1A, $52
-	dc.b $5A, $54
-DPLC_7ee5_30E: 	dc.b $4
-	dc.b $A, $5A
-	dc.b $BA, $5B
-	dc.b $3A, $67
-	dc.b $5A, $6B
-DPLC_7ee5_317: 	dc.b $4
-	dc.b $BA, $71
-	dc.b $1A, $7D
-	dc.b $2A, $7F
-	dc.b $1A, $82
-DPLC_7ee5_320: 	dc.b $4
-	dc.b $1A, $84
-	dc.b $1A, $86
-	dc.b $BA, $88
-	dc.b $5A, $94
-DPLC_7ee5_329: 	dc.b $4
-	dc.b $5A, $9A
-	dc.b $BA, $A0
-	dc.b $2A, $AC
-	dc.b $2A, $AF
-DPLC_7ee5_332: 	dc.b $4
-	dc.b $BA, $B2
-	dc.b $1A, $BE
-	dc.b $5A, $C0
-	dc.b $1A, $C6
-DPLC_7ee5_33B: 	dc.b $4
-	dc.b $1A, $C8
-	dc.b $7A, $CA
-	dc.b $8A, $D2
-	dc.b $3A, $DB
-DPLC_7ee5_344: 	dc.b $4
-	dc.b $5A, $DF
-	dc.b $1A, $E5
-	dc.b $BA, $E7
-	dc.b $8A, $F3
-DPLC_7ee5_34D: 	dc.b $4
-	dc.b $1A, $FC
-	dc.b $1A, $FE
-	dc.b $FB, $0
-	dc.b $5B, $10
-DPLC_7ee5_356: 	dc.b $3
-	dc.b $3C, $7B
-	dc.b $7C, $7F
-	dc.b $3C, $87
-DPLC_7ee5_35D: 	dc.b $2
-	dc.b $BC, $8B
-	dc.b $1C, $97
-DPLC_7ee5_362: 	dc.b $1
-	dc.b $BC, $99
-DPLC_7ee5_365: 	dc.b $2
-	dc.b $BC, $8B
-	dc.b $1C, $97
-DPLC_7ee5_36A: 	dc.b $3
-	dc.b $3C, $7B
-	dc.b $7C, $7F
-	dc.b $3C, $87
-DPLC_7ee5_371: 	dc.b $2
-	dc.b $BC, $A5
-	dc.b $5C, $B1
-DPLC_7ee5_376: 	dc.b $3
-	dc.b $3C, $B7
-	dc.b $7C, $BB
-	dc.b $3C, $C3
-DPLC_7ee5_37D: 	dc.b $1
-	dc.b $BC, $C7
-DPLC_7ee5_380: 	dc.b $3
-	dc.b $3C, $B7
-	dc.b $7C, $BB
-	dc.b $3C, $C3
-DPLC_7ee5_387: 	dc.b $2
-	dc.b $BC, $A5
-	dc.b $5C, $B1
-DPLC_7ee5_38C: 	dc.b $3
-	dc.b $1C, $68
-	dc.b $FC, $6A
-	dc.b $C, $7A
-DPLC_7ee5_393: 	dc.b $4
-	dc.b $7C, $D3
-	dc.b $7C, $DB
-	dc.b $3C, $E3
-	dc.b $2C, $E7
-DPLC_7ee5_39C: 	dc.b $4
-	dc.b $BC, $EA
-	dc.b $C, $F6
-	dc.b $3C, $F7
-	dc.b $3C, $FB
-DPLC_7ee5_3A5: 	dc.b $4
-	dc.b $1C, $FF
-	dc.b $3D, $1
-	dc.b $3D, $5
-	dc.b $2D, $9
-DPLC_7ee5_3AE: 	dc.b $3
-	dc.b $2D, $C
-	dc.b $BD, $F
-	dc.b $1D, $1B
-DPLC_7ee5_3B5: 	dc.b $3
-	dc.b $18, $EF
-	dc.b $88, $F1
-	dc.b $38, $FA
-DPLC_7ee5_3BC: 	dc.b $3
-	dc.b $BB, $4A
-	dc.b $B, $56
-	dc.b $5B, $57
-DPLC_7ee5_3C3: 	dc.b $3
-	dc.b $BB, $5D
-	dc.b $B, $69
-	dc.b $5B, $6A
-DPLC_7ee5_3CA: 	dc.b $4
-	dc.b $2D, $1D
-	dc.b $3D, $20
-	dc.b $BD, $24
-	dc.b $D, $30
-DPLC_7ee5_3D3: 	dc.b $4
-	dc.b $2D, $31
-	dc.b $BD, $34
-	dc.b $1D, $40
-	dc.b $2D, $42
-DPLC_7ee5_3DC: 	dc.b $5
-	dc.b $2D, $45
-	dc.b $3D, $48
-	dc.b $D, $4C
-	dc.b $3D, $4D
-	dc.b $7D, $51
-DPLC_7ee5_3E7: 	dc.b $4
-	dc.b $2D, $31
-	dc.b $BD, $59
-	dc.b $D, $65
-	dc.b $2D, $66
-DPLC_7ee5_3F0: 	dc.b $4
-	dc.b $7B, $2A
-	dc.b $1B, $1C
-	dc.b $5B, $32
-	dc.b $3B, $38
-DPLC_7ee5_3F9: 	dc.b $4
-	dc.b $7B, $3C
-	dc.b $1B, $1C
-	dc.b $5B, $44
-	dc.b $3B, $26
-DPLC_7ee5_402: 	dc.b $4
-	dc.b $7B, $16
-	dc.b $1B, $1E
-	dc.b $5B, $20
-	dc.b $3B, $26
-DPLC_7ee5_40B: 	dc.b $4
-	dc.b $88, $D9
-	dc.b $38, $E2
-	dc.b $78, $E6
-	dc.b $8, $EE
-DPLC_7ee5_414: 	dc.b $3
+	dc.b $72, $BB
+	dc.b $52, $C3
+DPLC_f2e1_288: 	dc.b $3
+	dc.b $22, $C9
+	dc.b $F2, $CC
+	dc.b $12, $DC
+DPLC_f2e1_28F: 	dc.b $2
+	dc.b $22, $DE
+	dc.b $F2, $E1
+DPLC_f2e1_294: 	dc.b $2
+	dc.b $22, $F1
+	dc.b $F2, $F4
+DPLC_f2e1_299: 	dc.b $2
+	dc.b $23, $4
+	dc.b $F3, $7
+DPLC_f2e1_29E: 	dc.b $2
+	dc.b $23, $17
+	dc.b $F3, $1A
+DPLC_f2e1_2A3: 	dc.b $4
+	dc.b $13, $2A
+	dc.b $B3, $2C
+	dc.b $13, $38
+	dc.b $33, $3A
+DPLC_f2e1_2AC: 	dc.b $4
+	dc.b $33, $3E
+	dc.b $B3, $42
+	dc.b $13, $4E
+	dc.b $13, $50
+DPLC_f2e1_2B5: 	dc.b $3
+	dc.b $B3, $52
+	dc.b $13, $5E
+	dc.b $23, $60
+DPLC_f2e1_2BC: 	dc.b $3
+	dc.b $F3, $63
+	dc.b $23, $73
+	dc.b $13, $76
+DPLC_f2e1_2C3: 	dc.b $1
+	dc.b $F4, $B
+DPLC_f2e1_2C6: 	dc.b $1
+	dc.b $F4, $1B
+DPLC_f2e1_2C9: 	dc.b $1
+	dc.b $F4, $2B
+DPLC_f2e1_2CC: 	dc.b $1
+	dc.b $F4, $3B
+DPLC_f2e1_2CF: 	dc.b $1
+	dc.b $F4, $4B
+DPLC_f2e1_2D2: 	dc.b $2
+	dc.b $14, $75
+	dc.b $F4, $77
+DPLC_f2e1_2D7: 	dc.b $4
+	dc.b $24, $87
+	dc.b $F4, $8A
+	dc.b $4, $9A
+	dc.b $34, $9B
+DPLC_f2e1_2E0: 	dc.b $2
+	dc.b $24, $5B
+	dc.b $B4, $5E
+DPLC_f2e1_2E5: 	dc.b $2
+	dc.b $24, $6A
+	dc.b $74, $6D
+DPLC_f2e1_2EA: 	dc.b $4
+	dc.b $24, $9F
+	dc.b $B4, $A2
+	dc.b $14, $AE
+	dc.b $24, $B0
+DPLC_f2e1_2F3: 	dc.b $4
+	dc.b $24, $B3
+	dc.b $B4, $B6
+	dc.b $54, $C2
+	dc.b $24, $C8
+DPLC_f2e1_2FC: 	dc.b $4
+	dc.b $4, $CB
+	dc.b $B4, $CC
+	dc.b $74, $D8
+	dc.b $54, $E0
+DPLC_f2e1_305: 	dc.b $4
+	dc.b $B4, $E6
+	dc.b $14, $F2
+	dc.b $14, $F4
+	dc.b $54, $F6
+DPLC_f2e1_30E: 	dc.b $4
+	dc.b $4, $FC
+	dc.b $B4, $FD
+	dc.b $35, $9
+	dc.b $55, $D
+DPLC_f2e1_317: 	dc.b $4
+	dc.b $B5, $13
+	dc.b $15, $1F
+	dc.b $25, $21
+	dc.b $15, $24
+DPLC_f2e1_320: 	dc.b $4
+	dc.b $15, $26
+	dc.b $15, $28
+	dc.b $B5, $2A
+	dc.b $55, $36
+DPLC_f2e1_329: 	dc.b $4
+	dc.b $55, $3C
+	dc.b $B5, $42
+	dc.b $25, $4E
+	dc.b $25, $51
+DPLC_f2e1_332: 	dc.b $4
+	dc.b $B5, $54
+	dc.b $15, $60
+	dc.b $55, $62
+	dc.b $15, $68
+DPLC_f2e1_33B: 	dc.b $4
+	dc.b $15, $6A
+	dc.b $75, $6C
+	dc.b $85, $74
+	dc.b $35, $7D
+DPLC_f2e1_344: 	dc.b $4
+	dc.b $55, $81
+	dc.b $15, $87
+	dc.b $B5, $89
+	dc.b $85, $95
+DPLC_f2e1_34D: 	dc.b $4
+	dc.b $15, $9E
+	dc.b $15, $A0
+	dc.b $F5, $A2
+	dc.b $55, $B2
+DPLC_f2e1_356: 	dc.b $3
+	dc.b $37, $1D
+	dc.b $77, $21
+	dc.b $37, $29
+DPLC_f2e1_35D: 	dc.b $2
+	dc.b $B7, $2D
+	dc.b $17, $39
+DPLC_f2e1_362: 	dc.b $1
+	dc.b $B7, $3B
+DPLC_f2e1_365: 	dc.b $2
+	dc.b $B7, $2D
+	dc.b $17, $39
+DPLC_f2e1_36A: 	dc.b $3
+	dc.b $37, $1D
+	dc.b $77, $21
+	dc.b $37, $29
+DPLC_f2e1_371: 	dc.b $2
+	dc.b $B7, $47
+	dc.b $57, $53
+DPLC_f2e1_376: 	dc.b $3
+	dc.b $37, $59
+	dc.b $77, $5D
+	dc.b $37, $65
+DPLC_f2e1_37D: 	dc.b $1
+	dc.b $B7, $69
+DPLC_f2e1_380: 	dc.b $3
+	dc.b $37, $59
+	dc.b $77, $5D
+	dc.b $37, $65
+DPLC_f2e1_387: 	dc.b $2
+	dc.b $B7, $47
+	dc.b $57, $53
+DPLC_f2e1_38C: 	dc.b $3
+	dc.b $17, $A
+	dc.b $F7, $C
+	dc.b $7, $1C
+DPLC_f2e1_393: 	dc.b $4
+	dc.b $77, $75
+	dc.b $77, $7D
+	dc.b $37, $85
+	dc.b $27, $89
+DPLC_f2e1_39C: 	dc.b $4
+	dc.b $B7, $8C
+	dc.b $7, $98
+	dc.b $37, $99
+	dc.b $37, $9D
+DPLC_f2e1_3A5: 	dc.b $4
+	dc.b $17, $A1
+	dc.b $37, $A3
+	dc.b $37, $A7
+	dc.b $27, $AB
+DPLC_f2e1_3AE: 	dc.b $3
+	dc.b $27, $AE
+	dc.b $B7, $B1
+	dc.b $17, $BD
+DPLC_f2e1_3B5: 	dc.b $3
+	dc.b $13, $FC
+	dc.b $83, $FE
+	dc.b $34, $7
+DPLC_f2e1_3BC: 	dc.b $3
+	dc.b $B5, $EC
+	dc.b $5, $F8
+	dc.b $55, $F9
+DPLC_f2e1_3C3: 	dc.b $3
+	dc.b $B5, $FF
+	dc.b $6, $B
+	dc.b $56, $C
+DPLC_f2e1_3CA: 	dc.b $4
+	dc.b $27, $BF
+	dc.b $37, $C2
+	dc.b $B7, $C6
+	dc.b $7, $D2
+DPLC_f2e1_3D3: 	dc.b $4
+	dc.b $27, $D3
+	dc.b $B7, $D6
+	dc.b $17, $E2
+	dc.b $27, $E4
+DPLC_f2e1_3DC: 	dc.b $5
+	dc.b $27, $E7
 	dc.b $37, $EA
-	dc.b $F7, $EE
-	dc.b $7, $FE
-DPLC_7ee5_41B: 	dc.b $3
-	dc.b $B8, $C5
-	dc.b $58, $D1
-	dc.b $18, $D7
-DPLC_7ee5_422: 	dc.b $2
-	dc.b $FB, $E6
-	dc.b $B, $F6
-DPLC_7ee5_427: 	dc.b $1
-	dc.b $FB, $F7
-DPLC_7ee5_42A: 	dc.b $2
-	dc.b $FC, $7
-	dc.b $1C, $17
-DPLC_7ee5_42F: 	dc.b $3
-	dc.b $2C, $19
-	dc.b $BC, $1C
-	dc.b $1C, $28
-DPLC_7ee5_436: 	dc.b $1
-	dc.b $FC, $2A
-DPLC_7ee5_439: 	dc.b $1
-	dc.b $FC, $3A
-DPLC_7ee5_43C: 	dc.b $4
-	dc.b $7C, $4A
-	dc.b $2C, $52
-	dc.b $1C, $55
-	dc.b $C, $57
-DPLC_7ee5_445: 	dc.b $2
-	dc.b $BC, $58
-	dc.b $3C, $64
-DPLC_7ee5_44A: 	dc.b $3
-	dc.b $28, $80
-	dc.b $78, $83
-	dc.b $28, $8B
-DPLC_7ee5_451: 	dc.b $3
-	dc.b $28, $8E
-	dc.b $78, $91
-	dc.b $28, $99
-DPLC_7ee5_458: 	dc.b $3
-	dc.b $28, $9C
-	dc.b $78, $9F
-	dc.b $28, $99
-DPLC_7ee5_45F: 	dc.b $3
-	dc.b $28, $A7
-	dc.b $78, $AA
-	dc.b $28, $99
-DPLC_7ee5_466: 	dc.b $3
-	dc.b $28, $B2
-	dc.b $78, $B5
-	dc.b $28, $99
-DPLC_7ee5_46D: 	dc.b $3
-	dc.b $28, $8E
-	dc.b $78, $BD
-	dc.b $28, $99
-DPLC_7ee5_474: 	dc.b $3
-	dc.b $5F, $C
-	dc.b $3F, $12
-	dc.b $5F, $16
-DPLC_7ee5_47B: 	dc.b $3
-	dc.b $3F, $1C
-	dc.b $2F, $20
-	dc.b $FF, $23
-DPLC_7ee5_482: 	dc.b $3
-	dc.b $3F, $33
-	dc.b $FF, $37
-	dc.b $3F, $47
-DPLC_7ee5_489: 	dc.b $3
-	dc.b $3F, $33
-	dc.b $FF, $37
-	dc.b $3F, $47
-DPLC_7ee5_490: 	dc.b $2
-	dc.b $2B, $70
-	dc.b $FB, $73
-DPLC_7ee5_495: 	dc.b $3
-	dc.b $2B, $83
-	dc.b $FB, $86
-	dc.b $2B, $96
-DPLC_7ee5_49C: 	dc.b $2
-	dc.b $1B, $99
-	dc.b $FB, $9B
-DPLC_7ee5_4A1: 	dc.b $3
-	dc.b $2B, $AB
-	dc.b $FB, $AE
-	dc.b $1B, $BE
-DPLC_7ee5_4A8: 	dc.b $3
-	dc.b $BB, $C0
-	dc.b $2B, $CC
-	dc.b $3B, $CF
-DPLC_7ee5_4AF: 	dc.b $3
-	dc.b $BB, $D3
-	dc.b $2B, $DF
-	dc.b $3B, $E2
+	dc.b $7, $EE
+	dc.b $37, $EF
+	dc.b $77, $F3
+DPLC_f2e1_3E7: 	dc.b $4
+	dc.b $27, $D3
+	dc.b $B7, $FB
+	dc.b $8, $7
+	dc.b $28, $8
+DPLC_f2e1_3F0: 	dc.b $4
+	dc.b $75, $CC
+	dc.b $15, $BE
+	dc.b $55, $D4
+	dc.b $35, $DA
+DPLC_f2e1_3F9: 	dc.b $4
+	dc.b $75, $DE
+	dc.b $15, $BE
+	dc.b $55, $E6
+	dc.b $35, $C8
+DPLC_f2e1_402: 	dc.b $4
+	dc.b $75, $B8
+	dc.b $15, $C0
+	dc.b $55, $C2
+	dc.b $35, $C8
+DPLC_f2e1_40B: 	dc.b $4
+	dc.b $83, $E6
+	dc.b $33, $EF
+	dc.b $73, $F3
+	dc.b $3, $FB
+DPLC_f2e1_414: 	dc.b $3
+	dc.b $33, $78
+	dc.b $F3, $7C
+	dc.b $3, $8C
+DPLC_f2e1_41B: 	dc.b $3
+	dc.b $B3, $D2
+	dc.b $53, $DE
+	dc.b $13, $E4
+DPLC_f2e1_422: 	dc.b $2
+	dc.b $F6, $88
+	dc.b $6, $98
+DPLC_f2e1_427: 	dc.b $1
+	dc.b $F6, $99
+DPLC_f2e1_42A: 	dc.b $2
+	dc.b $F6, $A9
+	dc.b $16, $B9
+DPLC_f2e1_42F: 	dc.b $3
+	dc.b $26, $BB
+	dc.b $B6, $BE
+	dc.b $16, $CA
+DPLC_f2e1_436: 	dc.b $1
+	dc.b $F6, $CC
+DPLC_f2e1_439: 	dc.b $1
+	dc.b $F6, $DC
+DPLC_f2e1_43C: 	dc.b $4
+	dc.b $76, $EC
+	dc.b $26, $F4
+	dc.b $16, $F7
+	dc.b $6, $F9
+DPLC_f2e1_445: 	dc.b $2
+	dc.b $B6, $FA
+	dc.b $37, $6
+DPLC_f2e1_44A: 	dc.b $3
+	dc.b $23, $8D
+	dc.b $73, $90
+	dc.b $23, $98
+DPLC_f2e1_451: 	dc.b $3
+	dc.b $23, $9B
+	dc.b $73, $9E
+	dc.b $23, $A6
+DPLC_f2e1_458: 	dc.b $3
+	dc.b $23, $A9
+	dc.b $73, $AC
+	dc.b $23, $A6
+DPLC_f2e1_45F: 	dc.b $3
+	dc.b $23, $B4
+	dc.b $73, $B7
+	dc.b $23, $A6
+DPLC_f2e1_466: 	dc.b $3
+	dc.b $23, $BF
+	dc.b $73, $C2
+	dc.b $23, $A6
+DPLC_f2e1_46D: 	dc.b $3
+	dc.b $23, $9B
+	dc.b $73, $CA
+	dc.b $23, $A6
+DPLC_f2e1_474: 	dc.b $3
+	dc.b $58, $F0
+	dc.b $38, $F6
+	dc.b $58, $FA
+DPLC_f2e1_47B: 	dc.b $3
+	dc.b $39, $0
+	dc.b $29, $4
+	dc.b $F9, $7
+DPLC_f2e1_482: 	dc.b $3
+	dc.b $39, $17
+	dc.b $F9, $1B
+	dc.b $39, $2B
+DPLC_f2e1_489: 	dc.b $3
+	dc.b $39, $17
+	dc.b $F9, $1B
+	dc.b $39, $2B
+DPLC_f2e1_490: 	dc.b $2
+	dc.b $26, $12
+	dc.b $F6, $15
+DPLC_f2e1_495: 	dc.b $3
+	dc.b $26, $25
+	dc.b $F6, $28
+	dc.b $26, $38
+DPLC_f2e1_49C: 	dc.b $2
+	dc.b $16, $3B
+	dc.b $F6, $3D
+DPLC_f2e1_4A1: 	dc.b $3
+	dc.b $26, $4D
+	dc.b $F6, $50
+	dc.b $16, $60
+DPLC_f2e1_4A8: 	dc.b $3
+	dc.b $B6, $62
+	dc.b $26, $6E
+	dc.b $36, $71
+DPLC_f2e1_4AF: 	dc.b $3
+	dc.b $B6, $75
+	dc.b $26, $81
+	dc.b $36, $84
 	even
