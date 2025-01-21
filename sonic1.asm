@@ -44538,7 +44538,7 @@ Music81:	incbin	sound\music81.bin
 		even
 Music82:	incbin	sound\music82.bin
 		even
-Music83:	include sound\music83.asm
+Music83:	incbin sound\music83.bin
 		even
 Music84:	incbin	sound\music84.bin
 		even
