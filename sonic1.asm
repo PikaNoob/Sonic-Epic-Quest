@@ -7576,7 +7576,7 @@ Deform_GHZ_2:				; XREF: Deform_GHZ
 		move.w	#$27,d1
 		sub.w	d4,d1
 		bcs.s	Deform_GHZ_4
-												asr.w	#5,d0
+		asr.w	#5,d0
 
 Deform_GHZ_3:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
@@ -7602,30 +7602,29 @@ Deform_GHZ_6:				; XREF: Deform_GHZ
 		move.w	#$2F,d1	; '/'
 		move.w	($FFFFF718).w,d0
 		neg.w	d0
-														asr.w	#3,d0
+		asr.w	#3,d0
 
 Deform_GHZ_73:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_GHZ_73
-		move.w	#$b,d1	; '''
+		move.w	#$5,d1	; '''
 		move.w	($FFFFF718).w,d0
 		neg.w	d0
-														asr.w	#2,d0
+	    asr.w	#1,d0
 
 Deform_GHZ_72:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
 		dbf	d1,Deform_GHZ_72
-		move.w	#$b,d1	; '''
-		move.w	($FFFFF718).w,d0
-		neg.w	d0
-												asr.w	#1,d0
+;		move.w	#$b,d1	; '''
+;		move.w	($FFFFF718).w,d0
+;		neg.w	d0
+;												asr.w	#1,d0
 
-Deform_GHZ_7:				; XREF: Deform_GHZ
-		move.l	d0,(a1)+
-		dbf	d1,Deform_GHZ_7
-		move.w	#$10,d1	; '''
-		move.w	($FFFFF710).w,d0
-		neg.w	d0
+;Deform_GHZ_7:				; XREF: Deform_GHZ
+;		move.l	d0,(a1)+
+;		dbf	d1,Deform_GHZ_7
+		move.w	#$29,d1	; '''
+        asr.w   #1,d0 
 
 Deform_GHZ_8:				; XREF: Deform_GHZ
 		move.l	d0,(a1)+
@@ -7633,25 +7632,36 @@ Deform_GHZ_8:				; XREF: Deform_GHZ
 		move.w	($FFFFF710).w,d0
 		move.w	($FFFFF700).w,d2
 		sub.w	d0,d2
-		ext.l	d2
-		asl.l	#8,d2
-		divs.w	#$68,d2	; 'h'
-		ext.l	d2
+
+		lsr.w   #5,d2
+		ext.l   d2 
 		asl.l	#8,d2
 		moveq	#0,d3
 		move.w	d0,d3
-		move.w	#$57,d1	; 'G'
+		asr.w   #2,d3 
+		move.w	#$50,d1	; 'G'
 		add.w	d4,d1
+	    addi.l	#$67,($FFFFA880).w
+		moveq   #0,d6 
+	    move.b	($FFFFA882).w,d6
+	    andi.w   #$7F,d6   ; limit to 80 entries
+	    lea	(RippleTableSSZ).l,a6
+	    lea	(a6,d6.w),a6
 
 Deform_GHZ_9:				; XREF: Deform_GHZ
 		move.w	d3,d0
 		neg.w	d0
-		move.l	d0,(a1)+
+		move.l	d0,(a1)
+		move.b    (a6)+,d5
+	    ext.w    d5
+     	add.w    d5,2(a1)
+		addq.w  #4,a1 
 		swap	d3
 		add.l	d2,d3
 		swap	d3
 		dbf	d1,Deform_GHZ_9
 		rts	
+
 ; End of function Deform_GHZ
 
 Deform_Title:
@@ -44809,7 +44819,11 @@ Map_obj87Knuckles:
 Map_obj87tails:	
     include "_maps\obj87tails.asm"		
 	 even
-	 
+RippleTableSSZ:
+	incbin misc\ripple_table.bin
+	incbin misc\ripple_table.bin
+
+	even	 
 	 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
